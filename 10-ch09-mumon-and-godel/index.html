@@ -488,7 +488,7 @@ function gRender(msg){
   $('gHide').textContent=gw.hide?'Show the letters':'Hide the letters';
   document.querySelectorAll('#gRules [data-rule]').forEach(b=>{const o=gOptions(s,b.dataset.rule);b.classList.toggle('off',!o.length||(b.dataset.rule==='II'&&o[0].t.length>G_MAX));});
   $('gList').innerHTML=gw.d.map((x,i)=>`<li><span class="i">${i+1}</span><span class="miu">${miuHTML(x.s)}</span><span class="gn">${toNum(x.s)}</span><span class="how">${x.how}</span></li>`).join('');
-  $('gMsg').innerHTML=msg!==undefined?msg:(gw.d.length>1?'':`Start: ${N(31)}, the number of the axiom <span class="miu">${miuHTML('MI')}</span>.`);
+  $('gMsg').innerHTML=msg!==undefined?msg:(gw.d.length>1?'':(gw.hide?`Start: ${N(31)}, the number of the axiom.`:`Start: ${N(31)}, the number of the axiom <span class="miu">${miuHTML('MI')}</span>.`));
 }
 function gClear(){gw.pick=null;$('gPick').innerHTML='';}
 function gApply(o){gw.d.push({s:o.t,how:`rule ${o.r}: ${o.how}`});gClear();gRender();}
@@ -510,7 +510,7 @@ $('gBook').onclick=()=>{
   /* the book's seven-line derivation: MI, MII, MIIII, MUI, MUIU, MUIUUIU, MUIIU */
   gw.d=[gw.d[0]]; gClear();
   [['II','MII'],['II','MIIII'],['III','MUI'],['I','MUIU'],['II','MUIUUIU'],['IV','MUIIU']].forEach(([r,t])=>{const o=gOptions(gCur(),r).find(x=>x.t===t);gw.d.push({s:o.t,how:`rule ${r}: ${o.how}`});});
-  gRender(`The book's example: seven lines, ending at <span class="miu">${miuHTML('MUIIU')}</span> = ${N(30110)}.`);
+  gRender(gw.hide?`The book's example: seven lines, ending at ${N(30110)}.`:`The book's example: seven lines, ending at <span class="miu">${miuHTML('MUIIU')}</span> = ${N(30110)}.`);
 };
 gRender();
 
