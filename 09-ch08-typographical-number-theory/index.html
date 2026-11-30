@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · Crab Canon + Chapter VIII: Typographical Number Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+[hidden]{display:none!important}
+button.off{opacity:.45;cursor:default}
+.cols>*,.wb>*{min-width:0}
+.tnt{font-family:"JetBrains Mono",monospace;font-size:.86em;white-space:nowrap;letter-spacing:.02em;font-variant-ligatures:none}
+.tnt.wrap{white-space:normal;word-break:break-all}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.ctable{border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:8px 0;width:100%}
+.ctable th,.ctable td{padding:6px 14px 6px 0;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+.ctable th{color:var(--ink2);font-weight:600}
+.ctable td.tnt{white-space:normal;font-size:13.5px}
+.scroll{overflow-x:auto}
+/* dialogue turns */
+#turns text{font-family:Inter,sans-serif}
+#turns .tb{cursor:pointer}
+.tcap{font:14.5px/1.5 Inter,sans-serif;color:var(--ink2);min-height:66px;margin:6px 0 0}
+.tcap b{color:var(--ink)}
+.strands{font:15px/1.5 "JetBrains Mono",monospace;letter-spacing:.14em;margin:8px 0;overflow-x:auto;white-space:nowrap;font-variant-ligatures:none}
+.strands .t{color:var(--escher)} .strands .a{color:var(--bach)} .strands .c{color:var(--gold);font-weight:500}
+.strands small{font:12px Inter,sans-serif;letter-spacing:0;color:var(--mute);margin-left:10px}
+/* translations */
+.trans{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+.trans > div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:9px 14px}
+.trans .en{font-size:17px}
+.trans > div > .tnt{display:block;white-space:normal;word-break:break-all;margin-top:2px;color:var(--godel)}
+.trans .why{font:13.5px/1.5 Inter,sans-serif;color:var(--ink2);margin-top:3px}
+/* formula with a hole */
+.hole{font:500 19px/1.4 "JetBrains Mono",monospace;font-variant-ligatures:none;padding:12px 14px;border:2px solid var(--rule);border-radius:12px;background:var(--field);word-break:break-all;margin:8px 0}
+.hole .pre{color:var(--bach)} .hole .fv{background:var(--gold-hl);border-radius:4px;padding:0 2px}
+.nums{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.nums span{font:500 13px Inter,sans-serif;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--rule);color:var(--mute);background:var(--field)}
+.nums span.y{background:var(--escher);border-color:var(--escher);color:var(--on-accent)}
+.nums.closed span{opacity:.62}
+.verdict{font:14.5px/1.5 Inter,sans-serif;color:var(--ink2);min-height:44px}
+.verdict b{color:var(--ink)} .verdict .y{color:var(--escher)} .verdict .n{color:var(--bach)}
+/* puzzles */
+.pz{display:grid;grid-template-columns:auto auto 1fr;gap:6px 12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--rule)}
+.pz .tnt{font-size:14.5px}
+.pz .ans{font:13.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+@media (max-width:640px){.pz{grid-template-columns:1fr}}
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+@media (max-width:820px){.rules{grid-template-columns:1fr}}
+.rule{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 16px}
+.rule .rn{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.rule p{margin:4px 0 0;font-size:16px}
+.rule .ex{font:13.5px/1.5 Inter,sans-serif;color:var(--ink2);margin-top:6px}
+/* derivations */
+.deriv{font:14px/1.7 "JetBrains Mono",monospace;font-variant-ligatures:none;margin:0;overflow-x:auto;background:var(--field);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;min-height:48px}
+.deriv .dl{display:flex;gap:10px;white-space:nowrap;align-items:baseline}
+.deriv .ln{font:12px Inter,sans-serif;color:var(--mute);min-width:18px;text-align:right}
+.deriv .how{font:12.5px Inter,sans-serif;color:var(--ink2)}
+.deriv .dl.new .ds{background:var(--gold-hl);border-radius:4px}
+.deriv .in .ds{margin-left:14px;border-left:3px solid var(--gold-line);padding-left:8px}
+.deriv .thm .ds{color:var(--escher);font-weight:500}
+.deriv .no .ds{color:var(--bach)}
+.wb{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+@media (max-width:820px){.wb{grid-template-columns:1fr}}
+.wbmsg{font:14.5px/1.5 Inter,sans-serif;color:var(--ink2);min-height:88px;margin:0}
+.wbmsg b{color:var(--ink)}
+.pyr{font:14px/1.7 "JetBrains Mono",monospace;font-variant-ligatures:none;overflow-x:auto;white-space:nowrap}
+.pyr .ok{color:var(--escher)} .pyr .tagx{font:12px Inter,sans-serif;color:var(--ink2);margin-left:10px}
+.pyr .sum{margin-top:6px;padding-top:6px;border-top:1px dashed var(--rule)}
+.pyr .sum.no b{color:var(--bach)} .pyr .sum.yes b{color:var(--escher)}
+.pyr b{font-weight:500}
+#dList{min-height:186px}#iList{min-height:304px}#pyr{min-height:230px}
+button.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (max-width:520px){.strands{letter-spacing:.06em}.strands small{display:block;margin:0 0 4px}.verdict{min-height:150px}.tcap{min-height:224px}main .card button{min-height:40px}.wbmsg{min-height:60px!important}.ctable td.tnt{white-space:nowrap;font-size:13.5px}.deriv .dl{flex-wrap:wrap;row-gap:0;margin-bottom:9px}.deriv .how{flex-basis:100%;margin-left:28px;white-space:normal;line-height:1.2;margin-top:-3px}#dList{min-height:300px}#iList{min-height:420px}#pyr{min-height:260px}.pz button{min-width:64px;min-height:36px;margin-right:8px}}
+</style>
+</head>
+<body data-chapter="09-ch08-typographical-number-theory">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 09</div>
+  <h1>Crab Canon <span style="color:var(--ink2)">+</span> <em>Typographical Number Theory</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">A conversation whose second half is its first half backwards, with the speakers swapped, and which never mentions the fact. Then a formal system with a tiny alphabet that can state anything about whole numbers, and prove a great deal of it. This page covers the dialogue <i>Crab Canon</i> and Chapter VIII, which builds the system Gödel's proof is about.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-mirror">2 · Its hidden form</a>
+    <a href="#s-say">3 · What to say</a>
+    <a href="#s-alphabet">4 · The alphabet</a>
+    <a href="#s-open">5 · Open formulas</a>
+    <a href="#s-prove">6 · Axioms &amp; rules</a>
+    <a href="#s-missing">7 · Something missing</a>
+    <a href="#s-induction">8 · Induction</a>
+    <a href="#s-reach">9 · Two questions</a>
+    <a href="#s-recap">10 · Recap</a>
+    <a href="#s-modern">11 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>Crab Canon</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>A chat in the park, interrupted by a Crab</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> Achilles and the Tortoise meet while strolling in a park. They trade greetings and compliments. The Tortoise offers a cigar, and Achilles sniffs that Dutch things are in poor taste. The Tortoise has just seen a print called <i>Crab Canon</i> by Achilles's favourite artist, Escher (the book reproduces it as Figure 42). He admires how it makes one <span class="term">theme</span> mesh with itself going both backwards and forwards, though he still rates Bach higher. Small talk follows, about age, worries and guitars.</p>
+      <p>Then the Crab bursts in from nowhere, showing off a black eye. (Until now he was only someone the Tortoise told stories about, in <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-dialogue">Chapter IV's dialogue (page 05)</a>.) He annoyed a giant lute player from Warsaw, got punched, and backed off, as crabs do. It is in his genes, he says, which are always turning round and round. He leaves as suddenly as he came.</p>
+      <p>The talk picks up again: guitars, worries, age, taste. Achilles has just heard a piece called <i>Crab Canon</i> by the Tortoise's favourite composer, Bach, and admires it in the very words the Tortoise used. A cigar is offered, compliments are paid, and the two say good day.</p>
+    </div>
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">The form: a crab canon</h3>
+        <p class="small-note">A <span class="term">crab canon</span> gets its name from the belief that crabs walk backwards. Bach wrote this kind of <span class="term">canon</span> for the <i>Musical Offering</i>, the collection from <a class="xref" href="../01-introduction/#s-canon">the Introduction (page 01)</a>. Below, the theme King Frederick gave Bach plays against itself reversed.</p>
+        <canvas id="crabCanvas" height="190"></canvas>
+        <div class="row"><button id="crabPlay">▶ Play both voices</button>
+          <div class="legend" style="margin-left:auto"><span><i style="background:var(--bach)"></i>forwards</span><span><i style="background:var(--godel)"></i>backwards</span></div></div>
+        <p class="small-note" style="margin-bottom:0">The picture is its own mirror image: flip it left to right and the two colours swap places. <i>(Simplified: Bach's own crab canon carries the theme on into a second, faster half, so its two voices fit together more smoothly than these do.)</i></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s-mirror">
+  <div class="sec-head"><div class="num">2</div><h2>A conversation that is what it talks about</h2></div>
+  <p>Now look at who says what. Each block below is one speech, in order from left to right. Each has a partner on the other side of the Crab. A dot marks the pairs whose words mean something new on the way back.</p>
+  <div class="card">
+    <svg id="turns" viewBox="0 0 640 150" width="100%"></svg>
+    <div class="row"><button class="ghost small" id="tPrev">◀ Earlier speech</button><button class="ghost small" id="tNext">Later speech ▶</button></div>
+    <div class="tcap" id="tcap"></div>
+  </div>
+  <p>Every speech the Tortoise makes before the Crab arrives, Achilles makes after he leaves, in the opposite order. Every speech of Achilles comes back from the Tortoise the same way. So the Tortoise's part, read forwards, is Achilles's part read backwards: two <span class="term">voices</span>, one line, one of them reversed. The dialogue <b>is</b> a crab canon, and the Crab stands at the point where the voices cross.</p>
+  <p>Hofstadter had to find lines that make sense in both directions. Going out, "Dutch things are in poor taste" turns down a cigar, which Achilles takes to be Dutch. Coming back, the same sentence answers praise of Escher, who was Dutch. The words stay and the context changes, and the meaning changes with it, as <a class="xref" href="../07-ch06-the-location-of-meaning/#s-context">Chapter VI (page 07)</a> argued. The mirror is almost exact. Among the few differences, all deliberate: "saw" becomes "heard", Escher and Bach change places, and a Latin saying comes back with its two ends swapped.</p>
+  <div class="cols">
+    <div>
+      <p><b>Three crab canons inside.</b> The characters describe three things: Bach's piece, Escher's print, and the Crab's gene. The book shows a stretch of that gene's <span class="term">DNA</span>, which is two strands side by side:</p>
+      <div class="strands"><div><span class="t">TTTTTTTTT</span><span class="c">CG</span><span class="a">AAAAAAAAA</span><small>read left to right</small></div><div><span class="a">AAAAAAAAA</span><span class="c">GC</span><span class="t">TTTTTTTTT</span><small>read right to left: the same</small></div></div>
+      <p>One strand is the other backwards. Unlike a <span class="term">palindrome</span>, a crab canon needs two lines. The four DNA letters are also the cast: <b>A</b>chilles, <b>T</b>ortoise, <b>C</b>rab, and his <b>G</b>ene. Left of the centre every pair is T over A, and right of it A over T. The two swap places around C and G, as the speakers swap lines around the Crab.</p>
+    </div>
+    <div>
+      <div class="intuit"><b>The hidden trick: indirect self-reference</b>Nobody in the dialogue says "this conversation is a crab canon". They talk about three <i>other</i> things, and each of those has the same form as the conversation they are in. Hofstadter calls this <span class="term">indirect self-reference</span>. It is a quieter cousin of the <span class="term">self-reference</span> that has run through the book since <a class="xref" href="../01-introduction/">page 01</a>. Escher, Bach and Gödel's kind of self-reference meet in this one short dialogue: the book's title in miniature.</div>
+    </div>
+  </div>
+  <div class="intuit"><b>The idea the dialogue sets up</b>To see that the dialogue is about itself, you have to look at its form as well as its content. Gödel's <span class="term">proof</span> reads the <span class="term">strings</span> of a <span class="term">formal system</span> in the same double way. Its twist is that the form of those strings can be described <i>inside the system itself</i>. The chapter now builds that system. It is the one in which <span class="term">Gödel's sentence G</span> (<a class="xref" href="../01-introduction/#s-godel">page 01</a>) will be written.</div>
+</section>
+
+<div class="half"><div class="hk">Chapter VIII</div><div class="ht"><em>Typographical Number Theory</em></div></div>
+
+<!-- 3 -->
+<section id="s-say">
+  <div class="sec-head"><div class="num">3</div><h2>What a system for numbers must be able to say</h2></div>
+  <p><a class="xref" href="../08-ch07-the-propositional-calculus/">Chapter VII (page 08)</a> built a formal system for "and", "or", "not" and "if… then", and ended by promising to carry its rules into a system that can talk about numbers. This is that system: <b>Typographical Number Theory</b>, or <span class="term">TNT</span>. "Typographical" because, like every formal system so far, it works by <span class="term">typographical operations</span> alone.</p>
+  <p>Throughout, "number" means a <span class="term">natural number</span>. Hofstadter asks the reader to keep two things apart. One is <span class="term">number theory</span> itself, the old and comfortable branch of mathematics, which he calls <b>N</b>. The other is the formal system TNT, which tries to capture N in symbols.</p>
+  <p>Start with what has to be sayable. Here are three of the chapter's sample sentences of N:</p>
+  <div class="chips" style="font-family:inherit"><span style="font-family:inherit">6 is even.</span><span style="font-family:inherit">5 is prime.</span><span style="font-family:inherit">There are infinitely many prime numbers.</span></div>
+  <p>Does TNT need one symbol for "even", another for "<span class="term">prime</span>", another for "infinitely many"? No. Each sentence can be reworded with a few simpler notions:</p>
+  <ul>
+    <li><b>6 is even</b> becomes: there exists a number <i>e</i> such that 2 times <i>e</i> equals 6.</li>
+    <li><b>5 is prime</b> becomes: there do not exist numbers <i>a</i> and <i>b</i>, both greater than 1, such that <i>a</i> times <i>b</i> equals 5.</li>
+    <li><b>There are infinitely many primes</b> becomes: for every number <i>a</i>, there exists a number <i>b</i>, greater than <i>a</i>, that is prime. (Past any number there is another prime, so they never run out.)</li>
+  </ul>
+  <p>The same few phrases keep coming back: <i>for all numbers</i>, <i>there exists a number</i>, <i>equals</i>, <i>plus</i>, <i>times</i>, <i>not</i>, and the numbers 0, 1, 2, … Even "greater than" can go: "<i>a</i> is greater than <i>b</i>" means there exists a number <i>c</i>, not 0, such that <i>a</i> equals <i>b</i> plus <i>c</i>. Those phrases, with "and", "or" and "if… then" from page 08, are all TNT gets symbols for.</p>
+</section>
+
+<!-- 4 -->
+<section id="s-alphabet">
+  <div class="sec-head"><div class="num">4</div><h2>The alphabet of TNT</h2></div>
+  <div class="scroll"><table class="ctable">
+    <tr><th>Symbols</th><th>Read as</th><th>Examples</th></tr>
+    <tr><td class="tnt">0 S</td><td>zero; <span class="term">successor</span> of</td><td><span class="tnt">0</span>, <span class="tnt">S0</span>, <span class="tnt">SS0</span>, <span class="tnt">SSS0</span> are zero, one, two, three. These strings are called <span class="term">numerals</span>.</td></tr>
+    <tr><td class="tnt">a b c d e ′</td><td>some number, not yet said which</td><td><span class="tnt">a</span>, <span class="tnt">b</span>, <span class="tnt">c′</span>, <span class="tnt">a′′</span> are <span class="term">variables</span>. Tick marks (′) make as many as needed.</td></tr>
+    <tr><td class="tnt">+ · ( )</td><td>plus; times</td><td><span class="tnt">(b+S0)</span> is "<i>b</i> plus 1". <span class="tnt">(SS0·SS0)</span> is "2 times 2". The brackets are compulsory.</td></tr>
+    <tr><td class="tnt">=</td><td>equals</td><td><span class="tnt">(SS0+SSS0)=SSSS0</span> is "2 plus 3 equals 4" (false, and still allowed).</td></tr>
+    <tr><td class="tnt">~ ∧ ∨ ⊃ &lt; &gt;</td><td>not; and; or; if… then; brackets around two formulas joined by ∧, ∨ or ⊃</td><td><span class="tnt">~(SS0+SS0)=SSS0</span> is "2 plus 2 is not 3". <span class="tnt">&lt;S0=0⊃0=S0&gt;</span> is "if 1 equals 0, then 0 equals 1".</td></tr>
+    <tr><td class="tnt">∀ ∃ :</td><td>for all; there exists</td><td><a class="xref" href="#s-open">Section 5</a>.</td></tr>
+  </table></div>
+  <p>The numerals work like the hyphens of the <span class="term">pq-system</span> in <a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/#s-pq">Chapter II (page 03)</a>: a number is written by repeating one mark. The fifth row is the <span class="term">Propositional Calculus</span> of <a class="xref" href="../08-ch07-the-propositional-calculus/">page 08</a>, taken over whole, except for its letters P, Q and R.</p>
+  <div class="words"><b>Two kinds of string.</b> A <span class="term">term</span> names a number: <span class="tnt">SS0</span>, <span class="tnt">b</span>, <span class="tnt">(b+S0)</span>, <span class="tnt">S(a·b)</span>. A <b>formula</b> says something: it is a <span class="term">well-formed</span> string of TNT. Whether a string is well-formed can be checked mechanically, by rules that build it up from smaller pieces, as on <a class="xref" href="../08-ch07-the-propositional-calculus/">page 08</a>. The smallest formulas are two terms joined by <span class="tnt">=</span>. They are TNT's <span class="term">atoms</span>, and they take the place of P, Q and R.</div>
+  <p>Notice that <span class="tnt">(SS0+SSS0)=SSSS0</span> is a perfectly good formula. It says something false, but so far nothing separates true from false. Notice also how easy these strings are to read, and that is a danger. <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-terms">Chapter IV (page 05)</a> showed how the familiar words "point" and "line" smuggled meaning into geometry ahead of the rules. Here <span class="tnt">+</span> and <span class="tnt">=</span> do the same. <span class="tnt">SSS0</span> is not the number 3. It is a string that is meant to behave like 3, and whether <span class="tnt">+</span> behaves like addition depends on rules that have not been given yet. Until TNT's <span class="term">theorems</span> turn out to match the truths of N, these readings are a hope, as <a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/">page 03</a> said of every <span class="term">interpretation</span>.</p>
+</section>
+
+<!-- 5 -->
+<section id="s-open">
+  <div class="sec-head"><div class="num">5</div><h2>Formulas with a hole, and how to fill it</h2></div>
+  <p>The formula <span class="tnt">(b+S0)=SS0</span> reads "<i>b</i> plus 1 equals 2". Is it true? That depends on <i>b</i>. Hofstadter compares it to "she is clumsy" with nobody in sight: neither true nor false until you know who "she" is. A variable left hanging like this is a <span class="term">free variable</span>, and a formula with one is an <span class="term">open formula</span>. It does not make a claim. It describes a <b>property</b> that a number might or might not have.</p>
+  <p>A <span class="term">quantifier</span> in front fills the hole for its own letter, and for no other:</p>
+  <div class="trans">
+    <div><span class="tnt">∃b:(b+S0)=SS0</span><div class="en">There exists a number <i>b</i> such that <i>b</i> plus 1 equals 2. <b>True</b> (take 1).</div></div>
+    <div><span class="tnt">∀b:(b+S0)=SS0</span><div class="en">For all numbers <i>b</i>, <i>b</i> plus 1 equals 2. <b>False</b> (try 0).</div></div>
+  </div>
+  <p>Now nothing is left unsaid. A formula with no free variable is closed, and Hofstadter calls it a <b>sentence</b> of TNT. A sentence is true or false. Try it:</p>
+  <div class="card">
+    <div class="row"><span class="small-note">Property:</span><span id="hForms"></span></div>
+    <div class="row"><span class="small-note">Put in front:</span><span id="hPre"></span></div>
+    <div class="hole" id="hStr"></div>
+    <div class="lbl-s" id="hLbl"></div>
+    <div class="nums" id="hNums"></div>
+    <div class="verdict" id="hOut"></div>
+  </div>
+  <p>A <span class="tnt">~</span> alone only swaps which numbers light up, so the formula stays open. A quantifier closes it.</p>
+  <p><b>The three samples, translated.</b></p>
+  <div class="trans">
+    <div><div class="en">6 is even.</div><span class="tnt">∃e:(SS0·e)=SSSSSS0</span></div>
+    <div><div class="en">5 is prime.</div><span class="tnt">~∃b:∃c:SSSSS0=(SSb·SSc)</span><div class="why">A trick: <span class="tnt">SSb</span> is "<i>b</i> plus 2", which is 2 or more whatever <i>b</i> is. So "both greater than 1" needs no symbols of its own.</div></div>
+    <div><div class="en">There are infinitely many primes.</div><span class="tnt">∀d:∃e:~∃b:∃c:(d+Se)=(SSb·SSc)</span><div class="why">The same trick: <span class="tnt">(d+Se)</span> is <i>d</i> plus at least 1, so it is some number greater than <i>d</i>. Read from the left: for every <i>d</i>, there is a larger number that is not a product of two numbers that are 2 or more.</div></div>
+  </div>
+  <p><b>The order of quantifiers matters.</b> <span class="tnt">∀b:∃c:c=Sb</span> says every number has a next number, which is true. Swap the quantifiers and <span class="tnt">∃c:∀b:c=Sb</span> says one single number comes next after every number, which is false.</p>
+  <details class="primer">
+    <summary><span class="pm-title">Six puzzles from the chapter</span><span class="pm-sub">Optional practice: one small formula, with ~, ∀ and ∃ put in front in six different ways. Which are true?</span><span class="pm-sub pm-open">Click to hide.</span></summary>
+    <div class="primer-body">
+      <p class="small-note">Each string is built on <span class="tnt">(SS0·b)=c</span>, "2 times <i>b</i> equals <i>c</i>". Hofstadter's hint: read from the right, adding one symbol at a time.</p>
+      <div id="pzList"></div>
+    </div>
+  </details>
+  <p><b>Many strings, one meaning.</b> "6 is even" could just as well be written <span class="tnt">∃e:(e·SS0)=SSSSSS0</span>. To a person, the two say the same thing. To TNT they are two different strings, and if one is a theorem, it is not obvious from that alone that the other is. The sameness is in the reader's mind.</p>
+</section>
+
+<!-- 6 -->
+<section id="s-prove">
+  <div class="sec-head"><div class="num">6</div><h2>Saying is not proving: five axioms and some rules</h2></div>
+  <p>So far TNT is only a notation. It writes <span class="tnt">S0=0</span> as readily as <span class="tnt">0=0</span>. The ambition is much larger: <span class="term">axioms</span> and rules, working on shapes alone, whose theorems are the true sentences and none of the false ones. Hofstadter pictures a sieve that lets through only strings in "the style of truth". <a class="xref" href="../04-ch03-figure-and-ground/#s-sets">Chapter III (page 04)</a> showed that a set can be easy to produce by rules while everything outside it is not. The line between the true and false sentences of number theory is of that hard kind, and mathematicians have mapped only stretches of it.</p>
+  <p>There is a tempting shortcut: declare every true sentence an axiom, and have no rules. It fails, because "true" does not describe a shape. To use that list you would already need to know which sentences are true, and that is the job the system was meant to do.</p>
+  <p>So TNT does it the hard way. It keeps every rule of the Propositional Calculus, so <span class="tnt">&lt;S0=0∨~S0=0&gt;</span> is a theorem for the same reason <span class="tnt">&lt;P∨~P&gt;</span> was. Then it adds five axioms:</p>
+  <div class="scroll"><table class="ctable">
+    <tr><th>No.</th><th>Axiom</th><th>Read as</th></tr>
+    <tr><td>1</td><td class="tnt">∀a:~Sa=0</td><td>Zero is not the successor of any number.</td></tr>
+    <tr><td>2</td><td class="tnt">∀a:(a+0)=a</td><td>Adding zero changes nothing.</td></tr>
+    <tr><td>3</td><td class="tnt">∀a:∀b:(a+Sb)=S(a+b)</td><td>Adding the next number gives the next sum: 2 + 4 is one more than 2 + 3.</td></tr>
+    <tr><td>4</td><td class="tnt">∀a:(a·0)=0</td><td>Anything times zero is zero.</td></tr>
+    <tr><td>5</td><td class="tnt">∀a:∀b:(a·Sb)=((a·b)+a)</td><td>Multiplying by the next number adds one more <i>a</i>: 2 · 4 is 2 · 3 plus 2.</td></tr>
+  </table></div>
+  <p>Axioms 2 to 5 are how you might teach plus and times to someone who can only count: a starting case with 0, and a way to get from each number to the next. Axiom 1 is one of the five properties of the natural numbers now named after the Italian mathematician Giuseppe Peano, who published them in 1889. In plain words: zero is a number; every number has a successor; zero is not a successor; different numbers have different successors; and a fifth, kept for <a class="xref" href="#s-induction">section 8</a>. Peano hoped these five would pin the numbers down exactly. Like Euclid, he left the reasoning itself informal. TNT builds in all five (the others through its numerals and rules) and makes the reasoning formal too.</p>
+  <p>The Propositional Calculus treated its atoms as sealed boxes. TNT's new rules reach inside them. Here are four to start with. In stating rules, <span class="tnt">u</span> stands for any variable, <span class="tnt">r</span>, <span class="tnt">s</span> and <span class="tnt">t</span> for any terms, and <span class="tnt">x</span> for any formula. These letters are not symbols of TNT.</p>
+  <div class="rules">
+    <div class="rule"><div class="rn">Specification</div><p>From a theorem that starts <span class="tnt">∀u:</span>, drop the quantifier and put any one term in place of <span class="tnt">u</span>, everywhere.</p><div class="ex"><span class="tnt">∀a:~Sa=0</span> gives <span class="tnt">~S0=0</span>, "1 is not 0". It also gives <span class="tnt">~Sc=0</span>.</div></div>
+    <div class="rule"><div class="rn">Generalization</div><p>From a theorem in which <span class="tnt">u</span> is free, get the same theorem with <span class="tnt">∀u:</span> in front.</p><div class="ex"><span class="tnt">~Sc=0</span> gives <span class="tnt">∀c:~Sc=0</span>. It is the move Euclid made on <a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/#s-euclid">page 03</a>: show it for an unnamed number, conclude it for all.</div></div>
+    <div class="rule"><div class="rn">Add S</div><p>From <span class="tnt">r=t</span>, get <span class="tnt">Sr=St</span>.</p><div class="ex">If two terms are equal, so are their successors.</div></div>
+    <div class="rule"><div class="rn">Transitivity</div><p>From <span class="tnt">r=s</span> and <span class="tnt">s=t</span>, get <span class="tnt">r=t</span>.</p><div class="ex">Two equations that share a middle link up.</div></div>
+  </div>
+  <details class="primer"><summary><span class="pm-title">The other rules</span><span class="pm-sub">Four more, and the fine print.</span><span class="pm-sub pm-open">Click to hide.</span></summary><div class="primer-body"><p><b>Symmetry:</b> from <span class="tnt">r=s</span>, get <span class="tnt">s=r</span>. <b>Drop S:</b> from <span class="tnt">Sr=St</span>, get <span class="tnt">r=t</span>. <b>Existence:</b> a term in a theorem may be replaced by a variable, with <span class="tnt">∃</span> and that variable put in front. <b>Interchange:</b> <span class="tnt">∀u:~</span> and <span class="tnt">~∃u:</span> may be swapped, so <span class="tnt">∀a:~Sa=0</span> turns into <span class="tnt">~∃a:Sa=0</span>. To a reader those two say the same thing, but TNT can pass from one to the other only because a rule allows it.</p></div></details><p>Four more rules handle <span class="tnt">=</span>, <span class="tnt">∃</span> and swapping <span class="tnt">∀</span> with <span class="tnt">∃</span>; the first derivation needs none of them.</p>
+  <p>Now a first <span class="term">derivation</span>: 1 + 1 = 2. The goal is the string <span class="tnt">(S0+S0)=SS0</span>. For each line, choose what gives it.</p>
+  <div class="card">
+    <h3 style="margin-top:0">1 + 1 = 2, in seven lines</h3>
+    <div class="wb">
+      <div><div class="deriv" id="dList"></div>
+        <div class="lbl-s" style="margin-top:10px" id="dAsk">Which rule gives the next line?</div>
+        <div class="row" id="dRules"><button class="ghost small" data-dr="axiom">Take an axiom</button><button class="ghost small" data-dr="spec">Specification</button><button class="ghost small" data-dr="adds">Add S</button><button class="ghost small" data-dr="trans">Transitivity</button></div>
+        <div class="row"><button id="dNext">Show the next line ▶</button><button class="ghost" id="dWhy">Why not skip ahead?</button><button class="ghost small" id="dReset">Start over</button></div></div>
+      <p class="wbmsg" id="dMsg"></p>
+    </div>
+  </div>
+  <p>No line used what "plus" means. Each one copied an axiom or reshaped earlier lines by a rule, in the <span class="term">M-mode</span> of <a class="xref" href="../02-ch01-the-mu-puzzle/#s-modes">Chapter I (page 02)</a>. Knowing the meaning helps you choose which rule to try next, but it may not stand in for a rule.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-missing">
+  <div class="sec-head"><div class="num">7</div><h2>Something is missing</h2></div>
+  <p>With these rules you can derive a whole family of theorems, one below the other. Hofstadter calls it a pyramidal family, because each row is one <span class="tnt">S</span> longer than the last. Each row follows from the row above in three lines, once one extra line, taken from Axiom 3, is in hand.</p>
+  <div class="card">
+    <div class="wb">
+      <div><div class="pyr" id="pyr"></div>
+        <div class="row"><button id="pNext">Derive the next row ▶</button><button class="ghost small" id="pReset">Start over</button></div></div>
+      <div><div class="lbl-s">How the newest row was derived</div><div class="deriv" id="pDer"></div>
+        <p class="wbmsg" id="pMsg" style="min-height:44px;margin-top:8px"></p></div>
+    </div>
+  </div>
+  <p>Every row is a theorem. The last line of the box sums up all of them in one sentence: zero plus anything is that thing. It looks like Axiom 2, but the 0 is on the other side of the <span class="tnt">+</span>, and TNT has not yet been told that the order of adding makes no difference. In fact, Hofstadter states that this sentence cannot be derived with the rules so far, and neither can its negation, <span class="tnt">~∀a:(0+a)=a</span>. (He gives no proof.) Generalization does not help: it needs <span class="tnt">(0+a)=a</span> itself as a theorem, with the letter <span class="tnt">a</span> in it, and the pyramid only ever gives rows with a numeral in that place.</p>
+  <p>Why not add a rule: "if every row of such a family is a theorem, so is the sentence that sums them up"? Hofstadter calls this the Rule of All and rejects it at once. To apply it you must know that infinitely many strings are theorems. A person thinking <i>about</i> the system can know that. A worker in M-mode, checking one string at a time, never gets to the end.</p>
+  <div class="words"><b>Words for the gap.</b> A system that proves every row of such a family but not the sentence that sums them up is <span class="term">ω-incomplete</span>. A sentence is <span class="term">undecidable</span> in a system when neither it nor its negation is a theorem.</div>
+  <p>The pq-system of <a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/">page 03</a> also proved its additions one at a time, and nobody called it defective. It had no way even to write a general law. TNT can write the law, so its failure to prove it is a gap. The more a system can say, the more there is for it to miss.</p>
+  <p>"Undecidable" sounds mysterious, and Hofstadter insists it isn't. It only means the system can be extended in either direction, as with the <span class="term">parallel postulate</span> on <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-euclid">page 05</a>: Euclid's other <span class="term">postulates</span> left it open, and adding it or its opposite gave two geometries, each <span class="term">consistent</span>.</p>
+  <details class="primer"><summary><span class="pm-title">What if you add the opposite?</span><span class="pm-sub">A second, stranger way to extend TNT.</span><span class="pm-sub pm-open">Click to hide.</span></summary><div class="primer-body"><p>You could add <span class="tnt">~∀a:(0+a)=a</span> as a sixth axiom. The book says the result never has both a string and its negation as theorems, so it is still consistent in the strict sense.</p>
+  <p>It does say something odd, though: row by row, that 0 plus each numeral is that numeral, and also that this fails for some number. Hofstadter calls this milder clash <span class="term">ω-inconsistent</span>. Every numeral's row is a theorem, so the number for which it fails cannot be 0, 1, 2 or any other natural number. To make sense of it, imagine extra numbers beyond those, which no numeral names. He calls them <span class="term">supernatural numbers</span>.</p></div></details><p>In short: TNT can also be extended the other way without contradicting itself, but then its "numbers" include extra ones that no numeral names. Hofstadter calls them supernatural numbers.</p>
+  <p>So TNT as it stands does not pin down what "number" and <span class="tnt">+</span> mean. The book takes the other road, and repairs the gap.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-induction">
+  <div class="sec-head"><div class="num">8</div><h2>The last rule: a finite reason for infinitely many facts</h2></div>
+  <p>The Rule of All asked for infinitely many theorems. But look again at the pyramid: every row came from the row above by the <i>same</i> three lines. That pattern is a single, finite thing. If the pattern itself could be made a theorem, then the first row plus the pattern would account for every row at once.</p>
+  <p>It is like a line of dominoes. To know they all fall, you do not watch each one. You check two things: the first one falls, and each one knocks over the next. This is Peano's fifth property of the numbers, called mathematical <span class="term">induction</span>. Hofstadter retells it with the chain of genies from <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-story">Chapter V's dialogue, <i>Little Harmonic Labyrinth</i> (page 06)</a>, each passing a message on to the next.</p>
+  <div class="intuit"><b>Rule of induction</b>Take an open formula with free variable <span class="tnt">u</span>. If it is a theorem with <span class="tnt">0</span> in place of <span class="tnt">u</span>, and it is a theorem that "if it holds for <span class="tnt">u</span>, then it holds for <span class="tnt">Su</span>", for all <span class="tnt">u</span>, then the formula with <span class="tnt">∀u:</span> in front is a theorem.</div>
+  <p>Here is the repair. The "if… then" theorem is made with the <span class="term">fantasy rule</span> of <a class="xref" href="../08-ch07-the-propositional-calculus/">page 08</a>, whose square brackets mark where the supposing starts and stops.</p>
+  <div class="card">
+    <div class="wb">
+      <div><div class="deriv" id="iList"></div>
+        <div class="row"><button id="iNext">Next step ▶</button><button class="ghost small" id="iReset">Start over</button></div></div>
+      <p class="wbmsg" id="iMsg" style="min-height:130px"></p>
+    </div>
+  </div>
+  <p>So <span class="tnt">∀a:(0+a)=a</span> is undecidable no longer. One new rule closed this gap. Much later, in Chapter XIV, Gödel's sentence G opens a gap of the same shape in the finished TNT: every case provable, the general sentence not. The supernatural numbers return with it, and no further rule closes it for good.</p>
+</section>
+
+<!-- 9 -->
+<section id="s-reach">
+  <div class="sec-head"><div class="num">9</div><h2>How far TNT reaches, and two questions it leaves</h2></div>
+  <p>With induction, TNT is finished. For number theory, Hofstadter says, it does as much as <i>Principia Mathematica</i>, the giant system from <a class="xref" href="../01-introduction/#s-history">page 01</a>. It can prove every theorem you would find in a standard textbook of number theory.</p>
+  <p>It is not quick about it. The chapter derives one modest fact in full, that the order of adding does not matter: <span class="tnt">∀d:∀c:(c+d)=(d+c)</span>. It takes 56 lines and uses induction twice. Hofstadter asks the reader to hear it like a piece of music. Partway through there is a resting place, a smaller result worth having. Near the end you are almost there, and the last line brings the <span class="term">resolution</span>. A mathematician feels this tension and release. Nothing in TNT knows about goals, or about being nearly there. Hofstadter asks whether a fancier typographical system could be aware of them, and leaves the question open.</p>
+  <p>Nobody would do number theory this way. In practice you would add <span class="term">derived rules</span>. They make TNT faster to use, and no stronger: the set of theorems stays the same.</p>
+  <p>That leaves the two things the German mathematician David Hilbert asked of such a system on <a class="xref" href="../01-introduction/#s-history">page 01</a>: that it be complete, and that it be consistent.</p>
+  <div class="step-h"><span class="sn">1</span><span>Does TNT prove every truth?</span></div>
+  <p>Suppose TNT were <span class="term">complete</span>. Then any question of number theory could be settled without thinking. Write the question as a sentence <span class="tnt">x</span>. Either <span class="tnt">x</span> or <span class="tnt">~x</span> is true, so one of them is a theorem. Now list all the theorems of TNT mechanically, row by row, as <a class="xref" href="../02-ch01-the-mu-puzzle/">page 02</a> did for the MIU-system. One of the two is sure to turn up, and whichever does is the answer. That would be a <span class="term">decision procedure</span> for all of number theory, and number theorists would be out of work. Hofstadter says, for now without proof, that this is impossible. So TNT is not complete: some true sentence of TNT is not a theorem. The book shows it later.</p>
+  <div class="step-h"><span class="sn">2</span><span>Can TNT be trusted?</span></div>
+  <p><a class="xref" href="../08-ch07-the-propositional-calculus/">Page 08</a> trusted the Propositional Calculus because each rule looks obviously sound. TNT is harder to trust that way. It has many more rules, and it rests on our mental picture of the natural numbers, which might, for all we can show, hide a flaw of its own. A proof that TNT is consistent would be welcome.</p>
+  <p>But a proof using what? If it uses reasoning as strong as TNT's own, it assumes what it set out to show. <span class="term">Hilbert's program</span> looked for a proof that used only a small, safe core of reasoning, far weaker than TNT. Hofstadter's picture is of two ships: to get a heavy rope across the gap, first shoot over an arrow trailing a thin one. The thin rope is the safe proof; the heavy rope is trust in all of TNT.</p>
+  <p>There was a reason to think a thin rope existed. "TNT is consistent" is a statement about the shapes of strings: no two theorems have the forms <span class="tnt">x</span> and <span class="tnt">~x</span>. "MU is not a theorem" was a statement of the same kind, and <a class="xref" href="../02-ch01-the-mu-puzzle/">page 02</a> settled it by counting I's. Gödel showed that nothing so light will do. If TNT is consistent, it cannot prove its own consistency. (The next chapter shows how a system about numbers can even state such a thing.) Hofstadter sums it up: any system strong enough to prove TNT consistent is at least as strong as TNT. The German logician Gerhard Gentzen did give a proof in 1936, and it uses a principle that TNT lacks. It is the endless chain of <a class="xref" href="../08-ch07-the-propositional-calculus/#s-consistent">page 08</a> again: whatever checks TNT needs checking too.</p>
+  <div class="intuit"><b>Where this leaves us</b>TNT talks about numbers. The two questions above are about TNT, and so about strings: which ones are theorems, and whether two of them ever clash. The next chapter turns strings into numbers, with the <span class="term">Gödel numbering</span> sketched on <a class="xref" href="../01-introduction/">page 01</a>. Then a sentence of TNT can be about the strings of TNT, an open formula's hole can be filled with the number of a formula, and the system describes its own form from inside, as the Crab Canon did. That is the road to Gödel's sentence G.</div>
+</section>
+
+<!-- 10 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">10</div><h2>Recap: the dialogue and chapter in one breath</h2></div>
+  <p class="big-idea">A dialogue can be about itself through its form alone. TNT states anything about numbers with about twenty symbols and proves much of it by shuffling shapes. Whether it proves all of it, and whether it can be trusted, are questions about its own strings.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag b">Dialogue</span><h4>Backwards and forwards</h4><p>Achilles and the Tortoise speak each other's lines in reverse around the Crab, and describe three crab canons without noticing they are in one.</p></div>
+    <div class="card"><span class="tag g">The system</span><h4>Say, then prove</h4><p>Numerals, variables, +, ·, =, "not" and two quantifiers state every claim about numbers. Five axioms and a handful of rules derive 1 + 1 = 2 in seven lines.</p></div>
+    <div class="card"><span class="tag e">Its limits</span><h4>Every case, not yet the law</h4><p>Without induction TNT proves each row and misses the general sentence. Induction mends that. TNT is not complete, and it cannot prove its own consistency; Gödel's proof of both comes later.</p></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">11</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of November 2026</p>
+  <p>Today machines are asked to write in languages much like TNT, and logicians still argue over one of the chapter's two closing questions.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · stating</div>
+      <h4>A machine's formal sentence is often well-formed and wrong</h4>
+      <p class="mv-then"><b>In the book:</b> a string can be a perfectly good formula and still not say what you meant, and one meaning can be written as many strings (sections <a class="xref" href="#s-alphabet">4</a> and <a class="xref" href="#s-open">5</a>).</p>
+      <p><b>Now:</b> <span class="term">large language models</span> are used to turn theorems written in ordinary mathematical prose into the formal language of a <span class="term">proof assistant</span> such as Lean. <a href="https://aclanthology.org/2026.emnlp-main.2335/" target="_blank" rel="noopener">A test published at the EMNLP conference in 2026</a> measures how often the result says the right thing. For each of 178 advanced problems there are helper statements, reviewed by mathematicians, that pin down the intended meaning. A model's sentence passes only if Lean accepts it, each helper statement can be proved from it, and it can be proved from the helpers taken together. Lean accepted the best system's output (a statement with its proof) for 61.8% of the problems. For only 11.2% did the statement also pass the test of meaning. An October 2026 <span class="term">preprint</span> <a href="https://arxiv.org/abs/2610.32919" target="_blank" rel="noopener">points out</a> that a simpler check, "can the model's statement and a reference statement each be proved from the other?", passes any two statements that Lean's library of known mathematics already proves, however unrelated.</p>
+      <p class="mv-so"><b>Why it matters:</b> section 4 called the readings of TNT's strings a hope. Whether a string means what its writer hoped is still judged from outside the system, and <a class="xref" href="../01-introduction/#s-modern">the Introduction (page 01)</a> tells of a prize problem where that went wrong.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · direction</div>
+      <h4>Taught "A is B", a model does not get "B is A" for free</h4>
+      <p class="mv-then"><b>In the book:</b> every line of the Crab Canon works in both directions. In TNT, <span class="tnt">r=s</span> gives <span class="tnt">s=r</span> only because a rule says so (sections <a class="xref" href="#s-mirror">2</a> and <a class="xref" href="#s-prove">6</a>).</p>
+      <p><b>Now:</b> a <span class="term">peer-reviewed</span> <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/5178b2f2d7c44aa390c0777dc77b3f0c-Abstract-Conference.html" target="_blank" rel="noopener">study from 2024</a> (<a href="https://arxiv.org/abs/2309.12288" target="_blank" rel="noopener">full text</a>) gave models extra training on invented facts in one order only, such as "Uriah Hawthorne is the composer of Abyssal Melodies". Asked in the order they were trained on, the models were right from half the time to nearly always, depending on the kind of fact. Asked "Who composed Abyssal Melodies?", they were right close to 0% of the time. The authors called this the reversal curse. The paper states a limit: when "A is B" is in the text the model is reading, it can work out the reverse. In February 2026 <a href="https://arxiv.org/abs/2602.02470" target="_blank" rel="noopener">a preprint from Berkeley</a> added sentences that say nothing new, such as "the name of Alice is Alice" to the training text. A small model's score on reversed questions rose from near zero to 50%, which is far from a cure.</p>
+      <p class="mv-so"><b>Why it matters:</b> to a person, "A is B" and "B is A" are one fact. To a model in training they are two strings, as <span class="tnt">r=s</span> and <span class="tnt">s=r</span> are to TNT. Section 5 said it: the sameness is in the reader's mind.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Mathematics · decision procedures</div>
+      <h4>Take away "times", and every question can be settled</h4>
+      <p class="mv-then"><b>In the book:</b> if TNT were complete, listing its theorems would answer every question of number theory. Hofstadter says this is impossible (<a class="xref" href="#s-reach">section 9</a>).</p>
+      <p><b>Now:</b> for a smaller system it is possible. Strike <span class="tnt">·</span> and axioms 4 and 5 from TNT, and keep <span class="tnt">0</span>, <span class="tnt">S</span>, <span class="tnt">+</span> and induction. What is left is in essence Presburger arithmetic. In 1929 Mojżesz Presburger, a student in Warsaw, <a href="https://www.cs.ox.ac.uk/people/christoph.haase/home/publication/haa-18/haa-18.pdf" target="_blank" rel="noopener">showed that it is complete</a> and has a decision procedure. It can still say "every number is even or odd", but it cannot multiply two variables. The price is time. In 1974 Michael Fischer and Michael Rabin <a href="https://hdl.handle.net/1721.1/148872" target="_blank" rel="noopener">proved</a> that any decision procedure must, for some sentences, take a number of steps that squares each time a fixed number of symbols is added. Engineers <a href="https://www.cs.ox.ac.uk/people/christoph.haase/home/publication/haa-18/haa-18.pdf" target="_blank" rel="noopener">use the system all the same</a>, to check computer systems with infinitely many possible states.</p>
+      <p class="mv-so"><b>Why it matters:</b> section 9's reasoning is sound: a complete system does give an answer machine. Plus and times together are what put TNT beyond the reach of any such answer machine.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Mathematics · consistency</div>
+      <h4>Every derivation is clean, one at a time. Is that a consistency proof?</h4>
+      <p class="mv-then"><b>In the book:</b> a system can prove every row of a family and miss the law (<a class="xref" href="#s-missing">section 7</a>), and TNT cannot prove its own consistency (<a class="xref" href="#s-reach">section 9</a>).</p>
+      <p><b>Now:</b> TNT is in essence the system logicians call Peano arithmetic. Number its derivations 0, 1, 2, … Then "TNT is consistent" is a family of rows: "derivation 0 does not end in a contradiction", "derivation 1 does not", … <a href="https://doi.org/10.1093/logcom/exae034" target="_blank" rel="noopener">A paper of 2024 in a logic journal</a> (<a href="https://arxiv.org/abs/2403.12272" target="_blank" rel="noopener">free copy</a>) by Sergei Artemov shows that Peano arithmetic proves every row. Each row alone is easy: check that one derivation. Artemov's point is that a single consistency argument, which Peano arithmetic itself can follow, yields the proof of every row. By Gödel, it cannot prove the single sentence that covers all rows. Artemov's reading is that the system has proved its own consistency, and in <a href="https://arxiv.org/abs/2611.31591" target="_blank" rel="noopener">a preprint of November 2026</a> he says this refutes the usual lesson drawn from Gödel. He adds that Gödel's theorem itself stands. The reading is disputed. <a href="https://mathoverflow.net/questions/469247/situation-with-artemovs-paper" target="_blank" rel="noopener">Mathematicians discussing the paper</a> on the MathOverflow forum in 2024 accepted its mathematics and called the conclusion unconvincing; the same discussion notes that other logicians have argued for a similar position.</p>
+      <p class="mv-so"><b>Why it matters:</b> this is section 7's gap, found at the question of trust. Whether "every row" is enough is the old argument about the Rule of All.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  An independent companion to Douglas Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979). Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=b75b6e86"></script>
+<script src="../assets/glossary.js?v=76befcdc"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ===== Section 1: page 01's "Crab canon" preset (King's theme against itself reversed) ===== */
+const crabCv=$('crabCanvas');
+function crabVoices(){return [{ev:toEvents(ROYAL),color:'var(--bach)',gain:.18},{ev:toEvents(ROYAL.slice().reverse()),color:'var(--godel)',gain:.18,timbre:'soft'}];}
+playToggle($('crabPlay'),()=>playVoices(crabCv,crabVoices(),0.34));
+addEventListener('resize',()=>{if(activeBtn!==$('crabPlay'))drawRoll(crabCv,crabVoices());drawTurns();});
+drawRoll(crabCv,crabVoices());
+
+/* ===== Section 2: the dialogue's turns, mirrored about the Crab ===== */
+// 18 speeches each side. Going out, the Tortoise has the odd ones; coming back, Achilles has them.
+// [what the speech does, going out, coming back] (paraphrase)
+const TURNS=[
+ ['"Good day."','A greeting, from the Tortoise.','A farewell, from Achilles. The same two words open and close the dialogue.'],
+ ['"Same to you."','Returns the greeting.','Answers "nice to run into you".'],
+ ['Nice to run into you.','',''],
+ ['"That echoes my thoughts."','Agrees that it is nice to meet.','Agrees that it is time to walk home.'],
+ ['A perfect day for a walk; home soon.','',''],
+ ['"Oh, really?" Nothing suits you better than walking.','Answers "I will be walking home soon".','Answers "you are looking very well".'],
+ ['You are looking very well.','',''],
+ ['"Thank you very much."','For the compliment.','For the cigar.'],
+ ['"Not at all." Offers a cigar.','"Not at all" brushes off the thanks.','"Not at all" disagrees with the remark about Dutch taste.'],
+ ['Dutch things are in poor taste.','About the cigar just offered.','About Escher, just praised.'],
+ ['Has met a <i>Crab Canon</i> and admires it.','Saw Escher\'s in a gallery, and still prefers Bach.','Heard Bach\'s at a concert, and still prefers Escher.'],
+ ['No arguing about taste, in Latin.','A shrug at the other\'s taste.','The same shrug, with the Latin words in reverse order.'],
+ ['What is it like at your age? No worries?','',''],
+ ['"No frets."','Frets as worries: at that age one has none.','Frets as on a guitar: a fiddle has none.'],
+ ['It is all the same to me.','',''],
+ ['"Fiddle." It makes a big difference.','Fiddle as in "nonsense".','Fiddle the instrument, not the guitar.'],
+ ['Don\'t you play the guitar?','',''],
+ ['My good friend plays; I would not touch one.','His friend plays the guitar, the fool. He would not touch a guitar with a ten-foot pole.','His friend the Crab plays the fool. He would not touch a ten-foot Pole (the lute player) with a guitar.']
+];
+let tSel=10;
+function drawTurns(){
+  const narrow=$('turns').clientWidth<480, VW=narrow?340:640, fs=narrow?12.5:11.5;
+  $('turns').setAttribute('viewBox',`0 0 ${VW} 150`);
+  const N=18,x0=narrow?4:14,w=(VW-2*x0)/(2*N+1),yT=34,yA=84,h=30;
+  let s=`<text x="${x0}" y="${yT-8}" font-size="${fs}" font-weight="600" fill="var(--escher)">Tortoise</text><text x="${x0}" y="${yA+h+16}" font-size="${fs}" font-weight="600" fill="var(--bach)">Achilles</text>`;
+  for(let i=0;i<2*N+1;i++){
+    const x=x0+i*w;
+    if(i===N){s+=`<rect x="${x+1}" y="${yT}" width="${w-2}" height="${yA+h-yT}" rx="4" fill="var(--gold)"/><text x="${x+w/2}" y="${yT-8}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--gold)">Crab</text>`;continue;}
+    const k=i<N?i+1:2*N+1-i, out=i<N, tort=(k%2===1)===out, on=k===tSel;
+    s+=`<rect class="tb" data-k="${k}" x="${x+1}" y="${tort?yT:yA}" width="${w-2}" height="${h}" rx="4" fill="${tort?'var(--escher)':'var(--bach)'}" opacity="${on?1:.38}" stroke="${on?'var(--ink)':'none'}" stroke-width="2"/>`;
+    if(TURNS[k-1][1])s+=`<circle cx="${x+w/2}" cy="${tort?yT+h/2:yA+h/2}" r="2.5" fill="var(--paper)"/>`;
+    s+=`<rect class="tb" data-k="${k}" x="${x}" y="${yT}" width="${w}" height="${yA+h-yT}" fill="transparent"/>`;
+  }
+  const xa=x0+(tSel-1)*w+w/2, xb=x0+(2*N+1-tSel)*w+w/2, ym=tSel%2?yT+h/2:yA+h/2, ym2=tSel%2?yA+h/2:yT+h/2;
+  s+=`<path d="M${xa},${ym} L${xb},${ym2}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" pointer-events="none"/>`;
+  s+=`<text x="${VW/2}" y="146" text-anchor="middle" font-size="${fs-1}" fill="var(--mute)">start → end</text>`;
+  $('turns').innerHTML=s;
+  const [what,o,b]=TURNS[tSel-1], first=tSel%2?'the Tortoise':'Achilles', second=tSel%2?'Achilles':'the Tortoise';
+  $('tcap').innerHTML=`<b>Speech ${tSel} from the start and speech ${tSel} from the end: ${what}</b><br>`+
+    (o?`Going out (${first}): ${o}<br>Coming back (${second}): ${b}`:`${first[0].toUpperCase()+first.slice(1)} going out, ${second} coming back: the same words, meaning the same.`);
+}
+$('turns').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){tSel=+k;drawTurns();}});
+$('tPrev').onclick=()=>{tSel=tSel>1?tSel-1:18;drawTurns();};
+$('tNext').onclick=()=>{tSel=tSel<18?tSel+1:1;drawTurns();};
+drawTurns();
+
+/* ===== Section 5: a formula with a hole ===== */
+// each property of a is evaluated by searching for the numbers the formula asks for
+const some=(n,f)=>{for(let i=0;i<=n;i++)if(f(i))return true;return false;};
+const HOLES=[
+ {name:'even',f:'∃e:(SS0·e)=a',en:'<i>a</i> is 2 times some number',test:a=>some(a,e=>2*e===a)},
+ {name:'a square',f:'∃b:(b·b)=a',en:'<i>a</i> is some number times itself',test:a=>some(a,b=>b*b===a)},
+ {name:'not a product',f:'~∃b:∃c:a=(SSb·SSc)',en:'<i>a</i> is not a product of two numbers that are 2 or more',test:a=>!some(a,b=>some(a,c=>(b+2)*(c+2)===a)),
+   note:' Every prime lights up, and so do 0 and 1, which are not prime.'},
+ {name:'next is not 0',f:'~Sa=0',en:'the successor of <i>a</i> is not 0',test:a=>a+1!==0,
+   all:'adding 1 never gives 0. Section 6 makes this the first thing TNT is told.'}
+];
+const PRE=['','~','∃a:','∀a:','~∃a:','~∀a:'], HN=20;
+let hole={i:0,p:0};
+function drawHole(){
+  const H=HOLES[hole.i], pre=PRE[hole.p], q=pre.replace('~','')[0]||'', neg=pre[0]==='~';
+  $('hForms').innerHTML=HOLES.map((h,i)=>`<button class="ghost small ${i===hole.i?'on':''}" data-hf="${i}">${h.name}</button>`).join(' ');
+  $('hPre').innerHTML=PRE.map((p,i)=>`<button class="ghost small mono ${i===hole.p?'on':''}" data-hp="${i}">${p||'nothing'}</button>`).join(' ');
+  $('hStr').innerHTML=`<span class="pre">${pre}</span>`+esc(H.f).replace(/a/g,q?'a':'<span class="fv">a</span>');
+  const vals=[];for(let a=0;a<=HN;a++)vals.push(H.test(a));
+  const lit=vals.map(v=>(!q&&neg)?!v:v);
+  $('hNums').className='nums'+(q?' closed':'');
+  $('hNums').innerHTML=lit.map((v,a)=>`<span class="${v?'y':''}"${v?` aria-label="${a}, yes"`:''}>${a}</span>`).join('');
+  $('hLbl').textContent=q?'Numbers 0 to 20 that have the property (before the quantifier)':'Numbers 0 to 20 for which the formula is true';
+  let out;
+  if(!q){out=`<b>Open formula.</b> It says: ${neg?'it is not the case that ':''}${H.en}. No verdict: <i>a</i> is free, so this is a property. ${lit.filter(v=>v).length} of the numbers 0 to 20 have it.${H.note&&!neg?H.note:''}`;}
+  else{
+    const w=vals.indexOf(true), c=vals.indexOf(false); let truth,why;
+    if(q==='∃'){truth=w>=0;why=`there exists a number with the property: ${w}.`;}
+    else if(c>=0){truth=false;why=`not all numbers have the property: ${c} does not.`;}
+    else{truth=true;why=H.all;}
+    const inner=truth; if(neg)truth=!truth;
+    out=`<b>Closed: a sentence.</b> It says: ${neg?'it is not the case that ':''}${q==='∃'?'there exists a number <i>a</i> such that ':'for all numbers <i>a</i>, '}${H.en}.<br><b class="${truth?'y':'n'}">${truth?'True':'False'}</b>, because ${neg?(inner?'the part after ~ is true: ':'the part after ~ is false: '):''}${why}`;
+  }
+  $('hOut').innerHTML=out;
+}
+$('hForms').addEventListener('click',e=>{const b=e.target.closest('[data-hf]');if(b){hole.i=+b.dataset.hf;drawHole();}});
+$('hPre').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(b){hole.p=+b.dataset.hp;drawHole();}});
+drawHole();
+
+/* ===== Section 5: the chapter's six puzzles ===== */
+const PZ=[
+ ['~∀c:∃b:(SS0·b)=c',1,'"Not every number is 2 times some number": not every number is even. 1 is not.'],
+ ['∀c:~∃b:(SS0·b)=c',0,'"Every number fails to be 2 times a number": no number is even. But 0 is: 2 times 0.'],
+ ['∀c:∃b:~(SS0·b)=c',1,'"For every <i>c</i> there is a <i>b</i> whose double is not <i>c</i>." Take <i>b</i> = <i>c</i> + 1: its double is bigger than <i>c</i>.'],
+ ['~∃b:∀c:(SS0·b)=c',1,'"No number has a double that equals every number." A double is one number; it cannot equal both 0 and 1.'],
+ ['∃b:~∀c:(SS0·b)=c',1,'"Some number has a double that is not equal to every number." Any <i>b</i> will do, for instance 0.'],
+ ['∃b:∀c:~(SS0·b)=c',0,'"Some number has a double that equals no number at all." But the double of <i>b</i> always equals itself.']
+];
+$('pzList').innerHTML=PZ.map((p,i)=>`<div class="pz"><span class="tnt">${p[0]}</span><span><button class="ghost small" data-pz="${i}" data-v="1">True</button> <button class="ghost small" data-pz="${i}" data-v="0">False</button></span><span class="ans" id="pz${i}"></span></div>`).join('');
+$('pzList').addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;const p=PZ[+b.dataset.pz];b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
+  $('pz'+b.dataset.pz).innerHTML=(+b.dataset.v===p[1]?'✓ Right. ':'✗ Not quite. ')+`<b>${p[1]?'True':'False'}.</b> `+p[2];});
+
+/* ===== Section 6: 1 + 1 = 2 ===== */
+const D1=[
+ ['∀a:∀b:(a+Sb)=S(a+b)','axiom 3','Start from axiom 3: adding the next number gives the next sum.'],
+ ['∀b:(S0+Sb)=S(S0+b)','specification','Specification: drop <span class="tnt">∀a:</span> and write <span class="tnt">S0</span> for every <span class="tnt">a</span>.'],
+ ['(S0+S0)=S(S0+0)','specification','Specification again: drop <span class="tnt">∀b:</span> and write <span class="tnt">0</span> for every <span class="tnt">b</span>. Read with meanings: 1 + 1 is the successor of 1 + 0.'],
+ ['∀a:(a+0)=a','axiom 2','A second axiom: adding zero changes nothing.'],
+ ['(S0+0)=S0','specification','Specification: <span class="tnt">S0</span> for <span class="tnt">a</span>. Now "1 + 0 = 1" is a theorem.'],
+ ['S(S0+0)=SS0','add S','Add S to both sides of line 5.'],
+ ['(S0+S0)=SS0','transitivity (lines 3, 6)','Line 3 ends where line 6 begins, so transitivity links them: <b>1 + 1 = 2</b> is a theorem of TNT.']
+];
+let dN=1;
+function dLine(l,i,cls){return `<div class="dl ${cls||''}"><span class="ln">${i}</span><span class="ds">${esc(l[0])}</span><span class="how">${l[1]}</span></div>`;}
+// for the line about to be made: the rule that makes it, and why each other rule does not help here
+const D_RULE=[null,'spec','spec','axiom','spec','adds','trans'];
+const D_NO=[null,
+ {axiom:'Allowed, but line 1 still has its quantifiers. Use it first.',adds:'Add S works on a bare equation. Line 1 starts with <span class="tnt">∀</span>.',trans:'Transitivity needs two equations. There is only one line.'},
+ {axiom:'Allowed, but line 2 still has a quantifier to take off.',adds:'Add S works on a bare equation. Line 2 starts with <span class="tnt">∀</span>.',trans:'Transitivity needs two bare equations. There are none yet.'},
+ {spec:'Allowed, but lines 1 and 2 have already given what was wanted.',adds:'Allowed: it gives <span class="tnt">S(S0+S0)=SS(S0+0)</span>, which leads away from the goal.',trans:'Transitivity needs a second equation that starts with <span class="tnt">S(S0+0)</span>, where line 3 ends. There is none yet.'},
+ {axiom:'Allowed, but line 4 still has its quantifier.',adds:'Add S works on a bare equation. Line 4 starts with <span class="tnt">∀</span>.',trans:'Line 4 is not a bare equation yet.'},
+ {axiom:'No further axiom is needed.',spec:'Allowed, but nothing more is needed from lines 1, 2 and 4.',trans:'Not yet. Line 3 ends with <span class="tnt">S(S0+0)</span> and line 5 begins with <span class="tnt">(S0+0)</span>. The two terms differ by an S.'},
+ {axiom:'No further axiom is needed.',spec:'Allowed, but nothing more is needed from lines 1, 2 and 4.',adds:'Allowed: it gives <span class="tnt">SS(S0+0)=SSS0</span>, which leads away from the goal.'}
+];
+function drawD(msg){
+  $('dList').innerHTML=D1.slice(0,dN).map((l,i)=>dLine(l,i+1,(i===dN-1?'new ':'')+(i===6?'thm':''))).join('');
+  $('dMsg').innerHTML=msg||D1[dN-1][2];
+  const done=dN>=D1.length;
+  $('dWhy').hidden=dN<3;
+  $('dNext').classList.toggle('off',done); $('dAsk').hidden=done; $('dRules').hidden=done;
+}
+$('dRules').addEventListener('click',e=>{const b=e.target.closest('[data-dr]');if(!b||dN>=D1.length)return;const r=b.dataset.dr;
+  if(r===D_RULE[dN]){dN++;drawD('<b>Yes.</b> '+D1[dN-1][2]);}else drawD('<b>Not the next step here.</b> '+D_NO[dN][r]);});
+$('dNext').onclick=()=>{if(dN<D1.length){dN++;drawD();}};
+$('dReset').onclick=()=>{dN=1;drawD();};
+$('dWhy').onclick=()=>drawD('Line 3 says 1 + 1 is the successor of 1 + 0. You know 1 + 0 is 1, so why not write <span class="tnt">SS0</span> at once? <b>Because no rule does that.</b> TNT has to derive <span class="tnt">(S0+0)=S0</span> as its own line (lines 4 and 5), put an S on both sides (line 6), and link the result to line 3 (line 7). Hofstadter makes the point with a different tempting shortcut: follow the rules, not what you know the symbols mean.');
+drawD();
+
+/* ===== Section 7: the pyramid ===== */
+const num=n=>'S'.repeat(n)+'0', PMAX=7;
+let pN=0;
+function drawP(){
+  let h='';
+  for(let n=0;n<=pN;n++)h+=`<div class="ok">(0+${num(n)})=${num(n)}<span class="tagx">theorem: 0 + ${n} = ${n}</span></div>`;
+  h+=`<div class="tagx" style="margin-left:0">… and so on, without end</div>`;
+  h+=`<div class="sum no"><b>∀a:(0+a)=a</b><span class="tagx">not a theorem, with the rules so far</span></div>`;
+  $('pyr').innerHTML=h;
+  let d;
+  if(pN===0)d=[['∀a:(a+0)=a','axiom 2'],['(0+0)=0','specification']];
+  else d=[['∀b:(0+Sb)=S(0+b)','helper: axiom 3, specification'],[`(0+${num(pN)})=S(0+${num(pN-1)})`,'specification of the helper'],[`S(0+${num(pN-1)})=${num(pN)}`,`add S to the row for ${pN-1}`],[`(0+${num(pN)})=${num(pN)}`,'transitivity']];
+  $('pDer').innerHTML=d.map((l,i)=>dLine(l,pN&&i===0?'':(pN?i:i+1),i===d.length-1?'thm':'')).join('');
+  $('pMsg').innerHTML=`Rows derived: <b>${pN+1}</b>. Rows still to go: <b>infinitely many</b>.`+(pN>=PMAX?' This screen stops here. The rules do not.':pN>=3?' Always the same three lines after the helper, with one more S.':'');
+  $('pNext').classList.toggle('off',pN>=PMAX);
+}
+$('pNext').onclick=()=>{if(pN<PMAX)pN++;drawP();};
+$('pReset').onclick=()=>{pN=0;drawP();};
+drawP();
+
+/* ===== Section 8: induction ===== */
+const I_STEPS=[
+ {lines:[['∀b:(0+Sb)=S(0+b)','the helper line, from axiom 3',''],['(0+Sb)=S(0+b)','specification: drop the quantifier, keep b','']],
+  msg:'The pyramid used the helper line with a numeral in place of <span class="tnt">b</span>, a different numeral for every row. This time keep <span class="tnt">b</span> as a variable.'},
+ {lines:[['[','start supposing',''],['(0+b)=b','the supposition: some row holds','in'],['S(0+b)=Sb','add S','in'],['(0+Sb)=S(0+b)','carry over line 2','in'],['(0+Sb)=Sb','transitivity','in'],[']','stop supposing','']],
+  msg:'Suppose the row for <span class="tnt">b</span>. The same three lines as in the pyramid give the row for <span class="tnt">Sb</span>. Line 2 may be copied in because it was proved outside the supposition (carry-over, page 08). Nothing here depends on which number <span class="tnt">b</span> is.'},
+ {lines:[['<(0+b)=b⊃(0+Sb)=Sb>','fantasy rule',''],['∀b:<(0+b)=b⊃(0+Sb)=Sb>','generalization','']],
+  msg:'The fantasy rule keeps "if the row for <span class="tnt">b</span> holds, then the row for <span class="tnt">Sb</span> holds". Generalization puts <span class="tnt">∀b:</span> in front. <b>The pattern is now one theorem</b>: each domino knocks over the next.'},
+ {lines:[['(0+0)=0','the first row (from axiom 2)','']],
+  msg:'The first row of the pyramid is already a theorem: the first domino falls.'},
+ {lines:[['∀b:(0+b)=b','induction','thm']],
+  msg:'Both inputs are in place, so the rule of induction gives the sentence that sums up the whole pyramid. (Specification and generalization then change the letter <span class="tnt">b</span> to <span class="tnt">a</span>.) <b>One short derivation did the work of infinitely many rows.</b> That was the last step.'}
+];
+let iN=0;
+function drawI(){
+  let h='',n=0;
+  for(let s=0;s<=iN;s++)for(const l of I_STEPS[s].lines){n++;h+=dLine(l,n,(s===iN?'new ':'')+(l[2]||''));}
+  $('iList').innerHTML=h; $('iMsg').innerHTML=I_STEPS[iN].msg;
+  $('iNext').classList.toggle('off',iN>=I_STEPS.length-1);
+}
+$('iNext').onclick=()=>{if(iN<I_STEPS.length-1)iN++;drawI();};
+$('iReset').onclick=()=>{iN=0;drawI();};
+drawI();
+</script>
+</body>
+</html>
