@@ -39,6 +39,7 @@
 .wbmsg{font:14.5px/1.5 Inter,sans-serif;color:var(--ink2);min-height:24px;margin:8px 0}
 .wbmsg b{color:var(--ink)}
 .picks{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:640px){.picks{max-height:190px;overflow-y:auto}}
 .picks button{font-family:"JetBrains Mono",monospace;font-size:14px;text-align:left}
 .picks button u{text-decoration:none;background:var(--gold-hl);border-radius:3px}
 .glist{margin:0;padding:0;list-style:none}
@@ -94,7 +95,7 @@
     <a href="#s-dialogue">1 · The dialogue</a>
     <a href="#s-strings">2 · Zen strings</a>
     <a href="#s-zen">3 · Zen against words</a>
-    <a href="#s-two">4 · Two readings</a>
+    <a href="#s-two">4 · Escher: two at once</a>
     <a href="#s-mu">5 · MU: the answer</a>
     <a href="#s-numbers">6 · Strings become numbers</a>
     <a href="#s-mumon">7 · TNT talks about itself</a>
@@ -114,13 +115,13 @@
   <div class="cols">
     <div>
       <p><b>The story.</b> Achilles and the Tortoise have tea after a lecture on the <span class="term">genetic code</span>. Achilles dozed through it and woke with one idea: <span class="term">DNA</span> holds the recipes for <span class="term">proteins</span>, and some of those proteins go back and work on the DNA itself. Achilles calls that a <span class="term">Strange Loop</span>.</p>
-      <p>Achilles has a new passion, <span class="term">Zen</span>, and he tells <span class="term">koans</span> all afternoon. In the most famous one, a monk asks the master Jōshū: does a dog have <b>Buddha-nature</b>, or not? (Buddha-nature is the capacity to wake up to the truth, which Buddhism says every living being has.) Jōshū answers <a href="https://sacred-texts.com/bud/glg/glg01.htm" target="_blank" rel="noopener">"MU"</a>. Achilles explains that MU is neither yes nor no. It <b>unasks</b> the question: it says the question itself was the mistake.</p>
+      <p>Achilles has a new passion, <span class="term">Zen</span>, and he tells <span class="term">koans</span> all afternoon. In the most famous one, a monk asks the master Jōshū: does a dog have <span class="term">Buddha-nature</span>, or not? Jōshū answers <a href="https://sacred-texts.com/bud/glg/glg01.htm" target="_blank" rel="noopener">"MU"</a>. Achilles explains that MU is neither yes nor no. It <b>unasks</b> the question: it says the question itself was the mistake.</p>
     </div>
     <div>
       <div class="card">
         <h3 style="margin-top:0">The form: an offering without the music</h3>
         <p>The title plays on Bach's <i>Musical Offering</i>, the set of canons and fugues from <a class="xref" href="../01-introduction/#s-king">the Introduction (page 01)</a>. This time the dialogue copies no piece of music. In his overview of the book Hofstadter says it shares with the <i>Musical Offering</i> only the title and a taste for games of <span class="term">self-reference</span>.</p>
-        <p>Its form is a costume. Hofstadter calls the dialogue a thinly veiled discussion of strings in <span class="term">number theory</span>: which ones are <span class="term">theorems</span>, and which are true. Each piece of Zen in it stands in, loosely, for a piece of mathematics.</p>
+        <p>The Zen is a disguise. Hofstadter calls the dialogue a thinly veiled discussion of strings in <span class="term">number theory</span>: which ones are <span class="term">theorems</span>, and which are true. Each piece of Zen in it stands in, loosely, for a piece of mathematics. There is wordplay too: Achilles' master teaches that motion is an illusion, which is the doctrine of Zeno from <a class="xref" href="../02-ch01-the-mu-puzzle/#s-dialogue">page 02</a>, heard as Zen.</p>
       </div>
     </div>
   </div>
@@ -129,7 +130,7 @@
 <!-- 2 -->
 <section id="s-strings">
   <div class="sec-head"><div class="num">2</div><h2>A test for koans, made of string</h2></div>
-  <p>Some koans are genuine and some are fakes. Achilles says his master can tell them apart with a <span class="term">decision procedure</span>: two steps of coding, then a test.</p>
+  <p>Some koans are genuine and some are fakes. Achilles says his master can tell them apart with a <span class="term">decision procedure</span>: two steps of coding, then a test. The test asks whether a piece of string "has Buddha-nature". Applied to string, the phrase is only a label for passing.</p>
   <div class="pipe">
     <div class="pb"><b>Koan</b>a short story, in words</div>
     <div class="pa"><i></i>transcription</div>
@@ -139,21 +140,22 @@
     <div class="pa"><i></i>the test</div>
     <div class="pb"><b>Buddha-nature?</b>a genuine koan gives a string that has it</div>
   </div>
-  <p>The words (messenger, transcription, translation, symbols read three at a time) are borrowed from the biology lecture, and so is the name Achilles gives the picture: the <b>Central Dogma of Zen Strings</b>. Never read against the arrows, it says. He admits he sometimes does. Most strings then decode to gibberish. He calls the few that decode to something shaped like a koan <span class="term">well-formed</span>.</p>
+  <p>The picture copies the biology lecture. In a cell, DNA is copied onto a messenger, written in four chemical letters, and the messenger is read three letters at a time to build a protein. Biologists call that chain the Central Dogma. Achilles calls his the <b>Central Dogma of Zen Strings</b>. Never read against the arrows, it says: never start from a string and work back to a koan. He admits he sometimes does. Most strings then decode to gibberish. He calls the few that decode to something shaped like a koan <span class="term">well-formed</span>.</p>
   <p>The Tortoise objects that this only moves the problem: now you need a test for strings. Achilles answers that moving a problem can help. An orchard looks like a jumble of trees from most directions, and from one special angle it snaps into rows.</p>
   <div class="cols">
     <div>
       <p><b>Strings that pass, and the knot.</b> The <i>Art of Zen Strings</i> starts from five ways of draping a loop over your hands, each "self-evident", each with Buddha-nature. Rules for moving your hands turn one such string into another; some rules tangle the figure, some simplify it. Every string made this way has Buddha-nature.</p>
-      <p>For strings that fail, Achilles has one trick. Tie a small knot at one end. Of two well-formed strings that differ only by that knot, at most one can have Buddha-nature. They cannot both. His example is a pair of koans in which the master Baso says <a href="https://sacred-texts.com/bud/glg/glg30.htm" target="_blank" rel="noopener">"This mind is Buddha"</a> and then <a href="https://sacred-texts.com/bud/glg/glg33.htm" target="_blank" rel="noopener">"This mind is not Buddha"</a>. Their strings differ by one knot, and neither has ever turned up by the rules.</p>
-      <p><b>The doubt.</b> Can a string have Buddha-nature and still be out of the rules' reach? Achilles' master first seemed to <i>define</i> Buddha-nature by the rules, then muttered about somebody's "Theorem". The dialogue never settles it. That gap, between what the rules make and what is so, is its real subject.</p>
+      <p>For strings that fail, Achilles has one trick. Tie a small knot at one end. Of two well-formed strings that differ only by that knot, at most one can have Buddha-nature. So once the rules make a string, its knotted twin is known to fail. His example is a pair of koans in which the master Baso says <a href="https://sacred-texts.com/bud/glg/glg30.htm" target="_blank" rel="noopener">"This mind is Buddha"</a> and then <a href="https://sacred-texts.com/bud/glg/glg33.htm" target="_blank" rel="noopener">"This mind is not Buddha"</a>. Their strings differ by one knot, and neither has ever turned up by the rules.</p>
+      <p><b>The doubt.</b> Rules and knot settle some strings and leave others, like Baso's pair, untouched. That is not the promised test for every koan. Can a string have Buddha-nature and still be out of the rules' reach? Achilles' master first seemed to <i>define</i> Buddha-nature by the rules, then muttered about somebody's "Theorem". The dialogue never settles it. That gap, between what the rules make and what is so, is its real subject.</p>
     </div>
     <div>
-      <p><b>The Tortoise's string.</b> The Tortoise makes a string of his own, with his feet and no rules at all, and hands it over. Call it the <b>first string</b>. Then he takes it back and ties one extra knot in it: the <b>knotted string</b>. Achilles breaks the Dogma and decodes the knotted string. Out comes a koan about a master named Tortue who makes a string with his feet. It tells the scene they have just played, and it includes the instructions. Achilles follows them and gets the first string.</p>
-      <p>So the knotted string carries a story about how to make its own twin, the one with a knot fewer. Achilles feels that something is badly wrong, and cannot say what.</p>
+      <p><b>The Tortoise's string.</b> The Tortoise makes a string of his own, with his feet and no rules at all, and hands it over. It has a knot at one end. Call it the <b>first string</b>. Then he takes it back and ties a second knot beside the first. Both vanish, as two <span class="tnt">~</span> signs in a row may be dropped in <a class="xref" href="../08-ch07-the-propositional-calculus/#s-rules">Chapter VII (page 08)</a>. Call what is left the <b>changed string</b>: it differs from the first by one knot.</p>
+      <p>Achilles breaks the Dogma and decodes the changed string. Out comes a koan about a master named Tortue who makes a string with his feet. It tells the scene they have just played, and it includes the instructions. Achilles follows them and gets the first string.</p>
+      <p>So the changed string carries a story about how to make its own twin, the one that differs by a knot. Achilles feels that something is badly wrong, and cannot say what.</p>
       <div class="intuit"><b>The hidden trick</b>The dialogue follows the plan of Chapter IX: a hard question is carried into another domain by a code, and there a string turns up that talks about a string that is almost itself. <a class="xref" href="#s-g">Section 8</a> lays the two side by side.</div>
     </div>
   </div>
-  <p>The dialogue ends on one more koan: the master Kyōgen's story of a man who hangs by his teeth from a branch over a cliff and is <a href="https://sacred-texts.com/bud/glg/glg05.htm" target="_blank" rel="noopener">asked a question</a>. If he stays silent he fails; if he answers he falls. Chapter IX does something similar to what Achilles' master promised. It turns the strings of a <span class="term">formal system</span> into numbers, and it finds a string in the hanging man's position: the rules can say neither yes nor no.</p>
+  <p>The dialogue ends on one more koan: the master Kyōgen's story of a man who hangs by his teeth from a branch over a cliff and is <a href="https://sacred-texts.com/bud/glg/glg05.htm" target="_blank" rel="noopener">asked a question</a>. If he stays silent he fails; if he answers he falls. Chapter IX does with numbers what Achilles' master did with string. It turns the strings of a <span class="term">formal system</span> into numbers, and it finds a string in the hanging man's position: the rules can say neither yes nor no.</p>
 </section>
 
 <div class="half"><div class="hk">Chapter IX</div><div class="ht"><em>Mumon and Gödel</em></div></div>
@@ -161,11 +163,11 @@
 <!-- 3 -->
 <section id="s-zen">
   <div class="sec-head"><div class="num">3</div><h2>Zen's quarrel with words</h2></div>
-  <p>Hofstadter opens by admitting he is not sure he knows what Zen is. That is fitting, since Zen holds that words cannot catch the truth. A koan is not an argument. It is a <span class="term">trigger</span>.</p>
+  <p>Hofstadter opens by admitting he is not sure he knows what Zen is. That is fitting, since Zen holds that words cannot catch the truth. A koan is not an argument to follow. It is a <span class="term">trigger</span>, meant to set off an understanding that its words do not contain.</p>
   <div class="cols">
     <div>
-      <p><b>Mumon.</b> The chapter's guide is the monk <span class="term">Mumon</span> ("No-gate"), who lived in China in the 13th century. He collected 48 koans in a book called the <i>Mumonkan</i>, the <i>Gateless Gate</i>, and added to each a comment and a short poem. The comments do not explain the koans. They are as baffling as the koans themselves. <a class="xref" href="../08-ch07-the-propositional-calculus/#s-levels">Chapter VII (page 08)</a> kept two levels apart: the system, and the <span class="term">metalanguage</span> in which we talk about it. In Zen the talk about the system is not kept outside it. Mumon's comment on a koan is one more koan, and one of his poems says, in words, that words have no power.</p>
-      <p><b>What Zen fights.</b> The enemy is <span class="term">dualism</span>: cutting the world into things and their opposites. Seeing does it (this is a dog, that is not), and words do it even more, since every word draws a line around something. Enlightenment, the waking-up that Buddha-nature makes possible, means getting past the cutting. So Zen is <b>holism</b>, the view that things can only be understood as wholes, carried as far as it will go: the world cannot be cut into parts at all. A koan uses words to break the trust in words.</p>
+      <p><b>Mumon.</b> The chapter's guide is the monk <span class="term">Mumon</span>, whose name means "No-gate". To each koan in his collection he added a comment and a short poem. The comments do not explain the koans. They are as baffling as the koans themselves. <a class="xref" href="../08-ch07-the-propositional-calculus/#s-levels">Chapter VII (page 08)</a> kept two levels apart: the system, and the <span class="term">metalanguage</span> in which we talk about it. In Zen the two are not kept apart. Mumon's comment on a koan is one more koan, and one of his poems says, in words, that words have no power.</p>
+      <p><b>What Zen fights.</b> The enemy is <span class="term">dualism</span>: cutting the world into things and their opposites. Seeing does it (this is a dog, that is not), and words do it even more, since every word draws a line around something. <span class="term">Enlightenment</span> means getting past the cutting. So Zen is <span class="term">holism</span> carried as far as it will go: the world cannot be cut into parts at all. A koan uses words to break the trust in words.</p>
     </div>
     <div>
       <p><b>The staff.</b> In <a href="https://sacred-texts.com/bud/glg/glg43.htm" target="_blank" rel="noopener">one koan</a> the master Shuzan holds up his short staff. Call it a short staff, he says, and you go against its reality. Refuse to call it one, and you ignore the fact. So what will you call it? Any name says something true and leaves out endlessly more. "5 is <span class="term">prime</span>" is true, and it is a sliver of what could be said about 5.</p>
@@ -173,7 +175,7 @@
       <p><b>MU again.</b> <a class="xref" href="../02-ch01-the-mu-puzzle/#s-modes">Chapter I (page 02)</a> named three ways to face a question: follow the rules (M-mode), step outside and think (I-mode), or refuse the question (U-mode). Jōshū's MU is the U-mode at full strength. It turns down "yes" and "no" together.</p>
     </div>
   </div>
-  <div class="intuit"><b>The thread: inside and outside</b>Zen admits its own limit. The master Tōzan tells his monks there is a still higher understanding in Buddhism. Asked what it is, he says: "It is not Buddha." Hofstadter's summary: Zen cannot step outside itself and describe itself whole. There is always something outside it that it cannot say from inside. Mathematicians were about to learn the same about formal systems.</div>
+  <div class="intuit"><b>The thread: inside and outside</b>Zen admits its own limit. The master Tōzan tells his monks there is a still higher understanding in Buddhism. Asked what it is, he says: "It is not Buddha." The next stage lies beyond Zen's own teaching, and Zen can only say what it is not. Hofstadter's summary: Zen cannot step outside itself and describe itself whole. There is always something outside it that it cannot say from inside. Mathematicians were about to learn the same about formal systems.</div>
 </section>
 
 <!-- 4 -->
@@ -181,32 +183,32 @@
   <div class="sec-head"><div class="num">4</div><h2>Escher: two things at once</h2></div>
   <div class="cols">
     <div>
-      <p>Hofstadter finds the same refusal to pick a side in Escher. In <i>Day and Night</i>, white birds fly one way and black birds the other, and each flock is the space between the birds of the other flock: the <span class="term">figure</span> and <span class="term">ground</span> of <a class="xref" href="../04-ch03-figure-and-ground/#s-art">Chapter III (page 04)</a>, with neither one winning. In <i>Verbum</i>, birds, fish and frogs melt into each other around a hexagon. (Both prints are in the <a href="https://mcescher.com/gallery/transformation-prints/" target="_blank" rel="noopener">official Escher gallery</a>, under transformation prints.) The opposites are still there, and they are also one picture.</p>
-      <p><i>Verbum</i> has six sides and plays twos against threes. Hofstadter points to the same thing in music, called <span class="term">hemiolia</span>: six equal notes can be heard as three pairs or as two triplets.</p>
+      <p>Hofstadter finds the same refusal to pick a side in Escher. In <i>Day and Night</i>, white birds fly one way and black birds the other, and each flock is the space between the birds of the other flock: the <span class="term">figure</span> and <span class="term">ground</span> of <a class="xref" href="../04-ch03-figure-and-ground/#s-art">Chapter III (page 04)</a>, with neither one winning. In <i>Verbum</i>, three kinds of animal (birds, fish and frogs) in two tones (light and dark) melt into each other around a hexagon. (Both prints are in the <a href="https://mcescher.com/gallery/transformation-prints/" target="_blank" rel="noopener">official Escher gallery</a>, under transformation prints.) The opposites are still there, and they are also one picture.</p>
+      <p>Two tones against three animals: is that two groups of three, or three groups of two? Hofstadter points to the same thing in music, called <span class="term">hemiolia</span>.</p>
     </div>
     <div class="card">
       <div class="hemi" id="hemiDots"></div>
       <p class="small-note" id="hemiMsg" style="text-align:center">&nbsp;</p>
       <div class="row" style="justify-content:center"><button id="hemi2">▶ Three pairs</button><button id="hemi3">▶ Two triplets</button></div>
-      <p class="small-note">The six notes are the same both times, and so is their speed. Only the stress moves, and with it a low note that marks each group. 3 × 2 and 2 × 3 are both 6.</p>
+      <p class="small-note">The six notes are the same both times, and so is their speed. Only the stress moves, and with it a low note that marks each group. The same six notes can be read two ways, as section 7 will read one string two ways.</p>
     </div>
   </div>
-  <p>The last image of the Zen half is <b>Indra's Net</b>, from Buddhist legend: an endless web with a bead at every knot, each bead reflecting all the others, reflections included. Hofstadter sees it in the particles of <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-matter">Chapter V (page 06)</a>, each wrapped in a cloud of the others, and in people, each mirrored in the minds of the rest.</p>
+  <p>The last image of the Zen half is <b>Indra's Net</b>, from Buddhist legend: an endless web with a bead at every knot, each bead reflecting all the others, reflections included. Hofstadter sees it in the particles of <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-matter">Chapter V (page 06)</a>, each wrapped in a cloud of the others, and in people, each mirrored in the minds of the rest. Each part holds a picture of the whole, as a formal system will in section 7.</p>
 </section>
 
 <!-- 5 -->
 <section id="s-mu">
   <div class="sec-head"><div class="num">5</div><h2>The MU-puzzle: the answer is NO</h2></div>
-  <p>Now Hofstadter comes down from Jōshū's MU to his own. <a class="xref" href="../02-ch01-the-mu-puzzle/#s-system">Chapter I</a> asked: starting from <span class="miu">MI</span> and using four rules, can you make <span class="miu">MU</span>? This time the answer is not an evasive MU. It is a flat <b>no</b>, and it is reached by exactly the yes-or-no logic that Zen distrusts.</p>
+  <p>Now Hofstadter comes down from Jōshū's MU to his own. <a class="xref" href="../02-ch01-the-mu-puzzle/#s-system">Chapter I</a> asked: starting from <span class="miu">MI</span> and using four rules, can you make <span class="miu">MU</span>? The book now gives the answer that page 02 kept behind a gate. It is not an evasive MU. It is a flat <b>no</b>, and it is reached by exactly the yes-or-no logic that Zen distrusts.</p>
   <div class="cols">
     <div>
-      <p>Count the I's in a string and call that its <b>I-count</b>. The <span class="term">axiom</span> <span class="miu">MI</span> has I-count 1. (Mumon says in one comment that whoever has "one eye" will see; Hofstadter takes the hint as one I.)</p>
+      <p>Count the I's in a string and call that its <b>I-count</b>. The <span class="term">axiom</span> <span class="miu">MI</span> has I-count 1.</p>
       <ul>
         <li><b>Rule I</b> (a string ending in I may add U) and <b>rule IV</b> (drop UU) don't touch the I-count.</li>
-        <li><b>Rule II</b> (double everything after the M) doubles it: 1, 2, 4, 8… Doubling never brings in a factor of 3.</li>
+        <li><b>Rule II</b> (double everything after the M) doubles it, and a number that is not a multiple of 3 still isn't after doubling.</li>
         <li><b>Rule III</b> (replace III by U) takes 3 off it, and a number that was not a multiple of 3 still isn't after losing 3.</li>
       </ul>
-      <p>So the I-count is never a multiple of 3. <span class="miu">MU</span> has I-count 0, and 0 is a multiple of 3. <span class="miu">MU</span> is not a theorem.</p>
+      <p>So the I-count is never a multiple of 3. <span class="miu">MU</span> has I-count 0, and 0 is a multiple of 3 (it is 3 × 0). <span class="miu">MU</span> is not a theorem. Hofstadter finds a hint in Mumon, who says in one comment that whoever has "one eye" will see: one I.</p>
     </div>
     <div>
       <p><a class="xref" href="../02-ch01-the-mu-puzzle/#s-answer">Page 02's section 8</a> walks through this with a table, and <a class="xref" href="../02-ch01-the-mu-puzzle/#s-play">its workbench</a> shows the I-count as you play.</p>
@@ -222,21 +224,22 @@
   <p>The way is <span class="term">Gödel numbering</span>, which keeps everything about a string and throws nothing away. <a class="xref" href="../01-introduction/#s-godel">The Introduction</a> showed one such code, built from primes, and then simply claimed that checking a proof is "ordinary arithmetic". Here you can watch that claim come true, on a system small enough to do by hand.</p>
   <div class="cols">
     <div>
-      <p><b>Step 1: number the symbols.</b> Hofstadter picks digits that look a little like the letters:</p>
+      <p><b>First, number the symbols.</b> Hofstadter picks digits that look a little like the letters:</p>
       <div class="chips"><span><span class="miu"><span class="m">M</span></span> ↔ <span class="gn">3</span></span><span><span class="miu">I</span> ↔ <span class="gn">1</span></span><span><span class="miu"><span class="u">U</span></span> ↔ <span class="gn">0</span></span></div>
-      <p>A string becomes the number you get by writing its digits in a row. <span class="miu">MU</span> is <span class="gn">30</span>. <span class="miu">MIIU</span> is <span class="gn">3110</span>. That number is the string's <span class="term">Gödel number</span>. The code is simpler than the one with primes and does the same job: every string that starts with M, as all theorems do, gets its own number, and from the number you can read the string back.</p>
-      <p>So far this is only a new notation, like one melody played on two instruments.</p>
+      <p>A string becomes the number you get by writing its digits in a row. <span class="miu">MU</span> is <span class="gn">30</span>. <span class="miu">MIIU</span> is <span class="gn">3110</span>. That number is the string's <span class="term">Gödel number</span>. The code is simpler than the one with primes and does the same job: every string that starts with M, as all theorems do, gets its own number (UM would be 03, the same number as M), and from the number you can read the string back.</p>
+      <p>So far this is only a new notation.</p>
     </div>
     <div>
-      <p><b>Step 2: turn the rules into arithmetic.</b> Rule I says: if a string ends in <span class="miu">I</span>, you may add <span class="miu"><span class="u">U</span></span>. In digits: if a number ends in 1, you may write a 0 after it. But writing a 0 after a number <i>is</i> multiplying it by 10. And "ends in 1" <i>is</i> "leaves remainder 1 when divided by 10". So rule I can be said with no mention of symbols at all:</p>
+      <p><b>Then turn the rules into arithmetic.</b> Rule I says: if a string ends in <span class="miu">I</span>, you may add <span class="miu"><span class="u">U</span></span>. In digits: if a number ends in 1, you may write a 0 after it. But writing a 0 after a number <i>is</i> multiplying it by 10. And "ends in 1" <i>is</i> "leaves remainder 1 when divided by 10". So rule I can be said with no mention of symbols at all:</p>
       <p style="margin-left:18px"><i>If a number leaves remainder 1 when divided by 10, you may multiply it by 10.</i></p>
       <p>The other rules go the same way, because shifting, inserting and deleting digits is all multiplying and dividing by <span class="term">powers</span> of 10 and adding. Take rule III on <span class="miu">MIIII</span>, which is <span class="gn">31111</span>. Split the number around the first 111: a 3 in front, a 1 behind.</p>
       <p style="margin-left:18px"><span class="gn">31111</span> = 3 × 10000 + 111 × 10 + 1</p>
       <p>Rule III puts a single 0 where the 111 was. The front part now sits two places lower, and the 0 adds nothing:</p>
       <p style="margin-left:18px">3 × 100 + 1 = <span class="gn">301</span>, which is <span class="miu">MUI</span>.</p>
+      <p>Rule II on <span class="miu">MII</span>, which is <span class="gn">311</span>: move 311 up two places to make room, then add a second copy of the 11. That is 311 × 100 + 11 = <span class="gn">31111</span>.</p>
     </div>
   </div>
-  <p>In the workbench below, each button names a rule by what it does to the digits, and the line under each step gives the same move as a sum. (10² means 10 × 10, 10³ means 10 × 10 × 10, and so on.)</p>
+  <p>In the workbench below, each button names a rule by what it does to the digits, and the line under each step gives the same move as a sum. (10¹ is just 10.)</p>
   <div class="card">
     <div class="wbnow" id="gNow">
       <div><div class="lbl-s">As letters</div><div class="v miu" id="gLetters"></div></div>
@@ -263,8 +266,9 @@
       <p>The second one mentions no letters and no rules about letters. It is a question about whole numbers, like "is 30 prime?". It belongs to number theory.</p>
     </div>
     <div>
-      <p><b>Why this is a big step.</b> Swapping one symbol game for another would be dull. Stepping from symbols into arithmetic is different, because arithmetic is a subject people already reason about. It is like having only ever looked at sheet music as a pattern of dots, and then being told the dots can be <i>heard</i>.</p>
-      <p>The upshot: questions about any formal system at all can be moved into number theory. Not all are as easy there as the MU-puzzle. For instance, the MIU-numbers are <span class="term">recursively enumerable</span>, since the rules keep producing them. Can the numbers that are <i>not</i> MIU-numbers be listed too? That is the figure-and-ground question from <a class="xref" href="../04-ch03-figure-and-ground/#s-sets">Chapter III</a>, now asked about numbers. For the MIU-system the answer is yes, because the I-count gives a test. Chapter III warned that for stronger systems it is no.</p>
+      <p><b>Why this is a big step.</b> Swapping one symbol game for another would be dull. Stepping from symbols into arithmetic is different, because arithmetic is a subject people already reason about.</p>
+      <p>The upshot: questions about any formal system at all can be moved into number theory. Not all are as easy there as the MU-puzzle.</p>
+      <details class="primer"><summary>The figure-and-ground question, asked about numbers</summary><p>The MIU-numbers are <span class="term">recursively enumerable</span>, since the rules keep producing them. Can the numbers that are <i>not</i> MIU-numbers be listed too? That is the question from <a class="xref" href="../04-ch03-figure-and-ground/#s-sets">Chapter III</a>. For the MIU-system the answer is yes, because the I-count gives a test. Chapter III warned that for stronger systems it is no.</p></details>
     </div>
   </div>
 </section>
@@ -273,21 +277,21 @@
 <section id="s-mumon">
   <div class="sec-head"><div class="num">7</div><h2>TNT talks about the MIU-system, then about itself</h2></div>
   <p>If questions about formal systems are questions about numbers, where do we take questions about numbers? <a class="xref" href="../09-ch08-typographical-number-theory/">Chapter VIII (page 09)</a> built a formal system for exactly that, <span class="term">TNT</span>. It writes numbers with <span class="tnt">S</span> for "the next number after", so <span class="tnt">0</span>, <span class="tnt">S0</span>, <span class="tnt">SS0</span> are 0, 1, 2, and it puts <span class="tnt">~</span> in front of a string to say "not".</p>
-  <p>TNT seemed to hold every correct way of reasoning about numbers. So here is a tempting hope: one system that can answer every question about every formal system.</p>
+  <p>TNT seemed to hold every correct way of reasoning about numbers. That raises a hope: one system that can answer every question about every formal system.</p>
 
   <h3 class="step-h"><span class="sn">1</span>MUMON: a string with two meanings</h3>
   <div class="cols">
     <div>
       <p>"30 is a MIU-number" is a statement about a number. It is not as simple as "30 is even": it says some chain of arithmetic steps, of any length, leads from 31 to 30. Still, TNT can say it. The trick, which the book works out in Chapters XIII and XIV and this page takes on trust, is that a whole chain of steps can itself be coded as one number, as <a class="xref" href="../01-introduction/#s-godel">the Introduction</a> did for proofs. "Reachable" then becomes "there is a number that codes a correct chain ending here".</p>
-      <p>The string would be monstrously long, and the book does not write it out. Hofstadter names it <b>MUMON</b>: it is about MU, it is a MONster, and it shares the monk's name.</p>
-      <p>As a way to solve the MU-puzzle this is, in his words, intentionally idiotic. A two-letter string in a tiny system has been traded for a giant string in a hard one, and "is MUMON a theorem of TNT?" is harder than the puzzle we began with. The problem has only been moved, as the Tortoise objected in section 2.</p>
+      <p>The string would be monstrously long. Hofstadter names it <b>MUMON</b>: it is about MU, it is a MONster, and it shares the monk's name.</p>
+      <p>As a way to solve the MU-puzzle this is, in his words, intentionally idiotic. A two-letter string in a tiny system has been traded for a giant string in a hard one, and "is MUMON a theorem of TNT?" is harder than the puzzle we began with. (MUMON says something false, so if TNT proves only truths, it is not.)</p>
     </div>
     <div>
-      <p>The gain is the orchard's: a new angle. MUMON can be read on two levels.</p>
+      <p>What is gained is a new angle, as with the orchard. MUMON can be read on two levels.</p>
       <div class="card">
         <p class="lbl-s">One string of TNT: MUMON</p>
-        <p style="margin:4px 0"><span class="tag g">Read as arithmetic</span><br>"30 is a MIU-number."</p>
-        <p style="margin:10px 0 4px"><span class="tag e">Read through Gödel's code</span><br>"<span class="miu">MU</span> is a theorem of the MIU-system."</p>
+        <p style="margin:4px 0"><span class="tag e">Read as arithmetic</span><br>"30 is a MIU-number."</p>
+        <p style="margin:10px 0 4px"><span class="tag b">Read through Gödel's code</span><br>"<span class="miu">MU</span> is a theorem of the MIU-system."</p>
         <p class="small-note" style="margin-bottom:0">Both readings say something false, as section 5 showed. A string does not have to be true to mean something.</p>
       </div>
       <p>MUMON is built from nothing but TNT's own symbols, and on its face it speaks only of numbers. Yet it makes a statement about a different formal system. It is one object with two meanings, as the letters BACH were a name and a melody in <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-meaning">Chapter IV (page 05)</a>.</p>
@@ -295,7 +299,7 @@
   </div>
   <p>Is the second meaning really "there", when it takes a code to see it? <a class="xref" href="../07-ch06-the-location-of-meaning/#s-reveal">Chapter VI (page 07)</a> already answered. Every message needs a <span class="term">decoder</span>; we just stop noticing the familiar ones. Reading TNT as arithmetic is one decoding. Gödel's code is a second, less familiar one, and it pulls out a meaning that was there all along, as an <span class="term">isomorphism</span> does.</p>
 
-  <h3 class="step-h"><span class="sn">2</span>The boomerang: number TNT itself</h3>
+  <h3 class="step-h"><span class="sn">2</span>Number TNT itself</h3>
   <p>TNT can talk about the MIU-system. The next move is to make it talk about TNT. Give each symbol of TNT a number. TNT has more than ten symbols, so one digit each is not enough; Hofstadter uses three, calls the triplets <span class="term">codons</span>, and picks them to be easy to remember: <span class="tnt">0</span> is 666, <span class="tnt">S</span> is 123, <span class="tnt">=</span> is 111 because it looks like 1's lying down.</p>
   <div class="card">
     <div class="ctab" id="cTab"></div>
@@ -313,63 +317,63 @@
         <div class="row"><button class="ghost small" data-try="666111666">666,111,666</button><button class="ghost small" data-try="123123666">123,123,666</button><button class="ghost small" data-try="223666111123666">223,666,111,123,666</button><button class="ghost small" data-try="31">31</button></div>
       </div>
     </div>
-    <p class="small-note" style="margin-bottom:0">The codons are the book's. TNT has more symbols than the seven shown. The right-hand box only says whether the digits spell symbols of TNT; it does not check that the symbols make a sentence.</p>
+    <p class="small-note" style="margin-bottom:0">The codons are the book's. TNT has more symbols than the seven shown. The decoder only says whether the digits spell symbols of TNT; it does not check that the symbols make a sentence.</p>
   </div>
   <p>Like Achilles reading strings against the arrows, you will find that most numbers decode to nothing. But every string of TNT now has a Gödel number.</p>
   <div class="cols">
     <div>
       <p><b>The rules follow.</b> By the Central Proposition, TNT's rules are already arithmetic. One rule of TNT lets you put an <span class="tnt">S</span> on both sides of an equation; in the new notation it reads "insert 123". Start from the Gödel numbers of TNT's five axioms, apply the arithmetic rules, and you produce the <span class="term">TNT-numbers</span>: the Gödel numbers of TNT's theorems.</p>
-      <p><b>The key step.</b> "Is a TNT-number" is a property of numbers, of the same kind as "is a MIU-number". So, by the trick taken on trust in step 1, there is a string of TNT that says "<i>a</i> is a TNT-number", and another, with <span class="tnt">~</span> in front, that says "<i>a</i> is not a TNT-number". Put a particular number in for <i>a</i> and you get a sentence with two readings, as MUMON had:</p>
+      <p><b>The key step.</b> "Is a TNT-number" is a property of numbers, of the same kind as "is a MIU-number". So, by the trick taken on trust for MUMON (a whole chain of steps coded as one number), there is a string of TNT that says "<i>a</i> is a TNT-number", where <i>a</i> stands for any number, and another, with <span class="tnt">~</span> in front, that says "<i>a</i> is not a TNT-number". Put a particular number in for <i>a</i> and you get a sentence with two readings, as MUMON had:</p>
     </div>
     <div>
       <div class="card saycard">
         <p class="lbl-s">One string of TNT, about the number of <span class="tnt" id="sayStr"></span></p>
         <div class="row" id="sayEx"></div>
-        <p class="says"><span class="tag g">Read as arithmetic</span><br><b>"<span class="gn" id="sayNum"></span> is not a TNT-number."</b></p>
-        <p class="says"><span class="tag e">Read through Gödel's code</span><br><b>"<span class="tnt" id="sayStr2"></span> is not a theorem of TNT."</b></p>
+        <p class="says"><span class="tag e">Read as arithmetic</span><br><b>"<span class="gn" id="sayNum"></span> is not a TNT-number."</b></p>
+        <p class="says"><span class="tag b">Read through Gödel's code</span><br><b>"<span class="tnt" id="sayStr2"></span> is not a theorem of TNT."</b></p>
         <p class="says" id="sayVerdict"></p>
       </div>
     </div>
   </div>
-  <p>Nobody could write such a string out. The one about <span class="tnt">S0=0</span> would need its number spelled with 123,666,111,666 <span class="tnt">S</span>'s. What matters is that it exists.</p>
-  <div class="dogma">
+    <div class="dogma">
     <div class="db g"><b>TNT</b><span>strings of TNT</span></div><div class="da"></div>
     <div class="db e"><b>N</b><span>statements about numbers</span></div><div class="da"></div>
     <div class="db b"><b>meta-TNT</b><span>statements about TNT</span></div>
   </div>
-  <p>Hofstadter names this picture the <b>Central Dogma of Mathematical Logic</b>. It has the shape of Achilles' Central Dogma in section 2. A string of TNT means something about numbers (the book writes N for number theory), and a statement about numbers can mean something about TNT ("meta-TNT": talk about TNT). The metalanguage, which page 08 placed outside the system, turns out to be partly copied <i>inside</i> it. No one designed that in. Any system able to talk about numbers has it, just as any record player good enough to play music can also be shaken by it (<a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-records"><i>Contracrostipunctus</i>, page 05</a>). This is the <span class="term">Strange Loop</span> from the Introduction: a system reaches up a level and finds itself there.</p>
+  <p>Hofstadter names this picture the <b>Central Dogma of Mathematical Logic</b>. Like Achilles' Central Dogma in section 2 it has three stages and two arrows, and it is named after the same picture from biology; the book lines all three up in Chapter XVI. A string of TNT means something about numbers (the book writes N for number theory), and a statement about numbers can mean something about TNT ("meta-TNT": talk about TNT). The metalanguage, which page 08 placed outside the system, turns out to be partly copied <i>inside</i> it. No one designed that in. Any system able to talk about numbers has it. This is the <span class="term">Strange Loop</span> from the Introduction, in a formal system.</p>
 </section>
 
 <!-- 8 -->
 <section id="s-g">
   <div class="sec-head"><div class="num">8</div><h2>Gödel's sentence G: a first look</h2></div>
-  <p>The string about <span class="tnt">S0=0</span> talks about a <i>different</i> string. One step remains: a string that talks about <i>itself</i>. Call it <b>G</b>, and call its Gödel number <i>g</i>. G is the sentence from the card above with its own number put in:</p>
+  <p>The string about <span class="tnt">S0=0</span> talks about a <i>different</i> string. One step remains: a string that talks about <i>itself</i>. Call it <b>G</b>, and call its Gödel number <i>g</i>. G is the sentence from the card above with its own number put in, which takes a further trick:</p>
   <div class="card" style="max-width:560px;margin:14px auto">
     <p class="lbl-s">One string of TNT: G</p>
-    <p style="margin:4px 0"><span class="tag g">Read as arithmetic</span><br>"<i>g</i> is not a TNT-number."</p>
-    <p style="margin:10px 0 0"><span class="tag e">Read through Gödel's code</span><br>"G is not a theorem of TNT."</p>
+    <p style="margin:4px 0"><span class="tag e">Read as arithmetic</span><br>"<i>g</i> is not a TNT-number."</p>
+    <p style="margin:10px 0 0"><span class="tag b">Read through Gödel's code</span><br>"G is not a theorem of TNT."</p>
   </div>
-  <p>Neither reading spoils the other. G is not just about itself: it states a plain fact about whole numbers, as much as "30 is a MIU-number" does. This is Gödel's sentence G, which <a class="xref" href="../01-introduction/#s-godel">the Introduction</a> wrote as "this statement has no proof in this system". ("Has a proof" and "is a theorem" mean the same.) Building a string that mentions its own Gödel number takes a further trick. Step 4 of that section sketched it; the book does it in full in Chapters XIII and XIV. For now, suppose G exists, and ask: is G a theorem of TNT?</p>
+  <p>G is not just about itself: it states a plain fact about whole numbers, as much as "30 is a MIU-number" does. This is Gödel's sentence G, which <a class="xref" href="../01-introduction/#s-godel">the Introduction</a> wrote as "this statement has no proof in this system". ("Has a proof" and "is a theorem" mean the same.) Step 4 of the Introduction's Gödel section sketched the trick for making a string mention its own Gödel number; the book does it in full in Chapters XIII and XIV. For now, suppose G exists, and ask: is G a theorem of TNT?</p>
   <div class="cols">
     <div>
-      <p>We should not take G's word for it. A string can say something false, as MUMON does, and Hofstadter adds that G may understand itself no better than a Zen master does. So we reason from outside, with one assumption: TNT never proves a falsehood.</p>
+      <p>We should not take G's word for it. A string can say something false, as MUMON does. So we reason from outside, with one assumption: TNT never proves a falsehood.</p>
       <ul>
-        <li><b>Suppose G is a theorem.</b> Then G is true. But G says it is not a theorem. That would make a theorem false, which we assumed never happens.</li>
+        <li><b>Suppose G is a theorem.</b> G says it is not one, so G would be saying something false. A false theorem is what we assumed never happens.</li>
         <li><b>So G is not a theorem.</b> And that is just what G says. So G is true.</li>
       </ul>
-      <p>G is a true statement about whole numbers that TNT cannot produce. Its opposite, <span class="tnt">~</span>G, is false, so TNT cannot produce that either. Ask TNT about G and it says neither yes nor no. Such a string is called <span class="term">undecidable</span> in TNT, and a system with one is, in the word from <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-complete">Chapter IV</a>, not complete. The hope from section 7, one system to settle everything about numbers, ends here.</p>
+      <p>Granting that assumption, G is a true statement about whole numbers that TNT cannot produce. Its opposite, <span class="tnt">~</span>G, is false, so TNT cannot produce that either. Ask TNT about G and it says neither yes nor no. Such a string is called <span class="term">undecidable</span> in TNT, and a system with one is, in the word from <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-complete">Chapter IV</a>, not complete. This is Gödel's Incompleteness Theorem, in a first sketch. The hope from section 7, one system to settle everything about numbers, ends here.</p>
     </div>
     <div>
-      <p>Notice who did the settling. We decided that G is true, standing outside TNT and thinking about it. Why can't TNT copy our reasoning? Because the argument leaned on "TNT never proves a falsehood", a statement about TNT as a whole that TNT is in no position to take for granted about itself. The book comes back to this in its later chapters. It is the split between I-mode and M-mode from Chapter I, and Zen's limit from section 3, now in mathematics.</p>
-      <p><b>Mumon has the last word.</b> The chapter closes with Mumon's poem on Jōshū's dog. In paraphrase: does a dog have Buddha-nature? It is the most serious question of all, and if you answer yes or no, you lose your own Buddha-nature. Shuzan's staff, the man hanging by his teeth, and now TNT faced with G: each time, yes loses and no loses.</p>
+      <p>We decided that G is true by standing outside TNT and thinking about it. The book returns in later chapters to why TNT cannot do this for itself. It is the split between I-mode and M-mode from Chapter I, and Zen's limit from section 3, now in mathematics.</p>
+      <p><b>Mumon has the last word.</b> The chapter closes with Mumon's poem on Jōshū's dog. In paraphrase: does a dog have Buddha-nature? It is the most serious question of all, and if you answer yes or no, you lose your own Buddha-nature. Shuzan's staff, the man hanging by his teeth, and now TNT faced with G: each time, yes loses and no loses. There is one difference. Jōshū refused a question whose terms were wrong. The question about G has an answer, and TNT cannot reach it.</p>
     </div>
   </div>
   <h3>Back to the tea table</h3>
-  <p>Here are the dialogue and the chapter side by side. The book spells out only parts of this, so the right-hand column is a reading, and a loose one. The fit is loose in one more way. For most rows, the folded string plays a string of TNT, and the code is the step from statements about numbers to TNT. In the row about the code book, the code plays Gödel numbering instead.</p>
+  <p>Here are the dialogue and the chapter side by side. The book spells out only some of these; the rest is a loose reading.</p>
   <div class="card">
     <table class="dict" id="dict"><thead><tr><th>In the dialogue</th><th>In the chapter</th></tr></thead><tbody></tbody></table>
   </div>
-  <p>The last row is Hofstadter's own. The knotted string is not G, because G talks about itself. The knotted string talked about the first string, its twin with one knot fewer, and a knot is a "not". So it matches <span class="tnt">~</span>G, which says: "the string that is me minus one <span class="tnt">~</span> is a theorem". That is what troubled Achilles. A string made outside the rules was vouching for its own twin, and by the rule of the knot at most one of the two could have Buddha-nature.</p>
+  <p>Achilles first took "has Buddha-nature" to mean "made by the rules", which is "theorem". The doubt in section 2 was whether that is the same as "true", and somebody's "Theorem" is Gödel's: it is not. The code book is a second, separate echo. Its three-shape words match Gödel's codons, which use only the digits 1, 2, 3 and 6: four symbols, like the messenger's four shapes.</p>
+  <p>The last row is Hofstadter's own. The changed string is not G, because G talks about itself. The changed string told how to make its twin, the string that differs from it by one knot, and a knot is a "not". In the same way <span class="tnt">~</span>G says that its twin, G, can be made by the rules. That is what troubled Achilles. And it answers the doubt: G is true and out of the rules' reach, and <span class="tnt">~</span>G, which vouches for it, is false.</p>
 </section>
 
 <!-- 9 -->
@@ -379,7 +383,7 @@
   <div class="grid3">
     <div class="card"><span class="tag b">Dialogue &amp; Zen</span><h4>Neither yes nor no</h4><p>Koans turned into strings, with rules, knots and one string made outside the rules, stand in for number theory. Zen says words cannot hold the whole truth; Gödel showed the same of formal systems.</p></div>
     <div class="card"><span class="tag g">Gödel numbering</span><h4>Symbols are numbers</h4><p>MU is not a theorem, because the I-count is never a multiple of 3. With M = 3, I = 1, U = 0, rules on letters become rules of arithmetic, and "is a theorem" becomes "is a MIU-number".</p></div>
-    <div class="card"><span class="tag e">Two readings</span><h4>The system sees itself</h4><p>A string of TNT can mean a fact about numbers and, through the code, a fact about strings. Aim that at TNT and you get Gödel's sentence G: true, and not a theorem.</p></div>
+    <div class="card"><span class="tag e">Two readings</span><h4>The system sees itself</h4><p>A string of TNT can mean a fact about numbers and, through the code, a fact about strings. Aim that at TNT and you get Gödel's sentence G, true and not a theorem: the Incompleteness Theorem.</p></div>
   </div>
   <p class="small-note" style="text-align:center">This ends Part I, the first of the book's two parts. Part II opens with how a brain, or a computer, can be described on many levels at once, as a whole and as parts.</p>
 </section>
@@ -389,6 +393,29 @@
   <div class="sec-head"><div class="num">10</div><h2>Modern view: what we know now</h2></div>
   <p class="mv-asof">As of November 2026</p>
   <div class="mv" id="mvCards">
+    <div class="mv-card">
+      <div class="mv-k">AI · unasking</div>
+      <h4>Models can sense a wrong question and still answer it</h4>
+      <p class="mv-then"><b>In the book:</b> Jōshū's MU refuses yes and no together. It says the question itself was the mistake (sections <a class="xref" href="#s-dialogue">1</a> and <a class="xref" href="#s-zen">3</a>).</p>
+      <p><b>Now:</b> "Which Roman emperor wrote <i>Hamlet</i>?" takes something false for granted. The only good reply corrects it. <a href="https://aclanthology.org/2026.findings-acl.1201/" target="_blank" rel="noopener">A study published in July 2026</a> gave six <span class="term">large language models</span> requests built on roughly 13,000 claims, each worded five ways, from a neutral question to an order to write a report confirming the claim. Models that reason step by step before answering did slightly better, but still failed to challenge 26% to 42% of the false claims, and more as the wording grew firmer. One of the six models did the grading. <a href="https://aclanthology.org/2026.aacl-long.122/" target="_blank" rel="noopener">A November 2026 study</a>, the source of the <i>Hamlet</i> question, looked inside three openly available models. From a model's internal activity just before it starts to answer, a simple test told false-premise questions apart from three other kinds almost perfectly. Yet the two models whose answers were checked challenged the premise on only 36 and 37 of 50 such questions. That study has one author and 200 hand-written questions, and it shows only that the signal is present, not that the model uses it. <a class="xref" href="../02-ch01-the-mu-puzzle/#s-modern">Page 02</a> reported the same gap for puzzles with no solution.</p>
+      <p class="mv-so"><b>Why it matters:</b> MU is a step outside the question. These models often seem to hold what that step needs, and answer inside the question anyway.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · text as numbers</div>
+      <h4>A language model's numbers keep the whole text</h4>
+      <p class="mv-then"><b>In the book:</b> Gödel numbering gives every string a number and throws nothing away: the string can be read back from it (<a class="xref" href="#s-numbers">section 6</a>).</p>
+      <p><b>Now:</b> a large language model starts the same way. It cuts text into pieces called tokens, gives each one a list of numbers, and from then on does only arithmetic. Many assumed this blurs the text, so that two different prompts could end up as the same numbers. <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/5f124a1979570872ff46a6de8fbac35c-Abstract-Conference.html" target="_blank" rel="noopener">A paper at the ICLR 2026 conference</a> (<a href="https://arxiv.org/abs/2510.15511" target="_blank" rel="noopener">free copy</a>) proves otherwise for the standard design: different texts give different internal numbers, except in cases with probability zero, and training keeps it so. Comparing 100,000 prompts in six models, about 5 billion pairs, the authors found no two alike. Their program SipIt reads the text back, one token at a time: on a small model it recovered all 100 test prompts, 20 tokens each, exactly. Their caveats: a clash can be built on purpose, say by giving two tokens identical numbers, and SipIt needs the model's internal numbers at every position, not just its replies.</p>
+      <p class="mv-so"><b>Why it matters:</b> Gödel had to choose a code that loses nothing. Here nobody chose: the internal numbers are, in the authors' words, "the prompt in disguise". But a model's arithmetic is not a formal system's rule book.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Mathematics · AI</div>
+      <h4>A small machine that set theory cannot prove endless</h4>
+      <p class="mv-then"><b>In the book:</b> G is true and not a theorem of TNT, as we see from outside. Any system strong enough to talk about numbers has such a string (sections <a class="xref" href="#s-mumon">7</a> and <a class="xref" href="#s-g">8</a>).</p>
+      <p><b>Now:</b> G has concrete relatives for ZF, the axioms on which most mathematics can be built: <span class="term">Turing machines</span> that run forever if ZF is <span class="term">consistent</span>, though ZF cannot prove that they do. <a href="https://arxiv.org/abs/1605.04343" target="_blank" rel="noopener">The first, from 2016</a>, had 7,910 states (roughly, rows in its rule table); it leans on a slightly stronger theory being consistent, and on a result whose proof is unpublished. <a href="https://wiki.bbchallenge.org/wiki/Logical_independence" target="_blank" rel="noopener">By August 2025 hobbyists had cut that to 432</a>. In October and November 2026 the record fell seven times, six of them with AI models helping to build the machines or the proofs, to <a href="https://github.com/jamesyc/BusyBeaver/tree/main/ZF192" target="_blank" rel="noopener">192 states</a>. That machine tries the numbers 2, 3, 4… in turn, decodes each as a list of proof steps in ZF, and stops only if it finds a contradiction. The <span class="term">proof assistant</span> Lean accepts the proof about it, and <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-11-23-000016&amp;version=1" target="_blank" rel="noopener">a public registry re-ran the check</a>. But it is days old and self-published, with no human referee.</p>
+      <p class="mv-so"><b>Why it matters:</b> "this machine never stops" is a plain statement. If ZF is consistent it is true, and ZF cannot prove it. We know that only from outside ZF. And inside the machine, proofs are numbers, as in section 6.</p>
+    </div>
   </div>
 </section>
 
@@ -398,7 +425,7 @@
 </footer>
 
 <script src="../assets/toc.js?v=ed6ba87b"></script>
-<script src="../assets/glossary.js?v=4ae63b31"></script>
+<script src="../assets/glossary.js?v=16ecb72d"></script>
 <script src="../assets/terms.js?v=056fc7ec" defer></script>
 <script src="../assets/nav.js?v=55d02fb1" defer></script>
 <script src="../assets/music.js?v=65649e48"></script>
@@ -447,7 +474,7 @@ function gOptions(s,r){
   if(r==='III') for(let i=1;i+3<=L;i++){ const m=L-i-3, k=n/p10(m+3), mid=(n/p10(m))%1000n, x=n%p10(m);
     if(mid===111n){const out=k*p10(m+1)+x; o.push({at:i,len:3,t:s.slice(0,i)+'U'+s.slice(i+3),out,how:`put 0 where a 111 was. ${N(n)} = ${N(k)} × 10${sup(m+3)} + 111 × 10${sup(m)} + ${N(x)}, so take ${N(k)} × 10${sup(m+1)} + ${N(x)} = ${N(out)}`});}}
   if(r==='IV') for(let i=1;i+2<=L;i++){ const m=L-i-2, k=n/p10(m+2), mid=(n/p10(m))%100n, x=n%p10(m);
-    if(mid===0n){const out=k*p10(m)+x; o.push({at:i,len:2,t:s.slice(0,i)+s.slice(i+2),out,how:`cut out a 00. ${N(n)} = ${N(k)} × 10${sup(m+2)} + ${N(x)}, with ${N(x)} less than 10${sup(m)}, so take ${N(k)} × 10${sup(m)} + ${N(x)} = ${N(out)}`});}}
+    if(mid===0n){const out=k*p10(m)+x; o.push({at:i,len:2,t:s.slice(0,i)+s.slice(i+2),out,how:`cut out a 00. ${N(n)} = ${N(k)} × 10${sup(m+2)} + 00 × 10${sup(m)} + ${N(x)}. Drop the 00 and the front moves down two places: ${N(k)} × 10${sup(m)} + ${N(x)} = ${N(out)}`});}}
   o.forEach(x=>{x.r=r; if(toNum(x.t)!==x.out) throw new Error('arithmetic rule disagrees with typographical rule: '+s+' '+r);});
   return o;
 }
@@ -468,7 +495,7 @@ function gApply(o){gw.d.push({s:o.t,how:`rule ${o.r}: ${o.how}`});gClear();gRend
 document.querySelectorAll('#gRules [data-rule]').forEach(b=>b.onclick=()=>{
   const r=b.dataset.rule, s=gCur(), opts=gOptions(s,r); gClear();
   if(!opts.length) return gRender(G_WHY[r][0]+(gw.hide?'':G_WHY[r][1])+'.');
-  if(opts[0].t.length>G_MAX) return gRender(`That would make a ${opts[0].t.length}-digit number, too long for this screen, though the rules allow it. Undo to try another path.`);
+  if(opts[0].t.length>G_MAX) return gRender(`That would make a ${opts[0].t.length}-digit number, too long for this screen, though the rules allow it.`);
   if(opts.length===1) return gApply(opts[0]);
   gw.pick=opts;
   const show=(str,o)=>`${str.slice(0,o.at)}<u>${str.substr(o.at,o.len)}</u>${str.slice(o.at+o.len)}`;
@@ -533,15 +560,16 @@ sayShow(0);
 const DICT=[
  ['A koan','A statement about whole numbers'],
  ['A folded string','A string of TNT'],
+ ['The master’s test for every koan','The hope that TNT’s rules settle every statement about numbers'],
  ['The five self-evident starting positions','TNT’s five axioms'],
  ['The rules for moving your hands','TNT’s rules'],
  ['A string made by the rules','A theorem'],
- ['Has Buddha-nature; a genuine koan','True. Achilles first took it to mean “made by the rules”, which is “theorem”. The doubt is whether those are the same, and somebody’s “Theorem” is Gödel’s: they are not'],
+ ['Has Buddha-nature; a genuine koan','True'],
  ['A knot at one end','The “not” sign ~ in front'],
- ['Of two strings differing by a knot, at most one has Buddha-nature','A string and its opposite are never both true. A system that never makes both is called <span class="term">consistent</span>'],
+ ['Of two strings differing by a knot, at most one has Buddha-nature','A string and its opposite are never both true'],
  ['Baso’s pair: neither string ever turns up by the rules','An undecidable pair, such as G and ~G: neither is a theorem'],
- ['The code book, read three shapes at a time','Gödel codons, read three digits at a time. They use only the digits 1, 2, 3 and 6: four symbols, like the messenger’s four shapes'],
- ['The knotted string, which tells how to make the first string','~G, which says that G is a theorem']];
+ ['The code book, read three shapes at a time','Gödel codons, read three digits at a time'],
+ ['The changed string, which tells how to make the first string','~G, which says that G is a theorem']];
 $('dict').tBodies[0].innerHTML=DICT.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
 
 /* ===== shared ===== */
