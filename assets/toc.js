@@ -75,7 +75,7 @@ window.GEB_TOC = [
   "title": "Chapter IX: Mumon and Gödel",
   "dialogue": "A Mu Offering",
   "chapter": "Chapter IX: Mumon and Gödel",
-  "done": false
+  "done": true
  },
  {
   "part": "Part II: EGB"

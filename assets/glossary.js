@@ -179,5 +179,16 @@ window.GEB_GLOSSARY = {
   "supernatural number": {def:"Hofstadter’s name for an imagined extra number, beyond 0, 1, 2, …, that no numeral names.", in:"09"},
   "m-mode":            {def:"Hofstadter’s “mechanical mode”: working inside a formal system, applying its rules one after another without reasoning about them.", in:"02"},
   "gödel's sentence g": {def:"The sentence Gödel built inside number theory that says, in effect, “I have no proof in this system”. It is true, and the system cannot prove it.", in:"01"},
-  "hilbert's program": {def:"David Hilbert’s plan, from the 1920s, to prove that the formal systems of mathematics are consistent using only very simple, safe reasoning.", in:"09"}
+  "hilbert's program": {def:"David Hilbert’s plan, from the 1920s, to prove that the formal systems of mathematics are consistent using only very simple, safe reasoning.", in:"09"},
+  "zen":               {def:"A school of Buddhism, begun in China and best known from Japan, that teaches through meditation and koans and distrusts explanations in words.", in:"10"},
+  "mumon":             {def:"A Chinese Zen master (1183–1260; Wumen in Chinese) who collected 48 koans, with his own comments and poems, in a book called the Gateless Gate.", in:"10"},
+  "dualism":           {def:"Thinking in pairs of opposites: this and not-this, yes and no. Zen treats it as the obstacle to enlightenment.", in:"10"},
+  "buddha-nature":     {def:"In Buddhism, the capacity to wake up to the truth, which every living being is said to have.", in:"10"},
+  "enlightenment":     {def:"In Zen, the waking-up to how things really are that the teaching aims at.", in:"10"},
+  "holism":            {def:"The view that things can only be understood as wholes, not by taking them apart.", in:"10"},
+  "hemiolia":          {def:"A rhythm in which six equal beats are grouped first as three pairs and then as two triplets, or the reverse. Usually spelled “hemiola”.", in:"10"},
+  "gödel number":      {def:"The number that a Gödel numbering gives to one string of a formal system. From the number, the string can be read back.", in:"10"},
+  "miu-number":        {def:"The Gödel number of a theorem of the MIU-system, with M, I and U written as 3, 1 and 0. For example 31 and 311.", in:"10"},
+  "codon":             {def:"In Gödel numbering, the three-digit number that stands for one symbol, such as 666 for 0. The word is borrowed from biology, where a codon is three DNA letters.", in:"10"},
+  "tnt-number":        {def:"The Gödel number of a theorem of TNT.", in:"10"}
 };
