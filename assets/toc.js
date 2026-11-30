@@ -68,7 +68,7 @@ window.GEB_TOC = [
   "title": "Chapter VIII: Typographical Number Theory",
   "dialogue": "Crab Canon",
   "chapter": "Chapter VIII: Typographical Number Theory",
-  "done": false
+  "done": true
  },
  {
   "id": "10-ch09-mumon-and-godel",
