@@ -173,7 +173,7 @@ window.GEB_GLOSSARY = {
   "free variable":     {def:"A variable in a formula with no quantifier in front governing it, so the formula does not say which number it is.", in:"09"},
   "open formula":      {def:"A formula with at least one free variable. It is neither true nor false; it expresses a property a number might have.", in:"09"},
   "induction":         {def:"A way to show something holds for every natural number: show it for 0, and show that whenever it holds for a number it holds for the next one.", in:"09"},
-  "ω-incomplete":      {def:"Said of a system that proves a statement for 0, for 1, for 2 and so on, one case at a time, but cannot prove the single statement that it holds for all numbers.", in:"09"},
+  "ω-incomplete":      {def:"Said of a system that proves a statement for 0, for 1, for 2 and so on, one case at a time, but cannot prove the single statement that it holds for all numbers. (ω, the Greek letter omega, stands for the natural numbers taken all together.)", in:"09"},
   "undecidable":       {def:"Said of a string of a formal system when neither it nor its negation is a theorem of that system.", in:"09"},
   "ω-inconsistent":    {def:"Said of a system that proves a statement for 0, for 1, for 2 and so on, and also proves that it fails for some number. Milder than proving a string and its negation.", in:"09"},
   "supernatural number": {def:"Hofstadter’s name for an imagined extra number, beyond 0, 1, 2, …, that no numeral names.", in:"09"},
