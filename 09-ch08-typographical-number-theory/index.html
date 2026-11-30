@@ -427,7 +427,7 @@ function drawTurns(){
     s+=`<rect class="tb" data-k="${k}" x="${x}" y="${yT}" width="${w}" height="${yA+h-yT}" fill="transparent"/>`;
   }
   const xa=x0+(tSel-1)*w+w/2, xb=x0+(2*N+1-tSel)*w+w/2, ym=tSel%2?yT+h/2:yA+h/2, ym2=tSel%2?yA+h/2:yT+h/2;
-  s+=`<path d="M${xa},${ym} L${xb},${ym2}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>`;
+  s+=`<path d="M${xa},${ym} L${xb},${ym2}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" pointer-events="none"/>`;
   s+=`<text x="${VW/2}" y="146" text-anchor="middle" font-size="${fs-1}" fill="var(--mute)">start → end</text>`;
   $('turns').innerHTML=s;
   const [what,o,b]=TURNS[tSel-1], first=tSel%2?'the Tortoise':'Achilles', second=tSel%2?'Achilles':'the Tortoise';
@@ -460,7 +460,7 @@ function drawHole(){
   const vals=[];for(let a=0;a<=HN;a++)vals.push(H.test(a));
   const lit=vals.map(v=>(!q&&neg)?!v:v);
   $('hNums').className='nums'+(q?' closed':'');
-  $('hNums').innerHTML=lit.map((v,a)=>`<span class="${v?'y':''}">${a}</span>`).join('');
+  $('hNums').innerHTML=lit.map((v,a)=>`<span class="${v?'y':''}"${v?` aria-label="${a}, yes"`:''}>${a}</span>`).join('');
   $('hLbl').textContent=q?'Numbers 0 to 20 that have the property (before the quantifier)':'Numbers 0 to 20 for which the formula is true';
   let out;
   if(!q){out=`<b>Open formula.</b> It says: ${neg?'it is not the case that ':''}${H.en}. No verdict: <i>a</i> is free, so this is a property. ${lit.filter(v=>v).length} of the numbers 0 to 20 have it.${H.note&&!neg?H.note:''}`;}
