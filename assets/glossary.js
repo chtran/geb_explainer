@@ -177,5 +177,7 @@ window.GEB_GLOSSARY = {
   "undecidable":       {def:"Said of a string of a formal system when neither it nor its negation is a theorem of that system.", in:"09"},
   "ω-inconsistent":    {def:"Said of a system that proves a statement for 0, for 1, for 2 and so on, and also proves that it fails for some number. Milder than proving a string and its negation.", in:"09"},
   "supernatural number": {def:"Hofstadter’s name for an imagined extra number, beyond 0, 1, 2, …, that no numeral names.", in:"09"},
+  "m-mode":            {def:"Hofstadter’s “mechanical mode”: working inside a formal system, applying its rules one after another without reasoning about them.", in:"02"},
+  "gödel's sentence g": {def:"The sentence Gödel built inside number theory that says, in effect, “I have no proof in this system”. It is true, and the system cannot prove it.", in:"01"},
   "hilbert's program": {def:"David Hilbert’s plan, from the 1920s, to prove that the formal systems of mathematics are consistent using only very simple, safe reasoning.", in:"09"}
 };
