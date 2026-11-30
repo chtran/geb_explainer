@@ -159,5 +159,16 @@ window.GEB_GLOSSARY = {
   "semi-interpretation": {def:"A reading of a string in which the logic symbols are read as words (“and”, “or”, “not”, “if… then”) and the atoms are left as letters.", in:"08"},
   "metalanguage":      {def:"The language used to talk about a formal system from outside it. For the systems in this book, English.", in:"08"},
   "world":             {def:"In a truth table, one way of assigning true or false to each atom. A string with two atoms has four worlds.", in:"08"},
-  "metatheory":        {def:"The study of a formal system from outside it, in ordinary reasoning.", in:"08"}
+  "metatheory":        {def:"The study of a formal system from outside it, in ordinary reasoning.", in:"08"},
+  "protein":           {def:"One of the large molecules that do most of the work in a living cell. Each is a chain built to a recipe written in DNA.", in:"10"},
+  "zen":               {def:"A school of Buddhism, begun in China and best known from Japan, that teaches through meditation and koans and distrusts explanations in words.", in:"10"},
+  "mumon":             {def:"A Chinese Zen master (1183–1260; Wumen in Chinese) who collected 48 koans, with his own comments and poems, in a book called the Gateless Gate.", in:"10"},
+  "dualism":           {def:"Dividing the world into things and their opposites: this and not-this, yes and no. Zen treats it as the obstacle to enlightenment.", in:"10"},
+  "hemiolia":          {def:"A rhythm in which six equal beats are grouped first as three pairs and then as two triplets, or the reverse. Usually spelled “hemiola”.", in:"10"},
+  "gödel number":      {def:"The number that a Gödel numbering gives to one string of a formal system. From the number, the string can be read back.", in:"10"},
+  "miu-number":        {def:"The Gödel number of a theorem of the MIU-system, with M, I and U written as 3, 1 and 0. For example 31 and 311.", in:"10"},
+  "tnt":               {def:"Typographical Number Theory, the book’s formal system for arithmetic. Each of its strings can be read as a statement about whole numbers.", in:"10"},
+  "codon":             {def:"In Gödel numbering, the three-digit number that stands for one symbol, such as 666 for 0. The word is borrowed from biology, where a codon is three DNA letters.", in:"10"},
+  "tnt-number":        {def:"The Gödel number of a theorem of TNT.", in:"10"},
+  "undecidable":       {def:"Said of a string of a formal system when neither it nor its negation is a theorem of that system. It is about one statement in one system, not about lacking a test.", in:"10"}
 };
