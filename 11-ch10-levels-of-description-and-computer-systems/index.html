@@ -16,7 +16,8 @@
 /* Chess chunking lab */
 .cwrap{display:grid;grid-template-columns:minmax(240px,336px) 1fr;gap:22px;align-items:start}
 @media (max-width:780px){.cwrap{grid-template-columns:1fr}}
-.cboard{display:grid;grid-template-columns:repeat(8,1fr);border:2px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:1/1;width:100%;max-width:336px;position:relative;user-select:none}
+.cboard{display:grid;grid-template-rows:repeat(8,1fr);border:2px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:1/1;width:100%;max-width:336px;position:relative;user-select:none}
+.crow{display:grid;grid-template-columns:repeat(8,1fr)}
 .csq{display:grid;place-items:center;font-size:clamp(19px,4vw,27px);line-height:1;position:relative;transition:opacity .25s}
 .csq.lt{background:#efe7d5}
 .csq.dk{background:#cbbba0}
@@ -492,12 +493,16 @@ function renderChess(){
   const pcs=chMode==='real'?REAL_PC:RAND_PC;
   const map=new Map(pcs.map(([p,r,c,k])=>[r+','+c,{p,k}]));
   let html='';
-  for(let r=0;r<8;r++) for(let c=0;c<8;c++){
-    const item=map.get(r+','+c);
-    const sq='abcdefgh'[c]+(8-r);
-    const lbl=item?`${sq}: ${PC_NAME[item.p]}`:sq;
-    const ck=(chShow&&item&&item.k>=0)?` ck${item.k}`:'';
-    html+=`<div class="csq ${(r+c)%2?'dk':'lt'}${ck}" role="gridcell" aria-label="${lbl}">${item?`<span class="pc ${item.p[0]}" aria-hidden="true">${GLYPH[item.p]}</span>`:''}</div>`;
+  for(let r=0;r<8;r++){
+    html+='<div class="crow" role="row">';
+    for(let c=0;c<8;c++){
+      const item=map.get(r+','+c);
+      const sq='abcdefgh'[c]+(8-r);
+      const lbl=item?`${sq}: ${PC_NAME[item.p]}`:sq;
+      const ck=(chShow&&item&&item.k>=0)?` ck${item.k}`:'';
+      html+=`<div class="csq ${(r+c)%2?'dk':'lt'}${ck}" role="gridcell" aria-label="${lbl}">${item?`<span class="pc ${item.p[0]}" aria-hidden="true">${GLYPH[item.p]}</span>`:''}</div>`;
+    }
+    html+='</div>';
   }
   $('cBoard').innerHTML=html;
   $('chReal').classList.toggle('on',chMode==='real');
