@@ -33,6 +33,12 @@
 .csq.ck3{box-shadow:inset 0 0 0 3px var(--escher);background:color-mix(in srgb,var(--escher-tint) 82%,var(--paper))}
 .cboard.hidden .pc{opacity:0}
 .cboard.hidden .csq{box-shadow:none}
+.cboard.hidden .csq.lt{background:#efe7d5}
+.cboard.hidden .csq.dk{background:#cbbba0}
+@media (prefers-color-scheme:dark){
+  .cboard.hidden .csq.lt{background:#524b3f}
+  .cboard.hidden .csq.dk{background:#2d2922}
+}
 .cklist{list-style:none;margin:8px 0 0;padding:0;font:14px/1.45 Inter,sans-serif;color:var(--ink2)}
 .cklist li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--rule)}
 .cklist li i{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
@@ -509,7 +515,7 @@ function renderChess(){
     $('cList').innerHTML='';
   }
 }
-function clearFlash(){if(flashTid){clearInterval(flashTid);flashTid=null;}$('cBoard').classList.remove('hidden');$('cTimer').textContent='';}
+function clearFlash(){if(flashTid){clearInterval(flashTid);flashTid=null;}$('cBoard').classList.remove('hidden');$('cList').style.visibility='';$('cTimer').textContent='';}
 $('chReal').onclick=()=>{clearFlash();chMode='real';renderChess();};
 $('chRand').onclick=()=>{clearFlash();chMode='rand';chShow=false;renderChess();};
 $('chToggle').onclick=()=>{if(chMode==='rand')return;clearFlash();chShow=!chShow;renderChess();};
@@ -523,6 +529,7 @@ $('chFlash').onclick=()=>{
     else{
       clearInterval(flashTid); flashTid=null;
       $('cBoard').classList.add('hidden');
+      $('cList').style.visibility='hidden';
       $('cTimer').innerHTML='Time\'s up! Picture where the pieces were — then <a href="#s-chunking" id="cReveal">reveal the board</a>.';
       $('cReveal').onclick=e=>{e.preventDefault();clearFlash();};
     }
