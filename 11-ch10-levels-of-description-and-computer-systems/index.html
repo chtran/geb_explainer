@@ -178,7 +178,7 @@
     </div>
     <div class="cwrap">
       <div>
-        <div class="cboard" id="cBoard"></div>
+        <div class="cboard" id="cBoard" role="grid" aria-label="Chessboard"></div>
         <div class="small-note" id="cTimer" style="margin-top:6px;min-height:20px"></div>
       </div>
       <div>
@@ -468,6 +468,7 @@ drawFug();
 
 /* ===== 2. Chess Chunking Lab (De Groot: 16 pieces real vs 16 pieces random) ===== */
 const GLYPH={wK:'♚',wQ:'♛',wR:'♜',wB:'♝',wN:'♞',wP:'♟',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'};
+const PC_NAME={wK:'White king',wQ:'White queen',wR:'White rook',wB:'White bishop',wN:'White knight',wP:'White pawn',bK:'Black king',bQ:'Black queen',bR:'Black rook',bB:'Black bishop',bN:'Black knight',bP:'Black pawn'};
 const REAL_PC=[
   ['wK',7,6,0],['wR',7,5,0],['wP',6,5,0],['wP',6,6,0],['wP',6,7,0],
   ['bK',0,6,1],['bR',0,5,1],['bP',1,5,1],['bP',1,6,1],['bP',1,7,1],
@@ -493,8 +494,10 @@ function renderChess(){
   let html='';
   for(let r=0;r<8;r++) for(let c=0;c<8;c++){
     const item=map.get(r+','+c);
+    const sq='abcdefgh'[c]+(8-r);
+    const lbl=item?`${sq}: ${PC_NAME[item.p]}`:sq;
     const ck=(chShow&&item&&item.k>=0)?` ck${item.k}`:'';
-    html+=`<div class="csq ${(r+c)%2?'dk':'lt'}${ck}">${item?`<span class="pc ${item.p[0]}">${GLYPH[item.p]}</span>`:''}</div>`;
+    html+=`<div class="csq ${(r+c)%2?'dk':'lt'}${ck}" role="gridcell" aria-label="${lbl}">${item?`<span class="pc ${item.p[0]}" aria-hidden="true">${GLYPH[item.p]}</span>`:''}</div>`;
   }
   $('cBoard').innerHTML=html;
   $('chReal').classList.toggle('on',chMode==='real');
