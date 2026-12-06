@@ -85,7 +85,7 @@ window.GEB_TOC = [
   "title": "Chapter X: Levels of Description, and Computer Systems",
   "dialogue": "Prelude …",
   "chapter": "Chapter X: Levels of Description, and Computer Systems",
-  "done": false
+  "done": true
  },
  {
   "id": "12-ch11-brains-and-thoughts",

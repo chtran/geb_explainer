@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · Prelude … + Chapter X: Levels of Description, and Computer Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code,.bits{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* Chess chunking lab */
+.cwrap{display:grid;grid-template-columns:minmax(240px,336px) 1fr;gap:22px;align-items:start}
+@media (max-width:780px){.cwrap{grid-template-columns:1fr}}
+.cboard{display:grid;grid-template-rows:repeat(8,1fr);border:2px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:1/1;width:100%;max-width:336px;position:relative;user-select:none}
+.crow{display:grid;grid-template-columns:repeat(8,1fr)}
+.csq{display:grid;place-items:center;font-size:clamp(19px,4vw,27px);line-height:1;position:relative;transition:opacity .25s}
+.csq.lt{background:#efe7d5}
+.csq.dk{background:#cbbba0}
+@media (prefers-color-scheme:dark){
+  .csq.lt{background:#524b3f}
+  .csq.dk{background:#2d2922}
+}
+.csq .pc{position:relative;z-index:2}
+.csq .pc.w{color:#fcf8ef;text-shadow:0 0 2px #1a1714,0 1px 2px #1a1714,0 0 1px #1a1714}
+.csq .pc.b{color:#1b1815;text-shadow:0 0 2px rgba(255,250,240,.75),0 0 1px rgba(255,250,240,.9)}
+.csq.ck0{box-shadow:inset 0 0 0 3px var(--godel);background:color-mix(in srgb,var(--godel-tint) 82%,var(--paper))}
+.csq.ck1{box-shadow:inset 0 0 0 3px var(--bach);background:color-mix(in srgb,var(--bach-tint) 82%,var(--paper))}
+.csq.ck2{box-shadow:inset 0 0 0 3px var(--gold);background:color-mix(in srgb,var(--gold-tint) 82%,var(--paper))}
+.csq.ck3{box-shadow:inset 0 0 0 3px var(--escher);background:color-mix(in srgb,var(--escher-tint) 82%,var(--paper))}
+.cboard.hidden .pc{opacity:0}
+.cboard.hidden .csq{box-shadow:none}
+.cboard.hidden .csq.lt{background:#efe7d5}
+.cboard.hidden .csq.dk{background:#cbbba0}
+@media (prefers-color-scheme:dark){
+  .cboard.hidden .csq.lt{background:#524b3f}
+  .cboard.hidden .csq.dk{background:#2d2922}
+}
+.cklist{list-style:none;margin:8px 0 0;padding:0;font:14px/1.45 Inter,sans-serif;color:var(--ink2)}
+.cklist li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--rule)}
+.cklist li i{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
+.cklist b{color:var(--ink)}
+
+/* 36-bit word lab */
+.bitgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0 12px}
+.bitgroup{display:flex;gap:2px;background:var(--well);border:1px solid var(--rule);border-radius:7px;padding:3px;justify-content:center}
+@media (max-width:640px){.bitgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.bitgrid{grid-template-columns:1fr}}
+.bitbtn{font:500 13px/1 "JetBrains Mono",monospace;padding:7px 0;flex:1;min-width:0;border-radius:4px;border:1px solid var(--rule);background:var(--field);color:var(--ink2);cursor:pointer;text-align:center}
+.bitbtn:hover{transform:none;border-color:var(--ink)}
+.bitbtn.one{background:var(--godel);border-color:var(--godel);color:var(--on-accent)}
+.wreads{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+@media (max-width:640px){.wreads{grid-template-columns:1fr}}
+.wread{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+.wread .wv{font:500 20px/1.35 "JetBrains Mono",monospace;font-variant-ligatures:none;color:var(--ink);word-break:break-all;margin-top:4px}
+.pxgrid{display:grid;grid-template-columns:repeat(6,18px);gap:3px;margin-top:6px}
+.pxcell{width:18px;height:18px;border-radius:3px;border:1px solid var(--rule);background:var(--field)}
+.pxcell.on{background:var(--ink);border-color:var(--ink)}
+
+/* Translation / bootstrapping & Winston tower diagrams */
+.tmap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media (max-width:720px){.tmap{grid-template-columns:1fr}}
+.tnode{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--godel);border-radius:10px;padding:12px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.tnode b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.tnode.e{border-top-color:var(--escher)} .tnode.b{border-top-color:var(--bach)}
+
+.tower{display:flex;flex-direction:column;gap:5px;max-width:440px;margin:12px auto}
+.tlayer{font:500 13.5px Inter,sans-serif;padding:7px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tlayer span{font-size:12px;color:var(--ink2);text-align:right}
+.tlayer.top{border-color:var(--gold);background:var(--gold-tint)}
+.tlayer.gap{border-style:dashed;border-color:var(--bach);background:var(--bach-tint);color:var(--bach);justify-content:center;text-align:center;font-style:italic}
+
+/* Crash level switcher & PARRY terminal */
+.lvlout{font:15px/1.55 "JetBrains Mono",monospace;font-variant-ligatures:none;background:var(--well);border:2px solid var(--rule);border-radius:10px;padding:12px 14px;margin:8px 0;word-break:break-word}
+.termwin{font:14px/1.55 "JetBrains Mono",monospace;font-variant-ligatures:none;background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:10px 0}
+.termwin .os{color:var(--bach);font-weight:500}
+.termwin .usr{color:var(--godel)}
+
+/* Spectrum table (decomposability & sealing-off) */
+.spec{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:10px 0}
+.spec th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
+.spec td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.spec td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+@media (max-width:640px){.spec td:first-child{white-space:normal}.spec{font-size:13.5px}}
+
+/* 35-user epiphenomenon lab */
+.epimetric{display:flex;gap:20px;flex-wrap:wrap;font:500 14px Inter,sans-serif;color:var(--ink2);margin:8px 0}
+.epimetric b{color:var(--ink);font-size:19px}
+.epimetric .warn{color:var(--bach)}
+.sliderrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}
+.sliderrow input[type=range]{flex:1;min-width:160px;accent-color:var(--godel)}
+.rulebox{font:13.5px/1.55 "JetBrains Mono",monospace;font-variant-ligatures:none;background:var(--well);border:1px dashed var(--rule);border-radius:10px;padding:10px 14px;margin-top:10px;display:none}
+.rulebox.show{display:block}
+.rulebox pre{margin:6px 0;font:inherit;white-space:pre-wrap}
+</style>
+</head>
+<body data-chapter="11-ch10-levels-of-description-and-computer-systems">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 11 · Part II: EGB</div>
+  <h1>Prelude … <span style="color:var(--ink2)">+</span> <em>Levels of Description, and Computer Systems</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">Part II of the book shifts from formal logic toward minds and machines. Four friends listen to a Bach prelude and wonder whether a fugue is one whole or several independent melodies. Chapter X widens that question to chessboards, computers, weather, atoms and brains: how one physical thing can live at many levels of description at once.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-chunking">2 · Seeing in chunks</a>
+    <a href="#s-bits">3 · Down to the bits</a>
+    <a href="#s-languages">4 · Ladder of languages</a>
+    <a href="#s-levels">5 · Rigidity, levels &amp; mind</a>
+    <a href="#s-nature">6 · Sealing-off in nature</a>
+    <a href="#s-epiphenomena">7 · Epiphenomena</a>
+    <a href="#s-recap">8 · Recap</a>
+    <a href="#s-modern">9 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>Prelude …</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>Four friends, two impossible records, and a question about fugues</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> Achilles and the Tortoise visit their friend the Crab and meet his guest, the Anteater. They hand the Crab a square, thin gift: two unlabelled records. The Crab checks nervously that this is not another phonograph-breaker from <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-dialogue">Chapter IV (page 05)</a>. Instead, Achilles announces something even stranger: a recording of Johann Sebastian Bach himself playing both volumes of the <span class="term">Well-Tempered Clavier</span>, with all its <span class="term">preludes</span> and <span class="term">fugues</span> in every <span class="term">key</span>.</p>
+      <p>How could anyone record a harpsichord played over two hundred years ago? Achilles explains that the Tortoise used "acoustico-retrieval" — reconstructing past sound waves from the present motions of every molecule in the atmosphere, much as a brain reconstructs a speaker's vocal cords from vibrations on the eardrum. That breakthrough supposedly depended on <span class="term">Fermat's Last Theorem</span> (whether <i>a</i><sup><i>n</i></sup> + <i>b</i><sup><i>n</i></sup> = <i>c</i><sup><i>n</i></sup> has any positive whole-number solution for <i>n</i> &gt; 2). In a tongue-in-cheek feat of <span class="term">self-reference</span>, the Tortoise claims to have found <i>both</i> a counterexample and a <span class="term">proof</span> that no counterexample exists, using the counterexample's numbers as the blueprint for the proof. (Conveniently, Achilles left the colossal paper at home.)</p>
+      <p>They put a record on and follow along in an illuminated score. The Crab remarks that the youthful thrill of a new piece never truly dies; it stays "coded" in the brain, dormant until an outside <span class="term">trigger</span> — hearing it through a newcomer's ears — wakes it up. Then Achilles confesses a frustration. Like the bubbles in M. C. Escher's <a href="https://mcescher.com/gallery/impossible-constructions/" target="_blank" rel="noopener"><i>Cube with Magic Ribbons</i></a>, which flip involuntarily between outward bumps and inward dents and can never be seen as both at once, he hears a fugue in two mutually exclusive modes: either following one <span class="term">voice</span> at a time, or taking in the blended whole. He cannot do both simultaneously. The others admit they flip back and forth involuntarily too.</p>
+      <p>Achilles wonders how the voices can be "independent" without clashing randomly. The Anteater answers that each voice makes musical sense on its own, yet all of them are crafted to fuse into one graceful whole — and adds that this split between whole and parts applies to many multi-level structures far beyond music. Just then the Tortoise turns to a puzzling illustration facing the fugue (saved for the next dialogue); all four tilt their heads over it in bewilderment. The prelude ends, a hush falls, and the page stops with the musical direction <b>[ATTACCA]</b> ("go straight on without pause") — leaping across Chapter X into the next dialogue, <i>… Ant Fugue</i>.</p>
+    </div>
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Hear the split: whole vs. parts</h3>
+        <p class="small-note">Like Bach's <i>Well-Tempered Clavier</i>, this dialogue is the prelude paired with the fugue to come. Below is a short three-voice fugue opening: one <span class="term">theme</span> enters in the middle, high and bass voices in turn, then all three weave together. Switch between the balanced whole and spotlighting one voice to feel the two listening modes Achilles describes. <i>(An original sketch in Bach's style, not his notes.)</i></p>
+        <canvas id="fugCanvas" height="190"></canvas>
+        <div class="row">
+          <button id="fugPlay">▶ Play the fugue</button>
+        </div>
+        <div class="row" id="fugModes">
+          <button class="ghost small on" data-m="all">Whole (balanced)</button>
+          <button class="ghost small" data-m="0">Voice 1 (middle)</button>
+          <button class="ghost small" data-m="1">Voice 2 (high)</button>
+          <button class="ghost small" data-m="2">Voice 3 (bass)</button>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--bach)"></i>voice 1 (enters <span class="term">bar</span> 1)</span>
+          <span><i style="background:var(--escher)"></i>voice 2 (enters bar 3)</span>
+          <span><i style="background:var(--godel)"></i>voice 3 (enters bar 5)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="intuit"><b>The idea the dialogue sets up</b>Even the joke about retrieving Bach's harpsichord from atmospheric molecules hints at the same puzzle as Achilles's two ways of hearing a fugue: one reality can be described at the level of its tiny parts or at the level of the whole pattern. Chapter X now leaves the music room to explore levels of description across chessboards, computer systems, weather, physics and brains — before <i>… Ant Fugue</i> (page 12) picks up the hush after the prelude and gives the whole-versus-parts debate its philosophical names.</div>
+</section>
+
+<div class="half"><div class="hk">Chapter X</div><div class="ht"><em>Levels of Description, and Computer Systems</em></div></div>
+
+<!-- 2 -->
+<section id="s-chunking">
+  <div class="sec-head"><div class="num">2</div><h2>Seeing in chunks</h2></div>
+  <p>Chapter X opens by pairing two things from the book so far: <span class="term">Gödel's sentence G</span> from <a class="xref" href="../10-ch09-mumon-and-godel/#s-g">Chapter IX (page 10)</a> and a Bach fugue. Both can be understood on more than one level. In everyday life we already handle huge leaps between levels without getting dizzy. You know your body is made of roughly twenty-five trillion cells, and you know a laughing face on a television screen is really a grid of flickering dots. We live peacefully with both descriptions by keeping them in separate mental compartments.</p>
+  <p>The hard problem — and a central challenge of artificial intelligence — is bridging the gap: how a system looking at the low-level dots produces a high-level description. Hofstadter illustrates this with chess. In the 1950s and 1960s, programmers assumed that a machine would crush human experts simply by looking further ahead down the branching tree of moves. Yet brute-force look-ahead alone kept losing to human masters.</p>
+  <p>The reason had been discovered in the 1940s by the Dutch psychologist <b>Adriaan de Groot</b>. After a five-second glance at a real game position, a chess master could rebuild the board almost perfectly, while a novice struggled. Even the masters' mistakes were revealing: they shifted whole clusters of pieces together, keeping the strategic sense of the position intact. The clincher came when pieces were placed on the board at random: on random boards, masters were no better than novices.</p>
+  <p>Masters do not memorize twenty-five separate squares — they rely on <span class="term">chunking</span>, seeing familiar clusters as single strategic units. Try comparing the two boards below — both contain the exact same sixteen pieces.</p>
+
+  <div class="card">
+    <div class="row">
+      <button class="ghost small on" id="chReal">Real game (16 pieces)</button>
+      <button class="ghost small" id="chRand">Random scatter (16 pieces)</button>
+      <button class="ghost small" id="chToggle">Show master's chunks</button>
+      <button class="ghost small" id="chFlash">5-second glance test</button>
+    </div>
+    <div class="cwrap">
+      <div>
+        <div class="cboard" id="cBoard" role="grid" aria-label="Chessboard"></div>
+        <div class="small-note" id="cTimer" style="margin-top:6px;min-height:20px"></div>
+      </div>
+      <div>
+        <div class="lbl-s" id="cHead">How a master reads this board</div>
+        <p class="small-note" id="cDesc" style="margin-top:0"></p>
+        <ul class="cklist" id="cList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <p>This chunked vision explains a surprising fact: in real play, a master rarely looks ahead further than a novice, and considers only a handful of candidate moves. Just as anyone who knows chess rules never even thinks of moving a rook diagonally, a master's high-level perception relies on <span class="term">implicit pruning</span> rather than a brute-force program's <span class="term">explicit pruning</span>. The same thing happens in mathematics: a strong mathematician smells the promising path instead of testing every dead end.</p>
+  <p>Why do levels sometimes confuse us when cells-versus-person does not? Because distant levels stay neatly separated, whereas nearby levels that share vocabulary invite <span class="term">level-mixing</span>. Psychology runs into this when we talk about human "drives" without knowing whether we mean brain chemistry, unconscious urges, or conscious goals. And there is another place where many closely stacked levels share one language and one screen: a computer.</p>
+</section>
+
+<!-- 3 -->
+<section id="s-bits">
+  <div class="sec-head"><div class="num">3</div><h2>Down to the bits</h2></div>
+  <p>Before climbing the levels of a computer, Hofstadter looks at its conceptual rock bottom — not elementary particles, but the lowest level of computer <span class="term">hardware</span>. A computer has three basic parts: a <span class="term">memory</span>, a central processing unit (<span class="term">CPU</span>), and input-output devices such as keyboards and screens.</p>
+  <p>Memory is split into fixed slots called <span class="term">words</span> — in Hofstadter's example, 65,536 words (2<sup>16</sup>), each made of 36 <span class="term">bits</span>. Physically, a bit is just a tiny switch with two positions. Writing those positions as <code>1</code> and <code>0</code> tricks people into thinking computers are "really" storing numbers. They are not. A 36-bit word has no built-in meaning — echoing <a class="xref" href="../07-ch06-the-location-of-meaning/#s-layers">Chapter VI (page 07)</a> and <a class="xref" href="../10-ch09-mumon-and-godel/#s-mumon">Chapter IX (page 10)</a>, its meaning depends entirely on how a program uses it.</p>
+  <p>Memory holds both data and the instructions that act on it. Every word sits at a numbered <span class="term">address</span>. When the CPU reads a word as an instruction, its opening bits name an operation and its final bits act as a <span class="term">pointer</span> to another word's address. Inside the CPU, a special pointer tracks which word to fetch next into its fast <span class="term">registers</span>. Like a mailman walking down a street, the CPU steps sequentially from one address to the next unless an instruction redirects it:</p>
+  <div class="words"><b>Three sample operations.</b> <code>ADD</code> adds the word at that address to a register (treating it as a number). <code>PRINT</code> prints the word as letters (treating it as text). <code>JUMP</code> tells the CPU to take its next instruction from that address (treating it as program code). Because pointers have no restriction, an instruction can even point at itself and rewrite itself as it runs.</div>
+  <p>Try flipping the switches of a single 36-bit word below. The exact same pattern can be read simultaneously as a <span class="term">binary</span> number, a patch of dots on a screen, six letters of text, or a CPU instruction:</p>
+
+  <div class="card">
+    <div class="row">
+      <span class="small-note">Presets:</span>
+      <button class="ghost small on" data-w="smiley">Smiley dots</button>
+      <button class="ghost small" data-w="text">Text "GEB 10"</button>
+      <button class="ghost small" data-w="num">Number 65,536</button>
+      <button class="ghost small" data-w="jump">JUMP instruction</button>
+    </div>
+    <div class="lbl-s">One 36-bit word (click any bit to flip 0 ↔ 1)</div>
+    <div class="bitgrid" id="bitGrid"></div>
+    <div class="wreads">
+      <div class="wread">
+        <div class="lbl-s">Read as a binary number</div>
+        <div class="wv" id="wrNum"></div>
+        <div class="small-note">Whole number in base 2</div>
+      </div>
+      <div class="wread">
+        <div class="lbl-s">Read as 6×6 screen dots</div>
+        <div class="pxgrid" id="wrPx"></div>
+      </div>
+      <div class="wread">
+        <div class="lbl-s">Read as 6 letters of text</div>
+        <div class="wv" id="wrTxt"></div>
+        <div class="small-note">Simplified 6-bit character code</div>
+      </div>
+      <div class="wread">
+        <div class="lbl-s">Read as a CPU instruction</div>
+        <div class="wv" id="wrIns"></div>
+        <div class="small-note">First 3 bits = operation; middle 17 unused here; last 16 = address (0–65,535)</div>
+      </div>
+    </div>
+  </div>
+
+  <p>This fixed, bare-bones repertoire is <span class="term">machine language</span>. Writing a large program directly in machine language is like trying to specify a <span class="term">DNA</span> molecule atom by atom instead of by its letters. Every program the machine ever runs must ultimately become machine language — yet almost no human wants to live down there.</p>
+</section>
+
+<!-- 4 -->
+<section id="s-languages">
+  <div class="sec-head"><div class="num">4</div><h2>Climbing the ladder of languages</h2></div>
+  <p>Early programmers first wired operations directly into circuits ("hard-wired"), then wrote raw machine language. Soon they began building layers of <span class="term">software</span> on top of the bare machine so they could think in bigger chunks.</p>
+
+  <div class="step-h"><span class="sn">1</span>Assembly language: one-to-one chunking</div>
+  <p>The first step up is <span class="term">assembly language</span>. Instead of writing <code>010111000</code> and a binary address, you write <code>ADD</code> and a human-readable name. There is a simple one-to-one match between assembly instructions and machine instructions — much like reading <span class="term">TNT</span> in its readable symbols rather than its Gödel-numbered <span class="term">codons</span> (<a class="xref" href="../10-ch09-mumon-and-godel/#s-mumon">Chapter IX</a>), or naming DNA units <code>A</code>, <code>C</code>, <code>G</code>, <code>T</code> instead of listing every atom (<a class="xref" href="../07-ch06-the-location-of-meaning/#s-dna">Chapter VI</a>).</p>
+  <p>The real breakthrough is not the shorthand itself, but the idea of a <b>program that translates another program</b>. Hardware understands only bit-patterns, not letters. So someone writes a translator in machine language — an <span class="term">assembler</span> — that turns assembly text into machine bits. Once translated and running, which program is "really" running? Both descriptions are valid at once: saying "the CPU just executed a <code>JUMP</code>" is like saying a pianist who plays the notes G-E-B E-G-B one after another is playing a broken E-minor chord.</p>
+
+  <div class="step-h"><span class="sn">2</span>Compilers, interpreters, and bootstrapping</div>
+  <p>In the early 1950s, programmers noticed that the same high-level structures kept recurring whenever they wrote <span class="term">algorithms</span> — just as recurring patterns appear on a chessboard. Worse, one high-level idea often required a scattered bundle of machine instructions. Grouping those bundles into built-in chunks, and letting programmers invent their own "superchunks" by naming <span class="term">procedures</span> (from <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-rtn">Chapter V, page 06</a>), produced <span class="term">compiler languages</span> such as Algol. Unlike assembly, the translation into machine code is one-to-many and heavily scrambled — more like turning an algebra word problem into an equation.</p>
+  <p>Two kinds of translators emerged. A <span class="term">compiler</span> translates a finished high-level program all at once into machine code, then steps aside while the machine code runs. An <span class="term">interpreter</span> — famously used for <span class="term">LISP</span> — stays running while you type statements one by one. Hofstadter warns against a common mistake here: an interpreter is <i>not</i> just a line-by-line compiler. Reading, "understanding" and executing are intertwined. Each typed LISP line acts as a piece of <b>data</b> fed to the constantly running machine-language interpreter, steering control along a winding pathway of internal <code>JUMP</code>s to produce the desired result.</p>
+  <p>Because a translator is itself a program, it must be written in some language. The first assemblers were written in machine language, and the first compilers in assembly. Then programmers turned to <span class="term">bootstrapping</span> — much like a child who reaches basic fluency and then uses language to learn more language.</p>
+
+  <div class="tmap">
+    <div class="tnode"><b>Assembler</b>Translates assembly → machine code (1-to-1). Originally written in machine code.</div>
+    <div class="tnode e"><b>Compiler &amp; Bootstrapping</b>Translates high-level code → machine code (1-to-many, scrambled). A tiny core compiler can compile fuller versions of itself.</div>
+    <div class="tnode b"><b>Interpreter (e.g. LISP)</b>Stays running in machine code. Each high-level line acts as data steering a pathway of internal jumps.</div>
+  </div>
+
+  <div class="step-h"><span class="sn">3</span>Below and around the machine: microprogramming and operating systems</div>
+  <p>The ladder extends in both directions. Below ordinary machine language, <span class="term">microprogramming</span> builds standard machine instructions out of even tinier steps; by writing those steps to imitate another manufacturer's instruction set, one computer can run another's machine language through <span class="term">emulation</span>. Above machine language sits the <span class="term">operating system</span>, managing shared hardware and translators behind the scenes.</p>
+  <p>Hofstadter compares the operating system to the leap from Alexander Graham Bell's bare telephone (one wire to the next room) to a modern telephone network with area codes, busy signals, conference calls and call tracing. In the same way, an operating system cushions users from messy lower-level traffic — and probably has rough counterparts in the brain, which must juggle competing stimuli and handle urgent interruptions on the fly. Like an airline passenger who never thinks about fuel gauges or air-traffic control until a suitcase goes missing, you barely notice the cushion until something breaks.</p>
+</section>
+
+<!-- 5 -->
+<section id="s-levels">
+  <div class="sec-head"><div class="num">5</div><h2>Rigidity, level-mixing, and the border between software and hardware</h2></div>
+  <p>High-level languages bring a huge bonus: they are <b>machine-independent</b>. Referring to a running program at the high level is like citing a paragraph in a book by its topic (the same in every edition), whereas the machine-language description is <b>machine-dependent</b>, like citing its page and line number. When everything runs smoothly, you can stay at the top level. When a <span class="term">bug</span> hits — say, dividing by zero — the exact same crash looks completely different depending on which level reports it:</p>
+
+  <div class="card">
+    <div class="row" id="crashBtns">
+      <button class="ghost small on" data-lv="0">Machine level</button>
+      <button class="ghost small" data-lv="1">Assembly level</button>
+      <button class="ghost small" data-lv="2">Compiler level</button>
+    </div>
+    <div class="lvlout" id="crashOut"></div>
+    <p class="small-note" id="crashNote" style="margin-bottom:0"></p>
+  </div>
+
+  <p>Systems programmers work hard to translate low-level crashes into high-level messages. Biology flips this upside down: a genetic mutation is a tiny low-level typo in the <span class="term">genotype</span>, yet we notice it first at the high-level <span class="term">phenotype</span> (<a class="xref" href="../07-ch06-the-location-of-meaning/#s-dna">Chapter VI</a>).</p>
+
+  <h3>When levels collide on one screen</h3>
+  <p>Because every level of a computer talks through the same keyboard and screen, even clever people mix them up. Hofstadter watched two computer novices chat with <b>PARRY</b>, an early program that simulated a paranoid person using canned phrases about horse racing and bookies. When the shared computer slowed down, Hofstadter told them to press a special control key that talks directly to the operating system — invisible to PARRY — to see how many users were logged in. Status numbers immediately overwrote PARRY's text:</p>
+  <div class="termwin">
+    <div><span class="os">[OS status: 28 users logged in · load 3.4]</span> (overwrites PARRY's words)</div>
+    <div><span class="usr">Friend types to PARRY:</span> "Why are you overtyping what's on the screen?"</div>
+  </div>
+  <p>To the friends, both PARRY and the operating system were just "the computer". Asking PARRY why the operating system overwrote the screen is like asking a human, <i>"Why are you making so few red blood cells today?"</i> You have no conscious access to your body's operating-system level.</p>
+
+  <h3>Rigidity and "rubbery" languages</h3>
+  <p>Higher levels feel friendlier, yet programming languages still demand strict <span class="term">syntax</span> — recalling the mechanical rigidity of <span class="term">M-mode</span> in <a class="xref" href="../02-ch01-the-mu-puzzle/#s-modes">Chapter I (page 02)</a>. People cough mid-sentence and still understand each other; in a programming language, even a "cough" — a comment (a note meant only for human readers) — must be wrapped in markers, and a stray semicolon inside it can wreck the rest of the file. Misspell a procedure named <code>INSIGHT</code> as <code>INSIHGT</code> once, and the compiler balks — and often loses its place, like a translator who hears one French phrase in an English speech and tries to translate the rest of the English as French.</p>
+  <p>Could we build "rubbery" languages that guess what a programmer meant? Hofstadter spots a three-way tightrope. If you know every auto-correction rule, the language is still predictable and rigid — its "forgiveness" is just more rules. If you don't know the rules, the cushion quietly misreads your intent. And if the translator has so many interacting flexibilities that even its author cannot predict what it will do on an odd input, you enter the territory of <b>automatic programming</b> (having the computer write or repair programs from loose intent) — walking the razor's edge between reliability and intelligence.</p>
+
+  <h3>Why AI invents new languages</h3>
+  <p>Why do AI researchers keep inventing new languages if every program could, in principle, be written in machine language? Because raw computing power is not the bottleneck: machine language already contains the computer's full potential. What a higher-level language changes is <i>human thought</i>. The space of all possible programs is inconceivably vast; each language channels a programmer into a different region of "program space", just as composing in different musical keys makes different patterns lie naturally under a pianist's hands. Hofstadter sketches MIT AI researcher Patrick Winston's stratified tower of AI layers — and immediately adds his own blunt caveat: getting from machine instructions to genuine intelligence will take not a handful of layers, but a dozen or several dozen.</p>
+
+  <div class="tower">
+    <div class="tlayer top"><b>Intelligent programs</b><span>top level</span></div>
+    <div class="tlayer gap">… Hofstadter's caveat: likely a dozen or more layers still missing here …</div>
+    <div class="tlayer"><b>Pattern matcher</b><span>high-level AI tools</span></div>
+    <div class="tlayer"><b>LISP</b><span>AI language</span></div>
+    <div class="tlayer"><b>Compiler or interpreter</b><span>translator</span></div>
+    <div class="tlayer"><b>Machine instructions</b><span>fixed hardware repertoire</span></div>
+    <div class="tlayer"><b>Physical electronics</b><span>registers, logic gates &amp; transistors</span></div>
+  </div>
+
+  <p>Stacking flexible software layers can spoil users into forgetting the rigid floor underneath — until a text editor lets you reformat paragraphs at will, yet cannot make a physical printer print a font it lacks.</p>
+
+  <div class="intuit"><b>The hinge of the book: software of mind, hardware of brain</b>No matter how many flexible layers you stack, flexibility always <span class="term">bottoms out</span> (<a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-g">Chapter V</a>) in inflexible hardware. Hofstadter offers a crisp test: <b>software</b> is anything you could send over telephone lines (printed music, a phone number, a program); <b>hardware</b> is anything else (the piano, the telephone set, the physical machine). Humans have both. We cannot rewire our neurons or cure a disease by willpower, nor make ourselves think twice as fast; yet we can "reprogram" our minds into new ways of thinking. Reconciling the flexible software of mind with the fixed-rule hardware of brain, Hofstadter declares here, is a main goal of the entire book.</div>
+</section>
+
+<!-- 6 -->
+<section id="s-nature">
+  <div class="sec-head"><div class="num">6</div><h2>From weather to quarks: sealing-off in nature</h2></div>
+  <p>Computer systems have neat, crisp layers. Do natural systems work the same way? Take the weather: its "hardware" is the atmosphere's molecules, and its "software" is hurricanes, cold fronts, jet streams and rain. Are there intermediate levels — like dust devils — that build into storms, or are our storms themselves intermediate pieces of geological-scale events like Ice Ages? Could hidden intermediate chunks exist that humans haven't noticed yet?</p>
+  <p>Physics shows why some natural systems chunk cleanly into levels and others do not. Borrowing a phrase from computer scientist and economist Herbert Simon, Hofstadter contrasts systems whose parts keep their identity with systems whose parts melt together:</p>
+
+  <table class="spec">
+    <thead><tr><th>System</th><th>How strongly parts interact</th><th>What happens to the parts</th></tr></thead>
+    <tbody>
+      <tr><td>Football team · Atom</td><td><span class="term">Nearly decomposable</span></td><td>Players stay separate people; bound electrons still resemble free electrons, only slightly altered by the team or atom.</td></tr>
+      <tr><td>Atomic nucleus</td><td>Strongly interacting</td><td>Acts largely like one particle. Splitting it releases protons, neutrons, and short-lived subatomic sparks (pi-mesons) and high-energy light (gamma rays) whose prior existence inside is blurry.</td></tr>
+      <tr><td>Proton or neutron</td><td>"Nearly indecomposable"</td><td>Modelled as three <span class="term">quarks</span> bound so tightly they can never be pulled out alone — yet the quark model predicts experiments with remarkable power.</td></tr>
+    </tbody>
+  </table>
+
+  <p>Sometimes the right chunk flips a phenomenon completely upside down. Recall from <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-matter">Chapter V</a> how a <span class="term">bare particle</span> is "dressed" by clouds of <span class="term">virtual particles</span> — a process called <span class="term">renormalization</span>. In certain cold metals, electrons are dressed by vibrations of the metal's atomic grid called <span class="term">phonons</span>, forming composite chunks called <span class="term">polarons</span>. Remarkably, even though bare electrons repel each other, at very low temperatures two oppositely spinning polarons attract and bind into a <span class="term">Cooper pair</span>. In Hofstadter's simplified picture, Cooper pairs neither attract nor repel each other, gliding through the metal with zero resistance: <span class="term">superconductivity</span>. (In full quantum theory, the pairs actually lock together into one shared quantum state that resists scattering — a story <a class="xref" href="#s-modern">section 9</a> picks up.) Rewriting the equations in terms of Cooper pairs makes the math dramatically simpler — the physicist's signal that this is the natural level to chunk at.</p>
+
+  <h3>Sealing-off, and what chunking costs</h3>
+  <p>Fortunately, a nuclear physicist can study protons and neutrons without solving quark theory; a chemist uses chunked atoms; a molecular biologist uses chunked molecules; a cell biologist uses chunked organelles (the tiny internal structures of a cell); and you understand your friends without knowing any of those. Simon called this <span class="term">sealing-off</span>: adjacent levels leak a little into one another, while distant levels barely leak at all.</p>
+  <p>Chunking, however, has a price: <b>we trade <span class="term">determinism</span> for simplicity</b>. A high-level model of a person cannot predict their exact reaction to a joke, only a probabilistic space of likely outcomes — laughing or groaning, probably not climbing the nearest flagpole (unless they are a <span class="term">Zen</span> master). The same logic punctures Ada, Lady Lovelace's famous 1843 remark (paraphrased by Hofstadter as <i>"computers can only do what you tell them to do"</i>). That old saw misleads in two ways. First, telling a computer a rule does not mean you know its consequences in advance: a program that computes a million digits of π outraces its author, who knew only the <i>space</i> of outputs (digits 0–9). Second, under layers of high-level translation, your statements feel more like declarations and suggestions than step-by-step commands — just as eating a sandwich triggers digestion you never consciously direct.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-epiphenomena">
+  <div class="sec-head"><div class="num">7</div><h2>Two kinds of systems, and epiphenomena</h2></div>
+  <p>Composite systems split into two broad families. In a <b>canceling system</b> — like a box of gas, or electrons drifting through a copper wire — billions of chaotic microscopic collisions average out into a calm, deterministic high-level law. A fixed amount of ideal gas obeys <i>pV</i> = <i>cT</i> (pressure times volume equals a constant times absolute temperature), and the wire obeys Ohm's law (voltage equals current times resistance). Notice the subtle magic of <i>pV</i> = <i>cT</i>: <i>pressure</i> and <i>temperature</i> do not even exist for a single molecule. The high-level law <b>depends on</b> the molecular level (it can be derived from it), yet is <b>independent of</b> it (you can use it without ever mentioning molecules).</p>
+  <p>In a <b>magnifying system</b> — like a pinball machine — one tiny change at the low level (the angle at which the ball clips a post) gets amplified into a completely different outcome. A computer is an elaborate hybrid of both: its wires are reliable canceling subsystems, yet its program is a magnifying subsystem where flipping a single bit can change everything the printer outputs.</p>
+
+  <h3>Epiphenomena: real effects stored nowhere</h3>
+  <p>Hofstadter closes the chapter with a story from his own computer lab. Two systems programmers mentioned that their shared (time-sharing) operating system handled up to about <b>thirty-five users</b> comfortably, but right around thirty-five, response time suddenly shot through the roof. Hofstadter joked: <i>"Easy — just find where the number 35 is stored in the operating system and change it to 60!"</i> Everyone laughed, because 35 is not stored anywhere. It is an <span class="term">epiphenomenon</span> of the whole system's organization.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Where is "35" stored?</h3>
+    <p class="small-note" style="margin-top:0">Drag the number of logged-in users. In this simplified waiting-line model, each user sends a steady stream of tasks, and the operating system spends a tiny extra juggling cost per active user. Watch response time stay flat, then shoot up near 35 users — even though the number 35 never appears in the rules.</p>
+    <div class="sliderrow">
+      <label class="ctl" for="epiUsers">Logged-in users: <b id="epiN" style="min-width:26px;color:var(--ink)">15</b></label>
+      <input type="range" id="epiUsers" min="1" max="45" value="15">
+      <button class="ghost small" id="epiInspect">Inspect the rules</button>
+    </div>
+    <div class="epimetric">
+      <span>CPU load: <b id="epiLoad">35%</b></span>
+      <span>Avg. response time: <b id="epiResp">0.07 s</b></span>
+      <span>Status: <b id="epiStat">Snappy</b></span>
+    </div>
+    <canvas id="epiCanvas" height="170"></canvas>
+    <div class="rulebox" id="epiRules">
+      <b>Every parameter in this model (simplified waiting-line queue + linear switching cost):</b>
+      <pre>CPU_CAPACITY = 100 units/sec
+USER_RATE    = 0.5 requests/sec per user
+BASE_WORK    = 4.0 units per request
+SWITCH_COST  = 0.045 units per request × active_users</pre>
+      <span style="color:var(--ink2)">Notice: the number 35 is nowhere in the code. Load reaches 98% at 35 users (2.29 s response) and hits 100% at 36 users — an epiphenomenon of the whole system.</span>
+    </div>
+  </div>
+
+  <p>Epiphenomena are everywhere. Where is the "9.3" stored inside a sprinter who runs 100 yards in 9.3 seconds? Nowhere — it emerges from muscle, nerves, stride and reaction time working together. In the board game Go, the principle that "two eyes live" (a group surrounding two separate protected empty points can never be captured) is never written into the rules, yet follows inevitably from them. And in a human brain, there is no "gullibility center" a surgeon could trim out.</p>
+  <p>That leaves Hofstadter poised at the doorway to Chapter XI (<i>Brains and Thoughts</i>): is the mind sealed off from the nerve cells underneath it? Can a mind be skimmed off its brain and run on different hardware? Is consciousness itself an epiphenomenon — or must we go all the way down to neurons to understand how we think?</p>
+</section>
+
+<!-- 8 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">8</div><h2>One-breath recap</h2></div>
+  <p class="big-idea">One physical system — a fugue, a chessboard, a computer, a gas, a brain — can be read at many levels at once, each sealed off enough to have its own chunks, laws and epiphenomena, yet built out of the level below.</p>
+  <p><i>Prelude …</i> sets up the tension between whole and parts in Bach's music and pauses on the brink of a fugue. Chapter X shows how chunking lets chess masters filter moves implicitly, how computers stack layers of translation from meaningless bits up to operating systems, why similar levels invite level-mixing, and how nature's systems — from Cooper pairs to gases to 35-user bottlenecks — produce genuine high-level laws and epiphenomena that live in no single part. Next, <i>… Ant Fugue</i> and Chapter XI (page 12) take that ladder straight into an ant colony and a human brain.</p>
+</section>
+
+<!-- 9 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">9</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Four of Chapter X's central questions — chess chunking, "rubbery" programming, hidden levels inside intelligent systems, and sealing-off in physics — now have sharp modern tests.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · chess</div>
+      <h4>Learned pattern-chunking finally gave chess machines something like implicit pruning</h4>
+      <p class="mv-then"><b>In the book:</b> brute-force look-ahead alone kept losing to human masters, who rely on chunking and implicit pruning (<a class="xref" href="#s-chunking">section 2</a>).</p>
+      <p><b>Now:</b> In 1997 IBM's <a href="https://doi.org/10.1016/S0004-3702(01)00129-1" target="_blank" rel="noopener">Deep Blue beat world champion Garry Kasparov</a> by pushing explicit search to its hardware extreme, evaluating up to 200 million positions per second with handcrafted rules. Two decades later, DeepMind's <a href="https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/" target="_blank" rel="noopener">AlphaZero</a> (<a href="https://www.science.org/doi/10.1126/science.aar6404" target="_blank" rel="noopener">2018 <i>Science</i> paper</a>) beat Stockfish while searching only about 60,000 positions per second — a thousandth of Stockfish's 60 million — using a self-trained <span class="term">neural network</span> to focus on promising lines. In 2020 <a href="https://stockfishchess.org/blog/2020/stockfish-12/" target="_blank" rel="noopener">Stockfish 12 adopted a fast neural evaluator</a> and jumped sharply in strength. A <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/78f0db30c39c850de728c769f42fc903-Paper-Conference.pdf" target="_blank" rel="noopener">NeurIPS 2024 study</a> (<a href="https://arxiv.org/abs/2402.04494" target="_blank" rel="noopener">free copy</a>) then trained a 270-million-parameter <span class="term">transformer</span> that reached 2895 Lichess blitz Elo — grandmaster level — against humans with no explicit search at all — though Stockfish's search was still needed to label its 10 million training games, and it trails search-backed engines.</p>
+      <p class="mv-so"><b>Why it matters:</b> Brute force beat humans first, but today's strongest chess systems pair search with learned board perception — the machine counterpart to de Groot's master chunks.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · automatic programming</div>
+      <h4>"Rubbery" programming arrived — and still leans on rigid checks</h4>
+      <p class="mv-then"><b>In the book:</b> forgiving, "rubbery" languages walk a razor's edge between guessing your intent and quietly misreading it (<a class="xref" href="#s-levels">section 5</a>).</p>
+      <p><b>Now:</b> <span class="term">Large language models</span> and <span class="term">coding agents</span> now turn plain English into working programs — the automatic programming Hofstadter sketched. Yet real-world results show his tightrope is intact. In a <a href="https://arxiv.org/abs/2507.09089" target="_blank" rel="noopener">2025 randomized trial</a> by METR, 16 experienced open-source developers completed 246 tasks 19% slower with early-2025 AI tools, even while estimating they were 20% faster. A <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener">February 2026 follow-up</a> saw early signs of speedup with newer models, though the authors warned participant selection made the effect hard to measure. Meanwhile, a September 2026 <span class="term">preprint</span>, <a href="https://arxiv.org/abs/2609.21190" target="_blank" rel="noopener">SWE-Proof</a>, tested a frontier model on 500 real repository issues: a quarter of patches that passed unit tests still failed mathematical verification against a strict rule-set (a formal specification), and supplying that specification lifted success from 85% to 95%. When the agent had to write its own specification, only 56% passed audit.</p>
+      <p class="mv-so"><b>Why it matters:</b> English is now a high-level programming interface, but compilers, type-checkers and formal checks remain the rigid floor that keeps rubbery intent from drifting.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · mechanistic interpretability</div>
+      <h4>Hunting for high-level chunks inside billions of low-level weights</h4>
+      <p class="mv-then"><b>In the book:</b> computer systems are built top-down in neat, sealed-off layers, from bits to operating systems (<a class="xref" href="#s-languages">section 4</a>).</p>
+      <p><b>Now:</b> Modern AI reverses that stack. Nobody writes a language model's rules by hand; training tunes billions of weights across <span class="term">artificial neurons</span>, and single neurons often fire for unrelated ideas at once. <span class="term">Mechanistic interpretability</span> tries to discover the model's natural higher-level chunks from the bottom up. In March 2025, Anthropic's <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html" target="_blank" rel="noopener">circuit-tracing study</a> mapped <span class="term">features</span> and step-by-step pathways inside Claude 3.5 Haiku using simplified stand-in models. The authors stressed strict limits: the graphs gave satisfying insight on only about a quarter of prompts tried and captured only a small fraction of the model's mechanisms. A <span class="term">peer-reviewed</span> <a href="https://proceedings.mlr.press/v267/kantamneni25a.html" target="_blank" rel="noopener">ICML 2025 study</a> similarly found that concept-unpacking tools called sparse autoencoders did not consistently beat simple classifiers (linear probes) on concept-detection tasks, and Google DeepMind's team announced it was <a href="https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9" target="_blank" rel="noopener">scaling back fundamental research on them</a>.</p>
+      <p class="mv-so"><b>Why it matters:</b> Chapter X asked how low-level hardware supports high-level thought. Inside today's AI models, those high-level chunks are not sealed off cleanly — and finding the right level of description is still an open scientific problem.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Physics · sealing-off</div>
+      <h4>Forty years on, high-temperature superconductors still resist simple chunking</h4>
+      <p class="mv-then"><b>In the book:</b> rewriting a cold metal in terms of Cooper pairs makes the math collapse into simplicity — physics's textbook win for finding the right level to chunk at (<a class="xref" href="#s-nature">section 6</a>).</p>
+      <p><b>Now:</b> Just seven years after Hofstadter wrote, J. Georg Bednorz and K. Alex Müller discovered superconductivity at 35 kelvin (−238 °C) in a copper-oxide ceramic — a cuprate — earning the <a href="https://www.nobelprize.org/prizes/physics/1987/press-release/" target="_blank" rel="noopener">1987 Nobel Prize in Physics</a>. Within years, cuprates reached 93 kelvin (above cheap liquid nitrogen at 77 kelvin) and passed 130 kelvin by 1993. Yet as a June 2026 <a href="https://www.nature.com/articles/d41586-026-01801-4" target="_blank" rel="noopener"><i>Nature</i> retrospective</a> notes on the discovery's fortieth anniversary, conventional phonon-mediated Cooper-pair theory cannot explain them. Electrons in cuprates interact so strongly with one another that no single consensus chunked description has settled the pairing mechanism. Newly discovered superconducting <a href="https://physicstoday.aip.org/features/nickelates-provide-answers-about-high-temperature-superconductivity-and-raise-new-questions" target="_blank" rel="noopener">nickelates</a> now offer a sister family to test competing theories, though they have raised fresh puzzles of their own.</p>
+      <p class="mv-so"><b>Why it matters:</b> Sealing-off is a gift, not a guarantee. When parts interact strongly enough — in cuprates as in atomic nuclei or brains — nature can refuse to split neatly into simple higher-level units.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>Prelude …</i> and Chapter X. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=d9ea1c23"></script>
+<script src="../assets/glossary.js?v=c8b3a35b"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Whole vs. Parts 3-voice fugue opening (original sketch in C minor, 24 beats) ===== */
+const sub=r=>[[r,1],[r+7,1],[r+8,1],[r+7,1],[r+5,1],[r+3,1],[r+2,1],[r,1]];
+const FUG_SEQ=[
+  [...sub(60),[63,1],[65,1],[67,1],[67,1],[65,1],[62,1],[60,1],[58,1],[63,1],[62,1],[63,1],[62,1],[60,1],[60,1],[59,1],[60,1]],
+  [[null,8],...sub(67),[67,1],[71,1],[72,1],[71,1],[68,1],[67,1],[67,1],[72,1]],
+  [[null,16],...sub(48)]
+];
+const FUG_COL=['var(--bach)','var(--escher)','var(--godel)'];
+let fugMode='all';
+function fugVoices(){
+  return FUG_SEQ.map((seq,i)=>{
+    const solo=fugMode!=='all';
+    const hi=!solo||+fugMode===i;
+    return {
+      ev:toEvents(seq),
+      color:hi?FUG_COL[i]:'var(--faint)',
+      gain:hi?(solo?0.26:0.19):0.045,
+      timbre:hi?'harpsi':'soft'
+    };
+  });
+}
+function drawFug(){drawRoll($('fugCanvas'),fugVoices());}
+playToggle($('fugPlay'),()=>playVoices($('fugCanvas'),fugVoices(),0.36));
+$('fugModes').onclick=e=>{
+  const b=e.target.closest('[data-m]'); if(!b)return;
+  fugMode=b.dataset.m;
+  $('fugModes').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  drawFug();
+  if($('fugPlay').classList.contains('on')){
+    $('fugPlay').click();
+    $('fugPlay').click();
+  }
+};
+drawFug();
+
+/* ===== 2. Chess Chunking Lab (De Groot: 16 pieces real vs 16 pieces random) ===== */
+const GLYPH={wK:'♚',wQ:'♛',wR:'♜',wB:'♝',wN:'♞',wP:'♟',bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟'};
+const PC_NAME={wK:'White king',wQ:'White queen',wR:'White rook',wB:'White bishop',wN:'White knight',wP:'White pawn',bK:'Black king',bQ:'Black queen',bR:'Black rook',bB:'Black bishop',bN:'Black knight',bP:'Black pawn'};
+const REAL_PC=[
+  ['wK',7,6,0],['wR',7,5,0],['wP',6,5,0],['wP',6,6,0],['wP',6,7,0],
+  ['bK',0,6,1],['bR',0,5,1],['bP',1,5,1],['bP',1,6,1],['bP',1,7,1],
+  ['wP',4,3,2],['wP',3,4,2],['bP',2,3,2],
+  ['wQ',6,2,3],['wB',5,3,3],['bN',2,5,3]
+];
+const RAND_PC=[
+  ['wK',2,1,-1],['wR',5,7,-1],['wP',1,4,-1],['wP',6,0,-1],['wP',3,7,-1],
+  ['bK',5,2,-1],['bR',7,3,-1],['bP',4,6,-1],['bP',1,1,-1],['bP',6,4,-1],
+  ['wP',2,6,-1],['wP',6,1,-1],['bP',4,0,-1],
+  ['wQ',0,4,-1],['wB',3,3,-1],['bN',7,7,-1]
+];
+const CHUNKS=[
+  {c:'var(--godel)',name:'White castled fortress',info:'King, rook and three shielding pawns — stored as 1 unit (5 pieces).'},
+  {c:'var(--bach)',name:'Black castled fortress',info:'Mirror shelter on the top right — 1 unit (5 pieces).'},
+  {c:'var(--gold)',name:'Central pawn tension',info:'Three central pawns fighting over the middle squares — 1 unit (3 pieces).'},
+  {c:'var(--escher)',name:'Diagonal battery vs. knight',info:'Queen and bishop lined up on a shared diagonal, met by a defending knight — 1 unit (3 pieces).'}
+];
+let chMode='real', chShow=false, flashTid=null;
+function renderChess(){
+  const pcs=chMode==='real'?REAL_PC:RAND_PC;
+  const map=new Map(pcs.map(([p,r,c,k])=>[r+','+c,{p,k}]));
+  let html='';
+  for(let r=0;r<8;r++){
+    html+='<div class="crow" role="row">';
+    for(let c=0;c<8;c++){
+      const item=map.get(r+','+c);
+      const sq='abcdefgh'[c]+(8-r);
+      const lbl=item?`${sq}: ${PC_NAME[item.p]}`:sq;
+      const ck=(chShow&&item&&item.k>=0)?` ck${item.k}`:'';
+      html+=`<div class="csq ${(r+c)%2?'dk':'lt'}${ck}" role="gridcell" aria-label="${lbl}">${item?`<span class="pc ${item.p[0]}" aria-hidden="true">${GLYPH[item.p]}</span>`:''}</div>`;
+    }
+    html+='</div>';
+  }
+  $('cBoard').innerHTML=html;
+  $('chReal').classList.toggle('on',chMode==='real');
+  $('chRand').classList.toggle('on',chMode==='rand');
+  const isRand=chMode==='rand';
+  $('chToggle').classList.toggle('off',isRand);
+  $('chToggle').classList.toggle('on',!isRand&&chShow);
+  $('chToggle').textContent=(!isRand&&chShow)?'Hide master\'s chunks':'Show master\'s chunks';
+  if(chMode==='real'){
+    $('cHead').textContent=chShow?'16 pieces → 4 chunks':'Real game position · 16 pieces';
+    $('cDesc').textContent=chShow
+      ?'A master collapses all 16 pieces into four familiar strategic patterns — and implicitly prunes moves that ignore them.'
+      :'Click "Show master\'s chunks" to see how a master groups these 16 pieces into just 4 mental units.';
+    $('cList').innerHTML=chShow?CHUNKS.map(x=>`<li><i style="background:${x.c}"></i><span><b>${x.name}:</b> ${x.info}</span></li>`).join(''):'';
+  }else{
+    $('cHead').textContent='Random scatter · 16 isolated pieces';
+    $('cDesc').textContent='The exact same 16 pieces, placed at random. No familiar game clusters exist, so the board refuses to chunk — 16 separate facts to memorize. In de Groot\'s test, masters lost their edge here.';
+    $('cList').innerHTML='';
+  }
+}
+function clearFlash(){if(flashTid){clearInterval(flashTid);flashTid=null;}$('cBoard').classList.remove('hidden');$('cList').style.visibility='';$('cTimer').textContent='';}
+$('chReal').onclick=()=>{clearFlash();chMode='real';renderChess();};
+$('chRand').onclick=()=>{clearFlash();chMode='rand';chShow=false;renderChess();};
+$('chToggle').onclick=()=>{if(chMode==='rand')return;clearFlash();chShow=!chShow;renderChess();};
+$('chFlash').onclick=()=>{
+  clearFlash();
+  let t=5;
+  $('cTimer').textContent=`Study the board… hiding in ${t} s`;
+  flashTid=setInterval(()=>{
+    t--;
+    if(t>0){$('cTimer').textContent=`Study the board… hiding in ${t} s`;}
+    else{
+      clearInterval(flashTid); flashTid=null;
+      $('cBoard').classList.add('hidden');
+      $('cList').style.visibility='hidden';
+      $('cTimer').innerHTML='Time\'s up! Picture where the pieces were — then <a href="#s-chunking" id="cReveal">reveal the board</a>.';
+      $('cReveal').onclick=e=>{e.preventDefault();clearFlash();};
+    }
+  },1000);
+};
+renderChess();
+
+/* ===== 3. One 36-bit Word, Four Readings ===== */
+const CHARS=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!?-.:+=()/#*<>[]_~^&%$@;,\"'";
+const OPS=['LOAD','ADD','SUB','PRINT','JUMP','STORE','COPY','HALT'];
+function enc6(s){return [...s].map(ch=>CHARS.indexOf(ch).toString(2).padStart(6,'0')).join('');}
+const W_PRESETS={
+  smiley:'000000010010000000100001011110000000',
+  text:enc6('GEB 10'),
+  num:(65536).toString(2).padStart(36,'0'),
+  jump:'100'+'0'.repeat(17)+(42).toString(2).padStart(16,'0')
+};
+let bits=[...W_PRESETS.smiley].map(Number);
+(function initBitGrid(){
+  let html='';
+  for(let g=0;g<6;g++){
+    html+='<div class="bitgroup">';
+    for(let j=0;j<6;j++){
+      const idx=g*6+j;
+      html+=`<button class="bitbtn" data-b="${idx}" aria-label="Bit ${idx+1}: 0">0</button>`;
+    }
+    html+='</div>';
+  }
+  $('bitGrid').innerHTML=html;
+})();
+function renderWord(){
+  $('bitGrid').querySelectorAll('[data-b]').forEach(btn=>{
+    const i=+btn.dataset.b, v=bits[i];
+    btn.textContent=v;
+    btn.classList.toggle('one',!!v);
+    btn.setAttribute('aria-label',`Bit ${i+1}: ${v}`);
+  });
+  const str=bits.join('');
+  const num=BigInt('0b'+str);
+  $('wrNum').textContent=num.toLocaleString('en-US');
+  $('wrPx').innerHTML=bits.map(v=>`<span class="pxcell${v?' on':''}"></span>`).join('');
+  let txt='';
+  for(let i=0;i<36;i+=6) txt+=CHARS[parseInt(str.slice(i,i+6),2)];
+  $('wrTxt').textContent='"'+txt+'"';
+  const op=OPS[parseInt(str.slice(0,3),2)];
+  const addr=parseInt(str.slice(20),2);
+  $('wrIns').textContent=`${op}  word ${addr.toLocaleString('en-US')}`;
+}
+$('bitGrid').onclick=e=>{
+  const b=e.target.closest('[data-b]'); if(!b)return;
+  const i=+b.dataset.b; bits[i]=bits[i]?0:1;
+  document.querySelectorAll('[data-w]').forEach(x=>x.classList.remove('on'));
+  renderWord();
+};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
+  bits=[...W_PRESETS[b.dataset.w]].map(Number);
+  document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));
+  renderWord();
+});
+renderWord();
+
+/* ===== 4. Divide-by-zero crash at 3 levels ===== */
+const CRASH=[
+  {msg:'"Execution of the program stopped in location 1110010101110111"',note:'Machine level: exact hardware address, zero clue what your formula was doing.'},
+  {msg:'"Execution of the program stopped when the DIV (divide) instruction was hit"',note:'Assembly level: names the operation, but still hides which variables were involved.'},
+  {msg:'"Execution of the program stopped during evaluation of the algebraic expression \'(A + B)/Z\'"',note:'Compiler level: points straight to the line you wrote, so you can see Z became 0.'}
+];
+function setCrash(i){
+  $('crashOut').textContent=CRASH[i].msg;
+  $('crashNote').textContent=CRASH[i].note;
+  $('crashBtns').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.lv===i));
+}
+$('crashBtns').onclick=e=>{const b=e.target.closest('[data-lv]');if(b)setCrash(+b.dataset.lv);};
+setCrash(0);
+
+/* ===== 5. Epiphenomenon Lab: Where is "35" stored? ===== */
+function epiCalc(n){
+  const service=4.0+0.045*n;
+  const load=(n*0.5*service)/100.0;
+  const resp=load<0.995?(service/100.0)/(1.0-load):Infinity;
+  return {load,resp};
+}
+function drawEpi(curN){
+  const cv=$('epiCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const padL=44, padR=16, padT=16, padB=28, maxN=45, maxR=4.0;
+  const gx=n=>padL+(W-padL-padR)*(n-1)/(maxN-1);
+  const gy=r=>H-padB-(H-padT-padB)*Math.min(r,maxR)/maxR;
+  x.strokeStyle=col('var(--grid)'); x.lineWidth=1;
+  for(let r=0;r<=4;r++){
+    x.beginPath(); x.moveTo(padL,gy(r)); x.lineTo(W-padR,gy(r)); x.stroke();
+    x.fillStyle=col('var(--mute)'); x.font='11px Inter'; x.textAlign='right';
+    x.fillText(r===4?'4s+':r+'s',padL-6,gy(r)+4);
+  }
+  for(const n of [1,10,20,30,35,40,45]){
+    x.fillStyle=n===35?col('var(--bach)'):col('var(--mute)');
+    x.font=n===35?'600 11px Inter':'11px Inter'; x.textAlign='center';
+    x.fillText(n,gx(n),H-8);
+  }
+  x.fillStyle=col('--bach',0.12);
+  x.fillRect(gx(35.5),padT,W-padR-gx(35.5),H-padT-padB);
+  x.strokeStyle=col('var(--godel)'); x.lineWidth=2.5; x.beginPath();
+  for(let n=1;n<=maxN;n++){
+    const {resp}=epiCalc(n);
+    const px=gx(n), py=gy(isFinite(resp)?resp:maxR);
+    if(n===1)x.moveTo(px,py); else x.lineTo(px,py);
+  }
+  x.stroke();
+  const {load,resp}=epiCalc(curN);
+  const mx=gx(curN), my=gy(isFinite(resp)?resp:maxR);
+  x.strokeStyle=col('var(--gold)'); x.lineWidth=1.5; x.setLineDash([4,4]);
+  x.beginPath(); x.moveTo(mx,padT); x.lineTo(mx,H-padB); x.stroke();
+  x.setLineDash([]);
+  x.fillStyle=load>=0.9?col('var(--bach)'):col('var(--gold)');
+  x.beginPath(); x.arc(mx,my,6,0,Math.PI*2); x.fill();
+  $('epiN').textContent=curN;
+  $('epiLoad').textContent=Math.min(100,Math.round(load*100))+'%'+(load>=1?' (full)':'');
+  $('epiLoad').className=load>=0.9?'warn':'';
+  $('epiResp').textContent=isFinite(resp)?resp.toFixed(2)+' s':'Queue stalls';
+  $('epiResp').className=load>=0.9?'warn':'';
+  $('epiStat').textContent=load<0.7?'Snappy':load<0.9?'Comfortable':load<1?'Suddenly sluggish':'Gridlocked — log off!';
+  $('epiStat').className=load>=0.9?'warn':'';
+}
+$('epiUsers').oninput=e=>drawEpi(+e.target.value);
+$('epiInspect').onclick=()=>{
+  const box=$('epiRules');
+  const open=box.classList.toggle('show');
+  $('epiInspect').classList.toggle('on',open);
+  $('epiInspect').textContent=open?'Hide the rules':'Inspect the rules';
+};
+drawEpi(15);
+
+addEventListener('resize',()=>{drawFug();drawEpi(+$('epiUsers').value);});
+</script>
+</body>
+</html>
