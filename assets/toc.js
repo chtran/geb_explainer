@@ -92,7 +92,7 @@ window.GEB_TOC = [
   "title": "Chapter XI: Brains and Thoughts",
   "dialogue": "… Ant Fugue",
   "chapter": "Chapter XI: Brains and Thoughts",
-  "done": false
+  "done": true
  },
  {
   "id": "13-ch12-minds-and-thoughts",
