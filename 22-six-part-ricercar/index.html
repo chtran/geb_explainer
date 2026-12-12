@@ -286,7 +286,7 @@
   <p>Right before <i>Six-Part Ricercar</i> begins, at the very end of <a class="xref" href="../21-ch20-strange-loops-or-tangled-hierarchies/">Chapter XX</a>, Hofstadter notes that near the close of Bach’s own Six-Part Ricercar, Bach slyly hid his own name (<i>B–A–C–H</i>) split across two upper voices. Hofstadter pays tribute by burying two interlocking layers of hidden <span class="term">acrostics</span> right inside his characters’ speeches.</p>
 
   <div class="step-h"><span class="sn">1</span>Hidden RICERCARs and the crablike RACRECIR</div>
-  <p>Scattered from Babbage’s entrance to the Tortoise’s closing line are ten sentences whose word-initials spell <b>R–I–C–E–R–C–A–R</b> (with three in a row pouring out of the Crab the moment Babbage’s chess program checkmates him!). Alongside them sits a playful <span class="term">crab canon</span> pair: Doug’s recursive acronym <b>RACRECIR</b> — which is literally <b>RICERCAR spelled backwards</b> — followed immediately by the Crab’s reply whose initials also spell <b>R–I–C–E–R–C–A–R</b>.</p>
+  <p>Scattered from Babbage’s entrance to the Tortoise’s closing line are ten forward sentences whose word-initials spell <b>R–I–C–E–R–C–A–R</b> (with three in a row pouring out of the Crab the moment Babbage’s chess program checkmates him, and another answering Doug’s recursive acronym!). Alongside them sit two backward <span class="term">crab canon</span> sentences whose initials spell <b>R–A–C–R–E–C–I–R</b> (<b>RICERCAR</b> in reverse): the Crab’s remark that retrogression is elusive in musical canons, and Doug’s recursive acronym <b>RACRECIR</b> itself.</p>
 
   <div class="step-h"><span class="sn">2</span>The twin C–E–G–A–B–B–A–B themes</div>
   <p>When the Crab asks how the King’s Theme from Bach’s <i>Musical Offering</i> appears in Doug’s finale, Doug invites the Crab to sing his own Theme:</p>
@@ -298,8 +298,8 @@
     <h3 style="margin-top:0">Reveal the hidden acrostics — RICERCAR &amp; C–E–G–A–B–B–A–B</h3>
     <p class="small-note" style="margin-top:0">Choose a set of sentences from the dialogue, then toggle the highlight to light up the concealed initials — or play the musical notes of the Crab’s Theme.</p>
     <div class="row" id="acTabs">
-      <button class="ghost small on" data-g="ric">RICERCAR (10 sentences)</button>
-      <button class="ghost small" data-g="rac">Crablike RACRECIR</button>
+      <button class="ghost small on" data-g="ric">RICERCAR (10 forward)</button>
+      <button class="ghost small" data-g="rac">RACRECIR (2 backwards)</button>
       <button class="ghost small" data-g="theme">Twin C–E–G–A–B–B–A–B themes</button>
     </div>
     <div class="row">
@@ -311,7 +311,7 @@
 
   <div class="step-h"><span class="sn">3</span>The Eternal Golden Braid closes the loop</div>
   <p>Achilles marvels at combining his favorite artist (Escher), the Tortoise’s favorite composer (Bach), and the Crab’s favorite logician (Gödel). The Tortoise calls them a harmonious <span class="term">triad</span>; Babbage calls them a major triad; Turing calls them a minor triad (matching the dark C-minor key of the <i>Musical Offering</i>). Doug offers to walk Achilles through the whole braid — starting with the story of the <i>Musical Offering</i> and the Endlessly Rising Canon, moving through formal systems, recursion, figure and ground, self-reference and self-replication, and ending with hierarchical systems and the Crab’s Theme.</p>
-  <p>Before they begin, Babbage and Turing point out that there are now <b>six</b> amateur musicians in the room — the exact sextet needed to perform Bach’s Six-Part Ricercar. The Crab delivers his joyful inversion of the opening subject (<i>“I could get along very well with such a program”</i>), and Achilles asks for one extra piece: his favorite, the Endlessly Rising Canon. The Tortoise gets the last word of the entire 737-page book:</p>
+  <p>Before they begin, Babbage and Turing point out that there are now <b>six</b> amateur musicians in the room — the exact sextet needed to perform Bach’s Six-Part Ricercar. The Crab delivers his joyful inversion of the opening subject (<i>“I could get along very well with such a program”</i>), and Achilles asks for one extra piece: his favorite, the Endlessly Rising Canon. The Tortoise gets the last word of the book’s 737-page main text:</p>
   <div class="intuit"><b>The final line of GEB</b>“<b>R</b>eentering <b>I</b>ntroduction <b>C</b>reates <b>E</b>ndlessly <b>R</b>ising <b>C</b>anon, <b>A</b>fter <b>R</b>ICERCAR.”</div>
   <p>Read the initials: <b>R–I–C–E–R–C–A–R</b>. Read the meaning: the end of the book sends you straight back to <a class="xref" href="../01-introduction/#s-king">Page 1 (<i>Introduction: A Musico-Logical Offering</i>)</a>, turning <i>Gödel, Escher, Bach</i> itself into a giant <span class="term">Strange Loop</span> — a musical canon that rises through twenty chapters only to land back at its opening key, one octave higher in understanding.</p>
 </section>
@@ -494,8 +494,8 @@ $('ttOpen').onclick=()=>{
 let srTab='lisp', srDepth=1, racDepth=1, racRev=false;
 const LISP_LAYERS=[
   {k:'Level 1 · Surface LISP (looks “direct”)', v:'(EVAL (QUOTE (CAR (QUOTE (A B C)))))', n:'Programs and data share the exact same list syntax, so LISP appears to quote and inspect itself directly.'},
-  {k:'Level 2 · Cons-cell pointers in memory', v:'[ptr:0x4010 → "EVAL"] → [ptr:0x4018 → "QUOTE"] → …', n:'Under the hood, every list is a chain of memory addresses pointing to symbol tables — already a coding scheme.'},
-  {k:'Level 3 · Binary bit patterns & CPU opcodes', v:'01000101 01010110 01000001 01001100 …', n:'At the hardware level, “QUOTE” is just voltage patterns decoded by circuits. As Doug tells the Crab: no reference is truly direct; the code is merely hidden.'}
+  {k:'Level 2 · Linked pointers in memory', v:'[ptr:0x4010 → "EVAL"] → [ptr:0x4018 → "QUOTE"] → …', n:'Under the hood, every list is a chain of memory addresses pointing to symbol tables — already a coding scheme.'},
+  {k:'Level 3 · Binary bit patterns & CPU machine instructions', v:'01000101 01010110 01000001 01001100 …', n:'At the hardware level, “QUOTE” is just voltage patterns decoded by circuits. As Doug tells the Crab: no reference is truly direct; the code is merely hidden.'}
 ];
 const GODEL_LAYERS=[
   {k:'Level 1 · Formula in TNT', v:'0 = 0', n:'A statement inside arithmetic, with no built-in quotation marks.'},
@@ -551,13 +551,13 @@ const ACRO_SETS={
     {who:'Turing (entering from screen)', code:'R I C E R C A R', words:['Rigid','Internal','Codes','Exclusively','Rule','Computers','And','Robots.']},
     {who:'Turing (defending his mind)', code:'R I C E R C A R', words:['Really,','I','Choose','Every','Response','Consciously.','Automaton?','Ridiculous!']},
     {who:'Achilles (after the doors open)', code:'R I C E R C A R', words:['Reversal','Is','Creating','Extreme','Role','Confusion,','And','Recalls Escher.']},
-    {who:'Crab (on musical canons)', code:'R I C E R C A R', words:['Regarding','Artistic','Canons,','Retrogression’s','Elusive;','Contrariwise,','Inversion’s','Recognizable.']},
+    {who:'Crab (answering Doug’s RACRECIR)', code:'R I C E R C A R', words:['Reading','Initials','Clearly','Exhibits','“RACRECIR”’s','Concealed','Auto-Reference.']},
     {who:'Achilles (realizing he’s in a dialogue)', code:'R I C E R C A R', words:['Rather!','I','Can’t','Escape','Reciting','Canned','Achilles-Remarks?']},
     {who:'Tortoise (final line of GEB)', code:'R I C E R C A R', words:['Reentering','Introduction','Creates','Endlessly','Rising','Canon,','After','RICERCAR.']}
   ],
   rac:[
-    {who:'Author (spelled backwards!)', code:'R A C R E C I R  (← RICERCAR)', words:['Recursive','Acronyms','Crablike','“RACRECIR”','Especially','Create','Infinite','Regress.']},
-    {who:'Crab (answering forwards)', code:'R I C E R C A R', words:['Reading','Initials','Clearly','Exhibits','“RACRECIR”’s','Concealed','Auto-Reference.']}
+    {who:'Crab (on musical canons, backwards!)', code:'R A C R E C I R  (← RICERCAR)', words:['Regarding','Artistic','Canons,','Retrogression’s','Elusive;','Contrariwise,','Inversion’s','Recognizable.']},
+    {who:'Author (recursive acronym, backwards!)', code:'R A C R E C I R  (← RICERCAR)', words:['Recursive','Acronyms','Crablike','“RACRECIR”','Especially','Create','Infinite','Regress.']}
   ],
   theme:[
     {who:'The Crab’s Theme (Figure 151)', code:'C  E♭  G  A♭  B  B  A  B', words:['Compose','Ever','Greater','Artificial','Brains','(By','And','By).']},
