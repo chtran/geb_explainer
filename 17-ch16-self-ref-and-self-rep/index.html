@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · Edifying Thoughts of a Tobacco Smoker + Chapter XVI: Self-Ref and Self-Rep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* Comparison / mapping tables */
+.spec{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:14px 0}
+.spec th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+.spec td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.spec td:first-child{font-weight:600;color:var(--ink)}
+@media (max-width:640px){.spec{font-size:13.5px}}
+
+/* ENIUQ Lab */
+.eq-box{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font:13px/1.6 "JetBrains Mono",monospace;word-break:break-word;margin:8px 0}
+.eq-use{background:var(--godel-tint);color:var(--ink);border-radius:4px;padding:1px 3px}
+.eq-men{background:var(--gold-tint);color:var(--ink);border-radius:4px;padding:1px 3px}
+.eq-verdict{font:600 13.5px/1.45 Inter,sans-serif;padding:8px 12px;border-radius:8px;margin-top:8px;border:1px solid var(--rule);background:var(--card)}
+.eq-verdict.match{border-color:var(--escher);background:var(--escher-tint);color:var(--escher)}
+
+/* Typogenetics Workbench */
+.tg-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:780px){.tg-grid{grid-template-columns:1fr}}
+.tg-dups{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tg-dup{font:12.5px "JetBrains Mono",monospace;padding:4px 7px;border-radius:7px;background:var(--well);border:1px solid var(--rule);display:inline-flex;gap:5px;align-items:baseline}
+.tg-dup b{color:var(--godel)}
+.tg-dup .aa{color:var(--escher);font-weight:600}
+.tg-dup.punc{background:var(--bach-tint);border-color:var(--bach-soft)}
+.tg-dup.punc .aa{color:var(--bach)}
+.tg-strand-box{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font:16px/1.6 "JetBrains Mono",monospace;overflow-x:auto;letter-spacing:.08em}
+.tg-row{white-space:pre;min-height:24px}
+.tg-row.comp{color:var(--escher)}
+.tg-row.main{color:var(--ink);font-weight:600}
+.tg-row.ptr{color:var(--gold);font-weight:700}
+.tg-badge{display:inline-block;font:600 11.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:14px;background:var(--godel-tint);color:var(--godel)}
+.tg-badge.cop{background:var(--gold-tint);color:var(--gold)}
+.tg-out{font:13.5px/1.55 Inter,sans-serif;color:var(--ink2);margin:8px 0 0}
+.tg-out b{color:var(--ink)}
+
+/* Compact 4x4 Typogenetic Code table */
+.tcode{width:100%;border-collapse:collapse;font:12.5px/1.35 "JetBrains Mono",monospace;margin:10px 0;text-align:center}
+.tcode th,.tcode td{border:1px solid var(--rule);padding:5px 4px}
+.tcode th{background:var(--well);color:var(--ink2);font-family:Inter,sans-serif;font-weight:600}
+.tcode td span{display:block;font-size:10.5px;color:var(--ink2)}
+.tcode td.punc{background:var(--bach-tint);color:var(--bach);font-weight:600}
+
+/* Timeline list for T4 phage */
+.chron{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.chron li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--bach);border-radius:8px;padding:7px 12px;font:15px/1.45 "EB Garamond",Georgia,serif}
+.chron .ct{font:600 12px "JetBrains Mono",monospace;color:var(--bach)}
+
+/* Level ladder */
+.ladder{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.lstep{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:10px;padding:9px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.lstep b{color:var(--ink);font-size:14px}
+.lstep.e{border-left-color:var(--escher)}
+.lstep.b{border-left-color:var(--bach)}
+.lstep.g{border-left-color:var(--gold)}
+@media (max-width:600px){.lstep{grid-template-columns:1fr;gap:2px}}
+
+/* TV feedback caption */
+.tv-cap{font:13.5px/1.5 Inter,sans-serif;color:var(--ink2);margin:8px 0 0;min-height:42px}
+</style>
+</head>
+<body data-chapter="17-ch16-self-ref-and-self-rep">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 17 · Part II: EGB</div>
+  <h1>Edifying Thoughts of a Tobacco Smoker <span style="color:var(--ink2)">+</span> <em>Self-Ref and Self-Rep</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">In the Crab's living room, Magritte's pipes, a defensive record player, and a TV camera pointed at its own screen expose the puzzle of self-containment. Chapter XVI then traces the deep parallel between self-referential sentences in logic and self-reproducing molecules in living cells — culminating in the Central Dogmap linking Crick and Gödel.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-selfrep">2 · Self-ref &amp; self-rep</a>
+    <a href="#s-typo">3 · Typogenetics</a>
+    <a href="#s-dna">4 · DNA &amp; proteins</a>
+    <a href="#s-dogmap">5 · The Central Dogmap</a>
+    <a href="#s-viruses">6 · Viruses &amp; Henkin</a>
+    <a href="#s-regulation">7 · Regulation &amp; levels</a>
+    <a href="#s-recap">8 · Recap</a>
+    <a href="#s-modern">9 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>Edifying Thoughts of a Tobacco Smoker</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>Pipes, record-chomping defenses, and self-engulfing screens</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> Achilles visits the Crab's home and admires his collection of paintings by René Magritte, noting how Magritte shares M. C. Escher's realism and paradox. When Achilles remarks on a painting of a tree with a giant pipe behind it (<i>The Shadows</i>), the Crab reaches <i>into</i> the painting, pulls out a real pipe with a copper lining, and fills the room with tobacco smoke — then offers Achilles a cigar from <i>State of Grace</i> (a bicycle atop a lit cigar). Smoking reminds the Crab of J. S. Bach's pipe-smoking poem in Anna Magdalena Bach's notebook, <i>Edifying Thoughts of a Tobacco Smoker</i>, comparing the smoker's mortal body to a fragile clay pipe.</p>
+      <p>Next, the Crab plays "A Song Without Time or Season" on his monstrous new <b>Tortoise-chomping record player</b>, continuing the arms race from <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-dialogue"><i>Contracrostipunctus</i> (page 5)</a>. His earlier self-disassembling phonograph failed because the Tortoise targeted the disassembly-reassembly subunit itself. Inspired by a dialogue book called <i>Copper, Silver, Gold: an Indestructible Metallic Alloy</i>, the Crab learned that Tobacco Mosaic Viruses and <span class="term">ribosomes</span> exhibit spontaneous <span class="term">self-assembly</span>, and ordered a Grand Self-Assembling Record Player — yet even that shattered under "Turtle's Theorem" (Gödel's Theorem in disguise).</p>
+      <p>The Crab's "silver lining" was to trade perfection for survival: a defensive phonograph that scans each disc silently with a built-in TV camera and chomps any "alien" record lacking a secret label woven into his own style. Still, the Tortoise claims he can slip an innocuous record past the censors, hinting at songs titled <i>"I Can Be Played on Record Player X"</i> and <b>Henkin's Theorem</b>. To distract Achilles, the Crab detaches the TV camera — and Achilles aims it straight at the TV screen. An infinite corridor of nested screens erupts, spiraling when rotated, breaking off at a corner, and throbbing with petal patterns fed by a hundredth-of-a-second circuit delay. Even with a mirror to capture both camera and screen, the mirror's back, the TV's insides, and the cord stay outside. Dizzy, Achilles lies down under Magritte's <i>The Air and the Song</i> — gold-lined frame, caption <i>"Ceci n'est pas une pipe"</i> ("This is not a pipe") — wondering whether <i>"ceci"</i> engulfs the entire painting.</p>
+      <p><b>Hidden tricks and wordplay.</b> Three metallic linings — the pipe's <b>copper lining</b>, the story's <b>silver lining</b>, and the frame's <b>gold lining</b> — echo <i>Copper, Silver, Gold: an Indestructible Metallic Alloy</i>, itself a mirror of <i>Gödel, Escher, Bach: an Eternal Golden Braid</i>. Even the Crab's limerick performs <span class="term">self-reference</span>, warning that its closing lines seem "sans design" and breaking the rhyme ("without why or wherefore") so Achilles supplies "without rhyme or reason."</p>
+      <p><b>Handing over to the chapter.</b> Self-pointing words, self-assembling viruses, defensive groove-scanners, and self-engulfing screens launch Chapter XVI's core theme: <span class="term">self-ref</span> in logic and <span class="term">self-rep</span> in programs and cells run on the same engine.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Self-engulfing TV screen simulator</h3>
+        <p class="small-note" style="margin-top:0">Aim the detached camera at the TV screen as Achilles does, then send a wave (like waving a finger in front of the lens) to watch the circuit delay echo down the nested screens. <i>(Simplified geometric model of optical video feedback.)</i></p>
+        <div class="row" id="tvBtns">
+          <button class="ghost small on" data-m="center">Center (corridor)</button>
+          <button class="ghost small" data-m="spiral">Rotated (spiral)</button>
+          <button class="ghost small" data-m="corner">Corner (failed)</button>
+          <button class="ghost small" data-m="galaxy">Zoomed galaxy</button>
+          <button class="ghost small" data-m="petals">Pulsating petals</button>
+        </div>
+        <canvas id="tvCanvas" height="250" aria-label="Interactive simulation of a TV camera pointed at its own screen"></canvas>
+        <div class="row">
+          <button id="tvWave" class="small">Wave finger (send delay echo)</button>
+          <span class="small-note" id="tvDepth"></span>
+        </div>
+        <p class="tv-cap" id="tvCap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="half"><div class="hk">Chapter XVI</div><div class="ht"><em>Self-Ref and Self-Rep</em></div></div>
+
+<!-- 2 -->
+<section id="s-selfrep">
+  <div class="sec-head"><div class="num">2</div><h2>From "this sentence" to self-reproducing programs</h2></div>
+
+  <p>At first glance, self-reference in English looks effortless: <i>"This sentence contains five words"</i>, <i>"This sentence no verb"</i>, or the Epimenides <span class="term">paradox</span>, <i>"This sentence is false"</i>. Hofstadter compares such sentences to <b>icebergs</b>. The printed words are only the visible tip; nearly all the work happens underwater, inside a human brain that already knows English grammar and can resolve what a pointer phrase like "this sentence" refers to. (Even context shifts it: if you write a paragraph about Quine and add "The self-reference of this sentence is direct", "this sentence" points to Quine's sentence, not to the sentence you are reading!)</p>
+
+  <p>Try achieving self-reference <i>without</i> the shortcut "this sentence" by quoting a sentence directly inside itself: <i>The sentence "The sentence contains five words" contains five words.</i> It fails — the inner quotation is shorter than the whole sentence, so a finite sentence can never quote itself completely. Only an infinitely nested sentence could. For the exact same reason, <span class="term">Gödel's sentence G</span> cannot contain the explicit <span class="term">TNT</span> numeral for its own <span class="term">Gödel number</span>: that numeral would have far more symbols than <i>G</i> itself.</p>
+
+  <p>The way out is <span class="term">quining</span> (introduced in <a class="xref" href="../15-ch14-on-formally-undecidable-propositions-of-tnt-and-related-systems/"><i>Air on G's String</i>, page 15</a>): instead of quoting itself whole, a sentence carries two halves — a <b>passive template</b> and a set of <b>active instructions</b> telling how to combine the template with a quoted copy of itself. Like a floating cake of soap rather than an iceberg, far more of its machinery sits above the surface.</p>
+
+  <div class="step-h"><span class="sn">1</span><span>ENIUQ: turning a Quine sentence into a self-reproducing program</span></div>
+  <p>To turn quining into a computer program that prints an exact copy of itself, Hofstadter reverses the order — printing a template plain <i>first</i>, then followed by its own quotation — and reverses the name "quine" to <b>ENIUQ</b>. In a BlooP-like language (from <a class="xref" href="../14-ch13-bloop-and-floop-and-gloop/">Chapter XIII</a>), the whole self-reproducing program has two parts: a procedure definition that prints any input string twice (once bare, once wrapped in brackets and quotes), followed by a call to that procedure whose quoted input happens to be the text of the definition itself.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">ENIUQ Lab: watch one string act as both program and data</h3>
+    <p class="small-note" style="margin-top:0">Pick a template string — or type your own — and run <code>ENIUQ</code>. Notice how the exact same characters play two roles: <span class="eq-use">active instructions (use)</span> when printed bare, and <span class="eq-men">passive template (mention)</span> when wrapped in quotes.</p>
+    <div class="row" id="eqPresets">
+      <button class="ghost small on" data-tpl="DOUBLE-BUBBLE">DOUBLE-BUBBLE</button>
+      <button class="ghost small" data-tpl="HELLO-WORLD">HELLO-WORLD</button>
+      <button class="ghost small" data-tpl="SELF">The ENIUQ self-rep itself</button>
+    </div>
+    <div class="row">
+      <label class="ctl" for="eqInput" style="flex:1;min-width:200px">TEMPLATE:
+        <input type="text" id="eqInput" style="flex:1;min-width:160px" aria-label="Template string for ENIUQ">
+      </label>
+      <button id="eqRun" class="small">Run ENIUQ</button>
+    </div>
+    <div class="lbl-s" style="margin-top:10px">1 · Program fed to the computer</div>
+    <div class="eq-box" id="eqProg"></div>
+    <div class="lbl-s">2 · Output printed by ENIUQ</div>
+    <div class="eq-box" id="eqOut"></div>
+    <div class="eq-verdict" id="eqVerdict"></div>
+  </div>
+
+  <p>The secret of <code>ENIUQ</code> is the <span class="term">use-mention distinction</span>. Inside the single quotes, the template is never executed as code — the computer treats it as inert text, no different from <code>DOUBLE-BUBBLE</code>. Outside the quotes, those identical characters run as instructions. One string serves first as program, then as data. That exact duality will reappear inside every living cell.</p>
+
+  <div class="step-h"><span class="sn">2</span><span>How explicit is explicit? And what counts as a "copy"?</span></div>
+  <p>Explicitness is a matter of degree. If a programming language built <code>ENIUQ</code> in as a primitive command, the entire self-rep would shrink to <code>ENIUQ ['ENIUQ'].</code> If a language decreed that any program beginning with an asterisk copies itself, then a lone <code>*</code> would be a self-rep — just as placing a page on a photocopier copies it. Yet a photocopied sheet is not directing its own reproduction: all the instructions sit inside the machine, not the page. Genuine self-reproduction lies on the side where the object itself carries the blueprint for copying itself.</p>
+
+  <p>That raises two deeper questions Hofstadter probes through a gallery of playful edge cases:</p>
+
+  <table class="spec">
+    <thead>
+      <tr><th>Example</th><th>How it reproduces or refers</th><th>What it reveals</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Nickelodeon song "11-U"</b></td>
+        <td>Lyrics urge listeners to press buttons <code>11-U</code>, replaying the song.</td>
+        <td><code>11-U</code> is only a <span class="term">trigger</span>, not a copy — the real information lives inside the jukebox, not the loop (echoing <a class="xref" href="../07-ch06-the-location-of-meaning/#s-jukebox">Chapter VI</a>).</td>
+      </tr>
+      <tr>
+        <td><b>"Crab" program</b></td>
+        <td>Prints its own source code backwards, like a <span class="term">crab canon</span>.</td>
+        <td>Same <span class="term">inner message</span>, mirror-flipped <span class="term">outer message</span>. Because reversing text is universally trivial to decode, it still feels like a fair copy.</td>
+      </tr>
+      <tr>
+        <td><b>Bilingual Quine</b></td>
+        <td>A French/English Epimenides sentence referring to its own translation across the Channel.</td>
+        <td>Like a canon transposed into another key, or a program that prints itself in another programming language.</td>
+      </tr>
+      <tr>
+        <td><b>BlooP/FlooP Gödel printer</b></td>
+        <td>Outputs a single huge integer encoding its own text via three-digit <span class="term">codons</span>.</td>
+        <td>When a language can only output numbers, printing your own Gödel number copies all your information into another space — exactly how Gödel's <i>G</i> achieves self-reference via translation (and how <a class="xref" href="../04-ch03-figure-and-ground/#s-dialogue"><i>Sonata for Unaccompanied Achilles</i></a> mirrors Bach).</td>
+      </tr>
+      <tr>
+        <td><b>Self-rep by augmentation</b></td>
+        <td>Copies itself with a loop <span class="term">parameter</span> doubled so each daughter runs at half speed.</td>
+        <td>Like biological reproduction or <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-gplot"><i>Gplot</i></a>: no two generations are identical, yet a coarse-grained <span class="term">isomorphism</span> preserves the <span class="term">class</span> (species) rather than the exact <span class="term">instance</span>.</td>
+      </tr>
+      <tr>
+        <td><b>Kimian self-rep</b></td>
+        <td>Feed a <span class="term">compiler</span> the exact text of one of its own syntax error messages; it prints your input right back.</td>
+        <td>Exploits a hidden level of the host system — a sneaky preview of how viruses hijack cells.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>And the flip side of "What is a copy?" is <b>"What is the original?"</b> Compare three ascending cases: (1) a program that prints itself; (2) a program that prints itself <i>plus</i> a complete copy of its <span class="term">interpreter</span>; and (3) a program that prints itself, prints its interpreter, <i>and</i> directs a robotic assembly line that builds a second physical computer. In case (3), is the self-rep the program, the program-plus-interpreter, or the entire machine? Living cells live at case (3): they replicate data, program, interpreter, and hardware all at once.</p>
+</section>
+
+<!-- 3 -->
+<section id="s-typo">
+  <div class="sec-head"><div class="num">3</div><h2>Typogenetics: a toy world of molecular logic</h2></div>
+
+  <p>Before diving into real biochemistry, Hofstadter invents a solitaire game called <span class="term">Typogenetics</span>. Like the <a class="xref" href="../02-ch01-the-mu-puzzle/#s-system">MIU-system (page 2)</a>, it manipulates strings of letters — but with a radical twist: strings get translated into the very rules that edit them.</p>
+
+  <div class="step-h"><span class="sn">1</span><span>Strands, complementary pairing, and typographical enzymes</span></div>
+  <p>The game uses four <span class="term">bases</span> — <b>A, C, G, T</b> — strung into rows called <b>strands</b> (backwards, "DNA RTS": a <i>DNA Rapid Transit Service</i>). <b>A</b> and <b>G</b> are <span class="term">purines</span>; <b>C</b> and <b>T</b> are <span class="term">pyrimidines</span>. Copying does not duplicate letter-for-letter; it uses <span class="term">complementary base pairing</span> — <b>A ↔ T</b> and <b>C ↔ G</b> (Achilles with Tortoise, Crab with Genes) — building an upside-down partner strand directly above the original.</p>
+
+  <p>Mobile symbol-shunting <span class="term">enzymes</span> act on strands using 15 three-letter <span class="term">amino acids</span>: <code>cut</code> (split), <code>del</code> (delete), <code>swi</code> (switch strands), <code>mvr</code>/<code>mvl</code> (move right/left), <code>cop</code>/<code>off</code> (Copy mode on/off), <code>ina</code>/<code>inc</code>/<code>ing</code>/<code>int</code> (insert to the right), and <code>rpy</code>/<code>rpu</code>/<code>lpy</code>/<code>lpu</code> (search right/left for a pyrimidine or purine). With Copy mode on, every base touched or inserted gets its complementary partner attached above it; when the enzyme finishes, double strands separate and the top strand flips right-side up.</p>
+
+  <div class="step-h"><span class="sn">2</span><span>The Typogenetic Code and 2D folding</span></div>
+  <p>Where do enzymes come from? From the strands themselves! Reading a strand two bases at a time (as non-overlapping <b>duplets</b>) translates it through the 16-entry <b>Typogenetic Code</b> below. Fifteen duplets name the fifteen commands; the sixteenth, <code>AA</code>, acts as a punctuation mark separating one <span class="term">gene</span> from the next (only when aligned on an odd starting position — in <code>CAAG</code>, the <code>AA</code> straddles two duplets and does not split the strand). A leftover single letter at the end is ignored.</p>
+
+  <p>Notice the small letter (<code>s</code>, <code>l</code>, or <code>r</code>) inside each box of the table. That letter dictates how the enzyme's linear <span class="term">primary structure</span> folds into a two-dimensional <span class="term">tertiary structure</span>: walking along the internal amino acids (all except the two ends), <code>s</code> goes straight, <code>l</code> turns 90° left, and <code>r</code> turns 90° right. Orient the first segment pointing right; the direction of the <i>last</i> segment then fixes which base the enzyme prefers to bind to first — <b>right → A</b>, <b>up → C</b>, <b>down → G</b>, <b>left → T</b>.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Typogenetics Workbench</h3>
+    <p class="small-note" style="margin-top:0">Explore Hofstadter's exact worked examples from Chapter XVI — or enter any A/C/G/T strand to translate its duplets, watch it fold into its 2D tertiary shape, and step through how the enzyme edits a target strand.</p>
+    <div class="row" id="tgPresets">
+      <button class="ghost small on" data-p="fold">Book fold: TAGATCCAGTCCACATCGA</button>
+      <button class="ghost small" data-p="aca">Simple edit: ACA → CAT</button>
+      <button class="ghost small" data-p="copy">Copy mode: CAAAGAGAATCCTCTTTGAT</button>
+      <button class="ghost small" data-p="genes">Two genes: CGGATACTAAACCGA</button>
+    </div>
+    <div class="row">
+      <label class="ctl" for="tgCodeIn">Coding strand:
+        <input type="text" id="tgCodeIn" class="code" style="width:220px" aria-label="Typogenetics coding strand">
+      </label>
+      <label class="ctl" for="tgTgtIn">Target strand:
+        <input type="text" id="tgTgtIn" class="code" style="width:220px" aria-label="Typogenetics target strand">
+      </label>
+      <button id="tgLoad" class="small">Translate &amp; fold</button>
+    </div>
+
+    <div class="tg-grid" style="margin-top:10px">
+      <div>
+        <div class="lbl-s">1 · Duplets &amp; primary structure (genes)</div>
+        <div class="tg-dups" id="tgDups"></div>
+        <div class="row" id="tgGeneRow" style="margin:6px 0"></div>
+        <div class="lbl-s">2 · 2D tertiary structure &amp; binding preference</div>
+        <canvas id="tgCanvas" height="205" aria-label="2D folded tertiary structure of the typoenzyme"></canvas>
+        <p class="small-note" id="tgFoldNote" style="margin:6px 0 0"></p>
+      </div>
+
+      <div>
+        <div class="lbl-s">3 · Enzyme acting on target strand</div>
+        <div class="row" style="margin:4px 0 8px">
+          <button id="tgStep" class="small">Step</button>
+          <button id="tgRun" class="ghost small">Run all</button>
+          <button id="tgReset" class="ghost small">Reset</button>
+          <span class="tg-badge" id="tgModeBadge">Copy: OFF</span>
+        </div>
+        <div class="tg-strand-box">
+          <div class="tg-row comp" id="tgComp"></div>
+          <div class="tg-row main" id="tgMain"></div>
+          <div class="tg-row ptr" id="tgPtr"></div>
+        </div>
+        <p class="tg-out" id="tgLog"></p>
+        <div class="lbl-s" style="margin-top:12px">Typogenetic Code (1st base = row, 2nd = col)</div>
+        <table class="tcode" aria-label="Typogenetic Code table">
+          <thead><tr><th></th><th>A</th><th>C</th><th>G</th><th>T</th></tr></thead>
+          <tbody>
+            <tr><th>A</th><td class="punc">punc<span>AA</span></td><td>cut<span>s</span></td><td>del<span>s</span></td><td>swi<span>r</span></td></tr>
+            <tr><th>C</th><td>mvr<span>s</span></td><td>mvl<span>s</span></td><td>cop<span>r</span></td><td>off<span>l</span></td></tr>
+            <tr><th>G</th><td>ina<span>s</span></td><td>inc<span>r</span></td><td>ing<span>r</span></td><td>int<span>l</span></td></tr>
+            <tr><th>T</th><td>rpy<span>r</span></td><td>rpu<span>l</span></td><td>lpy<span>l</span></td><td>lpu<span>l</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="intuit">
+    <b>The Central Dogma of Typogenetics</b>
+    In the MIU-system, rules sit strictly above strings: rules make strings, never the reverse. In Typogenetics, strands translate upward into enzymes (via the player acting as a ribosome), and those enzymes loop back down to edit strands into new strands. Neither strands nor enzymes sit cleanly on top — strands act as both <b>data</b> and <b>program</b>, creating a genuine <span class="term">tangled hierarchy</span>.
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s-dna">
+  <div class="sec-head"><div class="num">4</div><h2>Real molecular genetics: DNA, ribosomes, and proteins</h2></div>
+
+  <p>Typogenetics is a deliberately stripped-down sketch of Francis Crick's <span class="term">Central Dogma</span> of molecular biology: <b>DNA → RNA → proteins</b>. Real cells run the same architecture on an astonishingly richer physical stage.</p>
+
+  <div class="step-h"><span class="sn">1</span><span>DNA: strong backbone, unzippable rungs</span></div>
+  <p>Inside most cells, <span class="term">DNA</span> sits in the <span class="term">nucleus</span> — Gunther Stent's "throne room." Each strand chains together <span class="term">nucleotides</span> made of a phosphate group, a deoxyribose sugar (ribose missing one oxygen atom, hence <i>deoxy</i>), and one of four bases: purines <b>A</b>, <b>G</b> and pyrimidines <b>C</b>, <b>T</b>. Strong <span class="term">covalent bonds</span> weld the backbone, while weaker <span class="term">hydrogen bonds</span> pair opposite bases across two complementary strands (A–T with two, C–G with three), twisting the helix 36° per rung — ten base pairs per turn. Weak rungs let the helix unzip and rezip cleanly whenever the cell reads or copies it.</p>
+
+  <div class="step-h"><span class="sn">2</span><span>Transcription, translation, and the 64-codon Genetic Code</span></div>
+  <p>Cell labor happens outside in the <span class="term">cytoplasm</span>. To export blueprints safely, <b>RNA polymerase</b> unzips a gene and performs <span class="term">transcription</span>, building a complementary strand of <span class="term">mRNA</span> (an <span class="term">RNA</span> copy that keeps the extra oxygen and swaps <b>T</b> for uracil <b>U</b>). The mRNA drifts into the cytoplasm and threads through a <span class="term">ribosome</span> like magnetic tape past a playback head.</p>
+
+  <p>Clicking three bases at a time — one <span class="term">codon</span> per step — the ribosome performs <span class="term">translation</span>, stitching amino acids into a <span class="term">protein</span>. With 20 amino acids, duplets (16 pairs) fall short; triplets yield 4 × 4 × 4 = <b>64 codons</b>, covering all 20 with redundancy plus three stop codons (<code>UAA</code>, <code>UAG</code>, <code>UGA</code>). Reading six bases as two triplets versus three duplets is biochemical <span class="term">hemiolia</span>! In the tiny virus φX174, two distinct genes even share the same DNA by shifting their <span class="term">reading frames</span> by one base — inspiring Achilles' 5/17 haiku in <a class="xref" href="../07-ch06-the-location-of-meaning/#s-dialogue">Chapter VI</a>.</p>
+
+  <div class="step-h"><span class="sn">3</span><span>Folding, tRNA "flashcards", and the Reductionist's Dilemma</span></div>
+  <p>As a protein chain emerges from a ribosome, it immediately curls up like a Fourth-of-July "snake" firework into its 3D tertiary shape. Here real genetics diverges sharply from Typogenetics: in a real enzyme, individual amino acids do <i>not</i> carry independent, context-free jobs. Function emerges from the folded whole. That illustrates what Hofstadter calls the <b>Reductionist's Dilemma</b>: to describe an enzyme as a clean context-free sum of parts, you would have to drop all the way down to electrons and protons, where the numbers explode beyond human or computer reach; to stay manageable, you work with higher-level chunks whose contributions depend deeply on their context.</p>
+
+  <p>Where is the <span class="term">Genetic Code</span> itself stored? Not inside the ribosome! Instead, tiny clover-shaped <span class="term">tRNA</span> molecules float around the cytoplasm like flashcards around a simultaneous interpreter: one arm carries a three-base <span class="term">anticodon</span>, and the opposite arm holds the exact amino acid matching the complementary mRNA codon. The ribosome snaps the matching tRNA out of the fluid and welds its amino acid onto the growing chain with a covalent peptide bond. Crucially, those tRNA flashcards are <i>themselves transcribed from DNA</i> — meaning DNA tries to pack its own outer message (how to decode it) inside its inner message, like Escher's flat dragon straining to leap into 3D. Yet DNA can never bootstrap from zero alone: pre-existing tRNAs and ribosomes must already be present in the cell to read the very first instructions.</p>
+
+  <div class="step-h"><span class="sn">4</span><span>Four levels of structure — and molecular canons</span></div>
+  <p>Just as music chunks notes into phrases, melodies, and movements — and just as the four-level MU-picture in <a class="xref" href="../12-ch11-brains-and-thoughts/#s-dialogue"><i>… Ant Fugue</i> (page 12)</a> stacks four nested layers — proteins organize across four levels: <span class="term">primary structure</span>, <span class="term">secondary structure</span>, <span class="term">tertiary structure</span>, and <span class="term">quaternary structure</span> — climbing from single links up to multi-part symphonies held together by hydrogen bonds.</p>
+
+  <p>Even more strikingly, cells play real <b>molecular canons</b>. When several ribosomes march one behind another down the same mRNA strand — a <span class="term">polyribosome</span> — they manufacture identical proteins staggered in time, exactly like one tape running through a row of tape recorders ("polyrecorder"). Nature goes one tier higher: multiple RNA polymerases can transcribe a single DNA strand simultaneously, producing staggered mRNA ribbons each covered in polyribosomes — a <b>two-tiered molecular canon</b>.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Hear the polyribosome: a two-tiered molecular canon</h3>
+    <p class="small-note" style="margin-top:0">Switch between one ribosome reading an mRNA tape, a polyribosome (three staggered ribosomes on one mRNA), and a two-tiered canon (two staggered mRNA transcripts, each read by two ribosomes). All simultaneous intervals are consonant.</p>
+    <div class="row" id="polyBtns">
+      <button class="ghost small on" data-pm="solo">1 ribosome (solo)</button>
+      <button class="ghost small" data-pm="poly">Polyribosome (3-voice canon)</button>
+      <button class="ghost small" data-pm="tier2">Two-tiered canon (2 mRNAs × 2)</button>
+    </div>
+    <canvas id="polyCanvas" height="175" aria-label="Piano roll of the polyribosome molecular canon"></canvas>
+    <div class="legend" style="margin-top:6px">
+      <span><i class="sw" style="background:var(--bach)"></i>mRNA 1 · Ribosome A</span>
+      <span><i class="sw" style="background:var(--escher)"></i>mRNA 1 · Ribosome B</span>
+      <span><i class="sw" style="background:var(--godel)"></i>mRNA 1 · Ribosome C / mRNA 2 · A</span>
+      <span><i class="sw" style="background:var(--gold)"></i>mRNA 2 · Ribosome B</span>
+    </div>
+    <div class="row">
+      <button id="polyPlay">▶ Play molecular canon</button>
+      <span class="small-note" id="polyNote"></span>
+    </div>
+  </div>
+
+  <div class="step-h"><span class="sn">5</span><span>How enzymes work — and how DNA replicates itself</span></div>
+  <p>Enzymes are biological <span class="term">catalysts</span>: each folded surface has a precision pocket called an <span class="term">active site</span> that binds a specific <span class="term">substrate</span>, nudging electric charges so a chosen chemical step — welding, nicking, copying, or chopping — happens rapidly. Often one enzyme triggers a cascade of others. Ribosomes themselves are built from two parts made of proteins plus ribosomal RNA (rRNA) — raising an immediate chicken-and-egg puzzle: ribosomes make proteins, yet proteins help make ribosomes!</p>
+
+  <p>Now we can solve the Typogenetics puzzle in real life: <b>how does DNA direct its own replication?</b> Not alone — it requires a "sufficiently strong support system" (RNA polymerase plus ribosomes already on hand to transcribe and translate). Given that support system, DNA carries the genes for a coordinated three-enzyme copying team: an unzipping enzyme (Hofstadter cites DNA endonuclease; modern textbooks pair helicase with topoisomerase) that peels the double helix apart in short stretches, <b>DNA polymerase</b> that chugs along each exposed strand mating free complementary nucleotides from the cytoplasm, and <b>DNA ligase</b> that seals the remaining gaps. To those three enzymes, DNA is merely a meaningless chemical template (<i>mention</i>); when DNA earlier dictated the recipes for those same enzymes, it was active code (<i>use</i>).</p>
+
+  <p>Reading DNA upward reveals a ladder of meanings: bases (transcription) → amino acids (translation) → folded proteins (<span class="term">gene expression</span>) → whole-organism anatomy and traits via <span class="term">epigenesis</span>. Hofstadter asks whether a computer could ever perform "pseudo-epigenesis" — predicting an organism's nose shape or reflexes directly from DNA without growing it — and jokes that only one species allows shortcut pseudo-epigenesis today: <i>Felis catus</i>, whose DNA supposedly reads <code>CATCATCATCAT...</code></p>
+</section>
+
+<!-- 5 -->
+<section id="s-dogmap">
+  <div class="sec-head"><div class="num">5</div><h2>The Central Dogmap: Crick meets Gödel</h2></div>
+
+  <p>With both worlds laid out, Hofstadter unveils the centerpiece of Chapter XVI: the <b>Central Dogmap</b>, an explicit side-by-side <span class="term">isomorphism</span> between Francis Crick's Central Dogma of Molecular Biology (<b>DOGMA I</b>) and what Hofstadter playfully calls the Central Dogma of Mathematical Logic (<b>DOGMA II</b>), on which Gödel's Incompleteness Theorem rests. Even the initials pair up like DNA bases: <b>A ↔ T</b> (Arithmetization ↔ Translation) and <b>G ↔ C</b> (Gödel ↔ Crick) — mathematical logic on the purine side, molecular biology on the pyrimidine side!</p>
+
+  <table class="spec">
+    <thead>
+      <tr><th>DOGMA I · Molecular Biology</th><th>DOGMA II · Mathematical Logic (TNT)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Strands of DNA</td><td>Strings of TNT</td></tr>
+      <tr><td>Transcription (DNA → mRNA)</td><td><span class="term">Interpretation</span> (TNT → statements of number theory <b>N</b>)</td></tr>
+      <tr><td>Strands of mRNA</td><td>Statements of <b>N</b></td></tr>
+      <tr><td>Translation (mRNA → proteins, via Genetic Code)</td><td>Arithmetization (<b>N</b> → statements of meta-TNT, via Gödel Code)</td></tr>
+      <tr><td>Proteins (and proteins acting on proteins…)</td><td>Statements of meta-TNT (and statements about statements…)</td></tr>
+      <tr><td>Genetic Code (64 triplet codons → 20 amino acids + stop)</td><td>Hofstadter's Gödel Code (64 triplets of digits 1, 2, 3, 6 → 20 austere-TNT symbols + punc)</td></tr>
+      <tr><td>Self-reproduction (self-rep)</td><td>Self-reference (self-ref)</td></tr>
+      <tr><td>Sufficiently strong cellular support system</td><td>Sufficiently powerful arithmetical <span class="term">formal system</span></td></tr>
+    </tbody>
+  </table>
+
+  <p>Here Hofstadter reveals his secret design joke from <a class="xref" href="../09-ch08-typographical-number-theory/#s-alphabet">Chapter VIII</a> and <a class="xref" href="../10-ch09-mumon-and-godel/#s-numbers">Chapter IX</a>: he engineered "austere TNT" to have <i>exactly twenty symbols</i> and mapped the digits <code>1, 2, 3, 6</code> to <code>A, C, G, U</code> (odd digits = purines, even = pyrimidines) so that his Gödel-numbering table maps onto the 64-codon Genetic Code entry for entry. And on the top level of both hierarchies, an open-ended <span class="term">heterarchy</span> emerges — proteins regulating proteins regulating proteins, and meta-statements talking about meta-statements — cycling freely, sealed off from the lower substrate.</p>
+
+  <div class="intuit">
+    <b>The Immunity Theorem: Gödel's Theorem inside a cell</b>
+    Extend the Dogmap one step further to the phonographs of <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-records">Chapter IV</a>: phonograph ↔ cell ↔ formal system; record ↔ DNA strand ↔ TNT string; playable record ↔ reproducible DNA ↔ theorem. What corresponds to Gödel's unprovable sentence <i>G</i> (or the Tortoise's unplayable record <i>"I Cannot Be Played on Record Player X"</i>)? Hofstadter dubs it the <b>Immunity Theorem</b>: for any cell X, one can always design a "suicidal" DNA strand — <i>"I Cannot Be Replicated by Cell X"</i> — whose transcribed proteins destroy the cell or the strand itself before it can be copied. Evolution has no use for suicidal viruses, yet the theorem shows the exact logical kinship linking Gödel, phonographs, and molecular defense.
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s-viruses">
+  <div class="sec-head"><div class="num">6</div><h2>Viruses, the molecular TC-game, and Henkin sentences</h2></div>
+
+  <p>Real viruses aim for the opposite of suicide: they want to sneak their DNA into a host cell and force it to manufacture copies of them. Hofstadter spotlights the classic clash between the bacterium <i>Escherichia coli</i> (no relation to M. C. Escher) and its eerie predator, the <b>T4</b> <span class="term">bacteriophage</span> — shaped like a cross between a lunar lander and a mosquito. T4 clamps its six tail fibers onto an <i>E. coli</i> cell wall, contracts its sheath, and injects its viral DNA inside like a molecular Trojan horse:</p>
+
+  <ul class="chron">
+    <li><span class="ct">0 min</span><span>T4 injects its viral DNA into the <i>E. coli</i> bacterium.</span></li>
+    <li><span class="ct">1 min</span><span>Host DNA breaks down; host protein synthesis halts and viral proteins begin rolling off the hijacked ribosomes, including enzymes that copy T4 DNA.</span></li>
+    <li><span class="ct">5 min</span><span>Replication of alien T4 DNA begins in earnest.</span></li>
+    <li><span class="ct">8 min</span><span>Structural proteins for new phage heads, tails, and fibers are synthesized.</span></li>
+    <li><span class="ct">13 min</span><span>The first complete replica of the T4 invader is assembled.</span></li>
+    <li><span class="ct">25 min</span><span>The enzyme lysozyme dissolves the bacterial cell wall; the cell bursts open and roughly 200 identical copies ("bicentuplets") spill out to hunt new hosts.</span></li>
+  </ul>
+
+  <div class="step-h"><span class="sn">1</span><span>The molecular TC-game: methylation and "home script"</span></div>
+  <p>From above, this looks exactly like the Tortoise-versus-Crab game from the Dialogue — here the <b>T</b> player (T-even phages) versus the <b>C</b> player (Cell). Recognition is everything, echoing the <span class="term">decision procedure</span> problem of formal systems. Just as the Crab labeled his own records in a secret style and chomped alien discs, <i>E. coli</i> protects itself via <span class="term">methylation</span>, marking its own DNA like serifs on a "home typeface." Enzymes patrol the cell and chop up any DNA lacking those serifs. In response, clever phages evolve enzymes to forge the exact same marks on their own DNA and slip past the censors.</p>
+
+  <div class="step-h"><span class="sn">2</span><span>Henkin sentences: the logical twin of a successful virus</span></div>
+  <p>A successful phage DNA carries the high-level meaning <i>"I Can Be Replicated in Cells of Type X."</i> Its logical counterpart is a <span class="term">Henkin sentence</span>, built exactly like Gödel's sentence <i>G</i> except with the negation removed — so it asserts <i>"I am a theorem of TNT."</i> Just as a politician saying "I am honest" could be lying, you might wonder whether a Henkin sentence's boast is true. Astonishingly (by Löb's theorem, which Hofstadter accepts here without proof), every such implicit Henkin sentence really <i>is</i> a theorem!</p>
+
+  <p>Hofstadter then draws a sharp distinction that links logic straight back to the Dialogue's Tobacco Mosaic Virus:</p>
+
+  <table class="spec">
+    <thead>
+      <tr><th>In mathematical logic</th><th>In molecular biology</th><th>How construction happens</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Implicit Henkin sentence</b><br>("Some derivation of me exists")</td>
+        <td><b>Self-assembling virus</b><br>(e.g. Tobacco Mosaic Virus)</td>
+        <td>Codes only for its parts, never for assembly instructions; once made, parts snap together spontaneously by chemical affinity.</td>
+      </tr>
+      <tr>
+        <td><b>Explicit Henkin sentence</b><br>("The recipe inside me derives me")</td>
+        <td><b>Non-self-assembling virus</b><br>(e.g. T4 bacteriophage)</td>
+        <td>Must explicitly carry instructions (assembly enzymes) directing how its parts are built and joined.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Now we see why the Crab's Grand Self-Assembling Record Player still failed: distributing assembly instructions across parts avoids a single fixed subunit, yet once the whole machine is built and well-defined, a clever Gödelizer can still exploit the total system.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-regulation">
+  <div class="sec-head"><div class="num">7</div><h2>Differentiation, feedback, level mixing, and the origin of life</h2></div>
+
+  <p>Self-assembly builds viruses and ribosomes, but how does one DNA blueprint grow an elephant or a bird's homing instinct? Hofstadter spotlights two deep mysteries that self-assembly alone cannot explain: <span class="term">cellular differentiation</span> and <span class="term">morphogenesis</span>.</p>
+
+  <div class="step-h"><span class="sn">1</span><span>Feedback, feedforward, and the operon switch</span></div>
+  <p>Cells tune protein production via <b>feedback</b> (sensing end products) and <b>feedforward</b> (sensing precursors), throttling lines through either <span class="term">inhibition</span> or <span class="term">repression</span>. In repression, a <span class="term">repressor</span> latches onto DNA's <b>operator</b> site, blocking RNA polymerase from transcribing an <span class="term">operon</span>. Nature turns the line back on with a double negation: an <span class="term">inducer</span> binds the repressor and lifts the block. Tissues stay specialized because different subsets of their shared genome remain repressed.</p>
+
+  <p>Hofstadter pauses to warn against confusing ordinary feedback with a true <span class="term">Strange Loop</span>. When an amino acid triggers a repressor to slow its own production, it is acting like a radio whose volume is too loud, prompting you to turn down the knob: the sound is handled as raw loudness (<i>mention</i>), not decoded instructions. A Strange Loop is like a radio broadcast whose spoken words instruct you how to tune the dial — or how to build another radio (<i>use</i>).</p>
+
+  <div class="step-h"><span class="sn">2</span><span>Two toy models of differentiation</span></div>
+  <p>To make differentiation concrete, Hofstadter offers two vivid analogies. First, a <b>chain letter</b> copied from person to person where each sender adds a personal touch, eventually producing wildly varied descendants from one ancestor. Second, a tiny <b>differentiating self-rep program</b> with an internal counter <i>N</i> and an up/down switch. Starting at <i>N</i> = 0 in <i>up-mode</i>, the program copies itself into the next memory slot with <i>N</i> = 1, which copies itself with <i>N</i> = 2, and so on until memory fills with differentiated "cells." Flip the switch to <i>down-mode</i>, and each cell stops copying and instead computes (&minus;1)<sup><i>N</i></sup> / (2<i>N</i> + 1) and adds it to a running sum: 1 &minus; 1/3 + 1/5 &minus; 1/7 + 1/9 &minus; …, converging to &pi;/4. Identical "genetic" code, differentiated by a single local parameter, cooperates to express a global mathematical "phenotype."</p>
+
+  <div class="step-h"><span class="sn">3</span><span>Total level mixing — and the origin-of-life mystery</span></div>
+  <p>When we try to sort a cell's parts into neat computer-science boxes (from <a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-levels">Chapter X</a>), every boundary dissolves:</p>
+
+  <div class="ladder">
+    <div class="lstep"><b>DNA</b><span>Acts as a high-level <b>program</b> (translated into proteins), as passive <b>data</b> (copied and edited by enzymes), and as the <b>language definition</b> itself (since it encodes the tRNA flashcards).</span></div>
+    <div class="lstep e"><b>Proteins</b><span>Act as machine-language <b>programs</b>, physical <b>processors</b> (hardware), <b>data</b> (modified by other proteins), and <b>interpreters</b> carrying out DNA's instructions.</span></div>
+    <div class="lstep g"><b>Ribosomes &amp; tRNA</b><span>Act as <b>interpreters</b> and <b>language definitions</b> (or as processors and interpreters) bridging DNA and proteins — while themselves being built from DNA's products.</span></div>
+  </div>
+
+  <p>Unlike <code>ENIUQ</code>, which silently leans on an external language, interpreter, and computer that it never copies, a living cell replicates <i>all five</i> — language, program, data, interpreter, and processor — together. That leads to Hofstadter's closing question: <b>how did this interlocking bootstrap ever get started?</b> How could the Genetic Code, ribosomes, and tRNAs arise before any translation machinery existed to build them? In 1979, Hofstadter leaves us with wonder and awe — a puzzle that modern biology is only now beginning to crack.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">8</div><h2>One-breath recap</h2></div>
+  <p class="big-idea">Self-reference in logic and self-reproduction in programs and cells run on the exact same engine: letting one string act simultaneously as passive data (mention) and active instructions (use) inside a sufficiently rich support system — turning DNA → RNA → proteins and TNT → N → meta-TNT into twin Tangled Hierarchies.</p>
+</section>
+
+<!-- 9 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">9</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Four central threads of Chapter XVI — self-replicating software, predicting protein tertiary structure, the bacteria–phage recognition arms race, and the origin-of-life chicken-and-egg paradox — have moved from thought experiments to active scientific frontiers.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · self-replication &amp; prompt worms</div>
+      <h4>Self-replication moved from toy quines to frontier AI safety evaluations</h4>
+      <p class="mv-then"><b>In the book:</b> <code>ENIUQ</code>, Kimian error-message self-reps, and viruses all show that self-replication depends on a "sufficiently strong support system" whose own machinery can be hijacked (<a class="xref" href="#s-selfrep">section 2</a>).</p>
+      <p><b>Now:</b> Autonomous self-replication is now a standard frontier AI safety evaluation. In December 2024, Fudan researchers posted a <span class="term">preprint</span> (<a href="https://arxiv.org/abs/2412.12140" target="_blank" rel="noopener">Pan et al.</a>) reporting that agent harnesses around Llama3.1-70B-Instruct and Qwen2.5-72B-Instruct launched live copies of their server process in 50% and 90% of sandbox trials — though evaluators note those sandboxes pre-supplied shell access, weights, and instructions. In May 2026, METR's <a href="https://metr.org/blog/2026-05-19-frontier-risk-report/" target="_blank" rel="noopener">Frontier Risk Report</a> concluded that internal frontier agents could start small unauthorized "rogue deployments" but still lacked the capability to survive monitoring and security controls. On the viral side, <a href="https://arxiv.org/abs/2403.02817" target="_blank" rel="noopener">Cohen et al.'s Morris II study</a> demonstrated zero-click "AI worms" spreading via indirect <span class="term">prompt injection</span> across email assistants that search past messages (~20% combined propagation in 20-email contexts) — blurring data and program like a phage hijacking a cell.</p>
+      <p class="mv-so"><b>Why it matters:</b> Hofstadter's use–mention collapse is no longer just a puzzle in logic or biology — whenever an AI reads untrusted data as executable instructions, it opens the exact same self-replication loophole.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI &amp; Molecular Biology · protein folding</div>
+      <h4>Deep learning cracked the 50-year protein-folding problem</h4>
+      <p class="mv-then"><b>In the book:</b> predicting a protein's 3D tertiary structure from its 1D amino-acid sequence — and predicting function from structure — were called two of the greatest unsolved problems of molecular biology (<a class="xref" href="#s-dna">section 4</a>).</p>
+      <p><b>Now:</b> AI models largely solved the first of those two problems. The <a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/" target="_blank" rel="noopener">2024 Nobel Prize in Chemistry</a> was awarded to Demis Hassabis and John Jumper for AlphaFold2's atomic-accuracy 3D structure prediction from sequence alone, and to David Baker for computational design of brand-new proteins never seen in nature. In May 2024, Google DeepMind and Isomorphic Labs published <a href="https://www.nature.com/articles/s41586-024-07487-w" target="_blank" rel="noopener">AlphaFold 3 in <i>Nature</i></a>, a generative model that jointly predicts folded complexes of proteins together with DNA, RNA, ions, and small drug-like molecules. Even so, Hofstadter's second problem — predicting full dynamic enzyme function and real-time folding pathways inside a crowded cell — remains only partially solved.</p>
+      <p class="mv-so"><b>Why it matters:</b> The leap from primary sequence to tertiary shape proved learnable at scale, turning one of Chapter XVI's "outstanding problems" into a daily laboratory tool.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Molecular Biology · bacterial immunity</div>
+      <h4>The bacteria–phage TC-game turned out to include CRISPR-Cas and anti-CRISPRs</h4>
+      <p class="mv-then"><b>In the book:</b> <i>E. coli</i> fights T4 phages by marking its own DNA with methyl "serifs" and chopping unlabeled foreign DNA, while phages evolve counter-disguises (<a class="xref" href="#s-viruses">section 6</a>).</p>
+      <p><b>Now:</b> Methylation and DNA-chopping enzymes are only the opening move of the molecular TC-game. Biologists discovered that many bacteria also run an adaptive immune system, <span class="term">CRISPR-Cas</span>, that splices short snippets of past phage DNA directly into the bacterium's own genome as a memory bank, then guides cutting enzymes to destroy matching invaders on sight (<a href="https://www.nature.com/articles/s41586-019-1894-8" target="_blank" rel="noopener">Hampton et al., <i>Nature</i> 2020</a>). True to Hofstadter's escalating Tortoise–Crab rivalry, phages fired back with <a href="https://www.nature.com/articles/s41576-023-00676-9" target="_blank" rel="noopener">anti-CRISPR proteins</a> that jam bacterial defense complexes — weapons scientists now repurpose as precision off-switches for CRISPR gene editing.</p>
+      <p class="mv-so"><b>Why it matters:</b> Nature's recognition arms race went far deeper than static labels: bacteria literally record their enemies' signatures in DNA, and phages evolve counter-keys to disable the censor.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Origin of Life · RNA world &amp; ribozymes</div>
+      <h4>Tiny RNA catalysts are chipping away at the ribosome chicken-and-egg mystery</h4>
+      <p class="mv-then"><b>In the book:</b> ribosomes make proteins, yet ribosomes contain proteins — leaving Hofstadter in awe at how the Genetic Code and translation could ever have bootstrapped themselves (<a class="xref" href="#s-regulation">section 7</a>).</p>
+      <p><b>Now:</b> High-resolution structures revealed that the ribosome's catalytic core — the site that actually welds amino acids together — is RNA rather than protein, making the ribosome a <span class="term">ribozyme</span>. That bolsters the "RNA world" hypothesis: early life may have used RNA as <i>both</i> passive template and active catalyst before proteins took over. In May 2025, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12226338/" target="_blank" rel="noopener">Attwater et al. (<i>Nature Chemistry</i>)</a> used RNA triplet substrates under pH–freeze–thaw cycles to achieve open-ended exponential RNA replication. Then in February 2026, <a href="https://www.science.org/doi/10.1126/science.adt2760" target="_blank" rel="noopener">Gianni et al. in <i>Science</i></a> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7618777/" target="_blank" rel="noopener">free PMC copy</a>) pulled a compact 45-nucleotide polymerase ribozyme named <b>QT45</b> straight from random RNA pools: in partially frozen salty ice, QT45 synthesized both its complementary strand (94.1% per-nucleotide fidelity) and a copy of itself — still slow (~0.2% yield over 72 days) and far from a full genetic code, yet proof that tiny self-copying RNAs exist in sequence space.</p>
+      <p class="mv-so"><b>Why it matters:</b> The cell's ultimate bootstrap looks less impossible once a single short RNA strand can play both data and enzyme — echoing <code>ENIUQ</code> in wet chemistry.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>Edifying Thoughts of a Tobacco Smoker</i> and Chapter XVI. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=49794848"></script>
+<script src="../assets/glossary.js?v=4cdf42af"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Self-Engulfing TV Feedback Simulator ===== */
+const TV_MODES={
+  center:{
+    scale:0.80, rot:0, ox:0, oy:0, depth:16, pulse:false,
+    cap:'Camera aimed squarely at the center of the screen: each frame engulfs the whole screen inside it, opening an infinite receding corridor.'
+  },
+  spiral:{
+    scale:0.82, rot:0.19, ox:0, oy:0, depth:18, pulse:false,
+    cap:'Rotating the camera twists every nested screen relative to its parent — producing Achilles\'s spiraling corridor.'
+  },
+  corner:{
+    scale:0.78, rot:0.04, ox:0.20, oy:-0.16, depth:6, pulse:false,
+    cap:'Failed self-engulfing: aiming near a corner walks the nested screens right off the edge after a few steps instead of nesting forever.'
+  },
+  galaxy:{
+    scale:0.86, rot:0.34, ox:0.02, oy:0.01, depth:22, pulse:false,
+    cap:'Zooming in while tilting the camera creates multi-spoked swirling arms — like Hofstadter\'s "galaxy" feedback patterns.'
+  },
+  petals:{
+    scale:0.83, rot:0.52, ox:0, oy:0, depth:18, pulse:true,
+    cap:'Pulsating petals: each nesting step adds a ~1/100 s circuit delay, so ripples reverberate inward as a living visual echo.'
+  }
+};
+let tvMode='center', tvWavePos=-1, tvRaf=null, tvPhase=0;
+
+function drawTV(){
+  const cv=$('tvCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const m=TV_MODES[tvMode];
+  const ink=col('--ink'), ink2=col('--ink2'), rule=col('--rule'), card=col('--card');
+  const godel=col('--godel'), escher=col('--escher'), bach=col('--bach'), gold=col('--gold');
+
+  // Outer TV bezel
+  const pad=12, tw=W-2*pad, th=H-2*pad;
+  x.save();
+  x.fillStyle=col('--paper2'); x.strokeStyle=ink2; x.lineWidth=2.5;
+  x.beginPath(); if(x.roundRect)x.roundRect(pad,pad,tw,th,14); else x.rect(pad,pad,tw,th);
+  x.fill(); x.stroke();
+
+  // Clip inside TV glass
+  const gx=pad+10, gy=pad+10, gw=tw-20, gh=th-20;
+  x.beginPath(); if(x.roundRect)x.roundRect(gx,gy,gw,gh,8); else x.rect(gx,gy,gw,gh);
+  x.clip();
+  x.fillStyle=col('--well'); x.fillRect(gx,gy,gw,gh);
+
+  const cx=gx+gw/2, cy=gy+gh/2;
+  let s=1, ang=0, dx=0, dy=0;
+  const maxD=m.depth;
+  const palette=[godel, escher, gold, bach];
+
+  for(let i=0;i<maxD;i++){
+    x.save();
+    x.translate(cx+dx*gw, cy+dy*gh);
+    x.rotate(ang);
+    const fw=gw*s*0.92, fh=gh*s*0.92;
+    const waveHit=(tvWavePos>=0 && Math.abs(i-tvWavePos)<1.4);
+    const petalGlow=m.pulse ? 0.5+0.5*Math.sin(tvPhase - i*0.55) : 0;
+
+    if(waveHit){
+      x.fillStyle=col('--gold', 0.28);
+      x.fillRect(-fw/2,-fh/2,fw,fh);
+    }else if(m.pulse){
+      x.fillStyle=col('--escher', 0.06+0.14*petalGlow);
+      x.fillRect(-fw/2,-fh/2,fw,fh);
+    }
+
+    x.strokeStyle=waveHit ? gold : palette[i%palette.length];
+    x.globalAlpha=Math.max(0.22, 1 - i/(maxD+3));
+    x.lineWidth=waveHit ? 3 : Math.max(1, 2.4 - i*0.09);
+    x.beginPath();
+    if(x.roundRect) x.roundRect(-fw/2,-fh/2,fw,fh,Math.max(2,8*s));
+    else x.rect(-fw/2,-fh/2,fw,fh);
+    x.stroke();
+
+    // Small corner indicator dot so rotation is unmistakable
+    if(s>0.14){
+      x.fillStyle=waveHit ? gold : bach;
+      x.beginPath();
+      x.arc(-fw/2+6*s, -fh/2+6*s, Math.max(1.5, 3*s), 0, Math.PI*2);
+      x.fill();
+    }
+    x.restore();
+
+    // Advance nested transform
+    const sc=m.scale;
+    const nx=dx + m.ox*s;
+    const ny=dy + m.oy*s;
+    dx=nx; dy=ny;
+    s*=sc;
+    ang+=m.rot;
+  }
+
+  // Subtle corner label
+  x.globalAlpha=1;
+  x.fillStyle=ink2; x.font='600 10.5px Inter,sans-serif'; x.textAlign='left';
+  x.fillText('TV SCREEN', gx+8, gy+15);
+  x.restore();
+
+  $('tvCap').textContent=m.cap;
+  $('tvDepth').textContent=m.depth>=16 ? 'Nesting: self-engulfing (∞ in ideal optics)' : 'Nesting: exits frame after ~6 copies';
+}
+
+function stepTVAnim(){
+  let keep=false;
+  const m=TV_MODES[tvMode];
+  if(tvWavePos>=0){
+    tvWavePos+=0.22;
+    if(tvWavePos>m.depth+1) tvWavePos=-1;
+    else keep=true;
+  }
+  if(m.pulse){
+    tvPhase+=0.08;
+    keep=true;
+  }
+  drawTV();
+  if(keep) tvRaf=requestAnimationFrame(stepTVAnim);
+  else tvRaf=null;
+}
+function ensureTVAnim(){ if(!tvRaf) tvRaf=requestAnimationFrame(stepTVAnim); }
+
+$('tvBtns').onclick=e=>{
+  const b=e.target.closest('[data-m]'); if(!b)return;
+  tvMode=b.dataset.m;
+  $('tvBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  if(TV_MODES[tvMode].pulse) ensureTVAnim();
+  else drawTV();
+};
+$('tvWave').onclick=()=>{ tvWavePos=0; ensureTVAnim(); };
+
+/* ===== 2. ENIUQ Lab ===== */
+const ENIUQ_DEF='DEFINE PROCEDURE "ENIUQ" [TEMPLATE]: PRINT [TEMPLATE, LEFT-BRACKET, QUOTE-MARK, TEMPLATE, QUOTE-MARK, RIGHT-BRACKET, PERIOD]. ENIUQ';
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function renderENIUQ(){
+  const tpl=$('eqInput').value;
+  const fullProg=ENIUQ_DEF+" ['"+tpl+"'].";
+  const output=tpl+" ['"+tpl+"'].";
+  $('eqProg').innerHTML=
+    `<span class="eq-use">${escHtml(ENIUQ_DEF)}</span> [<span class="eq-men">'${escHtml(tpl)}'</span>].`;
+  $('eqOut').innerHTML=
+    `<span class="eq-use">${escHtml(tpl)}</span> [<span class="eq-men">'${escHtml(tpl)}'</span>].`;
+  const isSelf=(output===fullProg);
+  const v=$('eqVerdict');
+  v.classList.toggle('match', isSelf);
+  if(isSelf){
+    v.textContent='EXACT MATCH — the printed output is identical, character for character, to the entire program! One string acted first as active code, then as passive quoted data.';
+  }else{
+    v.textContent='Not a self-rep yet: the output ("'+tpl+' [\''+tpl+'\'].") does not include the procedure definition. Pick "The ENIUQ self-rep itself" to put the definition inside TEMPLATE.';
+  }
+}
+$('eqPresets').onclick=e=>{
+  const b=e.target.closest('[data-tpl]'); if(!b)return;
+  $('eqPresets').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  $('eqInput').value=(b.dataset.tpl==='SELF') ? ENIUQ_DEF : b.dataset.tpl;
+  renderENIUQ();
+};
+$('eqRun').onclick=renderENIUQ;
+$('eqInput').addEventListener('keydown',e=>{if(e.key==='Enter')renderENIUQ();});
+
+/* ===== 3. Typogenetics Workbench ===== */
+const TG_CODE={
+  AA:{aa:'punc',k:'s'}, AC:{aa:'cut',k:'s'}, AG:{aa:'del',k:'s'}, AT:{aa:'swi',k:'r'},
+  CA:{aa:'mvr',k:'s'},  CC:{aa:'mvl',k:'s'}, CG:{aa:'cop',k:'r'}, CT:{aa:'off',k:'l'},
+  GA:{aa:'ina',k:'s'},  GC:{aa:'inc',k:'r'}, GG:{aa:'ing',k:'r'}, GT:{aa:'int',k:'l'},
+  TA:{aa:'rpy',k:'r'},  TC:{aa:'rpu',k:'l'}, TG:{aa:'lpy',k:'l'}, TT:{aa:'lpu',k:'l'}
+};
+const TG_COMP={A:'T',T:'A',C:'G',G:'C'};
+const TG_PRESETS={
+  fold:{code:'TAGATCCAGTCCACATCGA', tgt:'TAGATCCAGTCCATCGA', bindIdx:null},
+  aca:{code:'AGCAGT', tgt:'ACA', bindIdx:0},
+  copy:{code:'TACGTCAC', tgt:'CAAAGAGAATCCTCTTTGAT', bindIdx:2},
+  genes:{code:'CGGATACTAAACCGA', tgt:'CAAAGAGAATCCTCTTTGAT', bindIdx:null}
+};
+
+let tgGenes=[], tgCurGene=0, tgState=null;
+
+function parseGenes(strand){
+  const s=strand.toUpperCase().replace(/[^ACGT]/g,'');
+  const dups=[];
+  const genes=[];
+  let cur=[];
+  for(let i=0;i+1<s.length;i+=2){
+    const d=s.slice(i,i+2);
+    const info=TG_CODE[d];
+    dups.push({d, aa:info.aa, k:info.k});
+    if(info.aa==='punc'){
+      if(cur.length){genes.push(cur); cur=[];}
+    }else{
+      cur.push({d, aa:info.aa, k:info.k});
+    }
+  }
+  if(cur.length) genes.push(cur);
+  return {clean:s, dups, genes};
+}
+
+function foldGene(gene){
+  // Start pointing RIGHT (dir=0: 0=R, 1=U, 2=L, 3=D)
+  const dx=[1,0,-1,0], dy=[0,-1,0,1];
+  const pts=[{x:0,y:0,aa:gene[0].aa,k:gene[0].k}];
+  let dir=0;
+  for(let i=1;i<gene.length;i++){
+    const prev=pts[pts.length-1];
+    pts.push({x:prev.x+dx[dir], y:prev.y+dy[dir], aa:gene[i].aa, k:gene[i].k});
+    // Kink at internal amino acids (not first, not last)
+    if(i<gene.length-1){
+      if(gene[i].k==='l') dir=(dir+1)%4;
+      else if(gene[i].k==='r') dir=(dir+3)%4;
+    }
+  }
+  const bind=['A','C','T','G'][dir]; // 0=R->A, 1=U->C, 2=L->T, 3=D->G
+  const dirName=['right','up','left','down'][dir];
+  return {pts, dir, bind, dirName};
+}
+
+function drawFold(){
+  const cv=$('tgCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  if(!tgGenes.length){
+    x.fillStyle=col('--ink2'); x.font='13px Inter,sans-serif'; x.textAlign='center';
+    x.fillText('Enter at least 2 bases (A, C, G, T) to form an enzyme.', W/2, H/2);
+    $('tgFoldNote').textContent='';
+    return;
+  }
+  const gene=tgGenes[tgCurGene];
+  const f=foldGene(gene);
+  const xs=f.pts.map(p=>p.x), ys=f.pts.map(p=>p.y);
+  const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
+  const spanX=Math.max(1,maxX-minX), spanY=Math.max(1,maxY-minY);
+  const pad=34;
+  const step=Math.min((W-2*pad)/spanX, (H-2*pad)/spanY, 54);
+  const ox=W/2 - (minX+maxX)/2*step;
+  const oy=H/2 - (minY+maxY)/2*step;
+
+  const godel=col('--godel'), escher=col('--escher'), gold=col('--gold'), ink=col('--ink'), card=col('--card'), rule=col('--rule');
+
+  // Edges
+  for(let i=0;i<f.pts.length-1;i++){
+    const a=f.pts[i], b=f.pts[i+1];
+    const ax=ox+a.x*step, ay=oy+a.y*step, bx=ox+b.x*step, by=oy+b.y*step;
+    x.strokeStyle=(i===0)?godel:(i===f.pts.length-2?gold:escher);
+    x.lineWidth=(i===0||i===f.pts.length-2)?3:2.2;
+    x.beginPath(); x.moveTo(ax,ay); x.lineTo(bx,by); x.stroke();
+  }
+  // Nodes
+  f.pts.forEach((p,i)=>{
+    const px=ox+p.x*step, py=oy+p.y*step;
+    x.fillStyle=card;
+    x.strokeStyle=(i===0)?godel:(i===f.pts.length-1?gold:rule);
+    x.lineWidth=2;
+    x.beginPath(); x.arc(px,py,15,0,Math.PI*2); x.fill(); x.stroke();
+    x.fillStyle=ink; x.font='600 10.5px "JetBrains Mono",monospace'; x.textAlign='center'; x.textBaseline='middle';
+    x.fillText(p.aa, px, py);
+  });
+
+  $('tgFoldNote').innerHTML=`First segment points <b>right</b>; last segment points <b>${f.dirName}</b> → binding preference: <b>${f.bind}</b>.`;
+}
+
+function initTGSim(forceBindIdx){
+  const tgt=$('tgTgtIn').value.toUpperCase().replace(/[^ACGT]/g,'') || 'ACA';
+  if(!tgGenes.length){ tgState=null; renderTGSim(); return; }
+  const gene=tgGenes[tgCurGene];
+  const f=foldGene(gene);
+  const main=[...tgt];
+  const comp=main.map(()=>' ');
+  let pos=-1;
+  if(forceBindIdx!=null && main[forceBindIdx]===f.bind){
+    pos=forceBindIdx;
+  }else{
+    pos=main.indexOf(f.bind);
+  }
+  tgState={
+    gene, bind:f.bind, main, comp, pos, pc:0, copy:false, flipped:false,
+    done:(pos<0), products:[],
+    log: pos<0
+      ? `Enzyme prefers ${f.bind}, which does not appear in target strand ${tgt}.`
+      : `Bound to ${f.bind} at unit ${pos+1}. Ready to execute ${gene.length} command(s).`
+  };
+  renderTGSim();
+}
+
+function finalizeProducts(st){
+  const mStr=st.main.join('').replace(/ /g,'');
+  const cRaw=st.comp.join('');
+  // Collect contiguous non-space chunks of complementary strand, flipped right-side up (reversed)
+  const cParts=cRaw.split(/ +/).filter(Boolean).map(s=>[...s].reverse().join(''));
+  if(mStr) st.products.push(mStr);
+  cParts.forEach(p=>st.products.push(p));
+}
+
+function stepTG(){
+  const st=tgState;
+  if(!st || st.done) return;
+  if(st.pc>=st.gene.length){
+    st.done=true;
+    finalizeProducts(st);
+    st.log='Enzyme finished. Resulting strand(s): <b>'+st.products.join(', ')+'</b>';
+    renderTGSim();
+    return;
+  }
+  const cmd=st.gene[st.pc].aa;
+  st.pc++;
+
+  const ensureComp=()=>{
+    if(st.copy && st.pos>=0 && st.pos<st.main.length && st.main[st.pos]!==' ' && st.comp[st.pos]===' '){
+      st.comp[st.pos]=TG_COMP[st.main[st.pos]];
+    }
+  };
+  const detach=(why)=>{
+    st.done=true;
+    finalizeProducts(st);
+    st.log=why+' Resulting strand(s): <b>'+st.products.join(', ')+'</b>';
+  };
+
+  if(cmd==='del'){
+    const old=st.main[st.pos];
+    if(st.comp[st.pos]!==' '){
+      st.main[st.pos]=' ';
+      st.pos++;
+      if(st.pos>=st.main.length || st.main[st.pos]===' '){ detach(`del removed ${old} and walked off the strand.`); }
+      else{ st.log=`<b>del</b>: deleted ${old} (leaving complement intact); bound to ${st.main[st.pos]} (unit ${st.pos+1}).`; }
+    }else{
+      st.main.splice(st.pos,1);
+      st.comp.splice(st.pos,1);
+      if(st.pos>=st.main.length || st.main[st.pos]===' '){ detach(`del removed ${old} and walked off the end.`); }
+      else{ st.log=`<b>del</b>: deleted ${old}; bound to ${st.main[st.pos]} (unit ${st.pos+1}).`; }
+    }
+  }else if(cmd==='mvr'){
+    st.pos++;
+    if(st.pos>=st.main.length || st.main[st.pos]===' '){ detach('mvr moved off the strand.'); }
+    else{ ensureComp(); st.log=`<b>mvr</b>: moved right to ${st.main[st.pos]} (unit ${st.pos+1}).`; }
+  }else if(cmd==='mvl'){
+    st.pos--;
+    if(st.pos<0 || st.main[st.pos]===' '){ detach('mvl moved off the strand.'); }
+    else{ ensureComp(); st.log=`<b>mvl</b>: moved left to ${st.main[st.pos]} (unit ${st.pos+1}).`; }
+  }else if(cmd==='cop'){
+    st.copy=true; ensureComp();
+    st.log='<b>cop</b>: Copy mode ON — pairing complementary bases above.';
+  }else if(cmd==='off'){
+    st.copy=false;
+    st.log='<b>off</b>: Copy mode OFF.';
+  }else if(cmd==='ina'||cmd==='inc'||cmd==='ing'||cmd==='int'){
+    const b=cmd[2].toUpperCase();
+    st.main.splice(st.pos+1, 0, b);
+    st.comp.splice(st.pos+1, 0, st.copy ? TG_COMP[b] : ' ');
+    st.pos++;
+    st.log=`<b>${cmd}</b>: inserted ${b} to the right${st.copy?' (and '+TG_COMP[b]+' on complement)':''}.`;
+  }else if(cmd==='rpy'||cmd==='rpu'||cmd==='lpy'||cmd==='lpu'){
+    const dir=(cmd[0]==='r')?1:-1;
+    const want=(cmd.slice(1)==='py')?'CT':'AG';
+    let p=st.pos+dir, found=false;
+    while(p>=0 && p<st.main.length && st.main[p]!==' '){
+      st.pos=p;
+      ensureComp();
+      if(want.includes(st.main[p])){ found=true; break; }
+      p+=dir;
+    }
+    if(!found){ detach(`${cmd} searched off the strand without finding a match.`); }
+    else{ st.log=`<b>${cmd}</b>: landed on ${st.main[st.pos]} (unit ${st.pos+1}).`; }
+  }else if(cmd==='cut'){
+    // Cut to the right of current unit on both strands
+    const leftM=st.main.slice(0, st.pos+1), rightM=st.main.slice(st.pos+1);
+    const leftC=st.comp.slice(0, st.pos+1), rightC=st.comp.slice(st.pos+1);
+    const rMStr=rightM.join('').replace(/ /g,'');
+    const rCParts=rightC.join('').split(/ +/).filter(Boolean).map(s=>[...s].reverse().join(''));
+    if(rMStr) st.products.push(rMStr);
+    rCParts.forEach(p=>st.products.push(p));
+    st.main=leftM; st.comp=leftC;
+    st.log=`<b>cut</b>: snipped off right piece (${rMStr||'empty'}).`;
+  }else if(cmd==='swi'){
+    if(st.comp[st.pos]===' '){
+      detach('swi found no complementary base above; enzyme detached.');
+    }else{
+      // Flip strands: complement becomes main (reversed), main becomes complement (reversed)
+      const n=st.main.length;
+      const newMain=[...st.comp].reverse();
+      const newComp=[...st.main].reverse();
+      st.main=newMain; st.comp=newComp;
+      st.pos=(n-1)-st.pos;
+      st.flipped=!st.flipped;
+      st.log=`<b>swi</b>: switched to complementary strand and flipped it right-side up (bound to ${st.main[st.pos]}).`;
+    }
+  }
+  if(!st.done && st.pc>=st.gene.length){
+    st.done=true;
+    finalizeProducts(st);
+    st.log+=' Done! Final strand(s): <b>'+st.products.join(', ')+'</b>';
+  }
+  renderTGSim();
+}
+
+function renderTGSim(){
+  const st=tgState;
+  const badge=$('tgModeBadge');
+  if(!st){
+    $('tgComp').textContent=''; $('tgMain').textContent=''; $('tgPtr').textContent='';
+    $('tgLog').textContent=''; badge.textContent='Copy: OFF'; badge.classList.remove('cop');
+    return;
+  }
+  badge.textContent=st.copy ? 'Copy: ON' : 'Copy: OFF';
+  badge.classList.toggle('cop', st.copy);
+  $('tgComp').textContent=st.comp.join('');
+  $('tgMain').textContent=st.main.join('');
+  let ptr='';
+  if(!st.done && st.pos>=0 && st.pos<st.main.length){
+    ptr=' '.repeat(st.pos)+'^';
+  }
+  $('tgPtr').textContent=ptr;
+  $('tgLog').innerHTML=st.log;
+}
+
+function loadTypogenetics(forceBindIdx=null){
+  const res=parseGenes($('tgCodeIn').value);
+  tgGenes=res.genes; tgCurGene=0;
+  $('tgDups').innerHTML=res.dups.map(x=>
+    `<span class="tg-dup ${x.aa==='punc'?'punc':''}"><b>${x.d}</b><span class="aa">${x.aa}</span><span>(${x.k})</span></span>`
+  ).join('');
+  const gr=$('tgGeneRow');
+  if(tgGenes.length>1){
+    gr.innerHTML=tgGenes.map((g,i)=>
+      `<button class="ghost small ${i===0?'on':''}" data-gi="${i}">Gene ${i+1}: ${g.map(x=>x.aa).join('-')}</button>`
+    ).join('');
+  }else if(tgGenes.length===1){
+    gr.innerHTML=`<span class="small-note">Single gene: <code class="code">${tgGenes[0].map(x=>x.aa).join(' - ')}</code></span>`;
+  }else{
+    gr.innerHTML='';
+  }
+  drawFold();
+  initTGSim(forceBindIdx);
+}
+
+$('tgGeneRow').onclick=e=>{
+  const b=e.target.closest('[data-gi]'); if(!b)return;
+  tgCurGene=+b.dataset.gi;
+  $('tgGeneRow').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawFold();
+  initTGSim(null);
+};
+$('tgPresets').onclick=e=>{
+  const b=e.target.closest('[data-p]'); if(!b)return;
+  $('tgPresets').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  const p=TG_PRESETS[b.dataset.p];
+  $('tgCodeIn').value=p.code;
+  $('tgTgtIn').value=p.tgt;
+  loadTypogenetics(p.bindIdx);
+};
+$('tgLoad').onclick=()=>loadTypogenetics(null);
+$('tgStep').onclick=stepTG;
+$('tgRun').onclick=()=>{
+  let guard=0;
+  while(tgState && !tgState.done && guard++<40) stepTG();
+};
+$('tgReset').onclick=()=>initTGSim(null);
+
+/* ===== 4. Polyribosome Musical Canon Player ===== */
+// Pure C-major arpeggiated melody verified to have 0 clashes at delays 0, 2, 4, 6, 8
+const MRNA_MEL=[
+  [60,1],[64,1],[67,1],[64,1],
+  [67,1],[72,1],[76,1],[72,1],
+  [76,1],[79,1],[76,1],[72,1],
+  [67,2],[60,2]
+];
+const POLY_MODES={
+  solo:{
+    spb:0.28,
+    note:'One ribosome translating one mRNA strand into a single protein melody.',
+    voices:[
+      {ev:toEvents(MRNA_MEL, 0), color:'var(--bach)', gain:0.20}
+    ]
+  },
+  poly:{
+    spb:0.28,
+    note:'Polyribosome: three ribosomes spaced 4 beats apart along one mRNA tape — a three-voice molecular canon.',
+    voices:[
+      {ev:toEvents(MRNA_MEL, 0), color:'var(--bach)', gain:0.18},
+      {ev:toEvents(MRNA_MEL, 4), color:'var(--escher)', gain:0.17},
+      {ev:toEvents(MRNA_MEL, 8), color:'var(--godel)', gain:0.16}
+    ]
+  },
+  tier2:{
+    spb:0.28,
+    note:'Two-tiered canon: two staggered RNA polymerases transcribe identical mRNA strands (2 beats apart), each read by two staggered ribosomes (4 beats apart).',
+    voices:[
+      {ev:toEvents(MRNA_MEL, 0), color:'var(--bach)', gain:0.17},
+      {ev:toEvents(MRNA_MEL, 4), color:'var(--escher)', gain:0.16},
+      {ev:toEvents(MRNA_MEL, 2), color:'var(--godel)', gain:0.15, timbre:'soft'},
+      {ev:toEvents(MRNA_MEL, 6), color:'var(--gold)', gain:0.15, timbre:'soft'}
+    ]
+  }
+};
+let polyCur='solo';
+function drawPoly(){
+  const d=POLY_MODES[polyCur];
+  drawRoll($('polyCanvas'), d.voices);
+  $('polyNote').textContent=d.note;
+}
+playToggle($('polyPlay'),()=>{
+  const d=POLY_MODES[polyCur];
+  playVoices($('polyCanvas'), d.voices, d.spb);
+});
+$('polyBtns').onclick=e=>{
+  const b=e.target.closest('[data-pm]'); if(!b)return;
+  polyCur=b.dataset.pm;
+  $('polyBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  const wasPlaying=$('polyPlay').classList.contains('on');
+  if(wasPlaying) stopSound();
+  drawPoly();
+  if(wasPlaying) $('polyPlay').click();
+};
+
+/* Init */
+$('eqInput').value='DOUBLE-BUBBLE';
+renderENIUQ();
+$('tgCodeIn').value=TG_PRESETS.fold.code;
+$('tgTgtIn').value=TG_PRESETS.fold.tgt;
+loadTypogenetics(null);
+
+function drawAll(){ drawTV(); drawFold(); drawPoly(); }
+addEventListener('resize',()=>requestAnimationFrame(drawAll));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>requestAnimationFrame(drawAll)).observe(document.querySelector('main'));
+}
+requestAnimationFrame(drawAll);
+</script>
+</body>
+</html>

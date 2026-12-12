@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · The Magnificrab, Indeed + Chapter XVII: Church, Turing, Tarski, and Others</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none;font-size:.92em;overflow-wrap:anywhere}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* Demo 1: Flute score inspector */
+.score-box{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:10px 0}
+.score-formula{font:500 13.5px/1.55 "JetBrains Mono",monospace;color:var(--ink);word-break:break-all;background:var(--field);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;margin:6px 0}
+.score-meta{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:baseline;font:14px/1.45 Inter,sans-serif;color:var(--ink2);margin-top:8px}
+@media (max-width:560px){.score-meta{grid-template-columns:1fr}}
+.badge{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.badge.true{background:var(--escher-tint);color:var(--escher)}
+.badge.false{background:var(--bach-tint);color:var(--bach)}
+.badge.ill{background:var(--gold-tint);color:var(--gold)}
+.badge.open{background:var(--godel-tint);color:var(--godel)}
+.crab-quote{font:italic 16px/1.45 "EB Garamond",Georgia,serif;color:var(--ink);border-left:3px solid var(--bach);padding-left:10px;margin:8px 0 0}
+
+/* Demo 2: Church-Turing tea-strength explorer */
+.ct-wrap{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+@media (max-width:740px){.ct-wrap{grid-template-columns:1fr}}
+.ct-list{display:flex;flex-direction:column;gap:5px}
+.ct-list button{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.ct-list .ct-n{font:600 11px "JetBrains Mono",monospace;opacity:.75}
+.ct-panel{background:var(--well);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.ct-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ct-head h4{margin:0;font-size:22px;font-weight:600}
+.ct-claim{font:16.5px/1.55 "EB Garamond",Georgia,serif;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:0 9px 9px 0;padding:10px 14px;margin:10px 0 12px}
+.ct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+@media (max-width:640px){.ct-grid{grid-template-columns:1fr}}
+.ct-cell{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:9px 11px;font:13.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.ct-cell b{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
+.ct-meter{height:8px;border-radius:5px;background:var(--grid);overflow:hidden;margin:10px 0 4px}
+.ct-fill{height:100%;border-radius:5px;background:var(--godel);transition:width .25s,background .25s}
+
+/* Comparison / ladder blocks */
+.ladder{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.lstep{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:10px;padding:9px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.lstep b{color:var(--ink);font-size:14px}
+.lstep.e{border-left-color:var(--escher)}
+.lstep.b{border-left-color:var(--bach)}
+.lstep.g{border-left-color:var(--gold)}
+@media (max-width:600px){.lstep{grid-template-columns:1fr;gap:2px}}
+
+.spec{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:12px 0}
+.spec th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
+.spec td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.spec td:first-child{font-weight:600;color:var(--ink)}
+@media (max-width:640px){.spec{font-size:13.5px;display:block;overflow-x:auto}}
+
+/* Demo 3: Self-reference trap stepper */
+.trap-steps{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.tstep{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:0 10px 10px 0;padding:10px 14px;font:14.5px/1.5 Inter,sans-serif;color:var(--ink2);opacity:.45;transition:.25s}
+.tstep.vis{opacity:1;border-left-color:var(--godel);background:var(--card)}
+.tstep.boom{opacity:1;border-left-color:var(--bach);background:var(--bach-tint);color:var(--ink)}
+.tstep b{color:var(--ink)}
+.branch-box{background:var(--field);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin-top:10px}
+.branch-res{font:14.5px/1.5 Inter,sans-serif;color:var(--ink);margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--bach-tint);border:1px solid var(--bach-soft)}
+
+/* Demo 4: Syntactic vs Semantic classifier */
+.clf-prompt{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 16px;margin:10px 0}
+.clf-prompt h4{margin:4px 0 6px;font-size:21px;font-weight:600}
+.clf-fb{margin-top:10px;padding:10px 14px;border-radius:9px;font:14.5px/1.5 Inter,sans-serif;border:1px solid var(--rule);background:var(--card)}
+.clf-fb.ok{border-left:4px solid var(--escher);background:var(--escher-tint)}
+.clf-fb.no{border-left:4px solid var(--bach);background:var(--bach-tint)}
+</style>
+</head>
+<body data-chapter="18-ch17-church-turing-tarski-and-others">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 18 · Part II: EGB</div>
+  <h1>The Magnificrab, Indeed <span style="color:var(--ink2)">+</span> <em>Church, Turing, Tarski, and Others</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">On a spring walk to a hilltop teahouse, the Crab seems to tell true mathematics from false simply by playing formulas on his flute and judging their beauty. Chapter XVII unpacks why no finite mind or machine can really do that — through ten strengths of the Church-Turing Thesis, Srinivasa Ramanujan, Church's and Tarski's theorems, and the gulf between surface syntax and bottomless meaning.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc" aria-label="Page sections">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-informal">2 · Informal minds</a>
+    <a href="#s-ct">3 · Church-Turing</a>
+    <a href="#s-prodigies">4 · Ramanujan</a>
+    <a href="#s-skimmable">5 · Non-skimmable</a>
+    <a href="#s-levels">6 · Rational parts</a>
+    <a href="#s-theorems">7 · Church &amp; Tarski</a>
+    <a href="#s-meaning">8 · Form &amp; beauty</a>
+    <a href="#s-recap">9 · Recap</a>
+    <a href="#s-modern">10 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>The Magnificrab, Indeed</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>A flute-playing Crab, a letter from India, and a teahouse bluff</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> On a sunny spring Sunday, Achilles and the Tortoise stroll up a wooded hill toward a pastry teahouse. Achilles begins magnifying their friend the Crab ("at least two times as smart as any crab alive… maybe three…"), prompting the Tortoise to exclaim, <i>"My soul! How you magnify the Crab!"</i> Moments later, the Crab comes walking <i>down</i> the hill speaking his opening greeting in reverse order — starting with "Good-bye!" and ending with "Well, well, if it isn't Mr. T!" — before cheerfully turning around to climb back up with them.</p>
+      <p>Along the path, the Crab describes a mysterious fan letter from India signed by a self-taught mathematician named <b>Mr. Najunamar</b>. The letter boasts three wildly inverted parodies of famous math results: a map of India colored using <i>no fewer than</i> 1,729 distinct colors (upside-down <span class="term">four-colour theorem</span>), a proof that every even <span class="term">prime</span> is the sum of two odd numbers (upside-down <span class="term">Goldbach's conjecture</span> — true only because 2 is the sole even prime, 2 = 1 + 1), and a proof that <i>a</i><sup><i>n</i></sup> + <i>b</i><sup><i>n</i></sup> = <i>c</i><sup><i>n</i></sup> has no positive whole-number solutions for <i>n</i> = 0 (upside-down <span class="term">Fermat's last theorem</span> — since 1 + 1 = 1 is trivially false). Achilles immediately calls 1,729 a "very interesting number" purely because it was the number of his taxicab that morning. The Crab adds that he first assumed Najunamar was a fraud, decided a brilliant charlatan was more probable than a genius, and only checked the claims because the Tortoise insisted — finding every one right, and attributing them to inscrutable "Oriental insight." The Tortoise disagrees: whatever Najunamar did must have a counterpart inside ordinary mathematics.</p>
+      <p>To change the subject, Achilles asks the Crab to play his flute. The Crab clips a tiny sheet of music onto his flute and pipes a charming tune. Peering over his shoulder, Achilles is stunned: the sheet is not musical notation at all, but a formula of <span class="term">TNT</span> (<a class="xref" href="../09-ch08-typographical-number-theory/#s-say">Chapter VIII, page 09</a>): <span class="code">∀a:~Sa=0</span> ("zero is not the <span class="term">successor</span> of any <span class="term">natural number</span>"). The Crab insists it is simply the third "Piano Postulate" — a pun on <span class="term">Peano's postulates</span> — arranged for flute.</p>
+      <p>The mystery deepens fast. The Crab plays a formula asserting that 13 is prime and calls it lovely. Achilles composes his own sheet, <span class="code">((SSS0·SSS0)+(SSSS0·SSSS0))=(SSSSS0·SSSSS0)</span> (3² + 4² = 5²), and the Crab praises its exotic 3/3, 4/4, 5/5 rhythm. Then Achilles changes thirteen S's to fourteen — asserting that 14 is prime — and the Crab winces in disgust, suggesting two ways to salvage the piece: insert three or five more S's (making 17 or 19, both prime!), or put a second tilde in front (negating it into "14 is composite"). When Achilles applies <i>both</i> fixes at once ("17 is composite"), the Crab recoils again! Achilles tests a random gibberish string (which the Tortoise jokes is John Cage and the Crab calls meaningless cacophony), then writes "The Song of Pythagoras" (stating that √2 is irrational), which the Crab calls a gem with "irrational appeal." Finally Achilles whistles a radio tune that the Crab transcribes as the statement that 50 = 5² + 5² = 7² + 1² is the smallest sum of two positive squares in two different ways — the square analog of 1,729.</p>
+      <p>Every true TNT sentence sounds beautiful to the Crab; every false one sounds awful. Yet he insists beauty cannot be captured by rules and denies any link between music and math. Inside the teahouse, Achilles springs the ultimate test: he writes Goldbach's conjecture — an unproved classic — on a napkin. Suddenly the Crab squirms, claims he must <i>hear</i> it to judge, and is rescued when the Tortoise notes that playing flute in a teahouse would disturb the patrons. Relieved, the Crab mutters "What a close call!" and departs over the steep hill, agreeing with Achilles's parting pun: <i>"You mean this is a big bluff?"</i></p>
+      <p><b>The musical form and hidden tricks.</b> The title <i>The Magnificrab, Indeed</i> puns on J. S. Bach's choral masterpiece <i>Magnificat in D</i> — whose Latin opening, <i>Magnificat anima mea</i> ("My soul doth magnify…"), is echoed in the Tortoise's line ("My soul! How you magnify the Crab!") and closing benediction ("As you said in the beginning, and probably shall be saying forevermore, words without end," echoing the <i>Gloria Patri</i>). "Najunamar" is <b>Ramanujan</b> spelled backwards, mirroring the Crab's backwards opening speech (a callback to the <span class="term">crab canon</span> of <a class="xref" href="../09-ch08-typographical-number-theory/#s-dialogue">page 09</a>). Even the Crab's "probability argument" parodies G. H. Hardy's famous verdict on Ramanujan — flipped upside down.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Play the Magnificrab's flute scores</h3>
+        <p class="small-note" style="margin-top:0">Pick any sheet from the walk to the teahouse to see its TNT formula, its arithmetic meaning, and hear how the Crab's flute reacts. <i>(Original D-major sketches honoring Bach's Magnificat in D; simplified musical correspondence.)</i></p>
+        <div class="row" id="flBtns">
+          <button class="ghost small on" data-s="peano">Peano #3</button>
+          <button class="ghost small" data-s="p13">13 is prime</button>
+          <button class="ghost small" data-s="p14">14 is prime</button>
+          <button class="ghost small" data-s="p17">14 + 3 S's (17)</button>
+          <button class="ghost small" data-s="n14">Two tildes (14)</button>
+          <button class="ghost small" data-s="n17">Both fixes (17)</button>
+          <button class="ghost small" data-s="pyth345">3² + 4² = 5²</button>
+          <button class="ghost small" data-s="cage">Gibberish</button>
+          <button class="ghost small" data-s="sqrt2">Song of Pythagoras</button>
+          <button class="ghost small" data-s="goldbach">Goldbach napkin</button>
+        </div>
+        <div class="score-box">
+          <div class="lbl-s" id="flTitle">Sheet 1 · "Third Piano Postulate"</div>
+          <div class="score-formula" id="flForm"></div>
+          <div class="score-meta">
+            <span id="flMean"></span>
+            <span class="badge true" id="flBadge">True</span>
+          </div>
+          <p class="crab-quote" id="flCrab"></p>
+        </div>
+        <canvas id="flCanvas" height="145" aria-label="Piano roll of the Crab's flute phrase"></canvas>
+        <div class="row">
+          <button id="flPlay">▶ Play on the Crab's flute</button>
+          <span class="small-note" id="flAudioNote"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intuit"><b>The idea the dialogue sets up</b>If the Crab were not bluffing, his sense of musical beauty would act as an infallible test for mathematical truth — something two landmark theorems of twentieth-century logic say is impossible. Chapter XVII now examines what minds and machines can compute, why real-world genius like Ramanujan's is not magic, and why no physical system can decide all of mathematical truth.</div>
+</section>
+
+<div class="half"><div class="hk">Chapter XVII</div><div class="ht"><em>Church, Turing, Tarski, and Others</em></div></div>
+
+<!-- 2 -->
+<section id="s-informal">
+  <div class="sec-head"><div class="num">2</div><h2>Formal hardware, informal minds</h2></div>
+  <p>Hofstadter opens Chapter XVII by stating one of the book's central theses: every aspect of human thinking can be viewed as a high-level description of a system that, at its bottom level, is governed by definite, mechanical rules. From the outside, a mind looks like an <b>informal system</b> — it makes puns, spots number patterns, forgets names, and blunders at chess. Underneath lies a formal <span class="term">hardware</span> substrate — ten billion or more <span class="term">neurons</span> (modern counts place the human brain closer to 86 billion), or the logic circuits of a computer — stepping from state to state according to physical law.</p>
+  <p>Does that make the human brain a "mathematical object"? Only in a very awkward, technical sense. Mathematicians choose to study clean, compact, sharply defined systems; no mathematician would sit down to study the tangled wiring of ten billion quasi-randomly connected neurons. The only way to understand a system that intricate is by <span class="term">chunking</span> it at higher and higher levels (<a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-chunking">Chapter X, page 11</a>), trading away microscopic precision for concepts we can actually think with. As mathematician Stanislaw Ulam mused in his autobiography, there may be a recursive trick to a train of thought — an iterative, growing pattern of neural activity wandering through memory — and computers give us a laboratory to explore it.</p>
+  <p>That is why Hofstadter remarks that the letters <b>AI</b> could just as well stand for <b>Artificial Intuition</b> or <b>Artificial Imagery</b>. In everyday life, strict logical deduction fails — not because its steps are wrong, but because infinitely many true yet useless conclusions drown out the point:</p>
+  <div class="words">
+    <b>Speaker A:</b> "The other day I read in the paper that the—"<br>
+    <b>Speaker B:</b> "Oh — you were reading? It follows that you have eyes. Or at least one eye. Or rather, that you had at least one eye then."
+  </div>
+  <p>Real intelligence requires judgment — silently filtering out almost everything to feel what is relevant, simple, or beautiful. And that brings us straight back to the Magnificrab. To the Crab, he is merely sorting beautiful tunes from ugly ones. To Achilles, he appears to be sorting true statements of <span class="term">number theory</span> from false ones — which would collide head-on with two celebrated results of 1930s logic:</p>
+  <div class="ladder">
+    <div class="lstep"><b><span class="term">Church's theorem</span> (1936)</b><span>There is no infallible <span class="term">decision procedure</span> for telling <span class="term">theorems</span> of TNT from non-theorems.</span></div>
+    <div class="lstep b"><b><span class="term">Tarski-Church-Turing theorem</span></b><span>There is no infallible decision procedure for telling true statements of number theory from false ones.</span></div>
+  </div>
+  <p>Before proving either theorem, we need to examine the bridge that connects formal math to living minds: the <span class="term">Church-Turing thesis</span>.</p>
+</section>
+
+<!-- 3 -->
+<section id="s-ct">
+  <div class="sec-head"><div class="num">3</div><h2>The Church-Turing Thesis, brewed in ten strengths</h2></div>
+  <p>Whenever we check whether a whole number has some mathematical property, we seem to rely on a tiny toolkit — adding, multiplying, comparing numbers, and repeating those steps in <span class="term">loops</span>. In <a class="xref" href="../14-ch13-bloop-and-floop-and-gloop/">Chapter XIII</a>, Hofstadter captures that toolkit in two toy programming languages: <span class="term">BlooP</span> and <span class="term">FlooP</span>. Any finite, mechanical calculation — whether carried out on paper, by a <span class="term">Turing machine</span>, or on a modern supercomputer — can be expressed in FlooP.</p>
+
+  <details class="primer">
+    <summary>
+      <span class="pm-title">Quick refresher: BlooP, FlooP, and recursive functions</span>
+      <span class="pm-sub">Open if you haven't read Chapter XIII yet (1-minute summary).</span>
+      <span class="pm-sub pm-open">Click to hide refresher.</span>
+    </summary>
+    <div class="primer-body">
+      <p><b>BlooP</b> ("Bounded Loop") allows basic arithmetic plus loops whose maximum number of repetitions is fixed before the loop starts. Every BlooP program is guaranteed to finish, and can test simple properties like "is <i>n</i> prime?"</p>
+      <p><b>FlooP</b> ("Free Loop") removes the ceiling: a loop can keep running until some condition is met, with no advance guarantee that it ever will. Functions computed by FlooP programs that always halt are called <span class="term">general recursive functions</span>; functions computed by FlooP programs that may loop forever on some inputs are called <span class="term">partial recursive functions</span>. FlooP has the exact same computing power as a Turing machine or any modern programming language.</p>
+    </div>
+  </details>
+  <p class="small-note" style="margin-top:6px">In short: BlooP always stops; FlooP can express any calculation a computer can run, at the risk of sometimes looping forever.</p>
+
+  <p>The <b>Church-Turing Thesis</b> is <i>not</i> a provable mathematical theorem. It is a hypothesis about the real world — specifically, about what human minds and physical systems can compute. Because people disagree on how far that hypothesis reaches, Hofstadter serves it "like tea, brewed in different strengths," from a harmless truism all the way to the strongest foundation of AI (plus two skeptical brews from its critics).</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Brew the Church-Turing Thesis: ten strengths compared</h3>
+    <p class="small-note" style="margin-top:0">Select any version from Chapter XVII to compare what it claims, whether it leaves room for the Magnificrab's flute trick, and what it implies for artificial intelligence.</p>
+    <div class="ct-wrap">
+      <div class="ct-list" id="ctList" role="tablist" aria-label="Versions of the Church-Turing Thesis">
+        <button class="ghost small" data-ct="roszak"><span>Theodore Roszak</span><span class="ct-n">1</span></button>
+        <button class="ghost small" data-ct="soulists"><span>Soulists' Version</span><span class="ct-n">2</span></button>
+        <button class="ghost small" data-ct="taut"><span>Tautological</span><span class="ct-n">3</span></button>
+        <button class="ghost small" data-ct="public"><span>Public-Processes</span><span class="ct-n">4</span></button>
+        <button class="ghost small on" data-ct="standard"><span>Standard Version</span><span class="ct-n">5</span></button>
+        <button class="ghost small" data-ct="hardy"><span>Hardy's Version</span><span class="ct-n">6</span></button>
+        <button class="ghost small" data-ct="iso"><span>Isomorphism Version</span><span class="ct-n">7</span></button>
+        <button class="ghost small" data-ct="micro"><span>Microscopic Version</span><span class="ct-n">8</span></button>
+        <button class="ghost small" data-ct="reduct"><span>Reductionist's Version</span><span class="ct-n">9</span></button>
+        <button class="ghost small" data-ct="ai"><span>AI Version (+ AI Thesis)</span><span class="ct-n">10</span></button>
+      </div>
+      <div class="ct-panel" id="ctPanel" aria-live="polite">
+        <div class="ct-head">
+          <h4 id="ctName"></h4>
+          <span class="badge open" id="ctStrength"></span>
+        </div>
+        <div class="ct-meter" aria-hidden="true"><div class="ct-fill" id="ctFill"></div></div>
+        <div class="ct-claim" id="ctClaim"></div>
+        <p style="margin:0 0 8px;font-size:16px" id="ctNote"></p>
+        <div class="ct-grid">
+          <div class="ct-cell"><b>Allows the Magnificrab?</b><span id="ctCrab"></span></div>
+          <div class="ct-cell"><b>Implies for AI</b><span id="ctAI"></span></div>
+          <div class="ct-cell"><b>Where the match lives</b><span id="ctLevel"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p>Notice the subtle difference between the <b>AI Version</b> of the Church-Turing Thesis and a companion article of faith Hofstadter calls the <b>AI Thesis</b>. The AI Version says any mental process can in principle be simulated by a FlooP-equivalent program. The AI Thesis goes further: as machine intelligence matures, its underlying mechanisms will gradually converge toward the mechanisms of human brains — suggesting that all genuine intelligences are variations on a single architectural theme.</p>
+</section>
+
+<!-- 4 -->
+<section id="s-prodigies">
+  <div class="sec-head"><div class="num">4</div><h2>Real-life Magnificrabs: Ramanujan and lightning calculators</h2></div>
+  <p>If someone wants to challenge the stronger versions of the Church-Turing Thesis — arguing that some human minds tap a non-computable intuition beyond FlooP — the most tempting real-world exhibit is the Indian mathematician <b>Srinivasa Ramanujan</b> (1887–1920), whose backwards name gave us "Mr. Najunamar" in the dialogue.</p>
+
+  <div class="step-h"><span class="sn">1</span>The letter from Tamil Nadu — and the paradox of blunders</div>
+  <p>Growing up in southern India with little formal training beyond high school, Ramanujan devoured a slightly outdated textbook on mathematical analysis and began filling notebooks with startling identities. At twenty-five (in January 1913), he mailed a packet of his best formulas to the eminent Cambridge mathematician <b>G. H. Hardy</b>. Hardy was floored: some formulas defeated him completely, yet he concluded they <i>must</i> be true, because no one could have had the imagination to invent them — and great mathematicians are commoner than humbugs of such staggering skill. (In the dialogue, the Crab parodies Hardy's exact reasoning upside down!) Hardy brought Ramanujan to Cambridge in 1914 for an intense, brilliant collaboration cut short by Ramanujan's early death at thirty-two.</p>
+  <p>Two traits gave Ramanujan an aura of mystery. First, he rarely provided formal <span class="term">proofs</span>, reporting that results arrived intuitively — sometimes, he said, inspired in dreams by the goddess Namagiri. Strangely, many of his "intuition-theorems" turned out to be <i>wrong</i>. Yet Hofstadter notes a curious psychological twist: rather than convincing skeptics that Ramanujan was merely human, his blunders tantalized mystics even more, hinting at an inscrutable "deeper rightness" beyond Western rigor. Even Hardy once remarked of one of Ramanujan's failures that he was not sure it was not more wonderful than any of his triumphs.</p>
+
+  <div class="step-h"><span class="sn">2</span>1,729, continued fractions, and mathematical taste</div>
+  <p>Ramanujan's second gift was what colleague J. E. Littlewood called a "friendship with the integers." Two famous stories illustrate it:</p>
+  <div class="ladder">
+    <div class="lstep g"><b>Hardy's taxicab (1,729)</b><span>Visiting Ramanujan ill at Putney, Hardy remarked that his cab number, 1,729, seemed dull. Ramanujan replied instantly: it is the smallest number expressible as the sum of two cubes in two different ways: <b>1,729 = 1³ + 12³ = 9³ + 10³</b>. Asked for the fourth-power analog, Ramanujan paused and guessed it must be very large — indeed it is <b>635,318,657 = 133⁴ + 134⁴ = 59⁴ + 158⁴</b>. (The easier squares version, <b>50 = 1² + 7² = 5² + 5²</b>, was Achilles's taxi-radio tune!)</span></div>
+    <div class="lstep e"><b>Ramanujan's Flash</b><span>While stirring lunch over a stove at Cambridge, Ramanujan listened to his friend P. C. Mahalanobis read a <i>Strand Magazine</i> puzzle about two Paris house numbers. Mahalanobis had solved it by trial and error. Ramanujan immediately dictated a <span class="term">continued fraction</span> whose successive terms gave <i>every</i> solution as the street grew arbitrarily long — explaining simply that the answer was obviously a continued fraction, and he merely thought, "Which one?"</span></div>
+  </div>
+  <p>Hofstadter pauses on a quiet detail in the 1,729 story: why did Hardy jump straight from two cubes to two <i>fourth powers</i>, instead of asking for <i>three</i> ways as two cubes, or sums of <i>three</i> cubes? There are many mathematical generalizations, yet Hardy's feels "the most mathematician-like." Capturing that quiet sense of mathematical aesthetics is one of AI's deepest challenges. Yet when asked whether Ramanujan had any occult secret, Hardy answered flatly: no — at bottom, all mathematicians think in the same kind of way. That is <b>Hardy's Version</b> of the Church-Turing Thesis.</p>
+
+  <div class="step-h"><span class="sn">3</span>Lightning calculators and the stopwatch test</div>
+  <p>What about "lightning calculators" (historically called <i>idiots savants</i>), such as <b>Johann Martin Zacharias Dase</b> (1824–1861), whom European governments hired to compute mathematical tables? Dase could multiply two 100-digit numbers in his head and could tell at a glance, without counting, how many sheep stood in a field up to about thirty (whereas most people reliably sense up to about six). And Dase was no idiot.</p>
+  <p>Psychologists and introspecting prodigies alike found nothing occult happening inside these performances. Like athletes executing a complex motion smoothly, lightning calculators race through ordinary sequential arithmetic — BlooP-ing and FlooP-ing at blinding speed. The clearest clue that no "hot line to God" is involved is the stopwatch: <b>when the numbers get bigger, the answers take longer.</b> An oracle would not slow down for extra digits; plotting a prodigy's response time against input size even reveals clues about the exact <span class="term">algorithm</span> running in their head.</p>
+</section>
+
+<!-- 5 -->
+<section id="s-skimmable">
+  <div class="sec-head"><div class="num">5</div><h2>Why real-world thought isn't "skimmable"</h2></div>
+  <p>With the <b>Isomorphism Version</b> of the Church-Turing Thesis, a subtle question arises. Suppose a lightning calculator and a pocket calculator both compute the logarithm of π. Their steps correspond at the top, arithmetic level — even though one runs on neurons and the other on silicon chips. In arithmetic, the top level can be cleanly <b>"skimmed off"</b> and ported from one machine to another, because number theory is a sealed, hard-edged maze: once a number problem is stated, you never have to worry about garbage bags or pet dogs wandering in.</p>
+  <p>Real-world thinking is nothing like that. Try replacing a burnt-out light bulb: you move a garbage bag, accidentally tip over a box of pills, and suddenly have to grab a broom and sweep the floor so the dog won't eat the pills. Distant corners of reality collide without warning. No tiny pocket calculator with buttons labeled "dog," "pills," and "light bulb" can handle open-ended common sense.</p>
+
+  <div class="cols">
+    <div>
+      <h3>The tree and its underground roots</h3>
+      <p>Hofstadter pictures real-world thought as a sturdy tree whose visible trunk rests on a vast underground root system. The trunk is conscious reasoning; the roots are unconscious triggering patterns of <span class="term">active symbols</span> (<a class="xref" href="../12-ch11-brains-and-thoughts/#s-symbols">Chapter XI, page 12</a>). Crucially, unlike <span class="term">Gödel numbering</span> — where higher-level meaning rides transparently on lower-level arithmetic — the brain's lower neural layer has <b>no direct one-to-one mapping to objects in the outside world</b>. Individual neural firings do not stand for "dog" or "broom." They act purely as a catalytic substrate so that clouds of higher-level activity can mirror reality.</p>
+      <p>From this, Hofstadter proposes a striking boundary between two kinds of thinking:</p>
+      <ul>
+        <li><b>Skimmable (single-level):</b> strict deductive reasoning and arithmetic can be lifted cleanly off the brain and programmed on a single symbolic level.</li>
+        <li><b>Non-skimmable (multi-level):</b> imagery, analogy, and creativity intrinsically depend on lower, "uninterpretable" layers underneath — so any AI that truly reasons by analogy will need sub-symbolic layers of its own.</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Optional meaning &amp; reductionistic faith</h3>
+        <p class="small-note" style="margin-top:0">Summarizing Hofstadter's Figures 107–108 on how substrates, meaning, and AI relate.</p>
+        <div class="ladder" style="margin:8px 0">
+          <div class="lstep e"><b>1 · Meaning is optional</b><span>You could wire up a neural network that behaves locally just like brain tissue yet means nothing at all — just as alphabet soup contains letters without automatically spelling sentences. Meaning emerges only through organization and interaction with the world.</span></div>
+          <div class="lstep"><b>2 · Microscopic faith</b><span>Simulating a brain assumes each neuron obeys computable physical laws — no more magical than digestion in a stomach.</span></div>
+          <div class="lstep g"><b>3 · Skimming for AI</b><span>AI bets we don't have to copy every biological cell — that intelligence can float on electronic hardware. Yet how far down we must copy remains open.</span></div>
+        </div>
+        <p class="small-note" style="margin-bottom:0">Notice the moving goalposts of AI: once programs mastered checkers, freshman symbolic integration, and strong amateur chess, people decided <i>those</i> weren't "real intelligence" after all — pushing the bar toward learning, creativity, emotion, and a sense of beauty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s-levels">
+  <div class="sec-head"><div class="num">6</div><h2>Rational hardware, irrational minds — and answering Lucas</h2></div>
+  <p>Even people who accept that computers can play chess often draw the line at beauty, humor, or human quirks. <i>"Computers are rigid, faultlessly logical machines,"</i> the objection goes. <i>"Appreciating beauty or being confused requires a touch of irrationality, which is incompatible with a computer's very nature."</i></p>
+  <p>Hofstadter diagnoses this as a textbook case of <span class="term">level-mixing</span> (<a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-levels">Chapter X, page 11</a>). A flawlessly functioning computer can easily be instructed to print illogical statements or random guesses — and in doing so, its hardware is not making a single error! More vividly, <b>your own brain is built from faultlessly rational parts</b>:</p>
+  <div class="intuit"><b>"The brain is rational; the mind may not be" (Figure 109)</b>When you cannot make up your mind between ordering a cheeseburger or a pineappleburger, your neurons are not balking or hesitating over whether to fire. Every neuron faithfully sums its inputs and obeys physics and chemistry without ever forgetting arithmetic. Your high-level confusion — or a mistaken belief, or a feeling of beauty — is an <span class="term">epiphenomenon</span> supported by utterly reliable, law-abiding hardware underneath.</div>
+  <p>This clean separation of levels also delivers a decisive reply to philosopher <b>J. R. Lucas</b>, whose Gödelian argument against machine intelligence was first examined in <a class="xref" href="../16-ch15-jumping-out-of-the-system/">Chapter XV</a>. Lucas made two level-confusing assumptions:</p>
+  <table class="spec">
+    <thead>
+      <tr><th>Lucas's assumption</th><th>Hofstadter's level-distinction reply</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Every machine is a concrete formal system, so Gödel's theorem must trap any AI — and rules like <span class="term">modus ponens</span> must be hard-wired immutably into it.</td>
+        <td>An AI program <i>is</i> a formal system on its bottom (hardware/machine-code) level, just as a brain obeys physics at the neural level. Its intelligence — analogies, forgetting, shifting beliefs — lives on an emergent top level where Gödel's theorem does not apply in Lucas's one-level way.</td>
+      </tr>
+      <tr>
+        <td>An <span class="term">inconsistent</span> machine would "happily affirm anything," because in formal logic a contradiction proves every statement.</td>
+        <td>That assumes the rigid <span class="term">propositional calculus</span> theorem <span class="code">⟨P ∧ ~P⟩ ⊃ Q</span> (<a class="xref" href="../08-ch07-the-propositional-calculus/#s-boom">Chapter VII, page 08</a>) is bolted into the hardware. In both humans and flexible AI, logical reasoning emerges loosely at the top level rather than blowing up the whole mind on a single contradiction.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 7 -->
+<section id="s-theorems">
+  <div class="sec-head"><div class="num">7</div><h2>Proving the Magnificrab impossible: Church's and Tarski's theorems</h2></div>
+  <p>Now we can finally settle the mystery of the Crab's flute. From the dialogue alone, we cannot tell whether the Crab claims to recognize <i>theorems of TNT</i> or <i>true statements of number theory</i> (which differ, as Gödel showed, because some true statements are unprovable). Under the AI or Reductionist Church-Turing Thesis, <b>both powers are mathematically impossible.</b></p>
+  <p>Both proofs use the exact same self-referential machinery developed in <a class="xref" href="../15-ch14-on-formally-undecidable-propositions-of-tnt-and-related-systems/">Chapter XIV</a>, and hinge on a sharp two-step distinction:</p>
+  <div class="words">
+    <b><span class="term">Expressible</span> in TNT:</b> a TNT formula translates a property accurately when read in English — true for numbers that have the property, false for numbers that don't.<br>
+    <b><span class="term">Representable</span> in TNT:</b> stronger — TNT can actually <i>prove</i> every true instance and <i>prove the negation</i> of every false instance. Crucial fact: every property testable by a terminating FlooP program is representable in TNT.
+  </div>
+
+  <div class="step-h"><span class="sn">1</span>Church's Theorem (1936): no decision procedure for TNT-theoremhood</div>
+  <p>Suppose there were an infallible method — a Crab, a mathematician, or a machine — that could sort every TNT formula into "theorem" or "non-theorem." By the Church-Turing Thesis, some terminating FlooP program could make the exact same decision from each formula's <span class="term">Gödel number</span>. Because every terminating FlooP test is representable in TNT, <b>TNT-theoremhood would be representable inside TNT itself</b>.</p>
+  <p>Now hand that representable formula to <span class="term">Gödel's sentence G</span>, which says <i>"G is not a theorem of TNT"</i>:</p>
+  <ul>
+    <li><b>Suppose G is a theorem.</b> Since theoremhood is representable, TNT must prove the formula saying "G is a theorem" — which is <span class="code">~G</span>. Now TNT proves both <span class="code">G</span> and <span class="code">~G</span>, making TNT inconsistent!</li>
+    <li><b>Suppose G is not a theorem.</b> Since theoremhood is representable, TNT must prove the formula saying "G is not a theorem" — which is <span class="code">G</span> itself! Contradiction again!</li>
+  </ul>
+  <p>Unlike Gödel's original proof (which escapes paradox by concluding G is true yet unprovable), here <i>both</i> doors slam shut. The only way out is to erase our starting assumption: theoremhood is <b>not</b> representable in TNT, no FlooP program can decide it, and no mind bound by the Church-Turing Thesis can be a theorem-detector.</p>
+
+  <div class="step-h"><span class="sn">2</span><span class="term">Tarski's theorem</span> (1933): truth cannot even be expressed inside TNT</div>
+  <p>Theoremhood is at least <i>expressible</i> in TNT, even though it isn't representable. What about <b>truth</b>? Alfred Tarski asked whether there is <i>any</i> TNT <span class="term">open formula</span> — call it <span class="code">TRUE{a}</span> — that even expresses "the formula with Gödel number <i>a</i> is true."</p>
+  <p>Suppose <span class="code">TRUE{a}</span> exists. Using Gödel's exact diagonal recipe, write the "uncle" formula <span class="code">∃a:⟨~TRUE{a} ∧ ARITHMOQUINE{a'',a}⟩</span>, give it Gödel number <i>t</i>, and <span class="term">arithmoquine</span> it to produce <b>Tarski's sentence T</b>: <span class="code">∃a:⟨~TRUE{a} ∧ ARITHMOQUINE{t,a}⟩</span>. Read on the meta-level, T says <i>"My own Gödel number belongs to a false statement"</i> — reproducing the <span class="term">Epimenides paradox</span> to a tee inside TNT!</p>
+  <p>Why can't we just shrug this off the way we shrug off the English liar paradox? Because T lives on <b>two levels at once</b>. On the bottom level — its <b>arithmetical substrate</b> — T is a concrete statement about whole numbers, addition, and multiplication. A statement about whole numbers cannot be simultaneously true and false! Therefore <span class="code">TRUE{a}</span> cannot exist in TNT at all. Truth is even more elusive than theoremhood — and the Magnificrab's flute trick is doubly impossible.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Step through the self-reference trap: Church vs. Tarski</h3>
+    <p class="small-note" style="margin-top:0">Switch between the two theorems, advance the chain of deductions, and test both truth-value branches to watch the contradiction snap shut.</p>
+    <div class="row" id="trTabs">
+      <button class="ghost small on" data-t="church">Church's Theorem (Theoremhood)</button>
+      <button class="ghost small" data-t="tarski">Tarski's Theorem (Truth)</button>
+    </div>
+    <div class="trap-steps" id="trSteps"></div>
+    <div class="row">
+      <button id="trNext">Next step →</button>
+      <button class="ghost small" id="trReset">Reset</button>
+      <span class="small-note" id="trProg"></span>
+    </div>
+    <div class="branch-box" id="trBranch" hidden>
+      <div class="lbl-s" id="trBranchLbl">Test both branches — neither survives</div>
+      <div class="row" id="trBranchBtns">
+        <button class="ghost small on" data-b="0" id="trB0"></button>
+        <button class="ghost small" data-b="1" id="trB1"></button>
+      </div>
+      <div class="branch-res" id="trBranchRes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="s-meaning">
+  <div class="sec-head"><div class="num">8</div><h2>Syntactic vs. semantic form, beauty, and the neural substrate of the Liar</h2></div>
+  <p>If no fixed test can decide theoremhood or truth, what <i>are</i> we responding to when we look at a painting or listen to a Bach flute melody and sense something deep? The pattern enters our eyes or ears as raw dots or sound waves, yet our minds act as interpreters that pull out rich, high-dimensional meaning — meaning that keeps unfolding over years and never feels "finished."</p>
+  <p>Hofstadter uses this contrast to split "form" into two sharply different kinds:</p>
+  <table class="spec">
+    <thead>
+      <tr><th>Kind of form</th><th>How it is tested</th><th>Where it lives</th><th>Examples</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Syntactic form</b></td>
+        <td>A predictably terminating test (like a BlooP program) always finishes with yes or no.</td>
+        <td>Localized unambiguously right inside the object itself — nothing is hidden.</td>
+        <td>Is a TNT string <span class="term">well-formed</span>? Does a number equal 1,729? How many notes are in a score?</td>
+      </tr>
+      <tr>
+        <td><b>Semantic form</b></td>
+        <td>Open-ended search; no guaranteed stopping time (beyond BlooP — and often beyond FlooP).</td>
+        <td>Spread across the object's connections to a potentially infinite web of other strings, concepts, or experiences.</td>
+        <td>Is a TNT string a theorem? Is it true? What does a Bach fugue or an ancient tablet mean?</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>This returns directly to <a class="xref" href="../07-ch06-the-location-of-meaning/#s-jukebox">Chapter VI (page 07)</a>: a piece of music or a written text is partly a carrier of <span class="term">explicit meaning</span> and partly a <span class="term">trigger</span>. Consider an ancient inscribed tablet: its meaning lives partly carved in the stone, and partly distributed across the libraries and brains of scholars who connect it to everything else they know. And <b>beauty</b> is even more slippery: it shifts not only from person to person, but within the same beholder from one mood or decade to the next, as different mental interpreters awaken. That is why Hofstadter paired beauty in <i>The Magnificrab, Indeed</i> with arithmetical truth — both resist any closed, mechanical decision procedure.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Test the boundary: syntactic, semantic, or interpreter-relative?</h3>
+    <p class="small-note" style="margin-top:0">Pick a question below, make your call, and see where it lands on Hofstadter's map of form and computability.</p>
+    <div class="row" id="clItems">
+      <button class="ghost small on" data-i="0">Well-formed TNT?</button>
+      <button class="ghost small" data-i="1">1,729 = two cubes?</button>
+      <button class="ghost small" data-i="2">TNT theorem?</button>
+      <button class="ghost small" data-i="3">FlooP halts?</button>
+      <button class="ghost small" data-i="4">TNT truth?</button>
+      <button class="ghost small" data-i="5">Flute beauty?</button>
+    </div>
+    <div class="clf-prompt">
+      <div class="lbl-s" id="clKind">Question</div>
+      <h4 id="clQ"></h4>
+      <p style="margin:0;font-size:15.5px;color:var(--ink2)" id="clCtx"></p>
+    </div>
+    <div class="row" id="clChoices">
+      <button class="ghost small" data-c="syn">Syntactic (bounded / decidable)</button>
+      <button class="ghost small" data-c="sem">Semantic (open-ended / undecidable)</button>
+      <button class="ghost small" data-c="int">Interpreter-relative (context-dependent)</button>
+    </div>
+    <div class="clf-fb" id="clFb" hidden></div>
+  </div>
+
+  <h3>The neural substrate of the Epimenides paradox</h3>
+  <p>Hofstadter closes Chapter XVII with a haunting parallel. Tarski's proof stunned us because it gave the Epimenides paradox ("This sentence is false") a concrete <b>arithmetical substrate</b> — forcing a plain statement about whole numbers to be both true and false at once. What if the ordinary English liar paradox has a physical substrate too: the <b>neural substrate</b> of the brain?</p>
+  <p>When you hear <i>"This sentence is false,"</i> your brain builds an internal coding of the sentence — an interacting constellation of active symbols — and then tries to classify it as true or false. What if the physical act of classifying it would disrupt the very neural configuration encoding the sentence? That would be the brain's exact equivalent of forcing a record player to play its self-breaking record (<a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-records">Chapter IV, page 05</a>). If Hofstadter is right, no finite physical brain can ever house a completely accurate internal model of truth — not for mystical reasons, but because doing so would demand two physically incompatible events in the same neurons at the same time.</p>
+</section>
+
+<!-- 9 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">9</div><h2>One-breath recap</h2></div>
+  <p class="big-idea">The Magnificrab's flute trick — sorting mathematical truth by ear — is a bluff, because no finite mind or program can decide all of arithmetic: beneath informal intuition, analogy, and even human confusion lies a computable, law-abiding substrate, yet self-reference (Church's and Tarski's theorems) guarantees that theoremhood, truth, and deep semantic meaning can never be compressed into a single infallible test.</p>
+</section>
+
+<!-- 10 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">10</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Nearly fifty years after Chapter XVII, four of its central threads — combining intuition with formal proof, rational hardware producing fallible minds, undecidability in concrete computation, and whether physics breaks the Church-Turing Thesis — have moved from philosophy into experimental science and engineering.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · Artificial Intuition meets formal proof</div>
+      <h4>AI now pairs Ramanujan-style conjecture hunting with machine-checked proofs</h4>
+      <p class="mv-then"><b>In the book:</b> Ramanujan leaped intuitively to startling continued fractions (sometimes right, sometimes wrong), while Church's Theorem rules out any single infallible proof-decider (<a class="xref" href="#s-prodigies">sections 4</a> &amp; <a class="xref" href="#s-theorems">7</a>).</p>
+      <p><b>Now:</b> Modern AI splits the job into two halves — heuristic intuition and strict verification — rather than pretending to be a Magnificrab. In a <span class="term">peer-reviewed</span> 2021 <i>Nature</i> paper, the Technion's <a href="https://www.nature.com/articles/s41586-021-03229-4" target="_blank" rel="noopener">Ramanujan Machine</a> used numerical search algorithms to discover dozens of new continued-fraction conjectures for π, <i>e</i>, Catalan's constant, and Riemann zeta values without supplying proofs — explicitly echoing Ramanujan's intuitive leaps, with some conjectures quickly proved and others left open. On the verification side, Google DeepMind's <a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener">AlphaProof</a> (published in <i>Nature</i> in November 2025, Vol. 651, 2026) paired a neural language model — learning from practice variants while solving each problem — with the Lean <span class="term">proof assistant</span>, solving three of five non-geometry problems at the 2024 International Mathematical Olympiad (including the hardest, P6) and reaching silver-medal standard alongside AlphaGeometry 2 — while still needing multi-day compute and relying heavily on Lean's existing libraries.</p>
+      <p class="mv-so"><b>Why it matters:</b> Because Church's Theorem forbids a universal shortcut, real mathematical AI works the way Hardy and Ramanujan did together: bold, fallible pattern-finding paired with relentless formal checking.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · rational hardware, fallible minds</div>
+      <h4>LLM hallucinations are a vivid modern case of Figure 109</h4>
+      <p class="mv-then"><b>In the book:</b> faultless low-level hardware (neurons or logic gates) can support mistaken, confused, or non-skimmable high-level thought (<a class="xref" href="#s-skimmable">sections 5</a> &amp; <a class="xref" href="#s-levels">6</a>).</p>
+      <p><b>Now:</b> Today's <span class="term">large language models</span> run on billions of error-free floating-point multiplications — yet they still produce confident fabrications ("hallucinations") and rely on dense sub-symbolic layers that cannot be skimmed off into neat deductive rules. In a September 2025 <span class="term">preprint</span>, <a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">Why Language Models Hallucinate</a>, researchers from OpenAI and Georgia Tech showed mathematically that hallucinations need no mysterious hardware glitch: they arise naturally from statistical errors in binary classification during pretraining, compounded by standard benchmark grading that rewards an overconfident guess over admitting "I don't know." Separate <span class="term">mechanistic interpretability</span> work confirms that internal neural circuits frequently diverge from the tidy explanations models print on the surface.</p>
+      <p class="mv-so"><b>Why it matters:</b> Exact low-level computation does not guarantee high-level truth — confirming Hofstadter's warning against confusing a machine's faultless hardware with an infallible mind.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Computability · undecidability in the wild</div>
+      <h4>Settling just 5-state Turing machines took 60 years and a formal proof assistant</h4>
+      <p class="mv-then"><b>In the book:</b> Church's Theorem and Turing's <span class="term">halting problem</span> mean no single algorithm can decide every formal question, leaving open-ended semantic trails (<a class="xref" href="#s-theorems">sections 7</a> &amp; <a class="xref" href="#s-meaning">8</a>).</p>
+      <p><b>Now:</b> That theoretical wall shows up with shocking speed in the <span class="term">Busy Beaver</span> game, a concrete uncomputable problem tightly linked to the halting problem. In July 2024 (documented in a September 2025 <a href="https://arxiv.org/abs/2509.12337" target="_blank" rel="noopener">arXiv paper</a> and the <a href="https://discuss.bbchallenge.org/t/july-2nd-2024-we-have-proved-bb-5-47-176-870/237" target="_blank" rel="noopener">bbchallenge announcement</a>), an international online collaboration formally verified in the Coq proof assistant that <b>BB(5) = 47,176,870</b> — the first new Busy Beaver value settled in over forty years. Doing so required sifting 181,385,789 five-state machines with a battery of custom specialized deciders plus hand-crafted proofs for stubborn individual holdouts. Even tiny 6-state machines already entangle with notoriously hard unsolved number-theory behavior.</p>
+      <p class="mv-so"><b>Why it matters:</b> Undecidability is not a distant pathology hidden in giant systems — it bites in machines with only five states, proving why open-ended ingenuity can never be replaced by one universal decider.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Physics &amp; computability · quantum hardware</div>
+      <h4>Fault-tolerant quantum chips challenge speed, not the Church-Turing Thesis</h4>
+      <p class="mv-then"><b>In the book:</b> the Microscopic and Reductionist Church-Turing Theses bet that every physical component of nature can be simulated by a FlooP program (<a class="xref" href="#s-ct">section 3</a>).</p>
+      <p><b>Now:</b> Quantum computing has crossed a major engineering milestone. In December 2024 (<i>Nature</i>, Vol. 638, 2025), Google Quantum AI's <a href="https://www.nature.com/articles/s41586-024-08449-y" target="_blank" rel="noopener">Willow processor</a> demonstrated error correction below the threshold where adding physical <span class="term">qubits</span> shrinks rather than grows the error rate — cutting logical error rates by a factor of 2.14 each time the grid grew, up to a 101-qubit grid whose encoded logical memory outlasted its best single physical qubit by 2.4×. Yet a crucial misconception persists: <b>quantum computers do not violate the standard Church-Turing Thesis.</b> Every quantum circuit can still be simulated step-by-step on an ordinary Turing machine (given enough time), so quantum hardware cannot solve the halting problem or decide TNT-theoremhood. What quantum computers challenge is the stronger <span class="term">extended Church-Turing thesis</span> — a question of speed, not what is computable in principle.</p>
+      <p class="mv-so"><b>Why it matters:</b> Even our most exotic physical hardware stays strictly inside Turing's computability boundary — leaving the Magnificrab just as impossible in a quantum universe as in a classical one.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>The Magnificrab, Indeed</i> and Chapter XVII. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=49794848"></script>
+<script src="../assets/glossary.js?v=4cdf42af"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. The Magnificrab's Flute-Score Player ===== */
+/* Consonant D-major motifs (honoring Bach's Magnificat in D) for TRUE formulas;
+   unresolved halting minor/modal phrases (zero harsh simultaneous clashes) for FALSE;
+   scattered single-voice staccato blips for gibberish; polite 2-note hush for Goldbach. */
+const SCORES={
+  peano:{
+    title:'Sheet 1 · "Third Piano Postulate"',
+    formula:'∀a:~Sa=0',
+    meaning:'"Zero is not the successor of any natural number."',
+    badge:'True', bcls:'true',
+    crab:'"That’s the third Piano Postulate. They’re obvious, but catchy."',
+    note:'Bright D-major opening motif (D–F♯–A–D) — clean, resolved, consonant.',
+    spb:0.28,
+    voices:[
+      {ev:toEvents([[62,1],[66,1],[69,1],[74,2],[73,1],[74,2]]), color:'var(--escher)', gain:0.20, timbre:'soft'},
+      {ev:toEvents([[50,3],[57,2],[57,1],[50,2]]), color:'var(--godel)', gain:0.13, timbre:'soft'}
+    ]
+  },
+  p13:{
+    title:'Sheet 2 · Crab’s own sheet (13 S’s)',
+    formula:'~∃a:∃b:(SSa·SSb)=SSSSSSSSSSSSS0',
+    meaning:'"13 is not the product of two numbers ≥ 2" — i.e., 13 is prime.',
+    badge:'True', bcls:'true',
+    crab:'"Isn’t it lovely? Just my usual music notation, nothing more."',
+    note:'Graceful Baroque D-major phrase ending on a clear home-note cadence.',
+    spb:0.26,
+    voices:[
+      {ev:toEvents([[69,1],[71,1],[73,1],[74,1.5],[71,.5],[69,1],[66,1],[62,2]]), color:'var(--escher)', gain:0.20, timbre:'soft'},
+      {ev:toEvents([[57,2],[57,1],[62,2],[57,2],[50,2]]), color:'var(--godel)', gain:0.13, timbre:'soft'}
+    ]
+  },
+  p14:{
+    title:'Sheet 3 · Achilles adds one S (14 S’s)',
+    formula:'~∃a:∃b:(SSa·SSb)=SSSSSSSSSSSSSS0',
+    meaning:'"14 is prime" — false (14 = 2 × 7).',
+    badge:'False', bcls:'false',
+    crab:'"You completely failed to grasp the subtleties of my piece! Beauty eludes mere imitation."',
+    note:'Single-voice halting D-minor phrase that stalls on an unresolved note — no beauty, no resolution.',
+    spb:0.30,
+    voices:[
+      {ev:toEvents([[69,1],[70,1],[69,1],[65,1.5],[null,.5],[64,1.5],[62,1],[61,2]]), color:'var(--bach)', gain:0.20, timbre:'soft'}
+    ]
+  },
+  p17:{
+    title:'Sheet 4 · Crab’s Fix #1: add 3 S’s (17 S’s)',
+    formula:'~∃a:∃b:(SSa·SSb)=SSSSSSSSSSSSSSSSS0',
+    meaning:'"17 is prime" — true again! (Adding 5 S’s gives 19, also prime.)',
+    badge:'True', bcls:'true',
+    crab:'"Insert three more S’s — or five — near the end. That creates a subtle and unusual effect."',
+    note:'Restored to D major with an airy lift up to high F♯ and a warm close.',
+    spb:0.26,
+    voices:[
+      {ev:toEvents([[69,1],[71,1],[74,1],[78,1.5],[76,.5],[74,1],[73,1],[74,2]]), color:'var(--escher)', gain:0.20, timbre:'soft'},
+      {ev:toEvents([[57,2],[62,2],[57,3],[62,2]]), color:'var(--godel)', gain:0.13, timbre:'soft'}
+    ]
+  },
+  n14:{
+    title:'Sheet 5 · Crab’s Fix #2: add a second tilde (14 S’s)',
+    formula:'~~∃a:∃b:(SSa·SSb)=SSSSSSSSSSSSSS0',
+    meaning:'"It is not the case that 14 is prime" — i.e., 14 is composite (true!).',
+    badge:'True', bcls:'true',
+    crab:'"Having two tildes in a row never fails to give a gay little twist to a piece."',
+    note:'Playful double-ornament opening (two quick upbeat notes) settling brightly into D major.',
+    spb:0.25,
+    voices:[
+      {ev:toEvents([[73,.5],[74,.5],[71,1],[69,1],[66,1],[69,1],[71,1],[74,2]]), color:'var(--escher)', gain:0.20, timbre:'soft'},
+      {ev:toEvents([[null,1],[55,1],[57,1],[62,1],[57,2],[50,2]]), color:'var(--godel)', gain:0.13, timbre:'soft'}
+    ]
+  },
+  n17:{
+    title:'Sheet 6 · Achilles tries BOTH fixes at once (17 S’s)',
+    formula:'~~∃a:∃b:(SSa·SSb)=SSSSSSSSSSSSSSSSS0',
+    meaning:'"17 is composite" — false! Combining two valid fixes flips truth back to false.',
+    badge:'False', bcls:'false',
+    crab:'"Never try to put too much into any single piece! It creates an imbalance that destroys all the charm."',
+    note:'Starts with the upbeat ornament, then droops off into an unresolved minor descent.',
+    spb:0.29,
+    voices:[
+      {ev:toEvents([[73,.5],[74,.5],[70,1],[69,1],[65,1],[64,1.5],[null,.5],[61,2]]), color:'var(--bach)', gain:0.20, timbre:'soft'}
+    ]
+  },
+  pyth345:{
+    title:'Sheet 7 · Achilles’s first composition',
+    formula:'((SSS0·SSS0)+(SSSS0·SSSS0))=(SSSSS0·SSSSS0)',
+    meaning:'3² + 4² = 5² (9 + 16 = 25) — true!',
+    badge:'True', bcls:'true',
+    crab:'"Quite nice, Achilles! Shifting from a 3/3 rhythm to 4/4 and then to 5/5 is quite exotic."',
+    note:'Three-note, four-note, and five-note ascending groups in bright D major.',
+    spb:0.22,
+    voices:[
+      {ev:toEvents([[62,1],[66,1],[69,1],[66,1],[69,1],[71,1],[74,1],[69,1],[71,1],[73,1],[74,1],[78,2]]), color:'var(--escher)', gain:0.20, timbre:'soft'},
+      {ev:toEvents([[50,3],[55,4],[57,3],[62,3]]), color:'var(--godel)', gain:0.13, timbre:'soft'}
+    ]
+  },
+  cage:{
+    title:'Sheet 8 · Achilles’s "John Cage" gibberish',
+    formula:'∀00a∀’∀~~∃∃:b+cS(∃∃=0∧⊃((~d)<∨(∀S~+(>∨',
+    meaning:'Not even well-formed TNT — pure syntactic nonsense.',
+    badge:'Ill-formed', bcls:'ill',
+    crab:'"Totally meaningless cacophony! I am not a garbage disposal for musical trash."',
+    note:'Erratic, disconnected single-voice jumps with awkward silences — no tonal center.',
+    spb:0.22,
+    voices:[
+      {ev:toEvents([[79,.5],[null,.5],[53,.5],[72,.5],[null,1],[61,.5],[77,.5],[55,.5],[null,.5],[68,.5],[58,1]]), color:'var(--gold)', gain:0.19, timbre:'harpsi'}
+    ]
+  },
+  sqrt2:{
+    title:'Sheet 9 · "The Song of Pythagoras"',
+    formula:'∀a:∀b:⟨(a·a)=(SS0·(b·b))⊃a=0⟩',
+    meaning:'"If a² = 2b², then a = 0" — meaning √2 is irrational (true!).',
+    badge:'True', bcls:'true',
+    crab:'"A little gem! It obeys all the rules of harmony, yet has a certain — what shall I say? — irrational appeal."',
+    note:'Poised, singing Baroque melody in D major with a rich consonant bass line.',
+    spb:0.27,
+    voices:[
+      {ev:toEvents([[74,1.5],[73,.5],[71,1],[69,1],[66,1],[69,1],[71,1],[73,1],[74,2]]), color:'var(--escher)', gain:0.20, timbre:'soft'},
+      {ev:toEvents([[62,2],[55,2],[62,2],[57,2],[62,2]]), color:'var(--godel)', gain:0.14, timbre:'soft'}
+    ]
+  },
+  goldbach:{
+    title:'Sheet 10 · Achilles’s teahouse napkin (Goldbach’s conjecture)',
+    formula:'∀a:∃b:∃c:⟨~∃d:∃e:⟨(SSd·SSe)=b∨(SSd·SSe)=c⟩ ∧ (a+a)=(b+c)⟩',
+    meaning:'Every even number is the sum of two non-composite numbers (Goldbach’s famous unsolved conjecture).',
+    badge:'Unproved!', bcls:'open',
+    crab:'"Ahem… I really have to HEAR a piece first — and playing in this fine teahouse would be most impolite! Whew, close call!"',
+    note:'Two hesitant, hushed breath-notes — then silence. The Crab refuses to play!',
+    spb:0.34,
+    voices:[
+      {ev:toEvents([[69,.6],[null,1.2],[69,.5],[null,2.2]]), color:'var(--godel)', gain:0.14, timbre:'soft'}
+    ]
+  }
+};
+let flCur='peano';
+function drawFL(){
+  const s=SCORES[flCur];
+  $('flTitle').textContent=s.title;
+  $('flForm').textContent=s.formula;
+  $('flMean').textContent=s.meaning;
+  const b=$('flBadge'); b.textContent=s.badge; b.className='badge '+s.bcls;
+  $('flCrab').textContent=s.crab;
+  $('flAudioNote').textContent=s.note;
+  drawRoll($('flCanvas'), s.voices);
+}
+playToggle($('flPlay'),()=>{
+  const s=SCORES[flCur];
+  playVoices($('flCanvas'), s.voices, s.spb);
+});
+$('flBtns').onclick=e=>{
+  const b=e.target.closest('[data-s]'); if(!b)return;
+  flCur=b.dataset.s;
+  $('flBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  const wasOn=$('flPlay').classList.contains('on');
+  if(wasOn) stopSound();
+  drawFL();
+  if(wasOn) $('flPlay').click();
+};
+
+/* ===== 2. Church-Turing Thesis "Tea-Strength" Explorer ===== */
+const CT_VERS={
+  roszak:{
+    name:'Theodore Roszak Version', str:'Anti-computational (extreme)', pct:6, col:'var(--bach)',
+    claim:'"Computers are ridiculous. So is science in general."',
+    note:'Hofstadter’s tongue-in-cheek label for thinkers who treat anything numerical or exact as a threat to human values — missing the beauty of studying abstract structures like the mind.',
+    crab:'Unrestricted — rejects scientific limits altogether.',
+    ai:'Dismisses AI as absurd from the start.',
+    level:'None.'
+  },
+  soulists:{
+    name:'Soulists’ Version', str:'Anti-reductionist', pct:16, col:'var(--bach)',
+    claim:'Computers can only vaguely approximate minor brain tasks, never the interesting ones — and even if they did, that would leave the soul untouched.',
+    note:'Hofstadter groups critics such as Hubert Dreyfus, J. R. Lucas, Michael Polanyi, and neurophysiologist John Eccles here: they see beauty and consciousness as belonging to an elusive soul beyond any machine.',
+    crab:'Implausible, yet not ruled out in principle.',
+    ai:'True intelligence or appreciation of beauty is impossible for machines.',
+    level:'None for higher mind or soul.'
+  },
+  taut:{
+    name:'Tautological Version', str:'Mildest (baseline)', pct:26, col:'var(--gold)',
+    claim:'Mathematics problems can be solved only by doing mathematics.',
+    note:'Sounds almost empty until you unpack the words: via Gödel numbering, almost any math problem becomes testing a property of numbers — and "doing math" seems to mean repeating basic arithmetic loops.',
+    crab:'Unclear until "doing mathematics" is pinned down.',
+    ai:'Neutral — sets up the real question.',
+    level:'Definition of mathematical method.'
+  },
+  public:{
+    name:'Public-Processes Version', str:'Cautious (leaves a loophole)', pct:40, col:'var(--gold)',
+    claim:'Any finite, consistent method for sorting numbers that can be communicated reliably in language can be matched by a terminating FlooP program.',
+    note:'Adds a communicability proviso to placate mystics: public math is FlooP-able, while private, wordless subconscious insight is left unjudged.',
+    crab:'Allowed — if the Crab’s "ear for beauty" is strictly private and incommunicable.',
+    ai:'Covers explicit, teachable methods, not private intuition.',
+    level:'Input–output match for communicable methods only.'
+  },
+  standard:{
+    name:'Standard Version', str:'Classic computability', pct:54, col:'var(--godel)',
+    claim:'Any finite, consistent method a sentient being uses to sort numbers into two classes can be matched by a terminating FlooP program (a general recursive function).',
+    note:'The textbook form of the thesis: there are no secret mathematical operations beyond FlooP’s basic arithmetic and unbounded loops.',
+    crab:'Ruled out for theoremhood (via Church’s Theorem) and truth (via Tarski’s Theorem).',
+    ai:'Any systematic math problem a human can decide, a program can decide.',
+    level:'Input–output equivalence (same answers, any route).'
+  },
+  hardy:{
+    name:'Hardy’s Version', str:'Human-to-human equivalence', pct:62, col:'var(--godel)',
+    claim:'"At bottom, all mathematicians are isomorphic."',
+    note:'Paraphrased from G. H. Hardy’s verdict on Ramanujan: even the most astonishing genius uses the same basic kind of thinking as ordinary mathematicians, just faster and with deeper pattern memory.',
+    crab:'Ruled out once you believe ordinary mathematicians cannot beat FlooP.',
+    ai:'No mystical gulf separates genius from ordinary cognition.',
+    level:'High-level mathematical thought across minds.'
+  },
+  iso:{
+    name:'Isomorphism Version', str:'Stronger (step-by-step)', pct:74, col:'var(--godel)',
+    claim:'Not only does a terminating FlooP program give the same answers — on an abstract level, its steps correspond one-to-one with the mental steps in the brain.',
+    note:'Drops the public-processes loophole. A lightning calculator and a pocket calculator mirror each other at the arithmetic-step level, even though neurons and transistors look nothing alike below.',
+    crab:'Ruled out — any finite mental sorting method maps onto FlooP steps.',
+    ai:'Supports "skimming off" top-level arithmetic into software.',
+    level:'Top-level symbolic steps (not neurons vs. bits).'
+  },
+  micro:{
+    name:'Microscopic Version', str:'Physical reductionism', pct:84, col:'var(--escher)',
+    claim:'The behavior of any physical component of a living being (such as a single cell) can be simulated by a FlooP program to any desired accuracy.',
+    note:'An article of reductionistic faith: brain cells obey computable chemistry and physics with no more magic than stomach cells digesting food.',
+    crab:'Ruled out — a finite computable brain cannot decide undecidable math.',
+    ai:'Guarantees brain simulation is possible in principle.',
+    level:'Cell-by-cell physical hardware.'
+  },
+  reduct:{
+    name:'Reductionist’s Version', str:'Macroscopic corollary', pct:92, col:'var(--escher)',
+    claim:'All brain processes are derived from a computable substrate.',
+    note:'A terse corollary of the Microscopic Version: even if high-level thoughts are messy and non-skimmable, everything they do rides on computable lower-level physics.',
+    crab:'Ruled out — makes the Magnificrab impossible.',
+    ai:'Strongest theoretical foundation for believing AI is possible in principle.',
+    level:'Entire brain emerging from computable physics.'
+  },
+  ai:{
+    name:'AI Version (+ the AI Thesis)', str:'Strongest', pct:100, col:'var(--escher)',
+    claim:'Mental processes of any sort can be simulated by a computer program whose underlying language has the power of FlooP (all partial recursive functions).',
+    note:'Paired with Hofstadter’s AI Thesis — that as machine intelligence evolves, its inner mechanisms will gradually converge toward those underlying human intelligence.',
+    crab:'Completely ruled out — neither theoremhood nor truth can be sensed by beauty.',
+    ai:'Full human-like thought, imagery, and creativity are computable in principle.',
+    level:'All mental processes (emergent multi-level software).'
+  }
+};
+let ctCur='standard';
+function drawCT(){
+  const d=CT_VERS[ctCur];
+  $('ctName').textContent=d.name;
+  $('ctStrength').textContent=d.str;
+  $('ctFill').style.width=d.pct+'%';
+  $('ctFill').style.background=d.col;
+  $('ctClaim').textContent=d.claim;
+  $('ctNote').textContent=d.note;
+  $('ctCrab').textContent=d.crab;
+  $('ctAI').textContent=d.ai;
+  $('ctLevel').textContent=d.level;
+}
+$('ctList').onclick=e=>{
+  const b=e.target.closest('[data-ct]'); if(!b)return;
+  ctCur=b.dataset.ct;
+  $('ctList').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawCT();
+};
+
+/* ===== 3. Self-Reference Trap: Church vs. Tarski Stepper ===== */
+const TRAPS={
+  church:{
+    steps:[
+      '<b>1 · Assume the Crab succeeds:</b> Suppose some finite, infallible method can tell TNT theorems from non-theorems.',
+      '<b>2 · Apply the Church-Turing Thesis:</b> Then some terminating FlooP program decides TNT-theoremhood from any formula’s Gödel number.',
+      '<b>3 · Representability in TNT:</b> Every terminating FlooP test is <i>representable</i> inside TNT — so TNT has a formula that proves every true case of "x is a theorem" and proves the negation of every false case.',
+      '<b>4 · Feed in Gödel’s sentence G:</b> Recall that G says "G is not a theorem of TNT." Now test whether G is a theorem or not!'
+    ],
+    b0Lbl:'Suppose G IS a theorem',
+    b1Lbl:'Suppose G is NOT a theorem',
+    b0:'If G is a theorem, representability forces TNT to prove "G is a theorem" — which is ~G. Now TNT proves both G and ~G, so TNT is inconsistent! Contradiction.',
+    b1:'If G is NOT a theorem, representability forces TNT to prove "G is not a theorem" — which is G itself! So G is a theorem after all. Contradiction! Both doors slam shut — no decision procedure for TNT-theoremhood can exist.'
+  },
+  tarski:{
+    steps:[
+      '<b>1 · Assume truth is expressible:</b> Suppose some TNT open formula TRUE{a} translates "the formula with Gödel number a is true."',
+      '<b>2 · Build the uncle:</b> Form ∃a:⟨~TRUE{a} ∧ ARITHMOQUINE{a\'\',a}⟩ and let t be its Gödel number.',
+      '<b>3 · Arithmoquine it into T:</b> Plug t in to get Tarski’s sentence T: ∃a:⟨~TRUE{a} ∧ ARITHMOQUINE{t,a}⟩. On the meta-level, T says: "I am false."',
+      '<b>4 · Check both levels at once:</b> Unlike English wordplay, T is also a concrete statement about whole numbers (its arithmetical substrate). Test whether T is true or false!'
+    ],
+    b0Lbl:'Suppose T is TRUE',
+    b1Lbl:'Suppose T is FALSE',
+    b0:'If T is true, then what T says ("T is false") holds — so T is false! A concrete statement about whole numbers would be true and false at once. Impossible.',
+    b1:'If T is false, then what T says ("T is false") is actually right — so T is true! Again, an arithmetic statement would be both true and false. Therefore TRUE{a} cannot even be expressed in TNT.'
+  }
+};
+let trCur='church', trStep=1, trB=0;
+function drawTrap(){
+  const d=TRAPS[trCur];
+  $('trSteps').innerHTML=d.steps.map((txt,i)=>{
+    const cls=i<trStep?(i===d.steps.length-1&&trStep>=d.steps.length?'tstep boom':'tstep vis'):'tstep';
+    return `<div class="${cls}">${txt}</div>`;
+  }).join('');
+  $('trProg').textContent=`Step ${trStep} of ${d.steps.length}`;
+  $('trNext').disabled=trStep>=d.steps.length;
+  $('trNext').classList.toggle('off',trStep>=d.steps.length);
+  const showB=trStep>=d.steps.length;
+  $('trBranch').hidden=!showB;
+  if(showB){
+    $('trB0').textContent=d.b0Lbl;
+    $('trB1').textContent=d.b1Lbl;
+    $('trBranchBtns').querySelectorAll('button').forEach((k,i)=>k.classList.toggle('on',i===trB));
+    $('trBranchRes').textContent=trB===0?d.b0:d.b1;
+  }
+}
+$('trTabs').onclick=e=>{
+  const b=e.target.closest('[data-t]'); if(!b)return;
+  trCur=b.dataset.t; trStep=1; trB=0;
+  $('trTabs').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawTrap();
+};
+$('trNext').onclick=()=>{if(trStep<TRAPS[trCur].steps.length){trStep++;drawTrap();}};
+$('trReset').onclick=()=>{trStep=1;trB=0;drawTrap();};
+$('trBranchBtns').onclick=e=>{
+  const b=e.target.closest('[data-b]'); if(!b)return;
+  trB=+b.dataset.b; drawTrap();
+};
+
+/* ===== 4. Syntactic vs. Semantic Form Classifier ===== */
+const CLF=[
+  {
+    q:'"Is this string of symbols a well-formed TNT formula?"',
+    ctx:'Example: checking whether ∀a:~Sa=0 follows TNT’s grammar rules, versus Achilles’s John-Cage gibberish.',
+    ans:'syn',
+    why:'<b>Syntactic (BlooP-testable).</b> Well-formedness lives entirely on the surface of the string itself. A bounded test always finishes in predictable time with a definite yes or no.'
+  },
+  {
+    q:'"Can 1,729 be written as the sum of two positive cubes in two different ways?"',
+    ctx:'Hardy’s taxicab number: checking all pairs (a, b) with a³ + b³ = 1,729.',
+    ans:'syn',
+    why:'<b>Syntactic / bounded (BlooP-testable).</b> Because a and b must be ≤ 12 (since 13³ = 2,197 > 1,729), a fixed bounded loop checks every candidate and always halts with yes (1³+12³ and 9³+10³).'
+  },
+  {
+    q:'"Is this arbitrary TNT formula a theorem of TNT?"',
+    ctx:'Example: deciding whether an arbitrary number-theory claim can be derived from TNT’s axioms.',
+    ans:'sem',
+    why:'<b>Semantic (undecidable — Church’s Theorem).</b> You can search for a derivation, and if one exists you will eventually find it — but if none exists, no universal bounded test can ever be sure you’re done.'
+  },
+  {
+    q:'"Does this arbitrary FlooP program eventually halt?"',
+    ctx:'Turing’s halting problem: inspecting an open-ended program with unbounded loops.',
+    ans:'sem',
+    why:'<b>Semantic (undecidable — Turing’s halting problem).</b> Just like TNT-theoremhood, halting depends on an open-ended computation; no single algorithm can decide it for all programs.'
+  },
+  {
+    q:'"Is this arbitrary TNT statement true of the natural numbers?"',
+    ctx:'Example: Goldbach’s conjecture, or any sentence in arithmetic.',
+    ans:'sem',
+    why:'<b>Semantic (not even expressible — Tarski’s Theorem).</b> Even deeper than theoremhood: no formula of TNT can express arithmetical truth without recreating the Epimenides paradox inside whole numbers.'
+  },
+  {
+    q:'"Is this flute melody beautiful?"',
+    ctx:'The Crab’s supposed criterion for sorting music — and what changes when the same listener hears a piece years later.',
+    ans:'int',
+    why:'<b>Interpreter-relative.</b> Not only is beauty non-syntactic, Hofstadter notes it isn’t even a fixed property of the object alone: it shifts across beholders and within one person as different mental interpreters awaken.'
+  }
+];
+let clIdx=0, clPick=null;
+function drawClf(){
+  const item=CLF[clIdx];
+  $('clKind').textContent=`Case ${clIdx+1} of ${CLF.length}`;
+  $('clQ').textContent=item.q;
+  $('clCtx').textContent=item.ctx;
+  $('clChoices').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k.dataset.c===clPick));
+  const fb=$('clFb');
+  if(!clPick){fb.hidden=true;return;}
+  const ok=clPick===item.ans;
+  fb.hidden=false;
+  fb.className='clf-fb '+(ok?'ok':'no');
+  fb.innerHTML=(ok?'<b>Spot on.</b> ':'<b>Not quite.</b> ')+item.why;
+}
+$('clItems').onclick=e=>{
+  const b=e.target.closest('[data-i]'); if(!b)return;
+  clIdx=+b.dataset.i; clPick=null;
+  $('clItems').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawClf();
+};
+$('clChoices').onclick=e=>{
+  const b=e.target.closest('[data-c]'); if(!b)return;
+  clPick=b.dataset.c; drawClf();
+};
+
+function drawAll(){drawFL();drawCT();drawTrap();drawClf();}
+addEventListener('resize',()=>requestAnimationFrame(drawAll));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>requestAnimationFrame(drawAll)).observe(document.querySelector('main'));
+}
+requestAnimationFrame(drawAll);
+</script>
+</body>
+</html>
