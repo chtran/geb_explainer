@@ -523,7 +523,7 @@ const Q_PRESETS=[
 function renderQuine(pred, preset){
   const clean=pred.trim()||'is a sentence fragment';
   const up=clean.toUpperCase();
-  const isLoop=preset?preset.loop:/quin|preceded by its quotation/i.test(clean);
+  const isLoop=preset?preset.loop:/\b(when|if|once|after)\s+(it\s+is\s+)?quined\b|\bquining\s+(it|itself|this|the)\b|\bpreceded\s+by\s+(its\s+)?(own\s+)?quotation\b|\byields\b.*\bquined\b|\bquined\b.*\byields\b/i.test(clean);
   const box=$('qOut');
   box.className='qbox'+(isLoop?' loop':'');
   box.innerHTML=`<span class="q-men">"${esc(up)}"</span> <span class="q-use">${esc(up)}.</span>`;
@@ -531,7 +531,7 @@ function renderQuine(pred, preset){
   if(preset){
     meta=preset.note;
   }else if(isLoop){
-    meta=`<b>Self-referential loop detected:</b> Your predicate mentions quining/preceding by quotation, so when you quine it, Sentence Q (the topic it describes) loops straight back to Sentence P itself!`;
+    meta=`<b>Self-referential loop detected:</b> Your predicate operates on the result of quining/preceding by quotation, so when you quine it, Sentence Q (the topic it describes) loops straight back to Sentence P itself!`;
   }else{
     meta=`<b>Not self-referential:</b> This sentence mentions the phrase <span class="code">"${esc(up)}"</span> and uses the predicate <span class="code">${esc(clean)}</span> to make a claim about that phrase — not about the whole double-length sentence.`;
   }
