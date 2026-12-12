@@ -70,5 +70,21 @@
   "elliptic curve": {
     "def": "A smooth, donut-shaped mathematical surface defined by a cubic equation, widely used in number theory and geometry.",
     "in": "21"
+  },
+  "fmri": {
+    "def": "Functional magnetic resonance imaging: a non-invasive brain scan that tracks where blood flow rises as regions become active.",
+    "in": "21"
+  },
+  "meg": {
+    "def": "Magnetoencephalography: a non-invasive helmet of sensitive sensors that measures tiny magnetic fields produced by firing neurons.",
+    "in": "21"
+  },
+  "intracranial eeg": {
+    "def": "Electrical brain recording taken from electrodes placed directly on or inside the brain (usually during medical evaluation for epilepsy), giving sharp timing and location.",
+    "in": "21"
+  },
+  "complex number": {
+    "def": "A number with two parts — an ordinary real number plus a multiple of i (the square root of −1) — that acts like a point on a 2D plane and naturally describes rotations and scaling.",
+    "in": "21"
   }
 }
