@@ -827,12 +827,12 @@ function stepTG(){
       st.main[st.pos]=' ';
       st.pos++;
       if(st.pos>=st.main.length || st.main[st.pos]===' '){ detach(`del removed ${old} and walked off the strand.`); }
-      else{ st.log=`<b>del</b>: deleted ${old} (leaving complement intact); bound to ${st.main[st.pos]} (unit ${st.pos+1}).`; }
+      else{ ensureComp(); st.log=`<b>del</b>: deleted ${old} (leaving complement intact); bound to ${st.main[st.pos]} (unit ${st.pos+1}).`; }
     }else{
       st.main.splice(st.pos,1);
       st.comp.splice(st.pos,1);
       if(st.pos>=st.main.length || st.main[st.pos]===' '){ detach(`del removed ${old} and walked off the end.`); }
-      else{ st.log=`<b>del</b>: deleted ${old}; bound to ${st.main[st.pos]} (unit ${st.pos+1}).`; }
+      else{ ensureComp(); st.log=`<b>del</b>: deleted ${old}; bound to ${st.main[st.pos]} (unit ${st.pos+1}).`; }
     }
   }else if(cmd==='mvr'){
     st.pos++;
