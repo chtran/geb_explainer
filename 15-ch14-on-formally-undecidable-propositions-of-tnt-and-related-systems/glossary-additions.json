@@ -1,0 +1,78 @@
+{
+  "use-mention distinction": {
+    "def": "The difference between using a word to talk about what it means and mentioning the word itself (usually in quotation marks) to talk about its letters or shape.",
+    "in": "15"
+  },
+  "quining": {
+    "def": "Preceding a phrase by its own quotation, named after philosopher Willard Van Orman Quine; applied to a predicate that talks about quining, it creates self-reference without words like \"this\".",
+    "in": "15"
+  },
+  "proof-pair": {
+    "def": "Two natural numbers (m, n) where m is the Gödel number of a valid derivation whose last line has Gödel number n.",
+    "in": "15"
+  },
+  "primitive recursive": {
+    "def": "Said of a calculation or yes/no test that can be carried out using only loops whose maximum number of steps is fixed in advance, so it is guaranteed to finish.",
+    "in": "15"
+  },
+  "bloop": {
+    "def": "Hofstadter’s toy programming language (Bounded Loop) in which every loop has a ceiling fixed before it starts, so every BlooP program is guaranteed to halt.",
+    "in": "15"
+  },
+  "austere tnt": {
+    "def": "The stripped-down version of TNT that uses only one variable letter (a, with primes: a, a', a'', …) so every symbol fits into a compact three-digit codon.",
+    "in": "15"
+  },
+  "express": {
+    "def": "Said of a formula with a free variable when, under the standard interpretation, it translates into a given property of numbers, even if the system cannot prove every true case.",
+    "in": "15"
+  },
+  "represent": {
+    "def": "Said of a formula with a free variable when the formal system proves every true instance of the property and proves the negation of every false instance.",
+    "in": "15"
+  },
+  "arithmoquining": {
+    "def": "Replacing every free variable in an open formula of TNT by the numeral for that formula’s own Gödel number — the arithmetic twin of quining.",
+    "in": "15"
+  },
+  "arithmoquinification": {
+    "def": "The Gödel number of the new formula produced by arithmoquining a given formula.",
+    "in": "15"
+  },
+  "cantor's diagonal method": {
+    "def": "Georg Cantor’s technique of feeding an object’s own index or code back into itself (along the diagonal of a table) to build something outside any given list.",
+    "in": "15"
+  },
+  "gödel's second incompleteness theorem": {
+    "def": "Kurt Gödel’s result that no consistent formal system strong enough to express basic arithmetic can prove a formula asserting its own consistency.",
+    "in": "15"
+  },
+  "nonstandard model": {
+    "def": "An interpretation that satisfies every axiom and theorem of a formal system of arithmetic while including extra, infinitely large supernatural numbers beyond 0, 1, 2, …",
+    "in": "15"
+  },
+  "nonstandard analysis": {
+    "def": "A formulation of calculus, pioneered by Abraham Robinson in the 1960s, that gives infinitely small numbers (infinitesimals) and infinitely large numbers a rigorous footing.",
+    "in": "15"
+  },
+  "infinitesimal": {
+    "def": "A nonzero number smaller in magnitude than every positive ordinary fraction, treated as the reciprocal of an infinitely large number in nonstandard analysis.",
+    "in": "15"
+  },
+  "diophantine equation": {
+    "def": "A polynomial equation with fixed integer coefficients and exponents set equal to zero, where only integer solutions are sought.",
+    "in": "15"
+  },
+  "hilbert's tenth problem": {
+    "def": "David Hilbert’s 1900 challenge asking for a single general algorithm to decide whether any given Diophantine equation has integer solutions — proved impossible in 1970.",
+    "in": "15"
+  },
+  "reinforcement learning": {
+    "def": "A machine-learning method in which an agent learns a strategy by trying actions in an environment and getting rewards for success.",
+    "in": "15"
+  },
+  "number field": {
+    "def": "In algebra, a system of numbers obtained by extending the rational numbers with finitely many roots of polynomial equations, such as adding √2 or √−1.",
+    "in": "15"
+  }
+}
