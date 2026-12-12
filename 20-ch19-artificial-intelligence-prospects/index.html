@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · Contrafactus + Chapter XIX: Artificial Intelligence: Prospects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.cols > div{min-width:0}
+
+/* Subjunc-TV dial lab */
+.tv-screen{background:var(--well);border:2px solid var(--rule);border-radius:12px;padding:16px 18px;margin:10px 0 12px;position:relative}
+.tv-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--rule)}
+.tv-ch{font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--godel)}
+.tv-tier{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:12px}
+.tv-tier.v{background:var(--escher-tint);color:var(--escher)}
+.tv-tier.p{background:var(--godel-tint);color:var(--godel)}
+.tv-tier.c{background:var(--gold-tint);color:var(--gold)}
+.tv-tier.cc{background:var(--bach-tint);color:var(--bach)}
+.tv-play{font:16.5px/1.55 "EB Garamond",Georgia,serif;color:var(--ink);margin:0 0 8px}
+.tv-why{font:13.5px/1.5 Inter,sans-serif;color:var(--ink2);margin:0}
+
+/* Stability ladder */
+.ladder{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.lstep{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:10px;padding:10px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.lstep b{color:var(--ink);font-size:14px}
+.lstep.e{border-left-color:var(--escher)}
+.lstep.g{border-left-color:var(--gold)}
+.lstep.b{border-left-color:var(--bach)}
+@media (max-width:600px){.lstep{grid-template-columns:1fr;gap:2px}}
+
+/* Bongard workbench */
+.bp-board{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+@media (max-width:680px){.bp-board{grid-template-columns:1fr}}
+.bp-side{background:var(--well);border:1px solid var(--rule);border-radius:12px;padding:12px}
+.bp-side h4{margin:0 0 8px;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);display:flex;justify-content:space-between}
+.bp-side.c1 h4{color:var(--godel)}
+.bp-side.c2 h4{color:var(--bach)}
+.bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bp-box{background:var(--field);border:1.5px solid var(--rule);border-radius:8px;aspect-ratio:1/1;display:grid;place-items:center;padding:4px;position:relative;overflow:hidden}
+.bp-box svg{width:100%;height:100%;display:block}
+.bp-box .bi{position:absolute;top:2px;left:5px;font:600 9.5px "JetBrains Mono",monospace;color:var(--mute)}
+.bp-panel{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:12px;font:14.5px/1.55 Inter,sans-serif;color:var(--ink2)}
+.bp-panel b{color:var(--ink)}
+.bp-panel .bp-k{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+
+/* Comparison / meiosis / demi-doublet tables */
+.spec{width:100%;border-collapse:collapse;font:14.5px/1.5 Inter,sans-serif;margin:12px 0}
+.spec th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
+.spec td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top;color:var(--ink2)}
+.spec td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+@media (max-width:640px){.spec td:first-child{white-space:normal}.spec{font-size:13.5px}}
+
+/* Idea-chords keyboard */
+.kb-wrap{margin:10px 0;overflow-x:auto}
+.kb-note{font:14px/1.5 Inter,sans-serif;color:var(--ink2);margin:8px 0 0}
+
+/* Ten Questions Explorer */
+.q-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+@media (max-width:680px){.q-grid{grid-template-columns:1fr}}
+.q-btn{text-align:left;background:var(--well);color:var(--ink);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font:500 13.5px/1.35 Inter,sans-serif;display:flex;gap:10px;align-items:baseline}
+.q-btn:hover{border-color:var(--ink);transform:none}
+.q-btn.on{background:var(--gold-tint);border-color:var(--gold);color:var(--ink)}
+.q-btn .qn{font:600 12px "JetBrains Mono",monospace;color:var(--gold);flex:none}
+.q-btn .qtag{margin-left:auto;font:600 10px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:2px 6px;border-radius:10px;flex:none;white-space:nowrap}
+.qtag.hit{background:var(--escher-tint);color:var(--escher)}
+.qtag.miss{background:var(--bach-tint);color:var(--bach)}
+.qtag.open{background:var(--godel-tint);color:var(--godel)}
+.q-detail{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:0 12px 12px 0;padding:16px 18px;margin-top:12px}
+.q-detail h4{margin:4px 0 8px;font-size:21px;font-weight:600;line-height:1.25}
+.q-detail p{margin:0 0 10px;font-size:16px}
+.q-detail p:last-child{margin-bottom:0}
+.q-verdict{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--godel)}
+.q-now{background:var(--godel-wash);border-radius:8px;padding:9px 12px;font:14px/1.5 Inter,sans-serif;color:var(--ink2)}
+.q-now b{color:var(--ink)}
+
+/* Formula badge */
+.eq-box{text-align:center;font:600 20px/1.4 "JetBrains Mono",monospace;background:var(--godel-wash);border:1px solid var(--godel-line);border-radius:10px;padding:12px 16px;margin:14px 0;color:var(--godel)}
+</style>
+</head>
+<body data-chapter="20-ch19-artificial-intelligence-prospects">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 20 · Part II: EGB</div>
+  <h1>Contrafactus <span style="color:var(--ink2)">+</span> <em>Artificial Intelligence: Prospects</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">Four friends gather to watch football on Mr. Crab's Subjunc-TV, which replays every play as it <i>almost</i> happened — or as it would have gone on the Moon, in baseball, or in four dimensions. Chapter XIX then looks ahead at what genuine machine intelligence will take: fluid visual pattern recognition, conceptual slippage, creative analogy, and ten bold predictions about thinking machines.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc" aria-label="Chapter sections">
+    <a href="#s-dialogue">1 · Dialogue</a>
+    <a href="#s-frames">2 · Slippage &amp; frames</a>
+    <a href="#s-bongard">3 · Bongard problems</a>
+    <a href="#s-symbols">4 · Actors &amp; symbols</a>
+    <a href="#s-skeletons">5 · Skeletons &amp; maps</a>
+    <a href="#s-creativity">6 · Creativity &amp; language</a>
+    <a href="#s-ten">7 · Ten questions</a>
+    <a href="#s-recap">8 · Recap</a>
+    <a href="#s-modern">9 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>Contrafactus</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>The Subjunc-TV, "demi-doublets", and a lottery near-miss</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> The Crab invites Achilles, the Tortoise, and the grumpy <b>Mr. Sloth</b> over for Saturday football. Their small talk immediately overflows with absurdly twisted objects: a <b>tandem unicycle</b> (one gear, including reverse), <b>teeter-teeters</b>, Achilles greeted as a <b>Bicyclops</b>, a <b>one-way tie</b> in mixed singles <b>ping-ping</b> with a <b>two-sided Möbius strip</b> trophy, works by the <b>Bach twins</b> (Job and Sebastian), a <b>piano concerto for two left hands</b>, a <b>one-voice <span class="term">fugue</span></b>, Beethoven's Ninth "Zenfunny" met with one-handed clapping, a <b>two-channel monaural</b> hi-fi, and Home Team's pair of <b>eighth-backs</b>, Tedzilliger and Palindromi (<a class="xref" href="../12-ch11-brains-and-thoughts/#s-classes">Chapter XI</a>).</p>
+      <p>Then the Crab switches on his cockpit-covered <b>Subjunc-TV</b>. When Palindromi catches a pass and steps out of bounds, the announcer cues a <b><span class="term">subjunctive</span> instant replay</b>: Palindromi stays in bounds and scores! The Sloth rails against such "subjunctive nonsense" while constantly slipping into <span class="term">counterfactuals</span> himself ("If I were you…", "If it belonged to me…", "If I weren't so lazy…").</p>
+      <p>Later, a punt bounces weirdly off a puddle for a fumble. Trying to erase the rain, Achilles twirls random knobs and turns the ball spherical instead, letting Tedzilliger score. The Crab then tunes his "counterfactual parameters" further from reality: the same play as <b>baseball</b> ("four away!"), football on the <b>Moon</b>, and football in <b>four spatial dimensions</b> ("the 43-yard plane"). Only the Sloth's dare — "what if addition were not commutative?" — stumps the set; that takes a <b>Superjunc-TV</b>.</p>
+      <p><b>The hidden puzzle and twist ending.</b> Two structural tricks anchor <i>Contrafactus</i>. First, those twelve opening oddities all share one pattern Hofstadter later dubs <b>"demi-doublets"</b> (<a class="xref" href="#s-skeletons">section 5</a>). Second, the entire dialogue cancels itself. Crab says he "won" the Subjunc-TV in a fair lottery with ticket <b>129</b> when <b>128</b> won ("only one off!"), while Sloth insists his ticket <b>256</b> was even closer as the next <span class="term">power</span> of 2! Realizing Crab never won the TV, Achilles is interrupted by the announcer signing off: the whole afternoon was itself a subjunctive replay. In reality, Home Team lost 128–0 (or 256–0) in "five-dimensional Plutonian steam hockey."</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Tune Mr. Crab's Subjunc-TV</h3>
+        <p class="small-note" style="margin-top:0">Pick a counterfactual dial from <i>Contrafactus</i>. Notice how the replay drifts from everyday "almosts" to wild changes in background rules — and finally breaks the set.</p>
+        <div class="row" id="tvBtns" role="group" aria-label="Subjunc-TV channels">
+          <button class="ghost small on" data-tv="0">0 · Reality</button>
+          <button class="ghost small" data-tv="1">1 · Foot in bounds</button>
+          <button class="ghost small" data-tv="2">2 · Round football</button>
+          <button class="ghost small" data-tv="3">3 · Baseball</button>
+          <button class="ghost small" data-tv="4">4 · Moon gravity</button>
+          <button class="ghost small" data-tv="5">5 · 4D space</button>
+          <button class="ghost small" data-tv="6">6 · Sloth's dare</button>
+        </div>
+        <div class="tv-screen" aria-live="polite">
+          <div class="tv-bar">
+            <span class="tv-ch" id="tvCh">CHANNEL 0.00 · REALITY</span>
+            <span class="tv-tier v" id="tvTier">Baseline</span>
+          </div>
+          <p class="tv-play" id="tvPlay"></p>
+          <p class="tv-why" id="tvWhy"></p>
+        </div>
+        <p class="small-note" style="margin:6px 0 0">Notice the lottery joke at the end too: 129 is close to 128 on the number line, while 256 is "close" only if you view 128 as a power of 2 (2<sup>7</sup> vs. 2<sup>8</sup>). "Closeness" depends entirely on how your mind represents the situation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="intuit"><b>The idea the dialogue sets up</b>In reality, an event either happened or it did not; there are no degrees of "didn't-happen-ness" out in the physical world. Yet human minds effortlessly rank some "what-if" worlds as natural ("almost") and others as absurd. Chapter XIX now asks what that mental metric reveals about how concepts are organized — and what it will take for artificial intelligence to achieve the same fluidity.</div>
+</section>
+
+<div class="half"><div class="hk">Chapter XIX</div><div class="ht"><em>Artificial Intelligence: Prospects</em></div></div>
+
+<!-- 2 -->
+<section id="s-frames">
+  <div class="sec-head"><div class="num">2</div><h2>"Almost" situations, layers of stability, and frames</h2></div>
+
+  <p>Right after reading <i>Contrafactus</i>, a friend told Hofstadter: <i>"My uncle was almost President! He skippered PT 108."</i> (John F. Kennedy skippered PT 109.) Every day we spin up mental replays of what just happened, holding most of the world fixed while letting a few details slide. Driving into a swarm of bees, replays crowd in automatically: <i>"Lucky my window was closed!"</i>, <i>"Lucky I wasn't on my bike!"</i>, <i>"Too bad I didn't pass five seconds earlier."</i> Stranger ones remain imaginable (<i>"If that had been a deer…"</i>), while others feel absurd (<i>"Too bad those bees weren't dollar bills!"</i>, <i>"Lucky I wasn't the swarm instead of me!"</i>).</p>
+
+  <p>Two clippings from the same issue of <i>The New Yorker</i> sharpen the puzzle. The magazine mocked <i>"If Leonardo da Vinci had been born a female the ceiling of the Sistine Chapel might never have been painted"</i> by quipping, <i>"And if Michelangelo had been Siamese twins, the work would have been completed in half the time."</i> Yet in that same issue, a reviewer wrote without blushing: <i>"I think [the late Professor Philipp Frank] would have enjoyed both of these books enormously."</i> Dead people cannot read new books, yet nobody blinks — our minds judge some features far higher in <span class="term">slippability</span> than others.</p>
+
+  <p>Watch how naturally a flat negation — <i>"I don't know Russian"</i> — opens into <i>"I wish I knew Russian"</i> and <i>"If I knew Russian, I would read Chekhov in the original."</i> A live mind turns negation into a window onto nearby worlds. Linguist George Steiner (<i>After Babel</i>) calls this power to "un-say" the world <b>alternity</b>, arguing humanity might never have survived without it. Because most slippage happens unconsciously, watching what slips and what stays fixed reveals how our minds organize reality.</p>
+
+  <div class="step-h"><span class="sn">1</span>Layers of stability: constants, parameters, and variables</div>
+  <p>Hofstadter borrows a three-tier <span class="term">hierarchy</span> from math and physics: <b>constants</b>, <span class="term">parameters</span>, and <span class="term">variables</span>. Deeper layers set the context that gives shallower layers meaning: a dentist holds a patient fixed and varies their teeth — never holding one tooth fixed while varying the patient (though occasionally varying the dentist makes sense).</p>
+
+  <div class="ladder">
+    <div class="lstep b"><b>1 · Constant constants</b><span>Deepest bedrock of reality — such as three-dimensional space or the laws of arithmetic. Almost never slipped outside wild fiction or math puzzles.</span></div>
+    <div class="lstep g"><b>2 · Background constants</b><span>Temporarily fixed assumptions you know could differ in general, but treat as rigid right now — such as the rules of football, or that a football is oval.</span></div>
+    <div class="lstep"><b>3 · Parameters</b><span>Context settings you hold steady for the moment while knowing they could easily vary — the weather, the opposing team, the stadium.</span></div>
+    <div class="lstep e"><b>4 · Variables</b><span>The loosest, shakiest details of the moment — whether Palindromi's cleat lands two inches inside or outside the sideline. These slip effortlessly.</span></div>
+  </div>
+
+  <div class="step-h"><span class="sn">2</span>Frames: nested chests of drawers</div>
+  <p>In AI, a computational context is called a <span class="term">frame</span>. Hofstadter pictures nested frames as a warehouse of <b>chests of drawers</b>: choosing a chest ("football game") exposes drawer slots where whole other chests ("person", "weather") plug in — squished and bent to fit, just as the context of football distorts your concept of "person" into "football player."</p>
+
+  <p>Each slot holds a loosely attached <b>default</b> drawer (<span class="term">default options</span> from <a class="xref" href="../12-ch11-brains-and-thoughts/#s-classes">Chapter XI</a>). Say "river bank", and water, grass, and mud fill in automatically unless overridden ("in a drought", "without a merry-go-round"). Defaults ensure <span class="term">recursion</span> <span class="term">bottoms out</span> after a few levels while still letting you zoom in like a road atlas. Yet nesting frames creates collisions: when football collides with baseball on the Subjunc-TV, "fourth down" meets "three outs" and yields "four away." To see how a program might handle contexts, defaults, and slippage in practice, Hofstadter turns to pure visual pattern recognition.</p>
+</section>
+
+<!-- 3 -->
+<section id="s-bongard">
+  <div class="sec-head"><div class="num">3</div><h2>Bongard problems and fluid pattern recognition</h2></div>
+
+  <p>In 1970, the Russian scientist Mikhail Bongard published <i>Pattern Recognition</i>, containing one hundred deceptively simple visual puzzles that Hofstadter calls <span class="term">Bongard problems</span> (BPs). Each puzzle shows twelve boxes: six on the left (<b>Class I</b>) and six on the right (<b>Class II</b>). The single question is always the same: <i>How do Class I boxes differ from Class II boxes?</i> No math formulas, no encyclopedic trivia, no language tricks — just pure perception and abstraction.</p>
+
+  <p>Hofstadter does not claim to have written a working Bongard solver. Instead, he sketches the architecture a genuine solver would need, stage by stage, from raw pixels to fluid insight. Every stage embodies <span class="term">tentativity</span>: no description is ever etched in stone, and the program can always look back down at the raw picture to re-see it from a fresh angle.</p>
+
+  <div class="step-h"><span class="sn">1</span>Preprocessing selects a mini-vocabulary</div>
+  <p>A camera reads the raw black-and-white drawings. First-stage preprocessing detects basic salient features — <i>line segment, curve, horizontal, vertical, black, white, big, small, pointy, round</i>. A second preprocessing stage spots elementary shapes — <i>triangle, circle, square, indentation, protrusion, right angle, arrow</i>. Together, the features actually present in a given puzzle form a small <b>mini-vocabulary</b> for that problem. In human brains, Hofstadter notes, this is roughly the border where unconscious visual processing hands off to conscious thought.</p>
+
+  <div class="step-h"><span class="sn">2</span>Tentative descriptions, filters, and "almost" shapes</div>
+  <p>Next, the program builds tentative high-level descriptions of individual boxes using spatial relations (<i>above, inside, parallel to, evenly spaced</i>) and counts (<i>1, 2, 3, many, few</i>). Crucially, any single box can be described in dozens of true ways — each acting as a <b>filter</b> that throws away most of the image. For a box in Bongard's BP 47, you could truthfully say "three white shapes", "two triangles and a circle", or "one curved shape and two straight-edged shapes." Every one of those is <i>wrong in context</i> because it misses what separates Class I from Class II: <b>a circle containing a triangle</b>.</p>
+
+  <p>Notice two subtleties here. First, a good description discards so much detail that you could not redraw the exact box from it, yet you could immediately recognize new boxes in the same class — just as you can recognize Mozart effortlessly without being able to compose Mozart. Second, human descriptions have elastic "play" in them. In BP 91, one box is naturally described as "a circle <i>with</i> three rectangular intrusions" — even though it is neither a true circle nor three complete rectangles! The word "with" acts as a disclaimer signaling a bent concept.</p>
+
+  <div class="step-h"><span class="sn">3</span>Templates, Sam, and the concept network</div>
+  <p>To compare twelve boxes cleanly, the solver builds a shared <span class="term">template</span> while a roving agent named <b>Sam</b> (the sameness-detector) constantly scans descriptions at all levels for repeated descriptors. On BP 49, where every box has one large closed curve and several tiny o's:</p>
+  <div class="words">
+    <b>Step A (initial template):</b> <span class="code">large closed curve: ___</span> &nbsp;/&nbsp; <span class="code">small o's: ___</span>.<br>
+    <b>Step B (concept network):</b> "Closed curve" activates its neighbors "interior" and "exterior" in the <span class="term">concept network</span>, splitting the second slot into <span class="code">little o's in interior</span> and <span class="code">little o's in exterior</span>.<br>
+    <b>Step C (Sam intervenes):</b> Box I-A and Box II-A both have <i>three</i> o's inside and <i>three</i> outside. Sam promotes "three" into the template — nudging the concept network to test "triangle" (a natural human blind alley that a good solver should try and abandon).
+  </div>
+  <p>In the concept network, both nodes and links can themselves be linked ("high–low" and "right–left" are each linked by <i>opposite</i>, and those two links are linked by <i>similar</i>), so nothing sits permanently on top. Though it looks like static <span class="term">declarative knowledge</span>, its distances act as <span class="term">procedural knowledge</span> guiding what to try next: in BP 33, a wrong hunch ("pointy vs. smooth") slides one hop from <i>pointy</i> to <i>acute</i>; in BP 85–87, counting <i>line segments</i> slips to counting <b>line trains</b> (end-to-end chains) — and then re-seeing one crossed line as three segments.</p>
+
+  <div class="step-h"><span class="sn">4</span>Meta-descriptions, focusing, filtering, and micro-science</div>
+  <p>When the twelve boxes are too varied for any visual template (as in BP 91), that failure hints that the rule lives one level up, in <span class="term">meta-descriptions</span>: slots like <i>repetitions in description</i> reveal "3 copies of…" in Class I versus "4 copies of…" in Class II. Two complementary ways to cut clutter are <b>focusing</b> on one <i>object</i> (as in BP 55's indentation and dot) and <b>filtering</b> for one <i>property</i> (as in BP 22's size) — often starting with the <b>starkest</b> box, the one with the fewest features.</p>
+
+  <div class="card" style="margin:20px 0">
+    <h3 style="margin-top:0">Bongard Problem Workbench</h3>
+    <p class="small-note" style="margin-top:0">Four original puzzles modeled directly on Hofstadter's core mechanisms from Chapter XIX. Study Class I (left) vs. Class II (right), then step through how a fluid solver restructures its description.</p>
+    <div class="row" id="bpPuzBtns" role="group" aria-label="Choose Bongard puzzle">
+      <button class="ghost small on" data-bp="0">1 · Containment (like BP 47)</button>
+      <button class="ghost small" data-bp="1">2 · Focusing (like BP 55)</button>
+      <button class="ghost small" data-bp="2">3 · Slippage (like BP 86)</button>
+      <button class="ghost small" data-bp="3">4 · Meta-description (like BP 91)</button>
+    </div>
+    <div class="bp-board">
+      <div class="bp-side c1">
+        <h4><span>Class I</span><span>6 examples</span></h4>
+        <div class="bp-grid" id="bpC1"></div>
+      </div>
+      <div class="bp-side c2">
+        <h4><span>Class II</span><span>6 examples</span></h4>
+        <div class="bp-grid" id="bpC2"></div>
+      </div>
+    </div>
+    <div class="row" id="bpStageBtns" role="group" aria-label="Solver stages">
+      <button class="ghost small on" data-st="0">1 · Preprocessor</button>
+      <button class="ghost small" data-st="1">2 · Wrong hunch / filter</button>
+      <button class="ghost small" data-st="2">3 · Restructure / slip</button>
+      <button class="ghost small" data-st="3">4 · Reveal rule</button>
+    </div>
+    <div class="bp-panel" id="bpPanel" aria-live="polite"></div>
+  </div>
+
+  <p>Zooming out, Hofstadter sees the Bongard world as a miniature laboratory for <b>science</b>. Templates are built, shattered, and rebuilt; slots migrate up and down levels; even two whole puzzles (BP 70 and BP 71) can suddenly be recognized as "the same problem" (depth-2 vs. depth-1 nesting). Because redescription happens constantly at every scale, Hofstadter pushes back against Thomas Kuhn's sharp split between "normal science" and rare <span class="term">paradigm shifts</span>: real thought and real science are full of paradigm shifts on <i>every</i> scale, just like the self-similar discontinuous jumps of the <span class="term">recursive</span> plots <code>INT</code> and <code>Gplot</code> in <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-gplot">Chapter V</a>.</p>
+
+  <p>Even more strikingly, Hofstadter doubts that a Bongard solver could be walled off from the rest of cognition. Solving abstract line puzzles silently draws on a lifetime of handling real objects — combs, trains, rubber bands, living trees. Yet he still believes Bongard's notion of simplicity is nearly universal, lying close to the core of "pure" intelligence — right alongside the unconscious visual miracles humans perform effortlessly every day: recognizing faces across age and lighting, spotting a faint hiking trail in a forest, and reading text in thousands of different typefaces.</p>
+</section>
+
+<!-- 4 -->
+<section id="s-symbols">
+  <div class="sec-head"><div class="num">4</div><h2>Actors, enzymes, and symbol fission &amp; fusion</h2></div>
+
+  <p>How could a real computer program embody all this fluid redescription, <span class="term">heterarchy</span>, and parallel pattern-spotting? Hofstadter looks to two inspirations: a new style of programming language, and the living cell.</p>
+
+  <div class="step-h"><span class="sn">1</span>Message-passing actors: frame + actor = symbol</div>
+  <p>In ordinary programs, <span class="term">procedures</span> pass a handful of simple values back and forth. In Carl Hewitt's <span class="term">actor</span> formalism (and Alan Kay's language Smalltalk), a program is a society of autonomous agents that exchange arbitrarily rich messages — messages so complex they resemble mini-programs themselves. Each actor carries its own internal <span class="term">interpreter</span>, so the same message can mean different things to different recipients (while swarms of identical actors can share the same interpreter, just as identical ribosomes across a cell all read messenger RNA the same way).</p>
+  <p>Hofstadter proposes merging Minsky's frames with Hewitt's actors as a concrete AI blueprint for the <span class="term">active symbols</span> of <a class="xref" href="../12-ch11-brains-and-thoughts/#s-symbols">Chapter XI</a>:</p>
+  <div class="eq-box">frame + actor = symbol</div>
+  <p>He candidly warns that calling a frame-actor hybrid a "symbol" is optimistic — real human symbols are far richer — yet the postal system immediately suggests useful design tricks: directed mail (addressed to a specific symbol) alongside General Delivery (dropped in a shared pool for any interested symbol to grab), urgency classes from parcel post to special delivery, and "self-addressed stamped envelopes" when a sender needs a quick reply.</p>
+
+  <div class="step-h"><span class="sn">2</span>Enzymes, demons, and parallel cascades</div>
+  <p>Even richer than the post office is the biological cell. An <span class="term">enzyme</span> sits idly until a matching substrate molecule bumps into its active site; then it snaps into action like a Venus flytrap, transforms the molecule, and releases it down a chemical pathway. AI programmers built the exact software counterpart and called it a <span class="term">demon</span>. Better still, cells run recursive <b>enzyme cascades</b> — enzymes building new enzymes that build still other enzymes — inspiring AI programs like Gerald Sussman's <i>HACKER</i>, which synthesizes and debugs reusable subroutines so consciously learned habits sink down into fast automatic code. In a truly parallel machine, even Sam the sameness-detector could work like an enzyme: floating around bumping into descriptions until its two active sites fill with matching items, with the <i>number of copies</i> of Sam controlling how quickly that kind of sameness gets noticed.</p>
+
+  <div class="step-h"><span class="sn">3</span>Fission and fusion of symbols</div>
+  <p>Once active symbols exist, how do new ones get born? Hofstadter highlights two complementary processes:</p>
+  <div class="cols">
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--escher)">Fission (splitting apart)</h3>
+      <p style="margin-bottom:0"><span class="term">Fission</span> is almost automatic. Once a fresh symbol is "rubbed off" a parent template (like the football player Palindromi splitting off from the general <i>football player</i> class in <a class="xref" href="../12-ch11-brains-and-thoughts/#s-classes">Chapter XI</a>), it starts gathering its own private memories and interactions. Bit by bit, what began as an exact copy drifts into an autonomous individual.</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--godel)">Fusion (combining into one)</h3>
+      <p style="margin-bottom:0"><span class="term">Fusion</span> happens when two unrelated symbols trigger each other so tightly that they weld into a single concept. Sometimes the seams still show faintly — do you still hear "dough" and "nut" in <i>doughnut</i>, "hand-shoes" in German <i>Handschuhe</i>, "east-west" in Chinese <i>dong-xi</i> ("thing"), or "man" in <i>chairman</i>? Designing general rules for fusion is hard for the same reason random <span class="term">DNA</span> splicing fails: randomly mixing two books or two chromosomes produces gibberish unless higher-level structure guides which slots align.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s-skeletons">
+  <div class="sec-head"><div class="num">5</div><h2>Conceptual skeletons, ports of access, and forced matching</h2></div>
+
+  <p>How does a mind pull off a successful "recombinant idea" without churning out gibberish? Hofstadter dissects a fusion he knows from the inside: how he created his own dialogue <a class="xref" href="../09-ch08-typographical-number-theory/#s-dialogue"><i>Crab Canon</i> (page 09)</a>. Because he pictures the finished dialogue as two strands crossing at a central knot — mirroring two paired chromosomes joined at a centromere — he narrates its birth in the four stages of biological <span class="term">meiosis</span>:</p>
+
+  <table class="spec">
+    <thead><tr><th>Stage</th><th>What fused in Hofstadter's mind</th><th>Key creative leap</th></tr></thead>
+    <tbody>
+      <tr><td>Prophase</td><td>Musical <span class="term">crab canon</span> + verbal dialogue</td><td>Mapped musical <span class="term">voices</span> onto characters (Achilles forward, Tortoise backward at the dramatic-line level). When their lines clashed awkwardly in the middle, the word "crab" flashed in — birthing a third character, the Crab, to stand at the center!</td></tr>
+      <tr><td>Metaphase</td><td>Bach's <i>Crab Canon</i> + Escher's <i>Day and Night</i></td><td>Inside the dialogue, the Tortoise mentions Bach's canon while Achilles mentions Escher's mirror-flight print — creating unexpected <span class="term">indirect self-reference</span>, sharing a structure with <span class="term">Gödel's sentence G</span>.</td></tr>
+      <tr><td>Anaphase</td><td>Escher's untitled crab tiling + DNA <span class="term">palindromes</span></td><td>Spotting Escher's crab tessellation united form and content; later, stumbling on palindromic DNA sequences in James Watson's book gave the Crab a biological excuse for walking backward.</td></tr>
+      <tr><td>Telophase</td><td>DNA bases A–T–C–G + Achilles–Tortoise–Crab–Gene</td><td>Noticing A–T–C matched Achilles, Tortoise, Crab (with A paired to T just as Achilles pairs with Tortoise!) turned C's partner G into "Gene" — making the DNA diagram a <span class="term">genotype</span> for the dialogue's <span class="term">phenotype</span>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="step-h"><span class="sn">1</span>Conceptual skeletons and the secret of Contrafactus</div>
+  <p>Every leap above spotted a shared <span class="term">conceptual skeleton</span>. For a crab canon, the skeleton is simply <i>two parts doing the same thing in opposite directions</i> — abstract enough to inhabit Bach, Escher, DNA, a dialogue, or paired chromosomes.</p>
+
+  <p>Now Hofstadter springs the secret of <i>Contrafactus</i>: all twelve opening absurdities (Bicyclops, tandem unicycle, teeter-teeter, ping-ping, one-way tie, two-sided Möbius strip, Bach twins, concerto for two left hands, one-voice fugue, clapping with one hand, two-channel monaural hi-fi, and eighth-backs) are <span class="term">isomorphic</span> "demi-doublets" sharing one comic skeleton: <b>a plural thing made singular and re-pluralized wrongly</b> — just like the Tortoise's "HE" word-puzzle answer and the Pappus–Gelernter <span class="term">proof</span> of the <i>Pons Asinorum</i> (re-seeing one triangle as two).</p>
+
+  <div class="step-h"><span class="sn">2</span>Multiple representations, ports of access, and mental partitions</div>
+  <p>Skeletons also run along different <i>dimensions</i>. In <i>"The Vice President is the spare tire on the automobile of government"</i>, your mind grabs a high-level <i>functional</i> skeleton ("replacement for a disabled part") rather than a physical one ("round and inflated" — though Hofstadter's friend joked that works too!). Similarly, Hofstadter keeps reaching down to turn on his car radio when it is already playing (or at the repair shop!) because "music producer" and "boredom reliever" are separate <span class="term">port of access</span> handles walled off by mental <b>partitions</b> — just as bilinguals partition languages while interpreters drop those walls on command.</p>
+
+  <div class="step-h"><span class="sn">3</span>Forced matching</div>
+  <p>When a high-level skeleton is compelling enough, we invent lower-level correspondences by willpower — a <span class="term">forced match</span>. Political cartoons (a treaty as a can of worms), Hofstadter's meiosis narrative and DNA-style <span class="term">Gödel numbering</span>, and metaphors like <i>"The Rams are spinning their wheels"</i> all flash an image and lift out just the intended depth without literal excess.</p>
+</section>
+
+<!-- 6 -->
+<section id="s-creativity">
+  <div class="sec-head"><div class="num">6</div><h2>Creativity, "idea-chords", and the fluidity of language</h2></div>
+
+  <p>Does analyzing slippage, skeletons, and forced matches reduce creativity to cold machinery? Hofstadter answers with a paradox: <i>creativity is the very essence of what feels unmechanical, yet every creative act rests on a mechanical substrate</i> — just as rigid physical laws produce both stiff crystals and soft flowers or swirling fluids. Even programs that cease to be transparent to their own programmers have taken the first step away from feeling mechanical.</p>
+
+  <p>People often assume genuine creativity requires injecting pure randomness — rolling dice or tapping radioactive decay. Hofstadter rejects this as an insult to human minds. First, the real world is already a chaotic heap of surprises; a mind (or program) interacting with it absorbs all the unpredictability it could ever need. Second, what looks random is often just a symmetric pattern viewed through a skewed filter — <span class="term">pseudorandom</span>, like the endless, wild-looking decimal digits of <i>π</i>/4. And just as science has paradigm shifts on every scale, everyday thought is filled with tiny creative acts — small cousins of great breakthroughs.</p>
+
+  <div class="step-h"><span class="sn">1</span>Meta-analogy: analogies as musical chords</div>
+  <p>What separates a brilliant creative leap from an ordinary association? Hofstadter offers a musical meta-analogy: <b>analogies are like chords on a keyboard of concepts.</b> On a piano, physically adjacent notes (such as E–F–G) grind together in a harsh <span class="term">clash</span>; similarly, ideas that look superficially close often have no deep kinship. By contrast, physically distant keys can ring together in pure harmony — like the wide triad <b>G–E–B</b>! Ideas from far-flung domains that share a conceptual skeleton resonate like a consonant chord. Of course, reaching wide blindly doesn't guarantee beauty: stretch carelessly and you may slam down a dissonant ninth-chord instead.</p>
+
+  <div class="card" style="margin:18px 0">
+    <h3 style="margin-top:0">Play the Keyboard of Concepts ("Idea-Chords")</h3>
+    <p class="small-note" style="margin-top:0">Compare three chords on the piano roll: adjacent keys that clash, Hofstadter's wide resonant <b>G–E–B</b> harmony across distant domains, and a careless wide stretch that hits a dissonant ninth.</p>
+    <div class="row" id="icBtns" role="group" aria-label="Choose idea-chord">
+      <button class="ghost small on" data-ic="clash">Close keys: E–F–G (clash)</button>
+      <button class="ghost small" data-ic="geb">Wide harmony: G–E–B (resonance)</button>
+      <button class="ghost small" data-ic="ninth">Careless wide stretch: C–D–F♯ (ninth)</button>
+    </div>
+    <canvas id="icCanvas" height="150" aria-label="Piano roll of the selected idea-chord"></canvas>
+    <div class="row">
+      <button id="icPlay">▶ Play this idea-chord</button>
+      <span class="small-note" id="icCap"></span>
+    </div>
+  </div>
+
+  <div class="step-h"><span class="sn">2</span>Why SHRDLU is "metallic" and human language is "Nutty-Puttyish"</div>
+  <p>Turning back to the AI programs of <a class="xref" href="../19-ch18-artificial-intelligence-retrospects/">Chapter XVIII</a>, Hofstadter pinpoints two huge gaps. First, programs like SHRDLU have <b>no sense of "over and overview."</b> Type <i>"Pick up a big red block and put it down"</i> ten times in a row, and SHRDLU will dutifully obey ten times without ever noticing the repetition or asking what game you are playing. Second, SHRDLU uses words in a rigid, <b>"metallic"</b> way, whereas humans use words in a <b>"spongy"</b>, <b>"Nutty-Puttyish"</b> way — squishing any bolt into any nut. When someone asks, <i>"How many blocks go on top of each other to make a steeple?"</i>, no human imagines two blocks simultaneously on top of each other, or blocks literally "going" somewhere; we bend the words effortlessly to fit the mental picture.</p>
+
+  <p>Even a silly children's joke — <i>"A man took a ride in an airplane. Unfortunately, he fell out. Fortunately, he had a parachute on. Unfortunately, it didn't work. Fortunately, there was a haystack below him. Unfortunately, there was a pitchfork sticking out of it. Fortunately, he missed the pitchfork. Unfortunately, he missed the haystack."</i> — shows how open-ended everyday storytelling is, demanding joint activation of frames for airplanes, gravity, parachutes, haystacks, and farm tools all at once.</p>
+
+  <div class="step-h"><span class="sn">3</span>Margie's balloon and the question of emotion</div>
+  <p>Then Hofstadter quotes a tiny five-sentence story (originally from AI researcher Eugene Charniak) that stops mechanical language processing cold:</p>
+  <div class="words">
+    <i>"Margie was holding tightly to the string of her beautiful new balloon. Suddenly, a gust of wind caught it. The wind carried it into a tree. The balloon hit a branch and burst. Margie cried and cried."</i>
+  </div>
+  <p>To understand those five sentences, a reader silently supplies dozens of unstated facts: Margie is a young child; she is outdoors; the wind carried the balloon, not Margie; sharp twigs pop balloons permanently; children cherish balloons and cry long and hard when bitterly disappointed. Even if a computer stored every one of those facts as rules, computer scientist Joseph Weizenbaum (in <i>Computer Power and Human Reason</i>) raises a deeper humanistic challenge: can a machine ever truly understand "Margie cried and cried" until it, too, has cried? Hofstadter calls the question profound, while defending AI researchers who start with language rules first: you have to climb the lower steps before you stand face to face with emotion.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-ten">
+  <div class="sec-head"><div class="num">7</div><h2>Hofstadter's Ten Questions and Speculations</h2></div>
+
+  <p>Hofstadter closes Chapter XIX with ten "Questions and Speculations" about future "Actually Intelligent" programs capable of passing the <span class="term">Turing test</span> — personal bets rather than final answers. Nearly half a century later, his scorecard is extraordinary: a few predictions were overturned by brute-force computing, several hit the bullseye with eerie precision, and the deepest remain as open today as in 1979.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Explore all ten speculations</h3>
+    <p class="small-note" style="margin-top:0">Filter by how each 1979 prediction looks in 2026, or click any question to compare Hofstadter's reasoning with where AI stands today.</p>
+    <div class="row" id="qFilter" role="group" aria-label="Filter Hofstadter's ten questions">
+      <button class="ghost small on" data-f="all">All 10</button>
+      <button class="ghost small" data-f="hit">Eerie hits (3)</button>
+      <button class="ghost small" data-f="miss">Overturned / challenged (3)</button>
+      <button class="ghost small" data-f="open">Still wide open (4)</button>
+    </div>
+    <div class="q-grid" id="qGrid" role="group" aria-label="Select one of Hofstadter's ten questions"></div>
+    <div class="q-detail" id="qDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">8</div><h2>One-breath recap</h2></div>
+  <p class="big-idea">Human intelligence is not rigid rule-following — it is fluid slippage across nested contexts, spotting shared conceptual skeletons across distant worlds, while knowing which deep constants to hold steady.</p>
+  <p><i>Contrafactus</i> plays this out as comedy: a Subjunc-TV slides from a natural football "almost" to round footballs, baseball, the Moon, and four-dimensional space, before revealing that the whole afternoon was itself a counterfactual replay. Chapter XIX unpacks the machinery behind that fluidity — layers of stability, nested <span class="term">frames</span>, Bongard-style redescription with templates, Sam, concept networks, and meta-descriptions, active frame-actor symbols, fission and fusion, conceptual skeletons, ports of access, and harmonious "idea-chords" — and closes with ten candid speculations on whether machines can ever feel, compose, add, or truly understand "I." That final question leads straight into the book's climax: <a class="xref" href="../21-ch20-strange-loops-or-tangled-hierarchies/">Chapter XX: <i>Strange Loops, Or Tangled Hierarchies</i></a>.</p>
+</section>
+
+<!-- 9 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">9</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Chapter XIX made unusually concrete bets about the future of AI — on Bongard problems, counterfactual analogy, slow arithmetic, narrow chess, "tunable" personalities, and computer-composed music. Nearly fifty years on, modern AI gives us a remarkably sharp scorecard.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · abstract visual reasoning</div>
+      <h4>Bongard problems still trip up multimodal AI — while ARC-AGI benchmarks surged</h4>
+      <p class="mv-then"><b>In the book:</b> Bongard problems sit "very close to the core of 'pure' intelligence" because they force a solver to invent fresh perceptual descriptions on the fly (<a class="xref" href="#s-bongard">section 3</a>).</p>
+      <p><b>Now:</b> Classical Bongard puzzles remain surprisingly tough for modern vision-language models. In a <span class="term">peer-reviewed</span> 2025 ICML study (<a href="https://arxiv.org/html/2411.01173v2" target="_blank" rel="noopener">Malkinski &amp; Mańdziuk</a>), eight frontier multimodal models struggled on Bongard's 100 synthetic puzzles even when they handled real-world photo variants well. A February 2026 Cornell <span class="term">preprint</span> (<a href="https://arxiv.org/abs/2602.03038" target="_blank" rel="noopener">Langenfeld et al.</a>) combined <span class="term">large language models</span> with program synthesis, yet even its hybrid system (GPT-4o with programs and language) solved 31 of the classic problems compared to an average of 47 for human solvers (with OpenAI's o1 reaching 43 in an earlier evaluation). Meanwhile, on François Chollet's related fluid-intelligence test <a href="https://arcprize.org/blog/arc-agi-2-technical-report" target="_blank" rel="noopener">ARC-AGI-2</a> — where leading models scored under 5% in May 2025 — rapid advances in test-time reasoning pushed top verified systems past 90% on the <a href="https://arcprize.org/results" target="_blank" rel="noopener">ARC Prize leaderboard</a> by late 2026, though researchers still debate how much reflects heavy search versus human-like conceptual abstraction.</p>
+      <p class="mv-so"><b>Why it matters:</b> Hofstadter picked the right acid test: spotting novel visual rules in twelve bare line drawings still exposes the boundary between memorized pattern-matching and fluid redescription.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · counterfactuals &amp; analogy</div>
+      <h4>Slipping one background rule still exposes brittle analogies in LLMs</h4>
+      <p class="mv-then"><b>In the book:</b> real understanding shows up in "what-if" slippage — adapting a conceptual skeleton smoothly when a background rule changes (<a class="xref" href="#s-frames">sections 2</a> &amp; <a class="xref" href="#s-skeletons">5</a>).</p>
+      <p><b>Now:</b> Cognitive scientist Melanie Mitchell — Hofstadter's former PhD student and co-creator of the Copycat analogy program — and Martha Lewis tested this directly on letter-string analogies (like <i>abc → abd; ijk → ?</i>) in a 2024 <span class="term">preprint</span> (<a href="https://arxiv.org/abs/2402.08955" target="_blank" rel="noopener">Using Counterfactual Tasks to Evaluate the Generality of Analogical Reasoning</a>, expanded in <a href="https://arxiv.org/abs/2411.14215" target="_blank" rel="noopener">Evaluating the Robustness of Analogical Reasoning</a>). On standard English-alphabet analogies, GPT models matched or outperformed undergraduates; yet when the researchers slipped a single background rule — reordering letters into a counterfactual alphabet — human accuracy stayed high while GPT accuracy dropped sharply. The authors caution that their tests used zero-shot simple prompts rather than newer dedicated reasoning models, leaving open how much extra reasoning compute closes the gap.</p>
+      <p class="mv-so"><b>Why it matters:</b> Counterfactual stress-tests remain the cleanest way to tell whether an AI has grasped an abstract conceptual skeleton or is leaning on surface familiarity from training data.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · Hofstadter's ten speculations</div>
+      <h4>He missed on narrow chess, nailed "pocket-calculator" arithmetic, and met a surprise on persona tuning</h4>
+      <p class="mv-then"><b>In the book:</b> Hofstadter predicted no narrow chess engine would beat everyone, a thinking machine might add slowly and need a bolted-on "pocket calculator", and low-level dials could never tune an AI's personality (<a class="xref" href="#s-ten">section 7</a>).</p>
+      <p><b>Now:</b> Narrow chess engines (IBM's Deep Blue in 1997, then Stockfish and AlphaZero) beat every human decades before general intelligence — Hofstadter's clearest miss. Yet his "pocket calculator" forecast was uncanny: autoregressive <span class="term">neural networks</span> still stumble on multi-digit addition (<a href="https://arxiv.org/abs/2502.19981" target="_blank" rel="noopener">a February 2025 study</a> linked this to a one-digit lookahead shortcut), so modern AI systems routinely pair a fluent, fallible language model with an exact code runner or gated calculator (<a href="https://arxiv.org/abs/2501.00684" target="_blank" rel="noopener">IGC, 2025</a>) — the exact two-part split he sketched. And on tuning personality: while there is indeed no single memory slot holding "IQ", <span class="term">mechanistic interpretability</span> found a middle ground via <span class="term">activation steering</span>. Anthropic's August 2025 <a href="https://www.anthropic.com/research/persona-vectors" target="_blank" rel="noopener">persona vectors</a> (<a href="https://arxiv.org/abs/2507.21509" target="_blank" rel="noopener">preprint</a>) and January 2026 <a href="https://www.anthropic.com/research/assistant-axis" target="_blank" rel="noopener">Assistant Axis</a> (<a href="https://arxiv.org/abs/2601.10387" target="_blank" rel="noopener">preprint</a>) extracted internal directions that track and steer traits like sycophancy and persona drift — cutting harmful drift by roughly 50% — while warning that aggressive steering can degrade other abilities.</p>
+      <p class="mv-so"><b>Why it matters:</b> High-level minds really can be slow at arithmetic and rely on external tools — yet distributed neural representations turn out to be far more steerable than Hofstadter expected.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI &amp; art · music and emotion</div>
+      <h4>AI songs now fool most listeners in blind tests — sharpening the "forgery" debate</h4>
+      <p class="mv-then"><b>In the book:</b> Hofstadter warned that computers would produce only "shallow imitations of the syntax of earlier music" until a machine lived through grief, awe, and longing (<a class="xref" href="#s-ten">section 7</a>).</p>
+      <p><b>Now:</b> Generative audio models routinely pass casual blind tests. A November 2025 <a href="https://newsroom-deezer.com/2025/11/deezer-ipsos-survey-ai-music/" target="_blank" rel="noopener">Deezer–Ipsos survey of 9,000 adults across eight countries</a> found that 97% failed to reliably separate fully AI-generated tracks from human recordings — and 52% reported feeling uncomfortable not being able to tell. Controlled academic experiments point the same way: a 2025 <a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/9ff8d77c980a61f762a8026463267ecf-Paper-Creative_AI_Track.pdf" target="_blank" rel="noopener">NeurIPS blind-listening trial</a> showed listeners struggle especially on unpaired tracks, and an August 2026 <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1903971/full" target="_blank" rel="noopener"><i>Frontiers in Psychology</i> study of 71 musically trained participants</a> found creator judgments for AI-generated excerpts stayed close to chance. Yet passing a blind listening test measures surface style, not lived experience — leaving Hofstadter's deeper question about meaning and emotion wide open.</p>
+      <p class="mv-so"><b>Why it matters:</b> Statistical mastery of musical syntax turned out to be far more convincing to human ears than Hofstadter expected — forcing us to ask whether beauty lives in the listener's ear or in the composer's lived life.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>Contrafactus</i> and Chapter XIX. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=f5be93d3"></script>
+<script src="../assets/glossary.js?v=a2bc751c"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Subjunc-TV Dial Lab ===== */
+const TV_MODES=[
+  {
+    ch:'CHANNEL 0.00 · REALITY',
+    tier:'Baseline (no slip)',
+    cls:'v',
+    play:'Third down and 10. Tedzilliger fires a low pass to Palindromi on the right sideline — he catches it, and steps out of bounds. No touchdown. Later, Orwix punts into a puddle; the ball bounces weirdly off Tedzilliger for an Out-of-Town fumble recovery.',
+    why:'The Crab jokes that tuning the exact Reality Channel is nearly impossible — and unbearably dull, because every instant replay is straight.'
+  },
+  {
+    ch:'CHANNEL 0.04 · PALINDROMI STAYS IN',
+    tier:'Variable slip',
+    cls:'v',
+    play:'Subjunctive instant replay: Palindromi snatches Tedzilliger\'s pass, almost steps out of bounds, keeps his feet inside the chalk, and streaks untouched into the end zone for a Home Team touchdown!',
+    why:'Completely natural "almost" replay. Foot position is a loose variable at the very top of the stability ladder: slipping it leaves the rules, weather, and physics intact.'
+  },
+  {
+    ch:'CHANNEL 1.18 · SPHERICAL FOOTBALL',
+    tier:'Background constant slip',
+    cls:'p',
+    play:'Achilles spins knobs trying to erase the rain — instead, the punt hits the puddle as a round sphere, bounces cleanly into Tedzilliger\'s arms, and he runs it back 90+ yards for a touchdown!',
+    why:'Achilles protests: "How can a football not be shaped like a football?" In a TV game, ball shape is a deeper assumption than weather — though in a backyard game with a half-flat ball, you might slip it naturally.'
+  },
+  {
+    ch:'CHANNEL 3.40 · FOOTBALL AS BASEBALL',
+    tier:'Frame collision',
+    cls:'c',
+    play:'"There are four away, folks — when you turn football into baseball, something\'s got to give!" Orwix pitches a spitball; it grazes Tedzilliger\'s bat and Sprunk catches the pop-up to end the seventh inning.',
+    why:'Slipping the entire sport forces two frames to collide: football\'s "fourth down" clashes with baseball\'s "three outs", producing the comic compromise "four away."'
+  },
+  {
+    ch:'CHANNEL 4.85 · LUNAR GRIDIRON',
+    tier:'Deep parameter slip',
+    cls:'c',
+    play:'A crater-pitted field appears. Space-suited players bound high over one another\'s heads; a pass sails nearly out of sight before floating down into a receiver\'s arms a quarter-mile away.',
+    why:'Slipping Earth\'s gravity forces dozens of subframes (running, throwing, uniforms, stadium) to bend together while the football frame itself still survives.'
+  },
+  {
+    ch:'CHANNEL 7.99 · FOUR SPATIAL DIMENSIONS',
+    tier:'Constant constant slip',
+    cls:'cc',
+    play:'A tangle of twisted pipes swells, shrinks, morphs into a mushroom, and twists back. "Tedzilliger passes right and outwards — Palindromi crosses the 40-yard plane and is tackled on his own 43-yard plane!"',
+    why:'Three-dimensional space is a "constant constant" — so deep that Crab must twist nearly every dial on the panel, and 3D viewers can only watch bizarre 3D cross-sections.'
+  },
+  {
+    ch:'SIGNAL LOST · SUPERJUNC-TV REQUIRED',
+    tier:'Beyond this set',
+    cls:'cc',
+    play:'The Sloth dares the Crab: "How would that last play have looked if addition were not commutative?" The screen crackles with static. Crab sighs — only a top-of-the-line Superjunc-TV can handle slipping arithmetic itself.',
+    why:'Some bedrock laws are woven so tightly into every other concept (scores, yards, geometry, counting) that slipping them unravels the whole mental world.'
+  }
+];
+function setTV(idx){
+  const d=TV_MODES[idx];
+  $('tvCh').textContent=d.ch;
+  $('tvTier').textContent=d.tier;
+  $('tvTier').className='tv-tier '+d.cls;
+  $('tvPlay').textContent=d.play;
+  $('tvWhy').textContent=d.why;
+}
+$('tvBtns').onclick=e=>{
+  const b=e.target.closest('[data-tv]'); if(!b)return;
+  $('tvBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  setTV(+b.dataset.tv);
+};
+
+/* ===== 2. Bongard Problem Workbench ===== */
+const SVG_NS='http://www.w3.org/2000/svg';
+function svgBox(inner){
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}</svg>`;
+}
+const BP_DATA=[
+  {
+    // 1. Containment (like BP 47): Circle containing a triangle vs triangle outside circle
+    c1:[
+      `<circle cx="50" cy="52" r="28" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="50,35 37,60 63,60" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="12" y="14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"/>`,
+      `<circle cx="54" cy="48" r="30" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="44,40 66,46 48,64" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="18" cy="80" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>`,
+      `<circle cx="44" cy="54" r="26" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="44,39 33,62 55,62" fill="currentColor"/><polygon points="80,18 72,32 88,32" fill="none" stroke="currentColor" stroke-width="2.2"/>`,
+      `<circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="50,30 35,58 65,58" fill="none" stroke="currentColor" stroke-width="2.6"/>`,
+      `<circle cx="60" cy="52" r="24" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="60,40 50,59 70,59" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="12" y="42" width="14" height="14" fill="currentColor"/><circle cx="22" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/>`,
+      `<circle cx="46" cy="46" r="25" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="36,42 56,38 48,58" fill="none" stroke="currentColor" stroke-width="2.6"/><polygon points="78,66 70,84 88,84" fill="none" stroke="currentColor" stroke-width="2.2"/>`
+    ],
+    c2:[
+      `<circle cx="34" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="72,36 58,64 86,64" fill="none" stroke="currentColor" stroke-width="2.6"/>`,
+      `<circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="3"/><rect x="40" y="40" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6"/><polygon points="18,16 10,32 26,32" fill="none" stroke="currentColor" stroke-width="2.2"/>`,
+      `<polygon points="50,16 18,78 82,78" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="58" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/>`,
+      `<circle cx="32" cy="36" r="18" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="36" r="7" fill="currentColor"/><polygon points="70,56 58,80 82,80" fill="none" stroke="currentColor" stroke-width="2.6"/>`,
+      `<rect x="24" y="24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="50,36 37,62 63,62" fill="none" stroke="currentColor" stroke-width="2.6"/>`,
+      `<circle cx="64" cy="46" r="20" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="24,26 14,48 34,48" fill="currentColor"/><polygon points="28,66 18,86 38,86" fill="none" stroke="currentColor" stroke-width="2.2"/>`
+    ],
+    stages:[
+      {k:'1 · Preprocessor mini-vocabulary', b:'Detected features: <b>circle, triangle, square, black, white, large, small</b>. Already the camera\'s raw pixels have been funneled into a handful of elementary shape names.'},
+      {k:'2 · Wrong filters (true, yet useless)', b:'A tentative filter might describe box I-F as "three white shapes" or "two triangles and a circle." Every one of those is true — yet Class II also has boxes with three white shapes or two triangles and a circle!'},
+      {k:'3 · Concept-net shift: inside vs. outside', b:'The concept network links <b>circle</b> (a closed curve) to <b>interior</b> and <b>exterior</b>. Sam inspects what sits <i>inside</i> the circle across all 12 boxes, discarding extra distractor shapes outside.'},
+      {k:'4 · Solution (Containment)', b:'<b>Class I:</b> a circle containing a triangle. &nbsp;<b>Class II:</b> no circle contains a triangle (even when a triangle contains a circle, or a circle contains a square).'}
+    ]
+  },
+  {
+    // 2. Focusing (like BP 55): small dot sits in the indentation vs on the smooth side
+    c1:[
+      `<path d="M22,22 H78 V78 H22 V58 L42,50 L22,42 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="50" r="5" fill="currentColor"/>`,
+      `<path d="M20,25 H44 L52,44 L60,25 H80 V78 H20 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="52" cy="28" r="5" fill="currentColor"/>`,
+      `<path d="M24,20 H76 V42 L56,50 L76,58 V80 H24 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="72" cy="50" r="5" fill="currentColor"/>`,
+      `<path d="M20,22 H80 V76 H60 L50,56 L40,76 H20 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="72" r="5" fill="currentColor"/>`,
+      `<path d="M28,22 Q50,14 74,24 L78,76 Q52,82 24,74 L24,56 L44,48 L24,40 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="28" cy="48" r="5" fill="currentColor"/>`,
+      `<path d="M22,26 H46 L54,46 L62,26 H78 L82,74 H18 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="54" cy="30" r="5" fill="currentColor"/>`
+    ],
+    c2:[
+      `<path d="M22,22 H78 V78 H22 V58 L42,50 L22,42 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="84" cy="50" r="5" fill="currentColor"/>`,
+      `<path d="M20,25 H44 L52,44 L60,25 H80 V78 H20 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="52" cy="85" r="5" fill="currentColor"/>`,
+      `<path d="M24,20 H76 V42 L56,50 L76,58 V80 H24 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="50" r="5" fill="currentColor"/>`,
+      `<path d="M20,22 H80 V76 H60 L50,56 L40,76 H20 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="14" r="5" fill="currentColor"/>`,
+      `<path d="M28,22 Q50,14 74,24 L78,76 Q52,82 24,74 L24,56 L44,48 L24,40 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="84" cy="48" r="5" fill="currentColor"/>`,
+      `<path d="M22,26 H46 L54,46 L62,26 H78 L82,74 H18 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="50" r="5" fill="currentColor"/>`
+    ],
+    stages:[
+      {k:'1 · Preprocessor mini-vocabulary', b:'Detected features: <b>large closed shape, indentation (notch), small black circle (dot)</b>. Every box in both classes has the exact same parts!'},
+      {k:'2 · Wrong hunch (global orientation)', b:'Describing the whole shape\'s outline or which side the notch faces (top, bottom, left, right) gets nowhere — both classes rotate freely.'},
+      {k:'3 · Focusing: zoom in on two objects', b:'Instead of describing the whole polygon, <b>focusing</b> discards the rest of the shape and inspects only two objects: the <i>indentation</i> and the <i>small dot</i>.'},
+      {k:'4 · Solution (Focusing, like BP 55)', b:'<b>Class I:</b> the small dot sits right inside the indentation. &nbsp;<b>Class II:</b> the dot sits outside on a flat or opposite edge.'}
+    ]
+  },
+  {
+    // 3. Slippage (like BP 86): 2 connected line trains vs 3 connected line trains (varying total segments!)
+    c1:[
+      `<polyline points="16,32 42,20 74,38" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="20,76 54,60 84,78" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<polyline points="18,24 50,42 82,22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="26" y1="74" x2="76" y2="74" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>`,
+      `<polyline points="18,80 34,30 56,52 78,22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="62" y1="78" x2="86" y2="62" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>`,
+      `<polyline points="20,24 20,72 48,72" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="56,28 82,28 82,76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<line x1="18" y1="30" x2="82" y2="30" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><polyline points="20,74 44,54 62,74 84,54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<polyline points="16,46 38,24 62,46" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="38,76 62,56 84,76" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
+    ],
+    c2:[
+      `<line x1="16" y1="24" x2="48" y2="24" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><line x1="22" y1="52" x2="78" y2="52" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><line x1="46" y1="78" x2="84" y2="78" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>`,
+      `<polyline points="16,32 38,18 62,32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="20" y1="58" x2="54" y2="58" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><line x1="56" y1="80" x2="86" y2="66" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>`,
+      `<polyline points="16,30 34,18 50,30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="54,48 72,34 86,52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="18" y1="76" x2="56" y2="76" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>`,
+      `<line x1="20" y1="22" x2="20" y2="76" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><line x1="50" y1="22" x2="50" y2="76" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><line x1="80" y1="22" x2="80" y2="76" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>`,
+      `<polyline points="16,24 38,38 16,52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="56,22 82,22 68,46" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="28" y1="78" x2="80" y2="78" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>`,
+      `<line x1="16" y1="36" x2="42" y2="18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><polyline points="46,42 66,24 84,42" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="20,78 48,62 76,78" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
+    ],
+    stages:[
+      {k:'1 · Preprocessor mini-vocabulary', b:'Detected features: <b>line segments</b> and <b>corners (joints)</b>. Suppose the solver just finished an easier puzzle (like BP 85) by counting line segments.'},
+      {k:'2 · Recent trick fails', b:'Counting individual line segments gives 3 or 4 segments in Class I and 3, 4, or 5 segments in Class II — total overlap! The old rule breaks.'},
+      {k:'3 · Concept-net slippage: segment → line train', b:'Instead of discarding "count", the solver slips <i>line segment</i> to its close neighbor <b>line train</b> (an end-to-end chain of connected segments).'},
+      {k:'4 · Solution (Slippage, like BP 86)', b:'<b>Class I:</b> exactly 2 separate line trains. &nbsp;<b>Class II:</b> exactly 3 separate line trains — regardless of how many segments each train bends through.'}
+    ]
+  },
+  {
+    // 4. Meta-description (like BP 91): 3-ness vs 4-ness across wildly different visual forms
+    c1:[
+      `<line x1="18" y1="68" x2="82" y2="68" stroke="currentColor" stroke-width="3"/><line x1="30" y1="68" x2="30" y2="30" stroke="currentColor" stroke-width="3"/><line x1="50" y1="68" x2="50" y2="30" stroke="currentColor" stroke-width="3"/><line x1="70" y1="68" x2="70" y2="30" stroke="currentColor" stroke-width="3"/>`,
+      `<circle cx="28" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="50" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="72" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="2.8"/>`,
+      `<polygon points="50,18 20,76 80,76" fill="none" stroke="currentColor" stroke-width="3"/>`,
+      `<circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="50" r="19" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+      `<circle cx="50" cy="30" r="6" fill="currentColor"/><circle cx="30" cy="68" r="6" fill="currentColor"/><circle cx="70" cy="68" r="6" fill="currentColor"/>`,
+      `<rect x="18" y="24" width="64" height="10" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="18" y="45" width="64" height="10" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="18" y="66" width="64" height="10" fill="none" stroke="currentColor" stroke-width="2.5"/>`
+    ],
+    c2:[
+      `<line x1="14" y1="68" x2="86" y2="68" stroke="currentColor" stroke-width="3"/><line x1="24" y1="68" x2="24" y2="30" stroke="currentColor" stroke-width="3"/><line x1="41" y1="68" x2="41" y2="30" stroke="currentColor" stroke-width="3"/><line x1="59" y1="68" x2="59" y2="30" stroke="currentColor" stroke-width="3"/><line x1="76" y1="68" x2="76" y2="30" stroke="currentColor" stroke-width="3"/>`,
+      `<circle cx="20" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="40" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="60" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="80" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/>`,
+      `<rect x="22" y="22" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3"/>`,
+      `<circle cx="50" cy="50" r="34" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="16" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="50" cy="50" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>`,
+      `<circle cx="28" cy="28" r="6" fill="currentColor"/><circle cx="72" cy="28" r="6" fill="currentColor"/><circle cx="28" cy="72" r="6" fill="currentColor"/><circle cx="72" cy="72" r="6" fill="currentColor"/>`,
+      `<rect x="18" y="16" width="64" height="9" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="18" y="34" width="64" height="9" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="18" y="52" width="64" height="9" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="18" y="70" width="64" height="9" fill="none" stroke="currentColor" stroke-width="2.4"/>`
+    ],
+    stages:[
+      {k:'1 · Preprocessor overwhelmed by diversity', b:'Circles, triangles, squares, combs, dots, concentric rings, stacked bars — no single visual template fits all twelve boxes!'},
+      {k:'2 · Diversity itself is the clue', b:'When raw geometry refuses to fit one template, Hofstadter\'s program takes the hint: jump one level up and build <b>meta-descriptions</b> (descriptions of the descriptions).'},
+      {k:'3 · Sam scans the meta-descriptions', b:'In Class I, box I-A\'s meta-description has "3 copies of vertical prong", I-B has "3 circles", I-C has "3 sides", I-D has "3 rings". Sam spots <b>three-ness</b> across every box!'},
+      {k:'4 · Solution (Meta-description, like BP 91)', b:'<b>Class I:</b> three-ness (3 prongs, 3 circles, 3 sides, 3 rings, 3 dots, 3 bars). &nbsp;<b>Class II:</b> four-ness across every drawing.'}
+    ]
+  }
+];
+let bpCur=0, bpSt=0;
+const LETTERS=['A','B','C','D','E','F'];
+function drawBP(){
+  const d=BP_DATA[bpCur];
+  $('bpC1').innerHTML=d.c1.map((s,i)=>`<div class="bp-box"><span class="bi">I-${LETTERS[i]}</span>${svgBox(s)}</div>`).join('');
+  $('bpC2').innerHTML=d.c2.map((s,i)=>`<div class="bp-box"><span class="bi">II-${LETTERS[i]}</span>${svgBox(s)}</div>`).join('');
+  const st=d.stages[bpSt];
+  $('bpPanel').innerHTML=`<div class="bp-k">${st.k}</div><div>${st.b}</div>`;
+}
+$('bpPuzBtns').onclick=e=>{
+  const b=e.target.closest('[data-bp]'); if(!b)return;
+  bpCur=+b.dataset.bp; bpSt=0;
+  $('bpPuzBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  $('bpStageBtns').querySelectorAll('button').forEach((k,i)=>k.classList.toggle('on',i===0));
+  drawBP();
+};
+$('bpStageBtns').onclick=e=>{
+  const b=e.target.closest('[data-st]'); if(!b)return;
+  bpSt=+b.dataset.st;
+  $('bpStageBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawBP();
+};
+
+/* ===== 3. Idea-Chords Audio + Piano Roll ===== */
+const IC_DATA={
+  clash:{
+    spb:0.34,
+    cap:'E4–F4–G4 (1 and 2 semitones apart): physically right next door on the keyboard, yet grating when struck together — like superficially similar ideas with no deep kinship.',
+    voices:[
+      {ev:toEvents([[64,1.2],[null,2.4],[64,4]]), color:'var(--bach)', gain:0.17},
+      {ev:toEvents([[null,1.2],[65,1.2],[null,1.2],[65,4]]), color:'var(--gold)', gain:0.17},
+      {ev:toEvents([[null,2.4],[67,1.2],[67,4]]), color:'var(--godel)', gain:0.17}
+    ]
+  },
+  geb:{
+    spb:0.34,
+    cap:'G3–E4–B4 (wide G–E–B triad, spanning 16 semitones): far apart on the keyboard, yet ringing in pure harmony — like Bach\'s Crab Canon, Escher\'s tessellation, and DNA palindromes sharing one conceptual skeleton.',
+    voices:[
+      {ev:toEvents([[55,1.2],[null,2.4],[55,4]]), color:'var(--godel)', gain:0.19},
+      {ev:toEvents([[null,1.2],[64,1.2],[null,1.2],[64,4]]), color:'var(--escher)', gain:0.18},
+      {ev:toEvents([[null,2.4],[71,1.2],[71,4]]), color:'var(--bach)', gain:0.18}
+    ]
+  },
+  ninth:{
+    spb:0.34,
+    cap:'C4–D5–F♯5 (wide reach, dissonant ninth + tritone): reaching far across the keyboard of concepts isn\'t enough by itself — a sloppy stretch yields a jarring forced analogy.',
+    voices:[
+      {ev:toEvents([[60,1.2],[null,2.4],[60,4]]), color:'var(--godel)', gain:0.18},
+      {ev:toEvents([[null,1.2],[74,1.2],[null,1.2],[74,4]]), color:'var(--gold)', gain:0.16},
+      {ev:toEvents([[null,2.4],[78,1.2],[78,4]]), color:'var(--bach)', gain:0.16}
+    ]
+  }
+};
+let icCur='clash';
+function drawIC(){
+  const d=IC_DATA[icCur];
+  drawRoll($('icCanvas'), d.voices);
+  $('icCap').textContent=d.cap;
+}
+$('icBtns').onclick=e=>{
+  const b=e.target.closest('[data-ic]'); if(!b)return;
+  stopSound();
+  icCur=b.dataset.ic;
+  $('icBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawIC();
+};
+playToggle($('icPlay'), ()=>playVoices($('icCanvas'), IC_DATA[icCur].voices, IC_DATA[icCur].spb));
+
+/* ===== 4. Ten Questions & Speculations Explorer ===== */
+const TEN_Q=[
+  {
+    n:'01', cat:'open', badge:'Still open',
+    q:'Will a computer program ever write beautiful music?',
+    verdict:'Hofstadter (1979): Yes, but not soon.',
+    body:'Music is a language of emotions, not merely syntax. Computers can produce "forgeries" — shallow imitations of earlier styles — long before they create new beauty. To compose like Chopin or Bach, a program would have to wander the world on its own, knowing grief, awe, longing, heartbreak, and humor.',
+    now:'<b>2026 lens:</b> Generative audio models now fool up to 97% of casual listeners in blind tests — proving statistical syntax goes far further than Hofstadter thought, while leaving his deeper question about lived meaning untouched.'
+  },
+  {
+    n:'02', cat:'hit', badge:'Eerie hit',
+    q:'Will emotions be explicitly programmed into a machine?',
+    verdict:'Hofstadter (1979): No — that is ridiculous.',
+    body:'Direct simulations like PARRY miss the point. Nobody will write a "falling-in-love" subroutine any more than a "mistake-making" subroutine. If machines ever have real emotions, they will emerge as by-products of how the whole system is organized.',
+    now:'<b>2026 lens:</b> Confirmed in practice: modern LLMs are not given hand-coded "emotion modules"; emotional tone and personas emerge from large-scale training across human text.'
+  },
+  {
+    n:'03', cat:'hit', badge:'Eerie hit',
+    q:'Will a thinking computer be able to add fast?',
+    verdict:'Hofstadter (1979): Perhaps not!',
+    body:'Your brain\'s neurons sum signals rapidly, yet your conscious symbol level cannot hijack them to add a grocery bill ("I think; therefore I have no access to the level where I sum"). A thinking program that represents 2 with rich associations ("too", dominoes, pairs) may add as slowly as a person — unless you bolt on a mindless "pocket calculator", creating a two-part system.',
+    now:'<b>2026 lens:</b> Uncanny bullseye! Autoregressive LLMs still make mistakes on multi-digit addition, so modern AI systems literally bolt on Python interpreters and calculator tools.'
+  },
+  {
+    n:'04', cat:'miss', badge:'Overturned',
+    q:'Will there be chess programs that can beat anyone?',
+    verdict:'Hofstadter (1979): No exclusively chess-playing program will.',
+    body:'Hofstadter bet that beating every human at chess would require general intelligence and a total-overview capacity — so any unbeatable chess program would be temperamental enough to say, "No, I\'m bored with chess. Let\'s talk about poetry."',
+    now:'<b>2026 lens:</b> His clearest miss: Deep Blue beat world champion Garry Kasparov in 1997, and Stockfish and AlphaZero far surpassed every human — without ever wanting to discuss poetry.'
+  },
+  {
+    n:'05', cat:'hit', badge:'Eerie hit',
+    q:'Could you "tune" an AI\'s IQ or tastes by tweaking low-level memory slots?',
+    verdict:'Hofstadter (1979): No.',
+    body:'Just as humans barely notice losing thousands of neurons a day, an intelligent system would have no magic memory register storing "IQ" or "love of physics." Those traits emerge from the whole web; poking heavily at low-level parts just causes brain damage.',
+    now:'<b>2026 lens:</b> Largely confirmed: no single weight or neuron stores "intelligence" in a neural network — though distributed activation directions can nudge specific behaviors (see Q6).'
+  },
+  {
+    n:'06', cat:'miss', badge:'Challenged',
+    q:'Could you "tune" an AI program to act like me, or like you, or halfway between?',
+    verdict:'Hofstadter (1979): No — intelligent minds aren\'t chameleons.',
+    body:'An intelligent program will rely on the constancy of its own memories and cannot flit between personalities; expecting a few internal dials to switch personalities drastically underestimates how deep personality is.',
+    now:'<b>2026 lens:</b> Challenged by modern LLMs: base models are remarkably chameleon-like role-players, and Anthropic\'s 2025–2026 persona-vector and Assistant Axis work shows activation directions can steer traits and personas.'
+  },
+  {
+    n:'07', cat:'open', badge:'Still open',
+    q:'Will an AI have a "heart", or only "senseless loops and trivial operations"?',
+    verdict:'Hofstadter (1979): Both — it depends on how deep the pond is.',
+    body:'If you could see all the way to the bottom of a shallow pond, you would see only senseless loops. Hofstadter bets a truly intelligent program\'s pond will be so deep and murky that, looking from the top, we will see a "heart" even while knowing only loops sit below — just as programmers ignore individual electrons.',
+    now:'<b>2026 lens:</b> Mechanistic interpretability is peering deeper into that murky pond, finding rich internal features and circuits, yet whether any of it amounts to a "heart" remains a philosophical live wire.'
+  },
+  {
+    n:'08', cat:'open', badge:'Still open',
+    q:'Will AI programs ever become "superintelligent"?',
+    verdict:'Hofstadter (1979): I don\'t know — and we might not even recognize it.',
+    body:'Our concepts are tied to our speed of thought. Could there be music that is to Bach as Bach is to folk tunes — "Bach squared" — that we couldn\'t even hear as music, just as dogs don\'t hear language? Still, if human-level AI arrives, both humans and AI colleagues will surely be curious about going further.',
+    now:'<b>2026 lens:</b> Superhuman narrow systems already exist in Go, chess, and protein folding, while general superintelligence — and how humans would oversee or understand it — is one of AI\'s central open debates.'
+  },
+  {
+    n:'09', cat:'miss', badge:'Challenged',
+    q:'Won\'t AI programs differ hugely from people?',
+    verdict:'Hofstadter (1979): Yes — they will probably seem quite alien.',
+    body:'Without a human body, an AI would have radically different senses of what is interesting or important. Echoing Wittgenstein\'s "If a lion could speak, we would not understand him," Hofstadter guessed any comprehensible AI would still feel alien, making it hard to tell true intelligence from mere "weirdness."',
+    now:'<b>2026 lens:</b> Partly surprised: because LLMs are trained on oceans of human language and fine-tuned as assistants, they often feel startlingly human in chat — yet their underlying failure modes remain weirdly non-human.'
+  },
+  {
+    n:'10', cat:'open', badge:'Still open',
+    q:'When we build an intelligent program, will we understand consciousness and "I"?',
+    verdict:'Hofstadter (1979): Sort of — as much as we ever can.',
+    body:'Taking Bach apart doesn\'t replace feeling the music in your nerves, and knowing Einstein\'s equations doesn\'t give anyone a gut intuition for the constant speed of light. We may never possess an intuitive, bottom-to-top grasp of consciousness; understanding other people is probably as close as we get.',
+    now:'<b>2026 lens:</b> Even as we build ever-stronger AI systems and map connectomes and circuits, the "hard problem" of subjective experience remains as mysterious as in 1979.'
+  }
+];
+let qFilter='all', qCur=0;
+function renderQ(){
+  const vis=TEN_Q.filter(x=>qFilter==='all'||x.cat===qFilter);
+  if(!vis.some(x=>x===TEN_Q[qCur])) qCur=TEN_Q.indexOf(vis[0]);
+  $('qGrid').innerHTML=vis.map(x=>{
+    const idx=TEN_Q.indexOf(x);
+    return `<button class="q-btn${idx===qCur?' on':''}" data-qi="${idx}"><span class="qn">${x.n}</span><span>${x.q}</span><span class="qtag ${x.cat}">${x.badge}</span></button>`;
+  }).join('');
+  const d=TEN_Q[qCur];
+  $('qDetail').innerHTML=`<span class="q-verdict">Question ${d.n} · ${d.verdict}</span><h4>${d.q}</h4><p>${d.body}</p><div class="q-now">${d.now}</div>`;
+}
+$('qFilter').onclick=e=>{
+  const b=e.target.closest('[data-f]'); if(!b)return;
+  qFilter=b.dataset.f;
+  $('qFilter').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  renderQ();
+};
+$('qGrid').onclick=e=>{
+  const b=e.target.closest('[data-qi]'); if(!b)return;
+  qCur=+b.dataset.qi;
+  renderQ();
+};
+
+function drawAll(){setTV(0);drawBP();drawIC();renderQ();}
+addEventListener('resize',()=>requestAnimationFrame(()=>drawIC()));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>requestAnimationFrame(()=>drawIC())).observe(document.querySelector('main'));
+}
+requestAnimationFrame(drawAll);
+</script>
+</body>
+</html>

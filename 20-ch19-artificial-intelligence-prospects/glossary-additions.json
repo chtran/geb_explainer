@@ -1,0 +1,90 @@
+{
+  "counterfactual": {
+    "def": "A \u201cwhat-if\u201d statement imagining how things would have gone if some actual fact had been different.",
+    "in": "20"
+  },
+  "subjunctive": {
+    "def": "A grammatical mood used for wishes, possibilities, and imagined \u201cwhat-if\u201d situations rather than plain statements of fact.",
+    "in": "20"
+  },
+  "slippability": {
+    "def": "How readily a mind lets one feature of a situation vary in a \u201cwhat-if\u201d replay while holding deeper context fixed.",
+    "in": "20"
+  },
+  "frame": {
+    "def": "Marvin Minsky\u2019s term for a structured mental context with slots and default expectations that guide how a situation is interpreted.",
+    "in": "20"
+  },
+  "bongard problem": {
+    "def": "A visual puzzle of twelve boxes (six in Class I, six in Class II) asking for the hidden rule separating the two sets.",
+    "in": "20"
+  },
+  "tentativity": {
+    "def": "Keeping every high-level description provisional, ready to be reshaped or replaced when new evidence arrives.",
+    "in": "20"
+  },
+  "template": {
+    "def": "A shared outline with blank slots used to describe all twelve boxes of a Bongard problem in comparable form.",
+    "in": "20"
+  },
+  "concept network": {
+    "def": "A web of linked concepts whose connections (such as \u201copposite\u201d, \u201csimilar\u201d, or \u201chas part\u201d) guide how descriptions are built and revised.",
+    "in": "20"
+  },
+  "meta-description": {
+    "def": "A description of a description, used to spot high-level patterns when raw visual features are too varied.",
+    "in": "20"
+  },
+  "paradigm shift": {
+    "def": "Thomas Kuhn\u2019s term for a sweeping change in the underlying assumptions and methods of a scientific field.",
+    "in": "20"
+  },
+  "actor": {
+    "def": "An autonomous software unit in message-passing systems (such as Carl Hewitt\u2019s actor model) that sends, receives, and interprets complex messages.",
+    "in": "20"
+  },
+  "enzyme": {
+    "def": "A protein in a living cell that waits for a matching molecule, performs a specific chemical operation on it, and releases the result.",
+    "in": "20"
+  },
+  "demon": {
+    "def": "In AI programming, a dormant subroutine that waits quietly until a matching pattern appears, then triggers automatically.",
+    "in": "20"
+  },
+  "fission": {
+    "def": "The gradual drifting apart of a newly copied active symbol from its parent symbol as it gathers its own experience.",
+    "in": "20"
+  },
+  "fusion": {
+    "def": "The binding of two or more originally separate active symbols into a single new combined concept.",
+    "in": "20"
+  },
+  "meiosis": {
+    "def": "The specialized cell division that produces egg or sperm cells, swapping segments between paired chromosomes to create new genetic combinations.",
+    "in": "20"
+  },
+  "conceptual skeleton": {
+    "def": "The stripped-down invariant core of an idea, shared by different concepts across domains or media.",
+    "in": "20"
+  },
+  "port of access": {
+    "def": "One of several distinct mental \u201chandles\u201d through which a single concept can be reached, often partitioned off from its other handles.",
+    "in": "20"
+  },
+  "forced match": {
+    "def": "Extending a high-level analogy downward by inventing lower-level correspondences even where none naturally exist.",
+    "in": "20"
+  },
+  "pseudorandom": {
+    "def": "Produced by a deterministic rule yet looking random to an observer who views it through a mismatched filter.",
+    "in": "20"
+  },
+  "turing test": {
+    "def": "Alan Turing\u2019s 1950 test of machine intelligence: whether a computer\u2019s typed answers can fool a human interrogator into mistaking it for a person.",
+    "in": "20"
+  },
+  "activation steering": {
+    "def": "Nudging an artificial neural network\u2019s internal activity along a learned concept or trait direction to shift its behavior.",
+    "in": "20"
+  }
+}
