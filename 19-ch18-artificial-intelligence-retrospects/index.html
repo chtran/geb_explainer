@@ -663,8 +663,8 @@ const DOG_PATHS={
     {x:0.46,y:0.62,note:d=>`Step 2: Nose pressed against the wire fence (${d.straight} ft from bone). Any move toward the gate INCREASES straight-line distance — so a greedy reducer refuses to back off and just barks!`}
   ],
   gate:[
-    {x:0.20,y:0.62,note:d=>`Start: Shandy restructures the space — measuring distance THROUGH the open gate (total path: ${d.viaGate} ft).`},
-    {x:0.34,y:0.38,note:(d,d0)=>`Step 1: Running north-east toward the gate increases straight-line distance, yet SHRINKS gate-path distance from ${d0.viaGate} ft to ${d.viaGate} ft!`},
+    {x:0.46,y:0.62,note:d=>`Start: Nose at the wire fence (${d.straight} ft straight-line), Shandy restructures the space — measuring distance THROUGH the open gate (total path: ${d.viaGate} ft).`},
+    {x:0.47,y:0.38,note:(d,d0)=>`Step 1: Running north toward the gate increases straight-line distance (${d0.straight} ft → ${d.straight} ft), yet SHRINKS gate-path distance from ${d0.viaGate} ft to ${d.viaGate} ft!`},
     {x:0.50,y:0.20,note:d=>`Step 2: Passing right through the open gate! Path distance drops to ${d.viaGate} ft.`},
     {x:0.60,y:0.42,note:d=>`Step 3: Doubling back on the far side of the fence — path distance down to ${d.viaGate} ft.`},
     {x:0.62,y:0.62,note:()=>'Step 4: Bone reached! What looked like a retreat in physical space was steady forward motion in the right problem space.'}
