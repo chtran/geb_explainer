@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · … Ant Fugue + Chapter XI: Brains and Thoughts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* Multi-level MU picture */
+.mu-cap{font:13.5px/1.45 Inter,sans-serif;color:var(--ink2);margin:8px 0 0;min-height:42px}
+
+/* Ant colony level ladder */
+.ladder{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.lstep{display:grid;grid-template-columns:138px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:10px;padding:9px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.lstep b{color:var(--ink);font-size:14px}
+.lstep.e{border-left-color:var(--escher)}
+.lstep.b{border-left-color:var(--bach)}
+.lstep.g{border-left-color:var(--gold)}
+@media (max-width:600px){.lstep{grid-template-columns:1fr;gap:2px}}
+
+/* Visual cortex funnel lab */
+.vwrap{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.vwrap{grid-template-columns:1fr}}
+.vstim{display:flex;flex-direction:column;align-items:center;gap:8px}
+.vstim canvas{max-width:200px;aspect-ratio:1/1}
+.vstage{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.vstage:last-child{margin-bottom:0}
+.vs-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 13.5px Inter,sans-serif;color:var(--ink)}
+.vs-rate{font:500 12.5px "JetBrains Mono",monospace;color:var(--ink2);flex:none;white-space:nowrap;text-align:right}
+.vs-bar{height:8px;border-radius:5px;background:var(--grid);overflow:hidden;margin:6px 0}
+.vs-fill{height:100%;width:0;border-radius:5px;transition:width .25s,background .25s}
+.vs-note{font:13px/1.45 Inter,sans-serif;color:var(--ink2);margin:0}
+
+/* Comparison / spectrum table */
+.spec{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:12px 0}
+.spec th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
+.spec td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.spec td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+@media (max-width:640px){.spec td:first-child{white-space:normal}.spec{font-size:13.5px}}
+
+/* Palindromi orbit & splitting-off lab */
+.pwrap{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.pwrap{grid-template-columns:1fr}}
+.dopts{list-style:none;margin:8px 0 0;padding:0;font:14px/1.45 Inter,sans-serif}
+.dopts li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 0;border-bottom:1px dashed var(--rule);color:var(--ink2)}
+.dopts li b{color:var(--ink)}
+.dopts .src{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:12px;white-space:nowrap;flex:none}
+.dopts .src.def{background:var(--godel-tint);color:var(--godel)}
+.dopts .src.ovr{background:var(--escher-tint);color:var(--escher)}
+.pal-status{font:600 12.5px/1.4 Inter,sans-serif;color:var(--escher);background:var(--well);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;margin:6px 0 4px}
+
+/* Chronicle ladder */
+.chron{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.chron li{display:flex;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:7px 12px;font:15px/1.4 "EB Garamond",Georgia,serif}
+.chron .cn{font:600 12px "JetBrains Mono",monospace;color:var(--gold);flex:none;width:18px}
+.chron .cr{margin-left:auto;font:500 11.5px Inter,sans-serif;color:var(--ink2);white-space:nowrap}
+@media (max-width:600px){.chron li{display:grid;grid-template-columns:18px 1fr;gap:2px 12px}.chron .cr{grid-column:2;margin-left:0}}
+
+/* Knowledge probe self-test */
+.pout{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:10px}
+.pout .pk{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--godel)}
+.pout h4{margin:4px 0 6px;font-size:20px;font-weight:600}
+.pout p{margin:0 0 6px;font-size:16px}
+.pout p:last-child{margin-bottom:0}
+.k-ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule)}
+</style>
+</head>
+<body data-chapter="12-ch11-brains-and-thoughts">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 12 · Part II: EGB</div>
+  <h1>… Ant Fugue <span style="color:var(--ink2)">+</span> <em>Brains and Thoughts</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">Picking up straight from the hush at the end of <i>Prelude …</i>, four friends argue over a nested picture and meet Aunt Hillary, a witty ant colony whose individual ants know nothing of what she says. Chapter XI then asks the brain's version of the same riddle: how ten billion simple nerve cells support concepts, imagination and thought.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-intensional">2 · Floating descriptions</a>
+    <a href="#s-neurons">3 · Neurons &amp; vision</a>
+    <a href="#s-symbols">4 · Active symbols</a>
+    <a href="#s-classes">5 · Classes &amp; worlds</a>
+    <a href="#s-lift">6 · Software &amp; liftability</a>
+    <a href="#s-knowledge">7 · Procedural vs. declarative</a>
+    <a href="#s-recap">8 · Recap</a>
+    <a href="#s-modern">9 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>… Ant Fugue</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>Four voices, a nested picture, and a talking ant colony</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> The curtain rises mid-breath where <a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-dialogue"><i>Prelude …</i> (page 11)</a> stopped. As the four <span class="term">voices</span> of a Bach <span class="term">fugue</span> enter on the record player, the four friends stare at the curious illustration in the score and see different words. Achilles insists it says <b>MU</b>. The Crab sees only <b>HOLISM</b>. The Anteater sees only <b>REDUCTIONISM</b>. Looking closer, they realize the drawing has multiple levels: a huge <b>M</b> built from three <b>HOLISM</b>s (each built from tiny <b>REDUCTIONISM</b>s), beside a huge <b>U</b> built from one <b>REDUCTIONISM</b> (itself built from tiny <b>HOLISM</b>s). When the silent Tortoise finally speaks — entering last like the bass voice of the fugue, "an <span class="term">octave</span> lower" — he also says <b>MU</b>. Much later they squint at the smallest strokes and discover a fourth, microscopic level repeating <b>MU</b> like a mantra, matching the top level an octave lower.</p>
+      <p>The picture sparks a debate between <span class="term">holism</span> (the Crab: "the whole is greater than the sum of its parts") and <span class="term">reductionism</span> (the Anteater: a whole is understood completely from its parts and the nature of their sum). Achilles offers the <span class="term">Zen</span> word <b>Mu</b> — meaning roughly "neither yes nor no; unask the question" — to show that both views fit inside a larger frame. Later, Dr. Anteater reconciles them with a shift of timescale: viewed across millions of years of evolution, ant-colony behavior looks as mechanical as bubbles in boiling water, draining away purpose; switching to the here-and-now restores meaning and intention.</p>
+      <p>To test reductionism on a concrete case, Dr. Anteater — a "colony surgeon" who cures ant colonies' speech impairments — introduces his evening companion <b>Aunt Hillary</b>, a witty ant colony he converses with by drawing trails in moist earth and reading her ant trails back, while still cheerfully eating individual ants (as harmless to her as a haircut is to Achilles). Her estate once belonged to a brilliant colony named <b>Johant Sebastiant Fermant</b>, who proved Lierre de Fourmi's conjecture (<i>n</i><sup><i>a</i></sup> + <i>n</i><sup><i>b</i></sup> = <i>n</i><sup><i>c</i></sup> has positive whole-number solutions only for <i>n</i> = 2) and left an unrealized 24-voice "Fermant's Last Fugue" in a margin note — mirroring <span class="term">Fermat's last theorem</span> from <i>Prelude …</i>. A summer storm scrambled Fermant's <span class="term">caste distribution</span>: every ant survived, yet Fermant vanished, and months later the exact same ants regrouped into Aunt Hillary — a new mind from the same parts. (She is a staunch libertarian, squeamish about the internal "communism" of her own ants.)</p>
+      <p><b>The musical form and hidden tricks.</b> The dialogue itself is a four-voice fugue: all four speakers enter with the same opening sentence ("I know the rest of you won't believe this…"). As the record plays, the conversation secretly acts out three fugal devices while Achilles keeps missing them: a <span class="term">stretto</span> ("How is it possible that…" piling up across all four speakers), an <span class="term">organ point</span> on the note G (Achilles repeating "Gee!" while pitying the ants for missing their own message, unaware of the organ point he is performing), and two <span class="term">fermatas</span> (Dr. Anteater pausing to sip his tea before Fourmi's conjecture, and the Tortoise pausing right before saying "fermat" over a shrinking/growing letter puzzle that reads both <b>J. S. BACH</b> and <b>fermat</b>). At the end, a second interleaved growing/shrinking letter puzzle pairs shrinking <b>HOLISM</b>s with a growing <b>REDUCTIONISM</b> — and Achilles finally hears the dialogue's opening theme return in the closing lines.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Zoom the four-level MU-picture</h3>
+        <p class="small-note" style="margin-top:0">Switch levels to see what each friend saw — including the microscopic <b>MU</b> level the Tortoise spotted "an octave lower", matching the top <b>MU</b> like two notes an octave apart. <i>(Original diagram inspired by Hofstadter's drawing.)</i></p>
+        <div class="row" id="muBtns">
+          <button class="ghost small on" data-lv="0">All levels</button>
+          <button class="ghost small" data-lv="1">Top: MU</button>
+          <button class="ghost small" data-lv="2">Levels 2–3: HOLISM / REDUCTIONISM</button>
+          <button class="ghost small" data-lv="3">Level 4: tiny MU</button>
+        </div>
+        <canvas id="muCanvas" height="210"></canvas>
+        <div class="legend" style="margin-top:8px">
+          <span><i class="sw" style="background:var(--godel)"></i>M = 3× HOLISM (← REDUCTIONISM)</span>
+          <span><i class="sw" style="background:var(--escher)"></i>U = 1× REDUCTIONISM (← HOLISM)</span>
+        </div>
+        <p class="mu-cap" id="muCap"></p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">Hear the fugue's four tricks</h3>
+        <p class="small-note" style="margin-top:0">Each button plays a short original sketch demonstrating one device acted out in <i>… Ant Fugue</i>. Read the piano roll left-to-right for time and bottom-to-top for pitch.</p>
+        <div class="row" id="afBtns">
+          <button class="ghost small on" data-d="entries">4-voice entries</button>
+          <button class="ghost small" data-d="stretto">Stretto</button>
+          <button class="ghost small" data-d="organ">Organ point (low G)</button>
+          <button class="ghost small" data-d="fermata">Fermata</button>
+        </div>
+        <canvas id="afCanvas" height="175"></canvas>
+        <div class="legend" style="margin-top:6px">
+          <span><i class="sw" style="background:var(--bach)"></i>Voice 1</span>
+          <span><i class="sw" style="background:var(--escher)"></i>Voice 2</span>
+          <span><i class="sw" style="background:var(--godel)"></i>Voice 3</span>
+          <span><i class="sw" style="background:var(--gold)"></i>Voice 4 / Bass G</span>
+        </div>
+        <div class="row">
+          <button id="afPlay">▶ Play this device</button>
+          <span class="small-note" id="afNote"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>How dumb ants add up to Aunt Hillary</h3>
+  <p>Unlike a box of gas, where molecules jump in one leap straight to pressure and temperature (<a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-epiphenomena">Chapter X</a>), an ant colony bridges the gap through intermediate layers of organization:</p>
+  <div class="ladder">
+    <div class="lstep"><b>1 · Ants &amp; castes</b><span>Specialized <span class="term">castes</span> wander, bump and swap scents within fixed instincts.</span></div>
+    <div class="lstep e"><b>2 · Teams &amp; signals</b><span>A small team holds together only past a <span class="term">threshold</span>. Mobile teams called <b>signals</b> drift through the colony — routinely passing right through one another (an "ant fugue") and arriving with none of their starting ants — guided by the local caste distribution like a repair crew drifting toward a neighborhood rich in alarm scents.</span></div>
+    <div class="lstep g"><b>3 · Active symbols</b><span>High-level teams of teams act as <span class="term">active symbols</span>. Unlike ink letters on a page, they awaken and trigger one another in patterns that mirror the outside world.</span></div>
+    <div class="lstep b"><b>4 · The colony (self)</b><span>Aunt Hillary is the whole system steering those symbols. Like reading Dickens's <i>The Pickwick Papers</i> at the word-and-plot level instead of assigning meanings to single letters, her thoughts live at the symbol level — and consciousness is a system reading itself through self-representing symbols that are part of the very brain state they describe, blind to the ants (or nerve cells) below.</span></div>
+  </div>
+  <div class="intuit"><b>The idea the dialogue sets up</b>Aunt Hillary is a fable about how meaning and purpose can arise from mindless parts without contradicting physics: individual ants follow local scents, yet high-level active symbols emerge and converse. Chapter XI now turns to human thought and the biological brain — asking how ten billion nerve cells support concepts, imagination and meaning.</div>
+</section>
+
+<div class="half"><div class="hk">Chapter XI</div><div class="ht"><em>Brains and Thoughts</em></div></div>
+
+<!-- 2 -->
+<section id="s-intensional">
+  <div class="sec-head"><div class="num">2</div><h2>Floating descriptions: intensionality vs. extensionality</h2></div>
+  <p>Before opening up the brain itself, Hofstadter asks what kind of thing a human thought <i>is</i> — contrasting flexible mental descriptions with rigid math systems. Early AI programs — whose "thinking" Hofstadter likens to a Slinky flipping end over end down a staircase next to human walking — sharpened our sense of what real thought is and is not. Now we combine what computer science suggests about symbol manipulation with what neuroscience has discovered inside living brains.</p>
+  <p>Earlier chapters showed how meaning arises in a <span class="term">formal system</span> through an <span class="term">isomorphism</span> mapping symbols onto numbers and statements. In <span class="term">TNT</span> (<a class="xref" href="../09-ch08-typographical-number-theory/#s-say">Chapter VIII, page 09</a>), the number 50 can be written in very different ways — for example <span class="code">((7·7)+(1·1))</span> and <span class="code">((5·5)+(5·5))</span>. It is not obvious at a glance that both name the same number until a <span class="term">derivation</span> connects them.</p>
+  <p>Human thought works the same way, only far more fluidly. In your head, two descriptions can sit completely unconnected:</p>
+  <div class="words">
+    <b>Description A:</b> "The person whose book I sent to a friend in Poland a while back."<br>
+    <b>Description B:</b> "The stranger talking with my friends in this coffee house tonight."
+  </div>
+  <p>Mid-conversation, a stray remark clicks them together: <i>"Oh — you're that person!"</i> You can merge two descriptions into one, split one description into two when you realize you mixed up twins, or invent a detailed description of someone who does not exist at all. Philosophers call this kind of system <span class="term">intensional</span> rather than <span class="term">extensional</span>: unlike arithmetic, where every expression is pinned strictly to the exact number it denotes, mental descriptions can "float" freely without being bolted down to fixed real-world objects.</p>
+  <p>To feel how powerfully floating descriptions work, imagine a friend who borrowed your car calls to say she skidded off a wet mountain road, slammed into a bank and overturned, barely escaping alive. As she adds details, vivid scenes unroll in your mind's eye — until she laughs and says, <i>"April Fool! The car is fine."</i> Yet the images do not vanish. Weeks later, you may still half-think of her as a reckless driver. Fact and fantasy share the exact same mental machinery. The question for the rest of the chapter is: how can a physical brain support such a flexible, intensional web?</p>
+</section>
+
+<!-- 3 -->
+<section id="s-neurons">
+  <div class="sec-head"><div class="num">3</div><h2>The brain's "ants": neurons, localization, and vision</h2></div>
+
+  <div class="step-h"><span class="sn">1</span>How one neuron works</div>
+  <p>In Hofstadter's 1979 account, the human brain contains roughly ten billion nerve cells, or <span class="term">neurons</span> (modern counts put the number near 86 billion), accompanied by supporting <span class="term">glial cells</span>. Each neuron has up to 200,000 incoming <span class="term">synapses</span>, a cell body, and one outgoing <span class="term">axon</span> that may split into many branches of different lengths.</p>
+  <p>Up to a thousand times a second (after a brief millisecond recovery pause), a neuron makes one simple decision: whether to fire an electrochemical pulse down its axon. Positive (excitatory) and negative (inhibitory) inputs add up in the cell body; if the sum crosses a threshold, the neuron fires. Otherwise it stays silent. Paraphrasing Descartes, Hofstadter jokes: <i>"I think, therefore I sum."</i></p>
+
+  <div class="step-h"><span class="sn">2</span>Mappings between brains — and where they run out</div>
+  <p>At the coarsest scale, all human brains share the same anatomy: the cerebellum (coordinating movement), the <span class="term">hypothalamus</span>, and the large two-hemisphere <span class="term">cerebrum</span> coated in the <span class="term">cerebral cortex</span>, with language usually centered in the left hemisphere. How far down does that shared layout go?</p>
+  <p>In an earthworm — whose nervous system has only a few thousand neurons — neurophysiologist David Hubel noted that you can point to one individual cell in one worm and find the exact same cell in another worm. Earthworms have neuron-for-neuron isomorphic brains ("there is only one earthworm"). In cats, monkeys and humans, the isomorphism reaches partway down: all three share numbered <span class="term">visual cortex</span> regions (areas 17, 18 and 19) at the back of the head, organized into vertical stacks of cells running straight down through the cortex. Below that column level, the isomorphism breaks down: individual neuron wiring is as unique as a fingerprint.</p>
+  <p class="small-note">Hofstadter notes a telling evolutionary trend: signals from the two eyes merge slightly later in monkeys than in cats, giving each eye longer independent processing. A newborn calf's vision seems largely hard-wired at birth, whereas a human infant's cortex-heavy visual system takes years to mature.</p>
+
+  <div class="step-h"><span class="sn">3</span>The localization enigma: Lashley vs. Penfield</div>
+  <p>If individual wiring differs from person to person, where is a specific memory stored? Two classic lines of experiments pointed in opposite directions:</p>
+  <table class="spec">
+    <thead><tr><th>Researcher</th><th>Experiment</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Karl Lashley<br><span class="small-note">(1920s–1950)</span></td><td>Trained rats to run mazes, then surgically removed different patches of cortex.</td><td>No single patch erased the maze memory. Impairment scaled roughly with the total amount removed — <span class="term">equipotentiality</span>. Lashley joked in 1950 that memory seemed impossible.</td></tr>
+      <tr><td>Wilder Penfield<br><span class="small-note">(1930s–1950s)</span></td><td>Touched exposed cortex of awake neurosurgery patients with a tiny electrical probe.</td><td>Stimulating a pinpoint spot reliably triggered vivid sensations or entire replayed scenes, such as a childhood birthday party.</td></tr>
+    </tbody>
+  </table>
+  <p>How can both be true? Hofstadter offers two possibilities: either memories are copied redundantly across many regions of cortex, or the brain routes memories like a modern telephone network — a call is triggered from a local spot (Penfield), yet its dynamic path spreads across the network and automatically routes around damaged patches (Lashley).</p>
+
+  <div class="step-h"><span class="sn">4</span>Climbing the visual pathway — to the "grandmother cell"?</div>
+  <p>From the late 1950s through the 1970s, David Hubel and Torsten Wiesel traced vision step by step in cats, from the <span class="term">retina</span> through the <span class="term">lateral geniculate</span> to the visual cortex. Retinal contrast cells watch a tiny circular patch of view and fire fastest for a bright dot in a dark ring (<i>on-center</i>) or a dark dot in a bright ring (<i>off-center</i>). Next, Area 17 <b>simple cells</b> respond to edges at one exact spot and angle; <b>complex cells</b> pool many simple cells so an edge triggers them even when it shifts sideways; and Area 19 <b>hypercomplex cells</b> fire for bounded shapes like corners or a dark bar poking into view.</p>
+  <p>Does this staircase keep climbing all the way to a single <span class="term">grandmother cell</span>? Right on the doorstep of object recognition, the experimental trail went cold. Explore the simplified three-stage visual pathway below (firing rates are illustrative) — try comparing <i>Vertical edge (left)</i> vs. <i>Vertical edge (right)</i>, then <i>Tilted edge (45°)</i>.</p>
+
+  <div class="card">
+    <div class="row" id="vBtns">
+      <button class="ghost small" data-s="uniform">Uniform light</button>
+      <button class="ghost small" data-s="spot">Bright dot</button>
+      <button class="ghost small on" data-s="edgeL">Vertical edge (left)</button>
+      <button class="ghost small" data-s="edgeR">Vertical edge (right)</button>
+      <button class="ghost small" data-s="tilt">Tilted edge (45°)</button>
+      <button class="ghost small" data-s="tongue">Descending corner</button>
+      <button class="ghost small" data-s="granny">Grandmother</button>
+    </div>
+    <div class="vwrap">
+      <div class="vstim">
+        <canvas id="vCanvas" height="200"></canvas>
+        <div class="small-note" id="vCap" style="text-align:center"></div>
+      </div>
+      <div>
+        <div class="vstage">
+          <div class="vs-top"><span>1 · Retina (on-center contrast cell)</span><span class="vs-rate" id="r1">Moderate</span></div>
+          <div class="vs-bar"><div class="vs-fill" id="b1"></div></div>
+          <p class="vs-note" id="n1"></p>
+        </div>
+        <div class="vstage">
+          <div class="vs-top"><span>2 · Visual cortex — Complex cell (Area 17)</span><span class="vs-rate" id="r2">Strong</span></div>
+          <div class="vs-bar"><div class="vs-fill" id="b2"></div></div>
+          <p class="vs-note" id="n2"></p>
+        </div>
+        <div class="vstage">
+          <div class="vs-top"><span>3 · Visual cortex — Hypercomplex cell (Area 19)</span><span class="vs-rate" id="r3">Silent</span></div>
+          <div class="vs-bar"><div class="vs-fill" id="b3"></div></div>
+          <p class="vs-note" id="n3"></p>
+        </div>
+        <div class="vstage" style="border-style:dashed;border-color:var(--gold)">
+          <div class="vs-top"><span>4 · Beyond visual cortex — Grandmother cell?</span><span class="vs-rate" id="r4">Edge only</span></div>
+          <p class="vs-note" id="n4"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p>Why can't perception simply stop at the visual cortex's raw "signature" of edge and corner firings? Hofstadter gives three reasons why <span class="term">funneling</span> into higher-level neural modules must happen: (1) In busy, patterned paintings by Edouard Vuillard, a figure can take several seconds to leap out — long after the retinal image hits the visual cortex — a sudden <span class="term">crystallization</span> of scattered activity into one coherent chunk. (2) Your grandmother looks wildly different smiling or frowning, near or far, in sunlight or shadow, yet all those distinct visual signatures prompt the same recognition. (3) Conversely, one single visual signature — like Escher's <a href="https://mcescher.com/gallery/impossible-constructions/" target="_blank" rel="noopener"><i>Convex and Concave</i></a>, where stairs flip between right-side-up and upside-down — can flip between two completely different interpretations.</p>
+</section>
+
+<!-- 4 -->
+<section id="s-symbols">
+  <div class="sec-head"><div class="num">4</div><h2>Active symbols: from neural traffic to concepts</h2></div>
+  <p>Rather than a single grandmother cell, Hofstadter proposes that each concept is carried by a multineuron module — whether shaped like layered pancakes, tangled spiderwebs or circulating ripples — which he calls an active symbol, picking up Dr. Anteater's term from <i>… Ant Fugue</i>.</p>
+  <p>An active symbol can sit <b>dormant</b> or become <b>awake</b> when incoming signals cross its threshold. Crucially, it is not a rigid on/off switch: awakened in different contexts, it fires in slightly different internal modes (for instance, "dog" firing one way for a barking guard dog and another for a sleeping puppy, characterized by <span class="term">parameters</span>), perhaps sharing a reliable <span class="term">invariant core</span> of neurons — or perhaps not. When awakened, what does a symbol do? Described at the high level, without mentioning neurons at all, <i>it sends messages to try to trigger other symbols</i>.</p>
+  <div class="intuit"><b>Why a symbol must be a module, not one neuron</b>A single neuron has only one output channel and one message — fire or stay silent — with no way to route selectively now here, now there. An active symbol is a whole subnetwork of neurons whose internal firing pattern can send different tailored messages to different neighboring symbols. Biologist E. O. Wilson made the exact same point about ant colonies: <i>mass communication</i> transfers among groups information that no single individual could ever pass to another.</div>
+  <p><b>How big is one symbol?</b> Roughly the size of a word, proper name or stock idiom — "waterfall", "Niagara Falls", the past-tense suffix "-ed", "to catch up with". Larger ideas (a movie plot, the flavor of a city, a problem in a love affair) are not single symbols; they are intricate sequences and constellations of symbols triggering one another.</p>
+  <p><b>Can one symbol be awakened alone?</b> Almost certainly not. Like words in a dictionary that only define one another — or the two intertwined, mutually <span class="term">recursive</span> number sequences <i>F</i>(<i>n</i>) and <i>M</i>(<i>n</i>) from <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-g">Chapter V (page 06)</a>, or a <span class="term">heterarchy</span> of <span class="term">ATNs</span> calling one another in a mesh — a symbol's very identity <i>is</i> its web of potential triggering links to other symbols. That web is the brain's working model of reality, and of the alternate worlds it imagines.</p>
+</section>
+
+<!-- 5 -->
+<section id="s-classes">
+  <div class="sec-head"><div class="num">5</div><h2>Classes, instances, prototypes, and imaginary worlds</h2></div>
+  <p>Thought constantly moves between general <span class="term">classes</span> and particular <span class="term">instances</span>. Yet almost any symbol can play either role depending on where you stand on the ladder:</p>
+
+  <ol class="chron">
+    <li><span class="cn">1</span><span>a publication</span><span class="cr">broadest class</span></li>
+    <li><span class="cn">2</span><span>a newspaper</span><span class="cr">instance of 1 · class for 3</span></li>
+    <li><span class="cn">3</span><span><i>The San Francisco Chronicle</i></span><span class="cr">instance of 2 · class for 4</span></li>
+    <li><span class="cn">4</span><span>the May 18 edition of the <i>Chronicle</i></span><span class="cr">instance of 3 · class for 5</span></li>
+    <li><span class="cn">5</span><span>my copy of the May 18 edition</span><span class="cr">instance of 4 · class for 6</span></li>
+    <li><span class="cn">6</span><span>my copy when first picked up (vs. burning in my fireplace)</span><span class="cr"><span class="term">manifestation</span></span></li>
+  </ol>
+
+  <p>Even a single vivid episode — say, one unforgettable traffic jam — can become your mental template for traffic jams in general, an effect Hofstadter calls the <span class="term">prototype principle</span>: <i>the most specific event can serve as a general example of a class of events.</i> Because one class symbol like "publication" could never carry every detail of every newspaper burning in every fireplace as mere activation modes, instance symbols must exist alongside class symbols.</p>
+
+  <h3>How an instance splits off: the Palindromi story</h3>
+  <p>When someone says "I went to a movie", you mint a fresh instance symbol that leans heavily on your class symbol for "movie", inheriting its <span class="term">default options</span> (1–3 hours long, shown in a theater, tells a story) until new facts override them. Hofstadter traces this splitting-off with a radio football broadcast: you tune in knowing nobody, and hear an unfamiliar player named <b>Palindromi</b> make a tackle. Step through the four stages below — and click <b>Wake "Palindromi"</b> to see whether the parent class still wakes up alongside him.</p>
+
+  <div class="card">
+    <div class="row" id="palBtns">
+      <button class="ghost small on" data-st="0">1 · First mention</button>
+      <button class="ghost small" data-st="1">2 · Several key plays</button>
+      <button class="ghost small" data-st="2">3 · Sports-page profile</button>
+      <button class="ghost small" data-st="3">4 · Autonomous prototype</button>
+      <button class="small" id="palWake" style="margin-left:auto">Wake "Palindromi"</button>
+    </div>
+    <div class="pwrap">
+      <div>
+        <canvas id="palCanvas" height="220"></canvas>
+      </div>
+      <div>
+        <div class="lbl-s" id="palHead"></div>
+        <p class="small-note" id="palDesc" style="margin-top:0"></p>
+        <div class="pal-status" id="palStatus"></div>
+        <ul class="dopts" id="palOpts"></ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Fuzzy boundaries, plurals, and new symbols</h3>
+  <p>Drawing crisp borders between symbols is as tricky as breaking the Sun–Earth–Moon three-body system into "Sun" plus an "Earth–Moon cluster": useful, yet partly our own <span class="term">chunking</span>. Plurals expose this fuzziness: when you pass strangers with mustaches, you probably just activate the class symbol "mustache" rather than minting a fresh instance for every mustache; yet to imagine "three dogs in a teacup" or distinguish individual friends, you cannot simply take turns reusing one "person" symbol. Between those extremes sits a whole spectrum of ways class and instance symbols can fire alone or in coordinated teams.</p>
+  <p>Two frequently paired symbols ("piano" + "sonata") can fuse into one unit. Stranger still, forcing two previously unlinked symbols together can birth a brand-new class symbol — as when Hofstadter collided a musical <span class="term">crab canon</span> with verbal dialogue to invent <i>Crab Canon</i> (<a class="xref" href="../09-ch08-typographical-number-theory/#s-dialogue">page 09</a>). Was that new symbol already "dormant" in every human brain that knew both ingredients, waiting alongside the wild hybrids our brains assemble in dreams? Counting the symbols in a brain is no simpler than counting its possible dreams.</p>
+
+  <h3>Why insects don't imagine alternate worlds</h3>
+  <p>This fluid power to mint instances from classes and build classes from instances separates human thought from insect behavior. Honeybees perform informative waggle dances, yet show no expandable vocabulary of new concepts. Even more striking is the solitary wasp <i>Sphex</i> (reported by Dean Wooldridge): she paralyzes a cricket, leaves it at her burrow's threshold, goes inside to inspect, and then drags it in. If an experimenter moves the cricket a few inches away while she is inside, she drags it back to the threshold and inspects the burrow all over again — up to <b>forty times in a row</b>, never stepping out of the hard-wired loop to wonder, <i>"What if I just pull it straight in?"</i></p>
+  <p>Humans, by contrast, "rub off" fresh instances from class templates (just as one makes brass rubbings) to run miniature simulations of worlds that never happened. In the April Fool's car story, nouns ("road", "bank") and "tentacled" verbs and prepositions — reaching out to link multiple nouns (who skidded, on what, off what) — interact under chunked, probabilistic <b>intuitive laws of physics</b> (and biology, psychology and society), trading <span class="term">determinism</span> for speed. We can even override those intuitive laws on command: imagine two cars passing right through each other, or tubas laying eggs. How comfortably symbols mesh tells us subjectively what "could" or "could not" happen.</p>
+</section>
+
+<!-- 6 -->
+<section id="s-lift">
+  <div class="sec-head"><div class="num">6</div><h2>Software, hardware, and the liftability of intelligence</h2></div>
+  <p>If every new symbol claimed its own private block of neurons, a brain would eventually fill up like an elevator: <i>"Warning: maximum capacity 350,275 symbols!"</i> Almost certainly, symbols overlap heavily, with a single neuron participating in hundreds of concepts.</p>
+  <p>Wait — if symbols share the same neurons (as in neurophysiologist John Eccles's schematic of overlapping neural pathways), how can Symbol A remain distinct from Symbol B? Hofstadter answers with a pond: the same water (<span class="term">hardware</span>) can carry two completely separate ripples (<span class="term">software</span>) crossing right through each other without merging. Likewise, two active symbols sharing the same neurons could be distinguished by their exact firing rhythms and timing — who fired before whom, and how fast. That makes symbols <b>partly hardware, partly software</b>.</p>
+
+  <div class="intuit"><b>The two fundamental problems — and "liftability"</b>
+    Understanding thought breaks into two challenges: (1) explaining how low-level neural traffic gives rise to high-level symbol activations, and (2) explaining the symbol level <i>in its own terms</i>, sealed off from neurons. If (2) is possible — the core wager of Artificial Intelligence — then intelligence is <span class="term">liftable</span>: a software property that can run on hardware other than biological brains. If not, intelligence is permanently brain-bound.
+  </div>
+
+  <p>Hofstadter returns to social insects to sharpen the puzzle: workers of the termite <i>Macrotermes bellicosus</i> build towering arches of soil pellets — climbing columns and curving them toward neighboring columns guided by scent — even though no single termite's ~100,000-neuron brain contains an architectural blueprint of an arch. The "knowledge" of the arch lives nowhere in one head; it is spread across the colony's caste distribution, chemical scents (<span class="term">pheromones</span>), and the geometry of six-legged termite bodies. If a colony's knowledge is woven into bodies and scents rather than stored as a readable blueprint, lifting it off its hardware is hard — which raises the distinction between knowledge stored as a fact and knowledge baked into action.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-knowledge">
+  <div class="sec-head"><div class="num">7</div><h2>Procedural vs. declarative knowledge, and visual imagery</h2></div>
+  <p>AI draws a sharp distinction between two ways a system can "know" something. <span class="term">Declarative knowledge</span> is stored explicitly as readable facts — like an encyclopedia entry ("an octopus has eight tentacles"). <span class="term">Procedural knowledge</span> is baked into how the system's routines run: it guides behavior, yet is spread across the system as an <span class="term">epiphenomenon</span> and cannot be looked up as a stored fact. Native speakers possess rich procedural grammar alongside weaker declarative "schoolbook" grammar — which is why a native speaker often tells a foreigner to say something the native speaker would never actually say.</p>
+  <p>In real brains, the two modes blend — and we also carry <span class="term">metaknowledge</span> about which mode to use. Try answering each of Hofstadter's four prompts yourself first, notice <i>how</i> your mind arrives at the answer, then reveal the mechanism.</p>
+
+  <div class="card">
+    <div class="row" id="kBtns">
+      <button class="ghost small on" data-k="chicago">Population of Chicago?</button>
+      <button class="ghost small" data-k="chairs">Chairs in your living room?</button>
+      <button class="ghost small" data-k="melody">Sing "Happy Birthday"</button>
+      <button class="ghost small" data-k="size">Car vs. mountain?</button>
+    </div>
+    <div class="pout" id="kOut"></div>
+  </div>
+
+  <h3>Visual imagery and the "mental faucet"</h3>
+  <p>Visual imagery — picturing a roaring mountain brook or an orange, or effortlessly blending two images together — is among the most procedural skills we have, hidden from conscious inspection. Hofstadter sketches a striking hypothesis: imagining an orange may send real commands from the cortex to pick it up, smell it and inspect it down the usual movement pathways toward the cerebellum, until a <b>"mental faucet"</b> shuts them off right before your muscles move. The further down the pipeline the faucet sits, the more vivid the image feels — which is why, in a flash of anger, picturing yourself throwing something feels startlingly close to actually doing it.</p>
+  <p>Next, Chapter XII (<i>Minds and Thoughts</i>) uses this symbol-level architecture to ask how two different brains — or two different languages — can ever truly share the same mind.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">8</div><h2>One-breath recap</h2></div>
+  <p class="big-idea">A brain — like Aunt Hillary's ant colony — bridges mindless low-level signals and conscious thought through overlapping, self-triggering active symbols that model both the real world and imagined ones.</p>
+  <p><i>… Ant Fugue</i> turns the holism-versus-reductionism clash into a four-voice fugue and shows how Aunt Hillary's purposeful active symbols emerge from purposeless ants via castes, thresholds and drifting signals. Chapter XI traces the same climb inside the brain: billions of threshold-summing neurons funnel raw sights into overlapping active symbols that mint instances from classes, simulate imagined worlds under intuitive physics, blend declarative facts with procedural know-how, and raise the central wager of AI — whether thought can be lifted off biological hardware. Next, <i>English French German Suite</i> and Chapter XII (page 13) ask how minds and symbols compare across different brains and languages.</p>
+</section>
+
+<!-- 9 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">9</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Four of Chapter XI's boldest hypotheses — overlapping "pond-ripple" symbols, intuitive physics, concept cells and memory engrams, and cell-by-cell brain maps — have now been tested directly in artificial neural networks and living brains.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · mechanistic interpretability</div>
+      <h4>Overlapping "ripples on a pond" turned up inside AI as superposition</h4>
+      <p class="mv-then"><b>In the book:</b> to avoid running out of neurons, active symbols probably overlap physically, distinguished by patterns of activity rather than private cells (<a class="xref" href="#s-lift">section 6</a>).</p>
+      <p><b>Now:</b> Modern <span class="term">mechanistic interpretability</span> found this exact packing trick inside <span class="term">neural networks</span> and named it <span class="term">superposition</span>. Anthropic's 2022 <a href="https://transformer-circuits.pub/2022/toy_model" target="_blank" rel="noopener">Toy Models of Superposition</a> showed how networks store far more concepts than <span class="term">artificial neurons</span> by encoding each <span class="term">feature</span> as a shared pattern of activity across many neurons. In May 2024, Anthropic's <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity" target="_blank" rel="noopener">Scaling Monosemanticity</a> trained sparse autoencoders with up to 34 million features (~12 million active) on its language model Claude 3 Sonnet — isolating concepts across text and images that directly change what the model says, while cautioning that the dictionary remains incomplete. In March 2025, Anthropic's <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html" target="_blank" rel="noopener">circuit-tracing study</a> went further, tracing active multi-step symbol chains ("Dallas" → internal "Texas" → "Austin") and cases where stated reasoning diverged from the actual internal circuit — while noting the method gives satisfying insight on only about a quarter of prompts. An April 2026 <span class="term">preprint</span> on <a href="https://arxiv.org/abs/2604.00208" target="_blank" rel="noopener">representations in superposition</a> further showed that two networks encoding identical concepts can look misaligned neuron by neuron.</p>
+      <p class="mv-so"><b>Why it matters:</b> Hofstadter's pond-ripple guess describes how large neural networks actually pack concepts — and confirms why inspecting raw neurons misses the symbol level.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · world models</div>
+      <h4>Intuitive physics is still a sharp gap between AI and humans</h4>
+      <p class="mv-then"><b>In the book:</b> human intelligence rests on intensional world models and chunked intuitive physics, unlike the hard-wired <i>Sphex</i> wasp (<a class="xref" href="#s-classes">section 5</a>).</p>
+      <p><b>Now:</b> Video "world models" trained on raw video without human labels try to learn physical regularities straight from observation. In June 2025, Meta released <a href="https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/" target="_blank" rel="noopener">V-JEPA 2</a>, a 1.2-billion-weight model pretrained on over a million hours of video that guides robot arms on pick-and-place tasks in new rooms. Yet when Meta's researchers tested leading video and prediction models on <a href="https://arxiv.org/abs/2506.09849" target="_blank" rel="noopener">IntPhys 2</a> — a June 2025 benchmark checking four infant-level physics principles (object permanence, immutability, continuity and solidity) in complex scenes — most models scored near chance (50%) and even V-JEPA 2 stayed below 60%, whereas human viewers were near-perfect.</p>
+      <p class="mv-so"><b>Why it matters:</b> Predicting plausible frames or fluent text still falls short of the coherent, what-if mental physics that lets humans imagine — and test — worlds that never happened.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Neuroscience · memory &amp; concepts</div>
+      <h4>Concept cells and engrams split the difference between Lashley and Penfield</h4>
+      <p class="mv-then"><b>In the book:</b> Lashley's maze rats pointed to distributed memory, Penfield's electrodes to local triggers, and the grandmother cell was a humorous extreme (<a class="xref" href="#s-neurons">section 3</a>).</p>
+      <p><b>Now:</b> In 2005, Rodrigo Quian Quiroga, Christof Koch, Itzhak Fried and colleagues <a href="https://doi.org/10.1038/nature03687" target="_blank" rel="noopener">discovered human concept cells</a> deep in the brain's memory region that fired selectively to wildly different photos — and even the written name — of one person or landmark. As Quiroga stressed in a <a href="https://www.nature.com/articles/nrn3251" target="_blank" rel="noopener">2012 review</a>, these are not lone grandmother cells, but sparse multi-neuron assemblies. In January 2026, a <a href="https://www.nature.com/articles/s41586-025-09910-2" target="_blank" rel="noopener"><i>Nature</i> study of 3,109 human neurons</a> showed separate context-invariant concept cells and context cells co-firing to bind item and context flexibly — closely echoing Hofstadter's class-plus-instance composition. On the memory side, Susumu Tonegawa's lab used <span class="term">optogenetics</span> in a <span class="term">peer-reviewed</span> <a href="https://www.nature.com/articles/nature11028" target="_blank" rel="noopener">2012 <i>Nature</i> study</a> to tag a sparse mouse memory ensemble during fear learning and reactivate it with light, providing causal evidence for a biological <span class="term">engram</span> (<a href="https://www.science.org/doi/10.1126/science.aaw4325" target="_blank" rel="noopener">2020 <i>Science</i> review</a>).</p>
+      <p class="mv-so"><b>Why it matters:</b> Neither extreme won: concepts and memories live in sparse, distributed active ensembles — much like Hofstadter's active symbols — that local cues can still trigger.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Neuroscience · connectomics &amp; liftability</div>
+      <h4>Complete wiring maps reached a whole fly brain and a cubic millimeter of mouse cortex</h4>
+      <p class="mv-then"><b>In the book:</b> earthworms have cell-for-cell isomorphic brains, mammalian visual cortex runs out of isomorphism below columns (<a class="xref" href="#s-neurons">section 3</a>), and intelligence might — or might not — be liftable into software (<a class="xref" href="#s-lift">section 6</a>).</p>
+      <p><b>Now:</b> The quest to map a brain's <span class="term">connectome</span> has leaped far beyond worms. In October 2024, the FlyWire consortium published the <a href="https://www.nature.com/articles/s41586-024-07558-y" target="_blank" rel="noopener">complete adult fruit-fly wiring diagram</a> (139,255 neurons, over 50 million chemical synapses), a <a href="https://www.nature.com/articles/s41586-024-07968-y" target="_blank" rel="noopener">companion network analysis</a> uncovering a "rich-club" backbone of integrator cells, and a <a href="https://www.nature.com/articles/s41586-024-07763-9" target="_blank" rel="noopener">whole-fly computational brain model</a> (~127,400 neurons) whose simulated feeding and grooming circuits matched optogenetic tests — an early biological test of liftability. Six months later, in April 2025, the <a href="https://www.nature.com/articles/s41586-025-08790-w" target="_blank" rel="noopener">MICrONS Consortium</a> mapped a cubic millimeter of awake mouse visual cortex (over 200,000 cells, >500 million synapses, and live activity from ~75,000 neurons), revealing a <a href="https://www.nature.com/articles/s41586-025-08840-3" target="_blank" rel="noopener">"like-to-like" wiring rule</a> — neurons tuned to similar features wire preferentially together — that also emerges in trained artificial neural networks.</p>
+      <p class="mv-so"><b>Why it matters:</b> Neuroscience can now inspect both the individual "ants" and their live traffic at scale — turning Hofstadter's gap above visual cortex and his liftability question into testable science.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>… Ant Fugue</i> and Chapter XI. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=5342049e"></script>
+<script src="../assets/glossary.js?v=cbcaf920"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Four-level MU-picture ===== */
+let muLv=0;
+const MU_CAPS=[
+  'All four levels in one drawing: big M and U, built from HOLISM and REDUCTIONISM, whose letters are built from each other — select Level 4 to magnify the microscopic MU strokes.',
+  'Top level (Achilles): two giant letters spelling MU — unasking the either/or clash between holism and reductionism.',
+  'Middle levels (Crab & Anteater): the M is three HOLISMs made of tiny REDUCTIONISMs; the U is one REDUCTIONISM made of tiny HOLISMs.',
+  'Bottom level (Tortoise, "an octave lower"): zooming into the smallest strokes reveals tiny repeated MUs — top and bottom levels match like two notes an octave apart.'
+];
+function drawMU(){
+  const cv=$('muCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const cx=W/2, pad=14;
+  const ink2=col('--ink2'), bach=col('--bach'), godel=col('--godel'), escher=col('--escher'), gold=col('--gold'), faint=col('--faint');
+  const fs=W<320?9:10.5;
+
+  // Helper to draw a letter stroke as repeating word text
+  function textStroke(x1,y1,x2,y2,word,color,size,alpha){
+    x.save();
+    x.translate(x1,y1);
+    const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy), ang=Math.atan2(dy,dx);
+    x.rotate(ang);
+    x.fillStyle=color; x.globalAlpha=alpha;
+    x.font=`600 ${size}px "JetBrains Mono",monospace`;
+    x.textBaseline='middle';
+    const step=x.measureText(word+' ').width;
+    const n=Math.max(1,Math.floor(len/step));
+    const sp=len/n;
+    for(let i=0;i<n;i++) x.fillText(word, i*sp+2, 0);
+    x.restore();
+  }
+
+  // Helper to draw a single word stretched/centered cleanly along a stroke
+  function singleStroke(x1,y1,x2,y2,word,color,size,alpha){
+    x.save();
+    x.translate((x1+x2)/2,(y1+y2)/2);
+    x.rotate(Math.atan2(y2-y1,x2-x1));
+    x.fillStyle=color; x.globalAlpha=alpha;
+    x.font=`700 ${size}px "JetBrains Mono",monospace`;
+    x.textAlign='center'; x.textBaseline='middle';
+    const len=Math.hypot(x2-x1,y2-y1);
+    const chars=[...word];
+    const span=Math.min(len*0.82, chars.length*size*1.05);
+    const start=-span/2, step=chars.length>1?span/(chars.length-1):0;
+    chars.forEach((ch,i)=>x.fillText(ch, start+i*step, 0));
+    x.restore();
+  }
+
+  const mL=pad+20, mR=cx-20, mT=22, mB=H-20, mMid=(mL+mR)/2;
+  const uL=cx+22, uR=W-pad-20, uT=22, uB=H-20;
+
+  // Top-level ghost outline of M and U
+  x.save();
+  x.strokeStyle=muLv===1?bach:(muLv===0?col('--bach',0.26):faint);
+  x.lineWidth=muLv===1?10:4;
+  x.lineCap='round'; x.lineJoin='round';
+  x.beginPath(); x.moveTo(mL,mB); x.lineTo(mL,mT); x.lineTo(mMid,mT+66); x.lineTo(mR,mT); x.lineTo(mR,mB); x.stroke();
+  x.beginPath(); x.moveTo(uL,uT); x.lineTo(uL,uB-24); x.quadraticCurveTo(uL,uB,(uL+uR)/2,uB); x.quadraticCurveTo(uR,uB,uR,uB-24); x.lineTo(uR,uT); x.stroke();
+  x.restore();
+
+  // Middle levels: literally 3× HOLISM forming M + tiny REDUCTIONISM lining
+  const midAlpha = muLv===2?1 : (muLv===0?0.92 : 0.2);
+  const subAlpha = muLv===2?0.78 : (muLv===0?0.55 : 0.14);
+  singleStroke(mL,mB-6,mL,mT+6,'HOLISM',godel,fs+1.5,midAlpha);
+  singleStroke(mL+12,mT+12,mMid-4,mT+62,'HOL',godel,fs+1,midAlpha);
+  singleStroke(mMid+4,mT+62,mR-12,mT+12,'ISM',godel,fs+1,midAlpha);
+  singleStroke(mR,mT+6,mR,mB-6,'HOLISM',godel,fs+1.5,midAlpha);
+  // tiny REDUCTIONISM lining inside M's vertical stems
+  textStroke(mL+10,mB-6,mL+10,mT+28,'REDUCTIONISM',escher,6.2,subAlpha);
+  textStroke(mR-10,mT+28,mR-10,mB-6,'REDUCTIONISM',escher,6.2,subAlpha);
+
+  // U: literally 1× REDUCTIONISM wrapped around U (REDU | CTIO | NISM) + tiny HOLISM lining
+  singleStroke(uL,uT+8,uL,uB-16,'REDU',escher,fs+1.5,midAlpha);
+  singleStroke(uL+12,uB-2,uR-12,uB-2,'CTIO',escher,fs+1.5,midAlpha);
+  singleStroke(uR,uB-16,uR,uT+8,'NISM',escher,fs+1.5,midAlpha);
+  textStroke(uL+11,uT+10,uL+11,uB-22,'HOLISM',godel,6.2,subAlpha);
+  textStroke(uR-11,uB-22,uR-11,uT+10,'HOLISM',godel,6.2,subAlpha);
+
+  // Level 4: magnifier callout showing microscopic MU strokes
+  if(muLv===3){
+    const bw=Math.min(250,W-32), bh=76, bx=(W-bw)/2, by=(H-bh)/2;
+    x.save();
+    x.fillStyle=col('--card'); x.strokeStyle=gold; x.lineWidth=2;
+    x.beginPath(); if(x.roundRect)x.roundRect(bx,by,bw,bh,10); else x.rect(bx,by,bw,bh); x.fill(); x.stroke();
+    x.fillStyle=gold; x.font='600 10px Inter,sans-serif'; x.textAlign='center';
+    x.fillText('MAGNIFIED STROKE (LEVEL 4)', cx, by+18);
+    x.fillStyle=bach; x.font='600 13px "JetBrains Mono",monospace';
+    x.fillText('MU MU MU MU MU MU MU', cx, by+40);
+    x.fillText('MU MU MU MU MU MU MU', cx, by+58);
+    x.restore();
+  }
+  $('muCap').textContent=MU_CAPS[muLv];
+}
+$('muBtns').onclick=e=>{
+  const b=e.target.closest('[data-lv]'); if(!b)return;
+  muLv=+b.dataset.lv;
+  $('muBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawMU();
+};
+
+/* ===== 2. Ant Fugue musical devices player ===== */
+const AF_SUB=r=>[[r,1],[r+3,1],[r+7,1],[r+5,1]]; // crisp 4-beat C-minor subject
+const AF_DEV={
+  entries:{
+    spb:0.32,
+    note:'Exposition: each voice finishes the 4-beat theme before the next enters — ending with the bass Tortoise an octave lower.',
+    voices:[
+      {ev:toEvents([...AF_SUB(60),[63,1],[62,1],[59,1],[60,1],[63,1],[60,1],[60,1],[59,1],[60,1],[60,1],[62,1],[59,1],[60,2]]), color:'var(--bach)', gain:0.18},
+      {ev:toEvents([[null,4],...AF_SUB(67),[67,1],[67,1],[63,1],[62,1],[67,1],[67,1],[67,1],[67,1],[63,2]]), color:'var(--escher)', gain:0.17},
+      {ev:toEvents([[null,8],...AF_SUB(72),[75,1],[72,1],[71,1],[74,1],[72,2]]), color:'var(--godel)', gain:0.16},
+      {ev:toEvents([[null,12],...AF_SUB(48),[48,2]]), color:'var(--gold)', gain:0.21}
+    ]
+  },
+  stretto:{
+    spb:0.30,
+    note:'Stretto: each voice jumps in after just 2 beats — halfway through the theme — piling up urgently to a C-minor close.',
+    voices:[
+      {ev:toEvents([...AF_SUB(60),[63,1],[62,1],[60,1],[60,1],[60,1],[59,1],[60,2]]), color:'var(--bach)', gain:0.18},
+      {ev:toEvents([[null,2],...AF_SUB(67),[72,1],[67,1],[63,1],[62,1],[63,2]]), color:'var(--escher)', gain:0.17},
+      {ev:toEvents([[null,4],...AF_SUB(72),[75,1],[74,1],[72,2]]), color:'var(--godel)', gain:0.16},
+      {ev:toEvents([[null,6],[48,1],[51,1],[55,1],[43,1],[48,2]]), color:'var(--gold)', gain:0.21}
+    ]
+  },
+  organ:{
+    spb:0.32,
+    note:'Organ point: the bass holds a sustained low note (G, gold) while upper voices weave — matching Achilles\'s repeated "Gee!"',
+    voices:[
+      {ev:toEvents([[43,16]]), color:'var(--gold)', gain:0.24, timbre:'soft'},
+      {ev:toEvents([[67,1],[68,1],[67,1],[65,1],[63,1],[62,1],[63,1],[65,1],[67,1],[71,1],[72,1],[68,1],[67,1],[65,1],[62,1],[67,1]]), color:'var(--bach)', gain:0.17},
+      {ev:toEvents([[60,2],[59,2],[60,2],[62,2],[63,2],[62,2],[60,2],[59,2]]), color:'var(--godel)', gain:0.15}
+    ]
+  },
+  fermata:{
+    spb:0.34,
+    note:'Fermata: the chord slows and holds, falls completely silent, then resumes.',
+    voices:[
+      {ev:toEvents([[60,1],[63,1],[67,1],[68,1],[67,4.5],[null,2.5],[65,1],[63,1],[62,1],[60,2]]), color:'var(--bach)', gain:0.19},
+      {ev:toEvents([[55,2],[60,2],[59,4.5],[null,2.5],[60,1],[55,1],[59,1],[60,2]]), color:'var(--godel)', gain:0.16},
+      {ev:toEvents([[48,2],[51,2],[43,4.5],[null,2.5],[48,1],[44,1],[43,1],[48,2]]), color:'var(--gold)', gain:0.20}
+    ]
+  }
+};
+let afCur='entries';
+function drawAF(){
+  const d=AF_DEV[afCur];
+  drawRoll($('afCanvas'), d.voices);
+  $('afNote').textContent=d.note;
+}
+playToggle($('afPlay'),()=>{
+  const d=AF_DEV[afCur];
+  playVoices($('afCanvas'), d.voices, d.spb);
+});
+$('afBtns').onclick=e=>{
+  const b=e.target.closest('[data-d]'); if(!b)return;
+  afCur=b.dataset.d;
+  $('afBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  const wasPlaying=$('afPlay').classList.contains('on');
+  if(wasPlaying) stopSound();
+  drawAF();
+  if(wasPlaying) $('afPlay').click();
+};
+
+/* ===== 3. Visual Cortex Funnel Lab ===== */
+const VSTIM={
+  uniform:{
+    cap:'Uniform brightness across the entire patch of view',
+    r:[35,5,5], lbl:['Steady (35%)','Silent (5%)','Silent (5%)','No object'],
+    n:[
+      'Center and outer ring receive equal light, so the retinal cell stays at its steady baseline rate.',
+      'No dark/light edge exists for the vertical edge-detector to latch onto.',
+      'No bounded corner or descending bar is present.',
+      'Uniform light carries no contours to funnel into higher modules.'
+    ]
+  },
+  spot:{
+    cap:'Bright spot centered inside a dark ring',
+    r:[95,12,8], lbl:['Strong burst (95%)','Weak (12%)','Silent (8%)','Dot only'],
+    n:[
+      'Bright center inside a dark ring is the on-center retinal cell\'s ideal trigger.',
+      'A tiny round dot has no long vertical edge — the Area 17 complex cell barely responds.',
+      'No descending corner or bar — the Area 19 hypercomplex cell stays quiet.',
+      'Retinal contrast cells fire strongly, yet higher visual areas see no shape.'
+    ]
+  },
+  edgeL:{
+    cap:'Vertical edge (light left, dark right) on the left side',
+    r:[55,95,10], lbl:['Moderate (55%)','Strong (95%)','Silent (10%)','Edge only'],
+    n:[
+      'Retinal cells along the boundary fire faster; cells in uniform regions stay at baseline.',
+      'Matches the complex cell\'s preferred vertical light-left/dark-right orientation.',
+      'A straight unbounded edge lacks the corner or bar end the hypercomplex cell requires.',
+      'Complex cells care about orientation rather than exact left-right position.'
+    ]
+  },
+  edgeR:{
+    cap:'Same vertical edge shifted to the right',
+    r:[55,95,10], lbl:['Moderate (55%)','Strong (95%)','Silent (10%)','Same response'],
+    n:[
+      'Different retinal neurons now straddle the boundary.',
+      'Still 95%. Because a complex cell pools many simple cells below it, shifting the edge sideways leaves its firing unchanged.',
+      'Still no bounded corner in the center.',
+      'Recognizing an edge even when it shifts sideways has already begun at Area 17.'
+    ]
+  },
+  tilt:{
+    cap:'Edge tilted 45° away from vertical',
+    r:[55,30,8], lbl:['Moderate (55%)','Weak (30%)','Silent (8%)','Wrong angle'],
+    n:[
+      'Retinal contrast cells still fire along the tilted border.',
+      'Angle matters sharply: tilting 45° cuts this vertical complex cell\'s response (a neighboring column handles 45°).',
+      'Hypercomplex cell stays quiet.',
+      'Each cortical column specializes in a slice of retinal space and edge angle.'
+    ]
+  },
+  tongue:{
+    cap:'Dark descending bar / corner centered in the field',
+    r:[65,75,95], lbl:['Active (65%)','Strong (75%)','Strong (95%)','Corner detected'],
+    n:[
+      'Retinal cells trace the high-contrast borders of the dark bar.',
+      'Complex cells pick up the vertical sides of the bar.',
+      'Direct hit: Area 19 hypercomplex cells fire strongly for this bounded descending shape in the center.',
+      'This is as far as Hubel & Wiesel\'s cat-cortex map went — right at the edge of the gap.'
+    ]
+  },
+  granny:{
+    cap:'A smiling face (your grandmother — in any light, hat or angle)',
+    r:[78,80,78], lbl:['Thousands fire','Thousands fire','Thousands fire','Crystallizes → "Granny"'],
+    n:[
+      'Thousands of retinal cells register shifting light/dark dots across the face.',
+      'Hundreds of complex cells fire for edges of glasses, chin, collar and shadows.',
+      'Hypercomplex cells fire for corners of eyes, smile and hairlines — completely different patterns from every angle.',
+      'Here the trail vanished in 1979: somehow millions of low-level firings funnel and crystallize into one higher-level active symbol — not a single lone grandmother cell, Hofstadter argues, but a neural module.'
+    ]
+  }
+};
+let vCur='edgeL';
+function drawVis(){
+  const cv=$('vCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  // Fixed optical-luminance colors so light/dark stimuli do not invert in dark mode
+  const dark='#1c1915', light='#f6f1e7';
+  if(vCur==='uniform'){
+    x.fillStyle=light; x.fillRect(0,0,W,H);
+  }else if(vCur==='spot'){
+    x.fillStyle=dark; x.fillRect(0,0,W,H);
+    x.fillStyle=light; x.beginPath(); x.arc(W/2,H/2,W*0.2,0,Math.PI*2); x.fill();
+  }else if(vCur==='edgeL'){
+    x.fillStyle=dark; x.fillRect(0,0,W,H);
+    x.fillStyle=light; x.fillRect(0,0,W*0.36,H);
+  }else if(vCur==='edgeR'){
+    x.fillStyle=dark; x.fillRect(0,0,W,H);
+    x.fillStyle=light; x.fillRect(0,0,W*0.66,H);
+  }else if(vCur==='tilt'){
+    x.fillStyle=dark; x.fillRect(0,0,W,H);
+    x.fillStyle=light; x.beginPath(); x.moveTo(0,0); x.lineTo(W*0.75,0); x.lineTo(0,H*0.75); x.closePath(); x.fill();
+  }else if(vCur==='tongue'){
+    x.fillStyle=light; x.fillRect(0,0,W,H);
+    x.fillStyle=dark; x.fillRect(W*0.38,0,W*0.24,H*0.58);
+  }else if(vCur==='granny'){
+    x.fillStyle=light; x.fillRect(0,0,W,H);
+    x.strokeStyle=dark; x.lineWidth=2.5;
+    x.beginPath(); x.arc(W/2,H*0.2,16,0,Math.PI*2); x.stroke();
+    x.beginPath(); x.ellipse(W/2,H*0.54,44,54,0,0,Math.PI*2); x.stroke();
+    x.beginPath(); x.arc(W/2-16,H*0.48,10,0,Math.PI*2); x.stroke();
+    x.beginPath(); x.arc(W/2+16,H*0.48,10,0,Math.PI*2); x.stroke();
+    x.beginPath(); x.moveTo(W/2-6,H*0.48); x.lineTo(W/2+6,H*0.48); x.stroke();
+    x.beginPath(); x.arc(W/2,H*0.62,16,0.2,Math.PI-0.2); x.stroke();
+  }
+  const d=VSTIM[vCur];
+  $('vCap').textContent=d.cap;
+  const cols=['var(--escher)','var(--godel)','var(--bach)'];
+  for(let i=0;i<3;i++){
+    $('r'+(i+1)).textContent=d.lbl[i];
+    $('b'+(i+1)).style.width=d.r[i]+'%';
+    $('b'+(i+1)).style.background=d.r[i]>=75?cols[i]:'var(--line)';
+    $('n'+(i+1)).textContent=d.n[i];
+  }
+  $('r4').textContent=d.lbl[3];
+  $('n4').textContent=d.n[3];
+}
+$('vBtns').onclick=e=>{
+  const b=e.target.closest('[data-s]'); if(!b)return;
+  vCur=b.dataset.s;
+  $('vBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawVis();
+};
+
+/* ===== 4. Palindromi Orbit & Splitting-Off Lab ===== */
+const PAL_ST=[
+  {
+    head:'Stage 1 · Bare class activation',
+    desc:'You hear "Palindromi made the stop on the 27-yard line." No separate Palindromi symbol exists yet — your brain just activates the class symbol "football player".',
+    status:'Waking "Palindromi" fires the parent class "football player" directly.',
+    opts:[
+      ['Build & gear','Helmet, pads, jersey (stereotype)','def'],
+      ['Role','Some defender making a tackle','def'],
+      ['Hometown / face','Unknown (blank defaults)','def']
+    ]
+  },
+  {
+    head:'Stage 2 · Satellite orbiting parent class',
+    desc:'Palindromi makes three more key plays. A fresh instance symbol forms around his name, orbiting "football player" like a small satellite circling Earth.',
+    status:'Waking "Palindromi" still pulls the parent class "football player" awake.',
+    opts:[
+      ['Build & gear','Inherited from "football player"','def'],
+      ['Role','Standout tackler (#1 name you know)','ovr'],
+      ['Hometown / face','Still blank defaults','def']
+    ]
+  },
+  {
+    head:'Stage 3 · Earth–Moon binary orbit',
+    desc:'After reading a sports-page profile, Palindromi gains rich personal details that override stereotypes. Both symbols now pull on each other like Earth and Moon.',
+    status:'Waking "Palindromi" only lightly tugs at "football player" — orbit loosening.',
+    opts:[
+      ['Hometown & major','Filled in with real profile facts','ovr'],
+      ['Face & voice','Recognizable individual','ovr'],
+      ['Football role','One facet among several','ovr']
+    ]
+  },
+  {
+    head:'Stage 4 · Autonomous symbol & new prototype',
+    desc:'Palindromi breaks free of orbit. His symbol can now activate while "football player" stays dormant — and can even serve as a parent prototype for new players who remind you of him.',
+    status:'Waking "Palindromi" leaves "football player" dormant — fully autonomous.',
+    opts:[
+      ['Identity','Human being who also plays football','ovr'],
+      ['Personal history','Rich, self-standing memory web','ovr'],
+      ['Prototype role','New rookies can now orbit "Palindromi"','ovr']
+    ]
+  }
+];
+let palSt=0, palPulse=0, palTimer=null;
+function drawPal(){
+  const cv=$('palCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const godel=col('--godel'), escher=col('--escher'), gold=col('--gold'), rule=col('--rule'), ink=col('--ink'), ink2=col('--ink2'), card=col('--card');
+  const cy=H/2;
+
+  function bubble(cx,cy,r,fill,stroke,title,sub,dashed,lit){
+    x.save();
+    if(lit){
+      x.beginPath(); x.arc(cx,cy,r+6,0,Math.PI*2);
+      x.strokeStyle=stroke; x.globalAlpha=0.45; x.lineWidth=4; x.stroke();
+      x.globalAlpha=1;
+    }
+    x.beginPath(); x.arc(cx,cy,r,0,Math.PI*2);
+    x.fillStyle=fill; x.fill();
+    x.strokeStyle=stroke; x.lineWidth=lit?3:2.2;
+    if(dashed) x.setLineDash([5,4]);
+    x.stroke();
+    x.setLineDash([]);
+    const lines=title.split('\n');
+    const fs=r<36?11:12;
+    x.fillStyle=ink; x.font=`600 ${fs}px Inter,sans-serif`; x.textAlign='center';
+    if(lines.length===2){
+      x.fillText(lines[0],cx,cy-(sub?10:5));
+      x.fillText(lines[1],cx,cy+(sub?3:9));
+      if(sub){x.fillStyle=ink2; x.font='10.5px Inter,sans-serif'; x.fillText(sub,cx,cy+17);}
+    } else {
+      x.fillText(title,cx,cy-(sub?4:0));
+      if(sub){x.fillStyle=ink2; x.font='10.5px Inter,sans-serif'; x.fillText(sub,cx,cy+12);}
+    }
+    x.restore();
+  }
+
+  const waking=palPulse>0;
+  if(palSt===0){
+    bubble(W/2,cy,60,col('--godel-tint'),godel,'Football\nplayer','class (awake)',false,waking);
+    x.fillStyle=ink2; x.font='italic 12.5px "EB Garamond",serif'; x.textAlign='center';
+    x.fillText('"Palindromi" is just a temporary tag inside the class',W/2,H-10);
+  }else if(palSt===1){
+    const ex=W*0.34, px=W*0.75, orbR=Math.min(px-ex, cy-10);
+    x.strokeStyle=rule; x.setLineDash([4,4]); x.beginPath(); x.ellipse(ex,cy,px-ex,orbR,0,0,Math.PI*2); x.stroke(); x.setLineDash([]);
+    bubble(ex,cy,52,col('--godel-tint'),godel,'Football\nplayer','parent (awake)',false,waking);
+    bubble(px,cy,36,col('--escher-tint'),escher,'Palindromi','satellite',false,waking);
+  }else if(palSt===2){
+    const ex=W*0.31, px=W*0.71;
+    x.strokeStyle=gold; x.lineWidth=2; x.setLineDash([5,4]);
+    x.beginPath(); x.moveTo(ex+46,cy); x.lineTo(px-42,cy); x.stroke(); x.setLineDash([]);
+    bubble(ex,cy,46,col('--godel-tint'),godel,'Football\nplayer','parent',false,waking);
+    bubble(px,cy,42,col('--escher-tint'),escher,'Palindromi','growing',false,waking);
+  }else{
+    const ex=W*0.23, px=W*0.60, rx=Math.min(W-28, px+62);
+    x.strokeStyle=rule; x.lineWidth=1.5; x.setLineDash([3,4]);
+    x.beginPath(); x.moveTo(ex+42,cy); x.lineTo(px-46,cy); x.stroke(); x.setLineDash([]);
+    bubble(ex,cy,42,card,rule,'Football\nplayer','dormant',true,false);
+    bubble(px,cy,46,col('--escher-tint'),escher,'Palindromi','autonomous',false,waking);
+    bubble(rx,cy-44,24,col('--gold-tint'),gold,'Rookie','new',false,false);
+  }
+
+  const d=PAL_ST[palSt];
+  $('palHead').textContent=d.head;
+  $('palDesc').textContent=d.desc;
+  $('palStatus').textContent=d.status;
+  $('palOpts').innerHTML=d.opts.map(([k,v,t])=>
+    `<li><span><b>${k}:</b> ${v}</span><span class="src ${t}">${t==='def'?'default':'overridden'}</span></li>`
+  ).join('');
+}
+$('palBtns').onclick=e=>{
+  const b=e.target.closest('[data-st]'); if(!b)return;
+  palSt=+b.dataset.st;
+  $('palBtns').querySelectorAll('[data-st]').forEach(k=>k.classList.toggle('on',k===b));
+  drawPal();
+};
+$('palWake').onclick=()=>{
+  palPulse=1; drawPal();
+  clearTimeout(palTimer);
+  palTimer=setTimeout(()=>{palPulse=0; drawPal();},900);
+};
+
+/* ===== 5. Procedural vs. Declarative Self-Test ===== */
+const K_PROBES={
+  chicago:{
+    k:'Declarative lookup',
+    t:'"What is the population of Chicago?"',
+    p1:'A number ("a few million") pops straight out of your mental almanac — you never wonder how to start counting Chicagoans one by one.',
+    p2:'<b>Why it matters:</b> Stored explicitly as a retrievable fact, attached to the "Chicago" symbol.'
+  },
+  chairs:{
+    k:'Procedural simulation + metaknowledge',
+    t:'"How many chairs are in your living room?"',
+    p1:'Same "how many?" question — yet you never search an almanac. Instead you picture your living room in your mind\'s eye and walk around counting the chairs.',
+    p2:'<b>Why it matters:</b> You hold procedural <i>metaknowledge</i> that instantly routes "Chicago" to lookup and "living room" to mental simulation.'
+  },
+  melody:{
+    k:'Hybrid: relative patterns + triggering chain',
+    t:'"Sing Happy Birthday"',
+    p1:'Most people can start high or low on any starting note, showing we store the jumps between notes rather than fixed pitches. Yet catchy melodies stick far better than random note strings, pointing to a chain of familiar pattern-symbols triggering one another rather than a magnetic tape of notes.',
+    p2:'<b>Why it matters:</b> Memory rarely sits at either extreme; melodies blend declarative relationships with procedural pattern-chains.'
+  },
+  size:{
+    k:'Implicit deduction from interacting symbols',
+    t:'"Is a car smaller than a mountain?"',
+    p1:'When you imagined the April Fool\'s car skidding on a mountain road, you pictured the mountain vastly larger — not because you once memorized the sentence "cars are smaller than mountains" by rote.',
+    p2:'<b>Why it matters:</b> Even verbally accessible facts are often assembled on the fly by hidden interactions among symbols (<i>car</i>, <i>mountain</i>, <i>size</i>, <i>compare</i>).'
+  }
+};
+let kCur='chicago', kOpen=false;
+function drawK(){
+  const d=K_PROBES[kCur];
+  $('kOut').innerHTML=
+    `<div class="pk">Prompt — notice how your mind answers first</div><h4>${d.t}</h4>`+
+    `<button class="ghost small" id="kRev">${kOpen?'Hide mechanism':'Reveal how your brain answered'}</button>`+
+    (kOpen?`<div class="k-ans"><div class="pk">${d.k}</div><p style="margin-top:4px">${d.p1}</p><p>${d.p2}</p></div>`:'');
+  $('kRev').onclick=()=>{kOpen=!kOpen; drawK();};
+}
+$('kBtns').onclick=e=>{
+  const b=e.target.closest('[data-k]'); if(!b)return;
+  kCur=b.dataset.k; kOpen=false;
+  $('kBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawK();
+};
+
+function drawAll(){drawMU();drawAF();drawVis();drawPal();drawK();}
+addEventListener('resize',()=>requestAnimationFrame(drawAll));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>requestAnimationFrame(drawAll)).observe(document.querySelector('main'));
+}
+requestAnimationFrame(drawAll);
+</script>
+</body>
+</html>
