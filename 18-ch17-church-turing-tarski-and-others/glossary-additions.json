@@ -1,0 +1,82 @@
+{
+  "church-turing thesis": {
+    "def": "The hypothesis that any calculation or step-by-step method a mind or machine can carry out can be matched by a Turing machine (or a FlooP program).",
+    "in": "18"
+  },
+  "church's theorem": {
+    "def": "Alonzo Church’s 1936 proof that no infallible step-by-step test can separate theorems from non-theorems in a formal system as rich as number theory.",
+    "in": "18"
+  },
+  "tarski's theorem": {
+    "def": "Alfred Tarski’s 1933 proof that no formal system as rich as arithmetic can express its own concept of truth without collapsing into the liar paradox.",
+    "in": "18"
+  },
+  "tarski-church-turing theorem": {
+    "def": "Hofstadter’s name for the combined result that no infallible decision procedure can tell true statements of number theory from false ones.",
+    "in": "18"
+  },
+  "bloop": {
+    "def": "Bounded Loop: Hofstadter’s toy programming language in which every loop has a fixed ceiling set in advance, so every program is guaranteed to halt.",
+    "in": "18"
+  },
+  "floop": {
+    "def": "Free Loop: Hofstadter’s toy programming language that allows open-ended loops with no preset limit, giving it the full computing power of a Turing machine.",
+    "in": "18"
+  },
+  "general recursive function": {
+    "def": "A mathematical function that can be calculated by a FlooP program (or Turing machine) that always halts with an answer for every input.",
+    "in": "18"
+  },
+  "partial recursive function": {
+    "def": "A mathematical function calculated by a FlooP program (or Turing machine) that halts with an answer on some inputs and may loop forever on others.",
+    "in": "18"
+  },
+  "goldbach's conjecture": {
+    "def": "Christian Goldbach’s 1742 conjecture that every even whole number greater than 2 is the sum of two prime numbers; still unproved.",
+    "in": "18"
+  },
+  "peano's postulates": {
+    "def": "Giuseppe Peano’s five foundational axioms for the natural numbers (0, 1, 2, …), specifying how zero, successor, and mathematical induction work.",
+    "in": "18"
+  },
+  "continued fraction": {
+    "def": "A number written as an integer plus a fraction whose denominator contains another integer plus a fraction, and so on—sometimes forever.",
+    "in": "18"
+  },
+  "modus ponens": {
+    "def": "The rule of detachment in logic: if you have established both A and “if A, then B”, you may conclude B.",
+    "in": "18"
+  },
+  "representable": {
+    "def": "Said of a property of numbers when a formal system has a formula that lets it prove every true case and prove the negation of every false case.",
+    "in": "18"
+  },
+  "expressible": {
+    "def": "Said of a property of numbers when a formal system has a formula that translates that property accurately, even if the system cannot prove every case.",
+    "in": "18"
+  },
+  "arithmoquine": {
+    "def": "Hofstadter’s operation of substituting a formula’s own Gödel number into its free variable, turning an open template into a self-referential sentence.",
+    "in": "18"
+  },
+  "epimenides paradox": {
+    "def": "The liar paradox (“This sentence is false”), named after the Cretan poet Epimenides who famously declared that all Cretans are liars.",
+    "in": "18"
+  },
+  "halting problem": {
+    "def": "Alan Turing’s 1936 proof that no single algorithm can inspect an arbitrary computer program and always decide whether it will eventually stop or loop forever.",
+    "in": "18"
+  },
+  "busy beaver": {
+    "def": "Tibor Radó’s 1962 game asking for the largest number of steps a halting n-state Turing machine can take from a blank tape—a concrete uncomputable function.",
+    "in": "18"
+  },
+  "extended church-turing thesis": {
+    "def": "A stronger, efficiency-focused version of the Church-Turing thesis claiming any physical process can be simulated by a classical Turing machine without an exponential slowdown.",
+    "in": "18"
+  },
+  "qubit": {
+    "def": "A quantum bit: the basic unit of a quantum computer, which can exist in a quantum superposition of 0 and 1 rather than only one state at a time.",
+    "in": "18"
+  }
+}
