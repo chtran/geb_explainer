@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · Birthday Cantatatata … + Chapter XV: Jumping out of the System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* Ordinal ladder readout */
+.ord-strip{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.ord-pill{font:500 13px "JetBrains Mono",monospace;padding:4px 9px;border-radius:8px;border:1px solid var(--rule);background:var(--well);color:var(--ink2);cursor:pointer;transition:.15s}
+.ord-pill:hover{border-color:var(--ink);color:var(--ink)}
+.ord-pill.cur{background:var(--gold);border-color:var(--gold);color:var(--on-accent);font-weight:600}
+.ord-pill.lim{border-style:dashed;border-color:var(--godel)}
+.ord-box{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--bach);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:8px;font:14.5px/1.5 Inter,sans-serif;color:var(--ink2)}
+.ord-box b{color:var(--ink)}
+
+/* Multifurcation tree explorer */
+.mf-out{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:0 10px 10px 0;padding:12px 15px;margin-top:10px;font:14.5px/1.5 Inter,sans-serif;color:var(--ink2)}
+.mf-out b{color:var(--ink)}
+.mf-formula{font:13px/1.5 "JetBrains Mono",monospace;background:var(--godel-wash);border:1px solid var(--godel-line);border-radius:8px;padding:8px 10px;margin:8px 0;color:var(--ink);overflow-x:auto}
+.mf-badge{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:12px;margin-right:6px}
+.mf-badge.std{background:var(--escher-tint);color:var(--escher)}
+.mf-badge.non{background:var(--bach-tint);color:var(--bach)}
+.mf-badge.omg{background:var(--godel-tint);color:var(--godel)}
+
+/* Cantor diagonal box */
+.diag-wrap{overflow-x:auto;margin:8px 0}
+.diag-tab{border-collapse:collapse;font:14px/1.4 "JetBrains Mono",monospace;width:100%}
+.diag-tab th,.diag-tab td{padding:5px 8px;border-bottom:1px dashed var(--rule);text-align:left;white-space:nowrap}
+.diag-tab th{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.diag-tab tr.newrow td{background:var(--gold-tint)}
+.d-cell{display:inline-block;width:1.35em;text-align:center;border-radius:4px;padding:1px 0}
+.d-cell.hit{background:var(--bach-tint);color:var(--bach);font-weight:700;outline:1.5px solid var(--bach)}
+.d-cell.esc{background:var(--escher-tint);color:var(--escher);font-weight:700;outline:1.5px solid var(--escher)}
+.diag-res{background:var(--escher-tint);border:1px solid var(--escher-soft);border-radius:10px;padding:10px 14px;margin-top:10px;font:14px/1.5 Inter,sans-serif;color:var(--ink)}
+
+/* Three conditions table */
+.cond-tab{width:100%;border-collapse:collapse;font:14.5px/1.5 Inter,sans-serif;margin:14px 0}
+.cond-tab th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+.cond-tab td{padding:9px 10px 9px 0;border-bottom:1px dashed var(--rule);vertical-align:top;color:var(--ink2)}
+.cond-tab td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+@media (max-width:640px){.cond-tab td:first-child{white-space:normal}.cond-tab{font-size:13.5px}}
+
+/* Lucas chain */
+.chain{list-style:none;margin:14px 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.chain li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:9px;padding:9px 13px;font:15px/1.5 "EB Garamond",Georgia,serif}
+.chain .cn{font:600 12px "JetBrains Mono",monospace;color:var(--godel)}
+.chain li.turn{border-left-color:var(--bach)}
+.chain li.turn .cn{color:var(--bach)}
+
+/* Escher Dragon schematic */
+.dragon-card svg{width:100%;height:auto;display:block;border-radius:10px;background:var(--well);border:1px solid var(--rule)}
+
+/* Self-perception / Subsystem jump lab */
+.tab-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.sub-log{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:11px 14px;margin-top:10px;font:14.5px/1.5 Inter,sans-serif;color:var(--ink2);min-height:66px}
+.sub-log b{color:var(--ink)}
+
+/* Framing ladder */
+.frame-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+@media (max-width:780px){.frame-grid{grid-template-columns:1fr}}
+.frame-grid .card h4{margin:6px 0 6px;font-size:20px}
+</style>
+</head>
+<body data-chapter="16-ch15-jumping-out-of-the-system">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 16 · Part II: EGB</div>
+  <h1>Birthday Cantatatata … <span style="color:var(--ink2)">+</span> <em>Jumping out of the System</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">On a fine May day, the Tortoise traps Achilles in an endless ladder of "Answer Schemas" just to admit it is his birthday. Chapter XV then shows why Gödel's theorem can never be patched away — and asks whether minds, machines, commercials or Zen masters can ever truly step outside themselves.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-patching">2 · Patching TNT</a>
+    <a href="#s-essential">3 · Essential incompleteness</a>
+    <a href="#s-lucas">4 · Lucas vs. machines</a>
+    <a href="#s-dragon">5 · Dragon &amp; ordinals</a>
+    <a href="#s-self">6 · Can we jump out?</a>
+    <a href="#s-frames">7 · Framing &amp; Zen</a>
+    <a href="#s-recap">8 · Recap</a>
+    <a href="#s-modern">9 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>Birthday Cantatatata …</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>An endless ladder of "Yes", and a soup-flavored twist</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> On a fine May day in the woods, the Tortoise meets Achilles dressed to the nines, doing a little jig, humming a tune from J. S. Bach's 1727 birthday <span class="term">cantata</span> for Augustus, King of Saxony (<i>Entfernet euch, ihr heitern Sterne</i>, BWV Anh. 9, premiered 12 May 1727), and wearing a giant vest button that reads "Today is my Birthday!" Naturally, the Tortoise asks whether it is Achilles's birthday. Achilles beams and says yes — his birthday falls on the very same day as Augustus's, though he declines to reveal his age.</p>
+      <p>Then the familiar Carrollian trap snaps shut, echoing <a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/#s-dialogue"><i>Two-Part Invention</i> (page 3)</a>. Tortoises, says Mr. T, never jump to conclusions (in fact, tortoises hate jumping at all) and despise "Wild Guesses" in favor of "Educated Guesses" that weigh every "Relevant Factor." So he asks Achilles whether, from what has been said so far, it is logically valid to conclude that today is Achilles's birthday. Achilles answers "YES." The Tortoise immediately asks whether <i>those</i> preceding sentences allow him to conclude it without doubt. Achilles sighs, recognizes the pattern, and answers "YES" again — and again — while the Tortoise heaps on comic flattery, calling Achilles a "veritable titan in the art of rational cogitation."</p>
+      <p>Determined to end the nonsense in one stroke, Achilles sweeps the whole infinite sequence together: the answer to all previous questions, and to every future question along the same line, is simply YES. The Tortoise applauds this stroke of genius and dubs it <b>Answer Schema ω</b> (using omega, the last letter of the Greek alphabet, because it sits beyond 1, 2, 3, …). Then he politely asks one tiny follow-up: does possessing Answer Schema ω allow him to conclude directly that today is Achilles's birthday? That extracts yes-answer <b>ω + 1</b>.</p>
+      <p>Achilles tries to leap again — granting ω + 2, ω + 3, … all at once — which the Tortoise gratefully names <b>Answer Schema 2ω</b> and promptly steps past. Exasperated, Achilles hands over a "Meta-Answer-Schema" bundling ω, 2ω, 3ω, 4ω, … together, declaring he has finally <i>jumped out of the whole System, kit and caboodle</i>. The Tortoise is awestruck, names this colossal gift <b>Answer Schema ω<sup>2</sup></b> — and immediately asks whether possessing Answer Schema ω<sup>2</sup> lets him conclude it is Achilles's birthday. The climb surges through ω<sup>2</sup> + 1, ω<sup>2</sup> + ω, 2ω<sup>2</sup>, ω<sup>3</sup>, ω<sup>4</sup>, ω<sup>ω</sup>, ω<sup>ω<sup>ω</sup></sup>, … until their naming scheme runs dry. The Tortoise calmly invents a fresh label, <b>Answer Schema ε<sub>0</sub></b> (epsilon-nought). Achilles realizes with dread that every time the Tortoise puts a <i>name</i> on an escape attempt, the escape turns into one more rung to step past. Before Achilles can protest, the Tortoise announces that today is <i>his</i> birthday (well, his uncle's — "almost the same"), points out that Achilles never proved his own birthday, and graciously lets Achilles treat <i>him</i> to birthday dinner. Achilles agrees: he knows a restaurant with wonderful soups — and knows exactly which kind they will order.</p>
+      <p><b>The musical form and hidden trick.</b> Even the title <i>Birthday Cantatatata …</i> performs the joke: the festive word <i>cantata</i> stutters its last syllable off toward infinity, mimicking Achilles's endless "yes, yes, yes…". Beneath the comedy, the Tortoise is walking Achilles up the early <span class="term">ordinals</span> of set theory — counting past infinity to ω, ω + 1, 2ω, ω<sup>2</sup>, ω<sup>ω</sup>, and ε<sub>0</sub>. Each time Achilles tries to escape the game by summarizing an entire infinite sequence in one package, naming that package makes it definite, and making it definite lets the Tortoise ask the very next question.</p>
+      <p><b>The handover.</b> Chapter XV now turns this birthday trap into a theorem about <span class="term">formal systems</span>: why plugging the hole in <span class="term">TNT</span> with new <span class="term">axioms</span> — or even an infinite <span class="term">axiom schema</span> — always opens a brand-new hole, and what that tells us about machines, human minds, and the dream of jumping out of the system.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Hear &amp; climb the <i>Cantatatata</i> ladder</h3>
+        <p class="small-note" style="margin-top:0">Step through Achilles's Answer Schemas — or press Play to hear an original Baroque-style birthday motif climb each time Achilles bundles an infinity, only for the Tortoise's bass note to step one notch past it.</p>
+        <div class="ord-strip" id="ordBtns" role="group" aria-label="Ordinal Answer Schemas"></div>
+        <canvas id="ordCanvas" height="175" aria-label="Piano roll showing Achilles's climbing melody and the Tortoise's bass responses"></canvas>
+        <div class="row">
+          <button id="ordPlay">▶ Play Cantatatata climb</button>
+          <button class="ghost small" id="ordNext">Next rung →</button>
+          <button class="ghost small" id="ordReset">Reset</button>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--bach)"></i>Achilles (bundling answers)</span>
+          <span><i style="background:var(--godel)"></i>Tortoise (naming &amp; stepping past)</span>
+        </div>
+        <div class="ord-box" id="ordOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="half"><div class="hk">Chapter XV</div><div class="ht"><em>Jumping out of the System</em></div></div>
+
+<!-- 2 -->
+<section id="s-patching">
+  <div class="sec-head"><div class="num">2</div><h2>Plugging the hole in TNT — and watching the tree split</h2></div>
+  <p>After <a class="xref" href="../15-ch14-on-formally-undecidable-propositions-of-tnt-and-related-systems/">Chapter XIV (page 15)</a>, a skeptical reader has an obvious objection. Maybe Kurt Gödel only exploited a fluke in one particular formal system, TNT. If TNT's problem is a single missing truth — <span class="term">Gödel's sentence G</span>, which is true yet <span class="term">undecidable</span> in TNT — why not simply plug the hole? Just tack <b>G</b> onto TNT's five axioms as a sixth axiom, forming a stronger system called <b>TNT+G</b>.</p>
+  <p>At first glance, TNT+G looks comical — its five original axioms are short, tidy rules of arithmetic, while G is a gargantuan string — yet it clearly fixes the old gap. In TNT+G, the string G is now an axiom, hence trivially a <span class="term">theorem</span>. So have we finally reached a <span class="term">complete</span>, <span class="term">supernatural number</span>-free system for <span class="term">number theory</span>?</p>
+
+  <div class="step-h"><span class="sn">1</span>Warm-up: adding MU to the MIU-system</div>
+  <p>Before testing TNT+G, Hofstadter checks what happens when you add a new axiom to a far simpler system: the MIU-system from <a class="xref" href="../02-ch01-the-mu-puzzle/#s-system">Chapter I (page 2)</a> and <a class="xref" href="../10-ch09-mumon-and-godel/#s-numbers">Chapter IX (page 10)</a>. Recall that under <span class="term">Gödel numbering</span> for MIU, the letters M, I and U map to digits 3, 1 and 0, and a pair of numbers <i>(m, n)</i> forms a <i>MIU-proof-pair</i> when <i>m</i> codes a valid <span class="term">derivation</span> ending with the string whose number is <i>n</i>.</p>
+  <p>Now tack <code>MU</code> onto the system as a second axiom, creating <b>MIU+MU</b>. Inside MIU+MU, a two-line derivation becomes legal:</p>
+  <div class="worked"><span class="code">MU</span> &nbsp;(axiom) &nbsp;→&nbsp; <span class="code">MUU</span> &nbsp;(rule 2: double everything after M)</div>
+  <p>Writing <code>30</code> for <code>MU</code> and <code>300</code> for <code>MUU</code>, this derivation corresponds to the <code>MIU+MU</code>-proof-pair <i>m</i> = 30300, <i>n</i> = 300. That pair was <i>not</i> a valid MIU-proof-pair, yet checking whether two numbers form a <code>MIU+MU</code>-proof-pair is barely any harder than checking an ordinary MIU-proof-pair: you just allow a derivation to start from <code>30</code> as well as <code>31</code>. The decisive property — that testing a proof-pair is <span class="term">primitive recursive</span> — survives untouched.</p>
+
+  <div class="step-h"><span class="sn">2</span>Singing Gödel's tune in a higher key: G′</div>
+  <p>Now return to <b>TNT+G</b>. Why was TNT vulnerable to Gödel's trick in the first place? Not because TNT was weak, but because it was <i>expressive</i> enough to talk about its own proofs. Adding G as a sixth axiom does not take away any of TNT's expressive power — and just as in MIU+MU, testing whether a number <i>a</i> encodes a valid TNT+G derivation of the string with <span class="term">Gödel number</span> <i>a′</i> remains primitive recursive. Therefore TNT+G can represent its own proof-checker as a formula:</p>
+  <div class="worked"><span class="code">(TNT+G)-PROOF-PAIR{a, a′}</span></div>
+  <p>From there, we replay Chapter XIV's recipe note for note — as Hofstadter puts it, singing the same tune in a higher key. Build an "uncle" formula saying <i>"no number forms a TNT+G-proof-pair with the arithmoquinification of a″"</i>, let its Gödel number be <i>u′</i>, and apply <span class="term">arithmoquining</span> to that uncle. Out pops a brand-new string <b>G′</b> whose meaning is:</p>
+  <div class="intuit"><b>G′ in plain English</b>"I cannot be proven in formal system TNT+G."</div>
+  <p>Because TNT+G is <span class="term">consistent</span> (assuming TNT is), G′ is true yet unprovable in TNT+G — and its negation ~G′ is unprovable too. Plugging hole G simply revealed hole G′ waiting one step further down.</p>
+
+  <div class="step-h"><span class="sn">3</span><span>Multifurcation and the axiom-schema gambit (G<sub>ω</sub>)</span></div>
+  <p>Worse still, the splitting does not only happen on the "good guy" side. Just as TNT split into standard <b>TNT+G</b> and nonstandard <b>TNT+~G</b> (which forces <span class="term">supernatural numbers</span> into any world that satisfies it), <b>TNT+G</b> splits into <b>TNT+G+G′</b> and <b>TNT+G+~G′</b>, and even <b>TNT+~G</b> has its very own Gödel sentence (call it <i>H</i>) and splits into <b>TNT+~G+H</b> and <b>TNT+~G+~H</b>. Every consistent extension of TNT sprouts two more, forming an endless branching tree — what Hofstadter calls the <b>multifurcation</b> of number theory (Figure 75 in the book).</p>
+  <p>Suppose we stay stubbornly on the leftmost, standard branch: add G, then G′, then G″, then G‴, forever. After a few rounds, the construction looks utterly mechanical. Every single hole is stamped from the exact same typographical mold! So why patch one hole at a time? Why not add a single <span class="term">axiom schema</span> — call it <b>G<sub>ω</sub></b> — that generates the entire infinite family G, G′, G″, G‴, … in one fell swoop?</p>
+  <p>This is the exact cliffhanger left dangling back in <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-dialogue"><i>Contracrostipunctus</i> (page 5)</a>, when the exhausted Tortoise went home to sleep just as the Crab unveiled "Record Player Omega." You can already guess from <i>Birthday Cantatatata …</i> what is about to happen to <b>TNT+G<sub>ω</sub></b>.</p>
+
+  <div class="card" style="margin-top:18px">
+    <h3 style="margin-top:0">Explore the multifurcation tree &amp; the G<sub>ω</sub> leap</h3>
+    <p class="small-note" style="margin-top:0">Extend TNT one branch at a time — either keeping arithmetic standard (+ Gödel sentence) or admitting supernatural numbers (+ negation) — or try jumping past the whole infinite sequence at once with axiom schema G<sub>ω</sub>.</p>
+    <div class="row" id="mfBtns">
+      <button class="small" id="mfAddG">+ Add Gödel sentence (standard)</button>
+      <button class="ghost small" id="mfAddNot">+ Add negation (nonstandard)</button>
+      <button class="ghost small" id="mfOmega">Jump to schema G<sub>ω</sub></button>
+      <button class="ghost small" id="mfReset">Reset to TNT</button>
+    </div>
+    <canvas id="mfCanvas" height="225" aria-label="Interactive branching tree of TNT extensions and Gödel sentences"></canvas>
+    <div class="legend" style="margin-top:8px">
+      <span><i style="background:var(--escher)"></i>Standard branch (+ G)</span>
+      <span><i style="background:var(--bach)"></i>Nonstandard branch (+ ~G)</span>
+      <span><i style="background:var(--godel)"></i>Schema leap (+ G<sub>ω</sub>)</span>
+    </div>
+    <div class="mf-out" id="mfOut"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s-essential">
+  <div class="sec-head"><div class="num">3</div><h2>Essential incompleteness — why every "box" digs its own hole</h2></div>
+  <p>Why does even <b>TNT+G<sub>ω</sub></b> fail to complete number theory? For the exact same reason Achilles's Answer Schema ω failed to silence the Tortoise. If all the sentences G, G′, G″, … come from one definite typographical mold, then their Gödel numbers share one definite arithmetical mold. Inside TNT+G<sub>ω</sub> itself, that infinite class of numbers can be captured by a single formula:</p>
+  <div class="worked"><span class="code">OMEGA-AXIOM{a}</span> &nbsp;— meaning "<i>a</i> is the Gödel number of an axiom stamped out by schema G<sub>ω</sub>."</div>
+  <p>Once <code>OMEGA-AXIOM{a}</code> is available inside the system, TNT+G<sub>ω</sub> can define its own proof-pair relation <code>(TNT+G<sub>ω</sub>)-PROOF-PAIR{a, a′}</code>, build a new uncle formula, and arithmoquine it to produce a fresh undecidable string, <b>G<sub>ω+1</sub></b>. Why wasn't G<sub>ω+1</sub> already included inside G<sub>ω</sub>? Because G<sub>ω</sub> was not clever enough to foresee its own embeddability inside number theory. The instant you hand over a definite recipe for an infinite bundle of axioms, that recipe becomes grist for Gödel's mill.</p>
+
+  <div class="step-h"><span class="sn">1</span>Three versions of the same "boxing" trap</div>
+  <p>Hofstadter lines up three seemingly unrelated games to show that they are the same phenomenon in three costumes:</p>
+  <ul>
+    <li><b>The Tortoise vs. the Crab's phonographs (<a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-records">page 5</a>):</b> To build an unplayable record, the Tortoise needed the manufacturer's blueprint of the Crab's record player so he could find its resonant frequencies and cut grooves that shook it apart. Even for Record Player Omega, the instant its architecture is fixed, its blueprint becomes its Achilles' heel.</li>
+    <li><b>Georg Cantor's <span class="term">diagonal method</span> repeated:</b> Start with any explicit numbered list <i>L</i> of decimals between 0 and 1 and build its diagonal number <i>d</i>, which differs from row 1 in digit 1, row 2 in digit 2, and so on — so <i>d</i> is missing from <i>L</i>. Slip <i>d</i> into <i>L</i> to get <i>L+d</i>; immediately a new diagonal <i>d′</i> escapes. Even if you pre-generate the entire infinite sequence <i>d, d′, d″, …</i> at once, the moment you choose a definite rule for weaving them into <i>L</i>, you have built a new explicit "box" of decimals — and a fresh diagonal escapes that box too.</li>
+    <li><b>Formal systems of number theory:</b> Giving an explicit recipe for the axioms and rules "boxes" the system. Once a system is well-defined, its proof-pairs can be Gödel-numbered and turned against it.</li>
+  </ul>
+
+  <div class="card" style="margin:18px 0">
+    <h3 style="margin-top:0">Try to plug Cantor's diagonal box</h3>
+    <p class="small-note" style="margin-top:0">Below is an explicit list of decimals (shown to 6 places, simplified from infinite decimals). We build a missing decimal <b>d</b> by shifting each highlighted diagonal digit by +1 (wrapping 8 → 1 so no ambiguous .999… = 1.000… decimals appear). Try inserting <b>d</b> — or weaving an entire batch in — and watch a brand-new missing decimal appear every single time.</p>
+    <div class="row">
+      <button class="small" id="diagInsert">Insert d into list (L + d)</button>
+      <button class="ghost small" id="diagWeave">Weave batch d, d′, d″ in (new box)</button>
+      <button class="ghost small" id="diagReset">Reset list L</button>
+    </div>
+    <div class="diag-wrap"><table class="diag-tab" id="diagTab"></table></div>
+    <div class="diag-res" id="diagRes"></div>
+  </div>
+
+  <div class="step-h"><span class="sn">2</span>The three conditions — and critical mass</div>
+  <p>Because no finite patch and no well-defined axiom schema can ever eliminate the holes, TNT suffers from <span class="term">essential incompleteness</span>. Nor is TNT special: <i>any</i> consistent formal system for arithmetic falls to Gödel's hook as soon as it meets three basic conditions — each with a direct echo in the phonograph story:</p>
+  <table class="cond-tab">
+    <thead>
+      <tr><th>Condition</th><th>What it requires of the system</th><th>If it fails (phonograph analogue)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1 · Expressive richness</td>
+        <td>All desired statements about whole numbers, true or false, can be expressed in its language.</td>
+        <td>Too weak to rival TNT — like owning a refrigerator instead of a phonograph.</td>
+      </tr>
+      <tr>
+        <td>2 · Representability</td>
+        <td>All <span class="term">general recursive</span> relations are represented by formulas inside the system.</td>
+        <td>Fails to capture basic computable truths — like a low-<span class="term">fidelity</span> record player that blurs the grooves.</td>
+      </tr>
+      <tr>
+        <td>3 · Recognizable rules</td>
+        <td>A terminating <span class="term">decision procedure</span> can recognize its axioms and legal rule steps.</td>
+        <td>No way to tell valid derivations from invalid ones — a phonograph still half-sketched on the drawing board, not a real formal system at all.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="intuit"><b>The critical-mass analogy</b>A small lump of uranium sits quietly below critical mass; add enough material to cross the threshold and a chain reaction ignites. Formal systems have an analogous tipping point. Below those three conditions, a system is "harmless" and can be complete (like the Propositional Calculus on <a class="xref" href="../08-ch07-the-propositional-calculus/#s-consistent">page 8</a>). The instant a system crosses the threshold, it gains the power of <span class="term">self-reference</span> — and thereby digs its own tailor-made hole.</div>
+</section>
+
+<!-- 4 -->
+<section id="s-lucas">
+  <div class="sec-head"><div class="num">4</div><h2>The Passion According to Lucas — can minds always out-Gödel machines?</h2></div>
+  <p>Because Gödel's trick can be repeated on any formal system we hand it, some thinkers seized on it as a knockout proof that human minds can never be machines. The most famous champion of this view was Oxford philosopher <b>J. R. Lucas</b>, whose 1961 essay <i>"Minds, Machines, and Gödel"</i> opened with a bold claim: Gödel's theorem proves that <span class="term">mechanism</span> is false.</p>
+  <p>Before taking Lucas's argument apart, Hofstadter insists on feeling its full force — calling it <i>wrong, yet fascinatingly so</i>, and noting that wrestling with it was one of the main sparks that inspired <i>GEB</i>. (Chapter XV delivers Hofstadter's first rebuttal; <a class="xref" href="../18-ch17-church-turing-tarski-and-others/">Chapter XVII (page 18)</a> adds further angles.) Here is Lucas's chain of reasoning:</p>
+
+  <ol class="chain">
+    <li><span class="cn">01</span><span><b>Programs are formal systems.</b> Computers obey rigid internal codes, so any computer program is <span class="term">isomorphic</span> to a formal system. You can write a theorem-printing program with two alternating subroutines — one stamping out axioms from schemas, the other applying rules to print every theorem in turn — and say the program "knows" every statement it eventually prints.</span></li>
+    <li><span class="cn">02</span><span><b>An intelligent machine must do arithmetic.</b> To match human intelligence, a machine must at least handle primitive recursive arithmetic.</span></li>
+    <li><span class="cn">03</span><span><b>Therefore it has a Gödel blind spot.</b> Because the machine meets the critical-mass conditions, a human standing outside can construct its Gödel sentence — a true statement of number theory the machine will never print.</span></li>
+    <li><span class="cn">04</span><span><b>Adding a "Gödelizing operator" does not save it.</b> What if we program a third subroutine that computes the machine's own Gödel sentence, adds it as an axiom, computes the next one, and so on? Lucas replies that this simply defines a larger formal system (adding an infinite sequence of axioms by a finite specification) — so a human mind can take <i>that</i> specification into account and "out-Gödel" the upgraded machine too.</span></li>
+    <li class="turn"><span class="cn">05</span><span><b>Lucas's conclusion:</b> Any mechanical model is finite, definite, and "dead"; the "alive" human mind can always pick a hole in it and have the last word.</span></li>
+  </ol>
+
+  <h3>Two quick mirror-turns: Whiteley's sentence and Loocus the Thinker</h3>
+  <p>Even before examining whether humans really <i>can</i> Gödelize every system, Hofstadter points out a glaring symmetry Lucas overlooks: humans are just as vulnerable to the word trick Gödel transplanted into arithmetic — the <span class="term">Epimenides paradox</span>.</p>
+  <p>Philosopher <b>C. H. Whiteley</b> demonstrated this in one razor-sharp sentence aimed directly at Lucas:</p>
+  <div class="intuit"><b>Whiteley's sentence</b>"Lucas cannot consistently assert this sentence."</div>
+  <p>Pause and check it. Suppose Lucas asserts Whiteley's sentence. If it is true, then he just did what it says he cannot consistently do — so he is inconsistent. If it is false, then he asserted a falsehood — so again he is inconsistent! Either way, <i>if Lucas is consistent, he cannot assert that sentence</i>. Which means the sentence is <b>true</b>, yet Lucas is barred from consistently asserting it. He is just as "incomplete" with respect to truths about the world as TNT is with respect to truths about numbers. (You can step through this paradox interactively in <a class="xref" href="#s-self">section 6</a>.)</p>
+  <p>To expose the double standard behind Lucas's claim, Hofstadter tells the fable of <b>Loocus the Thinker</b>. Wandering the world, Loocus meets a woman for the first time, feels thrilled by her likeness to him — and then nervously announces to the other men: <i>"Behold! I can look upon her face, which she cannot do — therefore women can never be like me!"</i> (He quietly skips noting that the same argument puts him above every other man, too.) When the woman answers back that <i>she</i> can see <i>his</i> face, which he cannot do, so they are even, Loocus invents an escape hatch: what women do is an inferior caliber that shouldn't even be called seeing — let's call it <i>"womanseeing."</i> The woman replies, "I womansee," and womanwalks away. Standing outside someone else's system lets you spot their blind spot; it does not mean you lack a blind spot of your own.</p>
+</section>
+
+<!-- 5 -->
+<section id="s-dragon">
+  <div class="sec-head"><div class="num">5</div><h2>Jumping up a dimension — Escher's <i>Dragon</i> and the Church–Kleene limit</h2></div>
+  <div class="cols">
+    <div>
+      <p>To sharpen the intuition behind trying to "step outside," Hofstadter turns to M. C. Escher's 1952 wood engraving <b><i>Dragon</i></b> (Figure 76 in the book; see the print at <a href="https://www.escherinhetpaleis.nl/en/about-escher/escher-today/dragon" target="_blank" rel="noopener">Museum Escher in The Palace</a> or the <a href="https://www.nga.gov/artworks/54252-dragon" target="_blank" rel="noopener">National Gallery of Art</a>). On the surface, it shows a scaly dragon biting its own tail — a classic symbol of self-reference. Yet Escher's own commentary reveals a deeper conflict between the flat and the spatial.</p>
+      <p>Our three-dimensional world is the only physical space we know, Escher notes; a completely flat surface is a fiction, yet artists keep drawing illusions of three-dimensional depth on flat paper. In <i>Dragon</i>, two slits appear cut into the paper and folded open into square holes, and the obstinate beast insists on acting three-dimensional — poking his head through one hole and his tail through the other. Yet to us outside the print, the struggle is poignantly futile: the dragon, the slits, the folds and the holes are all flat two-dimensional ink. Even if you physically tore the page out of the book, cut real slits, folded the paper in 3D, and photographed the result, the instant it became a flat photograph it would be vulnerable to being cut and folded all over again.</p>
+      <p><b>Flipping the metaphor against Lucas.</b> At first, <i>Dragon</i> sounds like an endorsement of Lucas: the computer program is the flat dragon trapped in 2D, while the human stands outside in 3D zapping it. Hofstadter turns the conclusion upside down. The very fact that we <i>cannot</i> write an <span class="term">algorithm</span> to perform "Gödelizing" on every possible formal system should make us deeply suspicious of claiming that <i>humans</i> can perform it in every case.</p>
+      <p>Knowing in the abstract that "a Gödel sentence exists" is very different from actually knowing how to build it for an arbitrarily tangled system. Hofstadter compares it to lifting weights: your personal limit is fuzzy — on some days you might lift 250 pounds and on other days not — yet there is no day on which you can lift 250 tons. In the same way, every human being has a vague Gödelization threshold, and beyond it sit formal systems far too complex for that person to Gödelize.</p>
+    </div>
+
+    <div>
+      <div class="card dragon-card">
+        <h3 style="margin-top:0">Flat ink trying to be 3D</h3>
+        <p class="small-note" style="margin-top:0">An original schematic inspired by Escher's <i>Dragon</i> (1952): drawn slits mimic a jump into the third dimension, yet every line remains trapped on the 2D plane.</p>
+        <svg viewBox="0 0 360 230" role="img" aria-label="Schematic of a 2D flat sheet with drawn slits and a loop trying to thread through them, illustrating why simulated depth stays trapped in 2D">
+          <defs>
+            <marker id="arrG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L9 5 L0 9 Z" fill="var(--escher)"/>
+            </marker>
+            <marker id="arrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 1 L9 5 L0 9 Z" fill="var(--bach)"/>
+            </marker>
+          </defs>
+          <!-- Flat 2D plane -->
+          <polygon points="36,178 106,54 326,54 256,178" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+          <text x="108" y="72" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="var(--ink2)">2D PLANE (THE FORMAL SYSTEM)</text>
+          <!-- Two "drawn slits" -->
+          <polygon points="122,102 164,102 150,132 108,132" fill="var(--paper2)" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 3"/>
+          <polygon points="212,102 254,102 240,132 198,132" fill="var(--paper2)" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="124" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--gold)">drawn slit 1</text>
+          <text x="218" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="var(--gold)">drawn slit 2</text>
+          <!-- Dragon loop threading through slits -->
+          <path d="M138,116 C140,78 225,78 228,116" fill="none" stroke="var(--escher)" stroke-width="4" marker-end="url(#arrG)"/>
+          <path d="M228,118 C222,162 142,162 138,120" fill="none" stroke="var(--escher)" stroke-width="3.2" stroke-dasharray="6 4"/>
+          <circle cx="182" cy="87" r="4" fill="var(--escher)"/>
+          <text x="182" y="198" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="var(--ink2)">Head &amp; tail seem to pierce the paper — yet remain flat ink.</text>
+          <!-- External 3D observer arrow -->
+          <path d="M334,26 C334,42 328,54 318,68" fill="none" stroke="var(--bach)" stroke-width="2" marker-end="url(#arrB)"/>
+          <text x="348" y="20" text-anchor="end" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="var(--bach)">Outside viewer (3D)</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-h"><span class="sn">1</span>Why no rule can name every ordinal: the Church–Kleene theorem</div>
+  <p>Here the dialogue <i>Birthday Cantatatata …</i> clicks straight into the chapter's core proof. Why can't a single mechanical recipe carry out Gödelization forever?</p>
+  <p>Look back at the Tortoise's Answer Schemas. Counting 1, 2, 3, … followed a simple pattern, until Achilles lumped them all together and forced a brand-new kind of step — named <b>ω</b>. Counting past ω gave ω + 1, 2ω, ω<sup>2</sup>, ω<sup>ω</sup>, ω<sup>ω<sup>ω</sup></sup>, … until once again the existing notation ran dry, forcing an ad-hoc new symbol: <b>ε<sub>0</sub></b>. You might think a clever computer program could automate this: generate ordinal names regularly, and whenever the pattern runs out of gas, invoke an "irregularity handler" to mint a fresh name and hand control back.</p>
+  <p>It does not work. The irregularities themselves arrive irregularly — so you need a second-order program (a program that writes new irregularity-handlers), then a third-order program, and so on without end. This is the intuitive heart of a deep theorem proved by logicians <b>Alonzo Church</b> and <b>Stephen C. Kleene</b>:</p>
+  <div class="intuit"><b>Church–Kleene theorem</b>There is no recursively related notation-system that assigns a name to every <span class="term">constructive ordinal</span>.</div>
+  <p>Because each jump to a new ordinal corresponds to packaging a fresh infinite tower of Gödel extensions into a single formal system, the Church–Kleene theorem implies that no algorithmic method can tell you how to apply Gödel's construction to <i>every</i> formal system. Unless you invoke magic, any human being eventually hits their own complexity ceiling — beyond which a formal system, though still incomplete in principle, has at least as much power as that person.</p>
+</section>
+
+<!-- 6 -->
+<section id="s-self">
+  <div class="sec-head"><div class="num">6</div><h2>Self-transcendence — a modern myth</h2></div>
+  <p>That brings Hofstadter to the chapter's most personal question: can a computer program — or a human being — ever truly "jump out of itself"?</p>
+  <p>Certainly a program can <i>modify</i> itself. Yet any self-modification has to be carried out by rules already built into the program (and the hardware running it). No matter how wildly a program rewrites its own lines, it is still obeying its own underlying instructions — never violating them. Asking a program to break out of its own instruction set is like asking a human to decide voluntarily to stop obeying the laws of physics, or asking the classic <span class="term">paradox</span>: <i>"Can God make a stone so heavy that He can't lift it?"</i> Physics is an overriding system from which there is no escape.</p>
+  <p><b>What <i>is</i> possible: jumping from a subsystem into a wider subsystem.</b> Notice the subtle, vital distinction Hofstadter draws. You cannot leap outside your whole brain or the laws of physics, yet you <i>can</i> step out of a mental rut — noticing that you have been arguing in circles, questioning a habit, or switching strategies. What happens in that moment is not magic self-transcendence; it is one subsystem of your brain waking up and steering a narrower subsystem from a wider vantage point. It <i>feels</i> intensely like stepping outside yourself, and a computer program can achieve a partial version of the exact same move by having a monitoring routine inspect and revise a worker routine.</p>
+  <p><b>Perceiving oneself vs. transcending oneself.</b> You can catch reflections of yourself in a mirror, a photograph, a recording, a friend's description, or psychoanalysis — just as TNT can encode and talk about its own theorems via Gödel numbering. Seeing yourself is real and powerful. Breaking out of your own skin to stand outside yourself is a myth.</p>
+
+  <div class="card" style="margin-top:18px">
+    <h3 style="margin-top:0">Self-perception vs. jumping out — two interactive tests</h3>
+    <div class="tab-row" id="selfTabs">
+      <button class="small on" data-tab="sub">1 · Subsystem jump vs. outer boundary</button>
+      <button class="ghost small" data-tab="whit">2 · Whiteley's trap for Lucas</button>
+    </div>
+
+    <div id="panelSub">
+      <p class="small-note" style="margin-top:0">Try three moves inside a nested system: revising a worker routine, stepping out of a rut into a wider monitor, or attempting to break out of the overriding rules (hardware / laws of physics).</p>
+      <div class="row" id="subBtns">
+        <button class="small" data-act="edit">Edit inner routine</button>
+        <button class="ghost small" data-act="rut">Step out of a rut (subsystem → wider system)</button>
+        <button class="ghost small" data-act="escape">Jump out of overriding rules</button>
+      </div>
+      <canvas id="subCanvas" height="200" aria-label="Nested diagram comparing subsystem jumps with the unbreakable outer system boundary"></canvas>
+      <div class="sub-log" id="subLog"></div>
+    </div>
+
+    <div id="panelWhit" style="display:none">
+      <p class="small-note" style="margin-top:0">Test C. H. Whiteley's 1962 sentence aimed at J. R. Lucas. Click each case to see why a consistent human mind faces the same self-referential wall as TNT.</p>
+      <div class="sentence" id="whitSent">"Lucas cannot consistently assert this sentence."</div>
+      <div class="row" id="whitBtns">
+        <button class="small" data-w="assert">Suppose Lucas asserts it</button>
+        <button class="ghost small" data-w="false">Suppose the sentence is false</button>
+        <button class="ghost small" data-w="cons">Suppose Lucas is consistent</button>
+      </div>
+      <div class="sub-log" id="whitLog"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s-frames">
+  <div class="sec-head"><div class="num">7</div><h2>Framing devices, Galileo's third speaker, and Zen</h2></div>
+  <p>Even though true self-transcendence is impossible, the <i>drive</i> to jump out of the system powers creativity across art, music, persuasion, science writing, and spirituality. Hofstadter closes Chapter XV with three vivid arenas where that urge plays out.</p>
+
+  <div class="frame-grid">
+    <div class="card">
+      <span class="tag b">Advertising</span>
+      <h4>Goffman's framing arms race</h4>
+      <p style="margin:6px 0 0">Quoting sociologist <b>Erving Goffman's</b> <i>Frame Analysis</i>, Hofstadter notes how TV and radio commercials try to sneak past viewers' skepticism by faking an exit from the commercial <span class="term">framing device</span>. An actor finishes a polished pitch, turns away in "relief" while the camera keeps rolling, and takes a "genuine" bite of the product. Ads add street noise to mimic candid interviews, children's voices, stumbles, overlapping chatter, or fake news bulletins interrupting jingles. As audiences learn to discount each trick and look for subtler signs of sincerity, advertisers copy those too — creating <span class="term">interaction pollution</span>, another escalating TC-battle: <i>Truth vs. Commercials</i>.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag g">Science dialogues</span>
+      <h4>Simplicio, Salviati, Sagredo: why three?</h4>
+      <p style="margin:6px 0 0">Reading physicist Josef Maria Jauch's <i>Are Quanta Real?</i> — modeled on Galileo's <i>Dialogues Concerning Two New Sciences</i> — Hofstadter asks why there are three speakers instead of two: <b>Simplicio</b> (the educated simpleton), <b>Salviati</b> (the knowledgeable thinker), and <b>Sagredo</b> (the supposedly impartial referee). Yet Sagredo always ends up siding with Salviati, stacking the deck <i>more</i> against Simplicio! Adding a fourth "meta-Sagredo" to judge Sagredo starts an endless regress no more objective than level one. So why include Sagredo at all? Because he creates the emotionally satisfying <i>illusion</i> of stepping outside the argument into pure objectivity.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag e">Zen Buddhism</span>
+      <h4>Widening the system</h4>
+      <p style="margin:6px 0 0">Returning to <a class="xref" href="../10-ch09-mumon-and-godel/#s-zen">Chapter IX (page 10)</a>, Hofstadter notes that <span class="term">Zen</span> places self-transcendence at the very center of its practice — as in Master Tozan's <span class="term">koan</span> telling his monks that <i>"the higher Buddhism is not Buddha."</i> A Zen practitioner tries to break every rule and convention they feel chained by — including the rules of Zen itself — in the hope that by steadily widening the scope of "the System," one eventually arrives at <span class="term">enlightenment</span> and a sense of oneness with the whole universe.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:18px">Next, <i>Edifying Thoughts of a Tobacco Smoker</i> and <a class="xref" href="../17-ch16-self-ref-and-self-rep/">Chapter XVI (Self-Ref and Self-Rep, page 17)</a> turn from the limits of jumping out to the mechanics of pointing back in: how self-reference and self-reproduction actually work inside sentences, computer programs, and living DNA.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">8</div><h2>One-breath recap</h2></div>
+  <p class="big-idea">The moment you draw a definite box around a rich formal system, a list of decimals, or an infinite ladder of answers, the box's own blueprint hands an outsider the recipe to step past it — yet stepping past <i>another</i> system never lets any mind or machine step outside itself.</p>
+  <p><i>Birthday Cantatatata …</i> acts out the infinite climb of ordinals (ω, 2ω, ω<sup>2</sup>, …, ε<sub>0</sub>) as the Tortoise turns every named Answer Schema of Achilles into one more rung. Chapter XV proves the same trap haunts arithmetic: adding G to TNT produces G′, branching into an infinite multifurcation tree, and even bundling all of them into axiom schema G<sub>ω</sub> leaves G<sub>ω+1</sub> unprovable — showing TNT suffers from essential incompleteness, just like Cantor's diagonal lists and the Crab's phonographs. Rebutting J. R. Lucas's claim that minds can always out-Gödel machines, Hofstadter invokes Whiteley's paradox, Loocus the Thinker, Escher's flat <i>Dragon</i>, and the Church–Kleene theorem to show that humans hit complexity ceilings too; true self-transcendence is a myth, though we can jump from narrow subsystems into wider ones — and keep chasing the illusion of stepping out in commercials, Galileo's dialogues, and Zen.</p>
+</section>
+
+<!-- 9 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">9</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Four core threads of Chapter XV — formal theorem proving, self-modifying programs, machine self-perception, and Goffman's framing arms race — now sit at the center of modern AI research.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · formal mathematics</div>
+      <h4>AI theorem provers now solve Olympiad problems inside formal systems — without escaping incompleteness</h4>
+      <p class="mv-then"><b>In the book:</b> formal systems rich enough for arithmetic remain essentially incomplete no matter how many axioms or schemas we add (<a class="xref" href="#s-essential">section 3</a>).</p>
+      <p><b>Now:</b> Modern AI pairs <span class="term">reinforcement learning</span> with <span class="term">proof assistants</span> such as Lean, staying strictly inside a fixed formal system. In a <span class="term">peer-reviewed</span> <a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener"><i>Nature</i> paper published in November 2025</a> (print volume 651, 2026), Google DeepMind detailed AlphaProof, which learned from millions of auto-formalized problems and test-time reinforcement learning to solve three of five non-geometry problems at the 2024 International Mathematical Olympiad — including P6, the competition's hardest problem — reaching silver-medal performance alongside AlphaGeometry 2 after multi-day computation. Yet as <a href="https://www.nature.com/articles/d41586-025-03585-5" target="_blank" rel="noopener"><i>Nature</i>'s accompanying analysis</a> noted, AlphaProof still works strictly inside Lean's fixed formal rules, leans heavily on areas where human-engineered tactics are richest, and remains bound by the same Gödelian horizon whenever axioms are fixed.</p>
+      <p class="mv-so"><b>Why it matters:</b> Formal systems are far more productive search spaces for AI than seemed plausible in 1979 — yet greater speed inside the "box" never removes the box's Gödelian boundary.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · self-modifying agents</div>
+      <h4>Self-rewriting AI agents improve inside their harness, not outside it</h4>
+      <p class="mv-then"><b>In the book:</b> a computer program can modify itself, yet only by obeying rules already inherent in it — jumping from a subsystem to a wider subsystem, never outside its overriding system (<a class="xref" href="#s-self">section 6</a>).</p>
+      <p><b>Now:</b> Computer scientist Jürgen Schmidhuber's theoretical "Gödel machine" imagined an AI that rewrites its own code only when it can mathematically prove a net gain — a proof requirement too hard in practice. In May 2025 (published at <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/aa5f5e6eb6f613ec412f1d948dfa21a5-Abstract-Conference.html" target="_blank" rel="noopener">ICLR 2026</a>; <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">arXiv</a>), researchers at Sakana AI and UBC built the <a href="https://sakana.ai/dgm/" target="_blank" rel="noopener">Darwin Gödel Machine</a>, a <span class="term">coding agent</span> that rewrites its own Python codebase and keeps versions that score higher on benchmarks — raising its SWE-bench score from 20.0% to 50.0% and its Polyglot score from 14.2% to 30.7%. Crucially, its underlying foundation-model weights stayed frozen, every edit ran inside a sandboxed evaluator under human oversight, and the authors warned that self-modifying agents remain bounded by — and can even game — the evaluation harness that governs them.</p>
+      <p class="mv-so"><b>Why it matters:</b> Real self-modifying AI behaves exactly as Hofstadter predicted: it upgrades its own subroutines from inside an overriding system it cannot step out of.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · mechanistic interpretability</div>
+      <h4>Large language models show fragile, partial self-perception — not transcendence</h4>
+      <p class="mv-then"><b>In the book:</b> perceiving oneself is possible while transcending oneself is a myth, and human minds have self-referential blind spots just as machines do (<a class="xref" href="#s-lucas">sections 4</a> and <a class="xref" href="#s-self">6</a>).</p>
+      <p><b>Now:</b> Using <span class="term">mechanistic interpretability</span>, researchers are testing directly whether <span class="term">large language models</span> can inspect their own internal states. In an October 2025 <a href="https://www.anthropic.com/research/introspection" target="_blank" rel="noopener">Anthropic study</a> (<a href="https://arxiv.org/abs/2601.01828" target="_blank" rel="noopener">January 2026 preprint</a>), researchers injected known concept-activity vectors directly into Claude models' activations and asked if the models noticed. The strongest models tested (Claude Opus 4 and 4.1) sometimes detected and named an injected concept before mentioning it in text, and checked prior internal states to distinguish their own outputs from artificially inserted words — yet only about 20% of the time even at optimal injection strength, failing or confabulating outside a narrow sweet spot. An independent December 2025 <a href="https://arxiv.org/abs/2512.12411" target="_blank" rel="noopener">replication preprint</a> on Llama-3.1-8B-Instruct found that binary detection prompts are confounded by global logit shifts biasing models toward "yes", while on differential-sensitivity tasks (in early layers only) the model localized which of 10 sentences received an injection at up to 88% (vs. 10% chance) and discriminated injection strengths at 83% (vs. 50% chance).</p>
+      <p class="mv-so"><b>Why it matters:</b> Machine self-monitoring is emerging as a noisy, bounded subsystem — confirming Hofstadter's distinction between partial self-perception and mythical self-transcendence.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI &amp; media · framing arms race</div>
+      <h4>Goffman's "interaction pollution" is now a technical arms race over synthetic media</h4>
+      <p class="mv-then"><b>In the book:</b> commercials imitate unscripted framing cues to seem genuine, locking audiences and advertisers in an escalating Truth-versus-Commercials battle (<a class="xref" href="#s-frames">section 7</a>).</p>
+      <p><b>Now:</b> Generative AI has scaled faked naturalness across text, speech, photos and video, pushing authenticity checks from human instinct to mathematical signals. In a <span class="term">peer-reviewed</span> <a href="https://www.nature.com/articles/s41586-024-08025-4" target="_blank" rel="noopener">2024 <i>Nature</i> study</a>, Google DeepMind introduced SynthID-Text, embedding imperceptible statistical watermarks into generated text across nearly 20 million live Gemini responses with no measurable drop in quality; in <a href="https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/" target="_blank" rel="noopener">December 2026 Google expanded SynthID Detector</a> to verify both watermarks and open <span class="term">Content Credentials</span> (C2PA) metadata across partner platforms. Yet as a <a href="https://www.nature.com/articles/d41586-024-03418-x" target="_blank" rel="noopener"><i>Nature</i> commentary</a> noted, simple paraphrasing or rewriting can still strip text watermarks — keeping the arms race open-ended.</p>
+      <p class="mv-so"><b>Why it matters:</b> Just like Goffman's commercials and the Tortoise's phonograph blueprints, every fixed test of authenticity defines the exact target the next generator tries to slip past.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>Birthday Cantatatata …</i> and Chapter XV. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=49794848"></script>
+<script src="../assets/glossary.js?v=4cdf42af"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Birthday Cantatatata Ordinal Ladder (Visual + Audio) ===== */
+const ORDS=[
+  {lbl:'1, 2, 3…', lim:false, aNotes:[[62,0.75],[66,0.75],[69,0.75],[74,1.25]], tNotes:[[null,3.5],[50,1.0]],
+   who:'Achilles answers "YES" one question at a time (1, 2, 3…).',
+   twist:'The Tortoise asks whether those sentences logically imply it is Achilles\'s birthday — adding one more step each time.'},
+  {lbl:'ω', lim:true, aNotes:[[62,0.5],[66,0.5],[69,0.5],[71,0.5],[74,1.5]], tNotes:[[null,3.5],[52,1.0]],
+   who:'Achilles bundles ALL finite yes-answers (1, 2, 3, …) into one swoop.',
+   twist:'The Tortoise names the bundle "Answer Schema ω" — and immediately asks if possessing ω lets him conclude it is Achilles\'s birthday (extracting ω + 1).'},
+  {lbl:'2ω', lim:true, aNotes:[[64,0.5],[67,0.5],[71,0.5],[74,0.5],[76,1.5]], tNotes:[[null,3.5],[55,1.0]],
+   who:'Achilles gives away ω + 2, ω + 3, ω + 4, … all at once.',
+   twist:'The Tortoise calls this second infinite packet "Answer Schema 2ω" — and asks if 2ω really allows the leap.'},
+  {lbl:'ω²', lim:true, aNotes:[[66,0.5],[69,0.5],[74,0.5],[76,0.5],[78,1.5]], tNotes:[[null,3.5],[57,1.0]],
+   who:'Achilles bundles ω, 2ω, 3ω, 4ω, … into a "Meta-Answer-Schema" to jump out of the whole System!',
+   twist:'The Tortoise admires it, names it "Answer Schema ω²", and politely asks the next question about ω².'},
+  {lbl:'ω<sup>ω</sup>', lim:true, aNotes:[[69,0.5],[73,0.5],[76,0.5],[78,0.5],[81,1.5]], tNotes:[[null,3.5],[59,1.0]],
+   who:'Climbing through ω³, ω⁴, ω⁵, … Achilles anticipates ω<sup>ω</sup> and even towers like ω<sup>ω<sup>ω</sup></sup>.',
+   twist:'Even stacked exponents follow a definite rule — so the Tortoise can still ask for one more bundle beyond all of them.'},
+  {lbl:'ε₀', lim:true, aNotes:[[71,0.5],[74,0.5],[78,0.5],[81,0.5],[86,1.5]], tNotes:[[null,3.5],[62,1.5]],
+   who:'Achilles throws the entire tower ω, ω<sup>ω</sup>, ω<sup>ω<sup>ω</sup></sup>, … into one giant Answer Schema.',
+   twist:'Their old notation runs out! The Tortoise invents a brand-new symbol, ε₀ — proving that naming any escape turns it into another rung (and then invites himself to birthday dinner).'}
+];
+let ordIdx=0;
+function buildOrdVoices(upto){
+  // Pure D major consonant Baroque fanfare segments, zero dissonant clashes
+  let aEv=[], tEv=[], off=0;
+  for(let i=0;i<=upto;i++){
+    const o=ORDS[i];
+    aEv=aEv.concat(toEvents(o.aNotes,off));
+    tEv=tEv.concat(toEvents(o.tNotes,off));
+    off+=4.75;
+  }
+  return [
+    {color:'--bach', timbre:'harpsi', gain:0.20, ev:aEv},
+    {color:'--godel', timbre:'soft', gain:0.22, ev:tEv}
+  ];
+}
+function renderOrd(){
+  $('ordBtns').innerHTML=ORDS.map((o,i)=>
+    `<button type="button" class="ord-pill ${o.lim?'lim':''} ${i===ordIdx?'cur':''}" data-oi="${i}">${o.lbl}</button>`
+  ).join('');
+  const o=ORDS[ordIdx];
+  $('ordOut').innerHTML=`<b>Rung ${o.lbl}:</b> ${o.who}<br><b>Tortoise's move:</b> ${o.twist}`;
+  drawRoll($('ordCanvas'), buildOrdVoices(ordIdx));
+}
+$('ordBtns').onclick=e=>{
+  const b=e.target.closest('[data-oi]'); if(!b)return;
+  stopSound(); ordIdx=+b.dataset.oi; renderOrd();
+};
+$('ordNext').onclick=()=>{stopSound(); ordIdx=(ordIdx+1)%ORDS.length; renderOrd();};
+$('ordReset').onclick=()=>{stopSound(); ordIdx=0; renderOrd();};
+playToggle($('ordPlay'),()=>{
+  playVoices($('ordCanvas'), buildOrdVoices(ordIdx), 0.28);
+});
+
+/* ===== 2. Multifurcation Tree & G_omega Explorer ===== */
+// Path is array of 'G' or '~G', or special mode 'omega'
+let mfPath=[], mfOmegaMode=false;
+function mfSysName(path){
+  if(mfOmegaMode) return 'TNT + G_ω';
+  if(!path.length) return 'TNT';
+  const tags=['G','G′','G″','G‴'];
+  const nonTags=['~G','~G′','~G″','~G‴'];
+  let s='TNT';
+  let stdSoFar=true;
+  path.forEach((step,i)=>{
+    if(stdSoFar){
+      s += ' + ' + (step==='G' ? tags[i] : nonTags[i]);
+      if(step!=='G') stdSoFar=false;
+    } else {
+      const h='H' + '′'.repeat(Math.max(0,i-1));
+      s += ' + ' + (step==='G' ? h : '~'+h);
+    }
+  });
+  return s;
+}
+function mfNextG(path){
+  if(mfOmegaMode) return 'G_{ω+1}';
+  const allStd=path.every(x=>x==='G');
+  if(allStd) return ['G','G′','G″','G‴','G′′′′'][path.length]||'G*';
+  return 'H' + '′'.repeat(Math.max(0,path.length-1));
+}
+function drawMF(){
+  const cv=$('mfCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const ink=col('--ink'), ink2=col('--ink2'), escher=col('--escher'), bach=col('--bach'), godel=col('--godel'), gold=col('--gold'), rule=col('--rule'), card=col('--card');
+  if(mfOmegaMode){
+    // Draw horizontal chain TNT -> TNT+G -> TNT+G' -> ... -> [G_omega box] -> G_{omega+1}
+    const items=['TNT','TNT+G','TNT+G′','…','TNT+G_ω','G_{ω+1}'];
+    const padL=W<420?28:40, padR=W<420?28:44, step=(W-padL-padR)/(items.length-1), cy=H*0.48;
+    x.strokeStyle=rule; x.lineWidth=2;
+    x.beginPath(); x.moveTo(padL,cy); x.lineTo(W-padR,cy); x.stroke();
+    items.forEach((lbl,i)=>{
+      const cx=padL+i*step;
+      const isOmg=i===4, isEsc=i===5;
+      x.fillStyle=isEsc?bach:(isOmg?godel:(i===3?col('--well'):escher));
+      x.strokeStyle=isEsc?bach:(isOmg?godel:rule);
+      x.lineWidth=2;
+      x.beginPath(); x.arc(cx,cy,isOmg?22:(isEsc?20:16),0,7); x.fill(); x.stroke();
+      x.fillStyle=i===3?ink2:col('--on-accent');
+      x.font=`600 ${W<420?9.5:11}px "JetBrains Mono",monospace`;
+      x.textAlign='center'; x.textBaseline='middle';
+      x.fillText(lbl.replace('TNT+','+').replace('_ω','ω').replace('_{ω+1}','ω+1'),cx,cy);
+      x.fillStyle=ink2; x.font=`${W<420?10:11}px Inter,sans-serif`;
+      if(i===4){
+        x.textAlign=W<420?'left':'center';
+        x.fillText('Schema box',W<420?Math.max(10,padL-18):cx,cy+50);
+      }
+      if(i===5){
+        x.textAlign='right';
+        x.fillText('Still unprovable!',W-8,cy+50);
+      }
+    });
+    // Bracket showing OMEGA-AXIOM
+    const boxLeft=Math.max(6, padL-22);
+    const boxRight=padL+step*4+(W<420?25:28);
+    x.strokeStyle=godel; x.setLineDash([4,3]); x.lineWidth=1.5;
+    x.strokeRect(boxLeft,cy-34,boxRight-boxLeft,68);
+    x.setLineDash([]);
+    x.fillStyle=godel; x.font=`600 ${W<420?10:11}px Inter,sans-serif`; x.textAlign='left'; x.textBaseline='middle';
+    x.fillText('Captured inside TNT+Gω by OMEGA-AXIOM{a}', boxLeft+4, cy-46);
+    $('mfOut').innerHTML=
+      `<span class="mf-badge omg">Schema leap</span><b>Current system:</b> TNT + G<sub>ω</sub> (bundles all of G, G′, G″, G‴, …)<br>`+
+      `<div class="mf-formula">(TNT+G<sub>ω</sub>)-PROOF-PAIR{a, a′} &nbsp;→&nbsp; arithmoquine uncle &nbsp;→&nbsp; <b>G<sub>ω+1</sub></b></div>`+
+      `<b>Why it still breaks:</b> Because schema G<sub>ω</sub> has a definite typographical mold, its Gödel numbers are represented inside TNT+G<sub>ω</sub> by <code>OMEGA-AXIOM{a}</code> — immediately spawning undecidable <b>G<sub>ω+1</sub></b>.`;
+    return;
+  }
+
+  // Draw binary multifurcation tree up to depth max(2, mfPath.length)
+  const depth=Math.min(3, Math.max(2, mfPath.length));
+  const topY=28, lvlH=(H-58)/depth;
+  function nodePos(bits){
+    const d=bits.length;
+    let lo=24, hi=W-24;
+    for(const b of bits){
+      const mid=(lo+hi)/2;
+      if(b==='G') hi=mid; else lo=mid;
+    }
+    return {x:(lo+hi)/2, y:topY+d*lvlH};
+  }
+  function isPrefix(bits){
+    if(bits.length>mfPath.length) return false;
+    return bits.every((b,i)=>mfPath[i]===b);
+  }
+  function drawBranch(bits){
+    const p=nodePos(bits);
+    if(bits.length<depth){
+      ['G','~G'].forEach(ch=>{
+        const nb=bits.concat(ch);
+        const c=nodePos(nb);
+        const active=isPrefix(nb);
+        x.strokeStyle=active?(ch==='G'?escher:bach):rule;
+        x.lineWidth=active?3:1.4;
+        x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(c.x,c.y); x.stroke();
+        drawBranch(nb);
+      });
+    }
+    const cur=bits.length===mfPath.length && isPrefix(bits);
+    const onPath=isPrefix(bits);
+    const isStd=bits.every(b=>b==='G');
+    x.fillStyle=cur?gold:(onPath?(isStd?escher:bach):card);
+    x.strokeStyle=cur?gold:(onPath?(isStd?escher:bach):rule);
+    x.lineWidth=cur?3:1.6;
+    const r=cur?13:(bits.length===0?12:9);
+    x.beginPath(); x.arc(p.x,p.y,r,0,7); x.fill(); x.stroke();
+    if(bits.length===0){
+      x.fillStyle=cur?col('--on-accent'):(onPath?col('--on-accent'):ink);
+      x.font='600 9.5px "JetBrains Mono",monospace'; x.textAlign='center'; x.textBaseline='middle';
+      x.fillText('TNT',p.x,p.y);
+    } else if(cur || bits.length<=2){
+      const tag=bits[bits.length-1]==='G'?'+G':'+~G';
+      x.fillStyle=cur?ink:ink2;
+      x.font=`${cur?'600':'400'} 10px "JetBrains Mono",monospace`;
+      x.textAlign='center'; x.textBaseline='top';
+      x.fillText(tag,p.x,p.y+r+3);
+    }
+  }
+  drawBranch([]);
+
+  const sys=mfSysName(mfPath);
+  const nxt=mfNextG(mfPath);
+  const std=mfPath.every(b=>b==='G');
+  $('mfOut').innerHTML=
+    `<span class="mf-badge ${std?'std':'non'}">${std?'Standard arithmetic':'Nonstandard (supernaturals)'}</span>`+
+    `<b>Current system:</b> ${sys}`+
+    `<div class="mf-formula">(${sys})-PROOF-PAIR{a, a′} &nbsp;→&nbsp; new undecidable sentence <b>${nxt}</b>: "I cannot be proven in ${sys}."</div>`+
+    (mfPath.length>=3
+      ? `<b>Depth 3 reached:</b> You can see the pattern repeating endlessly — click <b>Jump to schema G<sub>ω</sub></b> to try plugging all holes at once.`
+      : `<b>Next split:</b> You may add either <b>${nxt}</b> (staying ${std?'standard':'true to this branch'}) or <b>~${nxt}</b> (branching further into nonstandard worlds).`);
+}
+$('mfAddG').onclick=()=>{mfOmegaMode=false; if(mfPath.length<3) mfPath.push('G'); drawMF();};
+$('mfAddNot').onclick=()=>{mfOmegaMode=false; if(mfPath.length<3) mfPath.push('~G'); drawMF();};
+$('mfOmega').onclick=()=>{mfOmegaMode=true; drawMF();};
+$('mfReset').onclick=()=>{mfOmegaMode=false; mfPath=[]; drawMF();};
+
+/* ===== 3. Cantor's Repeated Diagonal Box ===== */
+const BASE_LIST=[
+  {name:'r₁', d:[3,1,4,1,5,2]},
+  {name:'r₂', d:[2,7,1,8,2,8]},
+  {name:'r₃', d:[1,6,1,8,0,3]},
+  {name:'r₄', d:[5,4,3,2,1,6]},
+  {name:'r₅', d:[8,2,5,7,4,1]},
+  {name:'r₆', d:[4,0,6,3,7,5]}
+];
+let diagRows=BASE_LIST.map(r=>({name:r.name, d:[...r.d], isNew:false}));
+let diagCount=0;
+function nextDigit(x){return (x%8)+1;} // stays in 1..8, avoiding .999... = 1.000... ambiguity
+function computeDiag(rows){
+  return rows.slice(0,6).map((r,i)=>nextDigit(r.d[i]));
+}
+function renderDiag(){
+  const esc=computeDiag(diagRows);
+  let html='<thead><tr><th>Row</th><th>Decimal (first 6 places)</th><th>Differs from d at</th></tr></thead><tbody>';
+  diagRows.slice(0,6).forEach((r,i)=>{
+    const cells=r.d.map((dig,j)=>
+      `<span class="d-cell ${j===i?'hit':''}">${dig}</span>`
+    ).join('');
+    html+=`<tr class="${r.isNew?'newrow':''}"><td>${r.name}</td><td>0.${cells}…</td><td>digit ${i+1} (${r.d[i]} ≠ ${esc[i]})</td></tr>`;
+  });
+  html+='</tbody>';
+  $('diagTab').innerHTML=html;
+  const escHtml=esc.map(dig=>`<span class="d-cell esc">${dig}</span>`).join('');
+  const dLabel='d'+(diagCount?('′'.repeat(Math.min(diagCount,4))+(diagCount>4?'('+diagCount+')':'')):'');
+  $('diagRes').innerHTML=
+    `<b>Escaped decimal ${dLabel}:</b> <span class="code">0.${escHtml}…</span> — guaranteed missing from all 6 rows of the current box`+
+    (diagCount?` (after ${diagCount} patch${diagCount===1?'':'es'}!).`:'.');
+}
+$('diagInsert').onclick=()=>{
+  const esc=computeDiag(diagRows);
+  diagCount++;
+  const lbl='d'+(diagCount>1?'′'.repeat(Math.min(diagCount-1,3)):'');
+  diagRows.forEach(r=>r.isNew=false);
+  diagRows=[{name:lbl, d:esc, isNew:true}, ...diagRows.slice(0,5)];
+  renderDiag();
+};
+$('diagWeave').onclick=()=>{
+  // Generate 3 successive diagonals and weave them into odd slots, simulating a boxed schema
+  let tmp=diagRows.map(r=>({name:r.name, d:[...r.d], isNew:false}));
+  const batch=[];
+  for(let k=0;k<3;k++){
+    const esc=computeDiag(tmp);
+    diagCount++;
+    const lbl='d'+(diagCount>1?'′'.repeat(Math.min(diagCount-1,3)):'');
+    batch.push({name:lbl, d:esc, isNew:true});
+    tmp=[{name:lbl, d:esc, isNew:true}, ...tmp.slice(0,5)];
+  }
+  const orig=BASE_LIST.slice(0,3).map(r=>({name:r.name, d:[...r.d], isNew:false}));
+  diagRows=[batch[0], orig[0], batch[1], orig[1], batch[2], orig[2]];
+  renderDiag();
+};
+$('diagReset').onclick=()=>{
+  diagRows=BASE_LIST.map(r=>({name:r.name, d:[...r.d], isNew:false}));
+  diagCount=0;
+  renderDiag();
+};
+
+/* ===== 4. Self-Perception vs. Jumping Out Lab ===== */
+let subAct='edit';
+const SUB_INFO={
+  edit:{
+    title:'Self-modification inside the rules (SUCCEEDS)',
+    text:'A program rewrites lines of its inner worker routine — yet every edit is executed by the CPU\'s built-in instruction set. Modifying yourself is not jumping out of yourself.'
+  },
+  rut:{
+    title:'Subsystem → wider subsystem (SUCCEEDS)',
+    text:'Stepping out of a mental rut feels like transcending yourself. In fact, a wider subsystem of your brain (or a monitor routine) wakes up and redirects a narrower loop — still entirely inside the overriding system.'
+  },
+  escape:{
+    title:'Breaking out of the overriding system (BLOCKED)',
+    text:'Trying to violate your own hardware instructions — or deciding voluntarily to stop obeying the laws of physics — bounces straight off the outer boundary, like Escher\'s flat dragon trying to step off the paper.'
+  }
+};
+function drawSub(){
+  const cv=$('subCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const ink=col('--ink'), ink2=col('--ink2'), godel=col('--godel'), escher=col('--escher'), bach=col('--bach'), gold=col('--gold'), rule=col('--rule'), card=col('--card'), well=col('--well');
+  const pad=14;
+  // Outer overriding system box
+  x.fillStyle=card; x.strokeStyle=subAct==='escape'?bach:godel; x.lineWidth=subAct==='escape'?3.5:2;
+  x.beginPath(); if(x.roundRect)x.roundRect(pad,pad,W-2*pad,H-2*pad,12); else x.rect(pad,pad,W-2*pad,H-2*pad); x.fill(); x.stroke();
+  x.fillStyle=subAct==='escape'?bach:godel; x.font=`600 ${W<420?9.5:11}px Inter,sans-serif`; x.textAlign='left'; x.textBaseline='top';
+  x.fillText(W<420?'OVERRIDING SYSTEM (PHYSICS / HARDWARE)':'OVERRIDING SYSTEM (LAWS OF PHYSICS / MACHINE HARDWARE)', pad+12, pad+9);
+
+  // Middle wider subsystem box
+  const mX=pad+16, mY=pad+32, mW=W-2*pad-32, mH=H-2*pad-46;
+  x.fillStyle=well; x.strokeStyle=subAct==='rut'?escher:rule; x.lineWidth=subAct==='rut'?3:1.5;
+  x.beginPath(); if(x.roundRect)x.roundRect(mX,mY,mW,mH,10); else x.rect(mX,mY,mW,mH); x.fill(); x.stroke();
+  x.fillStyle=subAct==='rut'?escher:ink2; x.font=`600 ${W<420?9.5:11}px Inter,sans-serif`;
+  x.fillText(W<420?'WIDER SUBSYSTEM (MONITOR)':'WIDER SUBSYSTEM (MONITOR / REFLECTION)', mX+12, mY+9);
+
+  // Inner routine box
+  const iX=mX+16, iY=mY+34, iW=Math.min(230, Math.max(150, mW*0.58)), iH=mH-48;
+  x.fillStyle=subAct==='edit'?col('--gold-tint'):card;
+  x.strokeStyle=subAct==='edit'?gold:rule; x.lineWidth=subAct==='edit'?2.5:1.5;
+  x.beginPath(); if(x.roundRect)x.roundRect(iX,iY,iW,iH,8); else x.rect(iX,iY,iW,iH); x.fill(); x.stroke();
+  x.fillStyle=ink; x.font='600 11.5px Inter,sans-serif';
+  x.fillText('INNER ROUTINE / HABIT', iX+10, iY+10);
+  x.fillStyle=ink2; x.font='11.5px "JetBrains Mono",monospace';
+  x.fillText(subAct==='edit'?'step() → rewritten v2':'while(rut) repeat()', iX+10, iY+29);
+
+  // Action arrow
+  x.lineWidth=2.5;
+  if(subAct==='edit'){
+    const ax=iX+iW-24, ay=iY+iH/2+6;
+    x.strokeStyle=gold;
+    x.beginPath(); x.arc(ax,ay,12,0.4,5.6); x.stroke();
+    x.fillStyle=gold; x.font='600 11px Inter,sans-serif'; x.fillText('obeys rules', iX+10, iY+iH-17);
+  } else if(subAct==='rut'){
+    const sx=iX+iW-6, sy=iY+iH/2, ex=Math.min(mX+mW-24, iX+iW+64), ey=mY+30;
+    x.strokeStyle=escher;
+    x.beginPath(); x.moveTo(sx,sy); x.quadraticCurveTo(ex,sy,ex,ey); x.stroke();
+    x.fillStyle=escher; x.beginPath(); x.arc(ex,ey,5,0,7); x.fill();
+    x.font='600 11px Inter,sans-serif'; x.textAlign='right';
+    x.fillText('valid jump!', mX+mW-12, mY+mH-18);
+  } else {
+    // Arrow shooting rightward to hit the outer overriding boundary cleanly in open space
+    const sx=iX+iW-4, sy=iY+iH/2, wallX=W-pad-3;
+    x.strokeStyle=bach; x.setLineDash([5,3]);
+    x.beginPath(); x.moveTo(sx,sy); x.lineTo(wallX,sy-16); x.lineTo(Math.max(sx+18, wallX-28),sy+18); x.stroke();
+    x.setLineDash([]);
+    x.fillStyle=bach; x.font='700 12px Inter,sans-serif'; x.textAlign='right';
+    x.fillText('✕ blocked', wallX-8, sy-34);
+  }
+  const info=SUB_INFO[subAct];
+  $('subLog').innerHTML=`<b>${info.title}:</b> ${info.text}`;
+}
+$('subBtns').onclick=e=>{
+  const b=e.target.closest('[data-act]'); if(!b)return;
+  subAct=b.dataset.act;
+  $('subBtns').querySelectorAll('button').forEach(k=>{k.classList.toggle('on',k===b);k.classList.toggle('ghost',k!==b);});
+  drawSub();
+};
+
+const WHIT_INFO={
+  assert:{cls:'F', title:'Contradiction!', text:'If Lucas asserts the sentence, there are only two options: (a) the sentence is true — meaning Lucas cannot consistently assert it, so asserting it makes him inconsistent; or (b) the sentence is false — meaning Lucas just asserted a falsehood, so again he is inconsistent.'},
+  false:{cls:'F', title:'Wait — check what "false" means!', text:'If "Lucas cannot consistently assert this sentence" were false, then Lucas COULD consistently assert it — which would mean he could consistently assert a FALSE sentence! That is impossible for a consistent thinker.'},
+  cons:{cls:'T', title:'True, yet unassertable by Lucas (just like G in TNT)', text:'If Lucas is consistent, then he cannot assert the sentence. Therefore the sentence is TRUE — yet Lucas is barred from consistently asserting it. Humans have self-referential blind spots just like formal systems.'}
+};
+let whitCur='cons';
+function renderWhit(){
+  const d=WHIT_INFO[whitCur];
+  const s=$('whitSent');
+  s.classList.remove('T','F'); s.classList.add(d.cls);
+  $('whitLog').innerHTML=`<b>${d.title}:</b> ${d.text}`;
+}
+$('whitBtns').onclick=e=>{
+  const b=e.target.closest('[data-w]'); if(!b)return;
+  whitCur=b.dataset.w;
+  $('whitBtns').querySelectorAll('button').forEach(k=>{k.classList.toggle('on',k===b);k.classList.toggle('ghost',k!==b);});
+  renderWhit();
+};
+$('selfTabs').onclick=e=>{
+  const b=e.target.closest('[data-tab]'); if(!b)return;
+  const t=b.dataset.tab;
+  $('selfTabs').querySelectorAll('button').forEach(k=>{k.classList.toggle('on',k===b);k.classList.toggle('ghost',k!==b);});
+  $('panelSub').style.display=t==='sub'?'block':'none';
+  $('panelWhit').style.display=t==='whit'?'block':'none';
+  if(t==='sub') requestAnimationFrame(drawSub);
+};
+
+function drawAll(){renderOrd();drawMF();renderDiag();drawSub();renderWhit();}
+addEventListener('resize',()=>requestAnimationFrame(drawAll));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>requestAnimationFrame(()=>{drawRoll($('ordCanvas'), buildOrdVoices(ordIdx));drawMF();drawSub();})).observe(document.querySelector('main'));
+}
+requestAnimationFrame(drawAll);
+</script>
+</body>
+</html>
