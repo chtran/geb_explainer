@@ -1,0 +1,54 @@
+{
+  "cantata": {
+    "def": "A multi-part vocal work with instrumental accompaniment, written for a church service or a secular celebration such as a royal birthday.",
+    "in": "16"
+  },
+  "ordinal": {
+    "def": "A number that marks position in an ordered sequence — extending past the natural numbers 0, 1, 2, … into infinite ranks such as ω, ω + 1, 2ω, ω² and ε₀.",
+    "in": "16"
+  },
+  "arithmoquining": {
+    "def": "Hofstadter’s numerical version of Quine’s self-reference trick: replacing a formula’s free variable with the numeral of its own Gödel number.",
+    "in": "16"
+  },
+  "primitive recursive": {
+    "def": "Describes a calculation or yes-or-no test that can be carried out with loops whose maximum number of steps is fixed in advance, so it is guaranteed to finish.",
+    "in": "16"
+  },
+  "general recursive": {
+    "def": "Describes a calculation or relation that can be carried out by a step-by-step computer program (including open-ended searches) that always eventually halts with an answer.",
+    "in": "16"
+  },
+  "essential incompleteness": {
+    "def": "The property of a formal system (like TNT) that remains incomplete no matter how many true axioms or well-defined axiom schemas you add to it.",
+    "in": "16"
+  },
+  "diagonal method": {
+    "def": "Georg Cantor’s proof technique that takes any explicit numbered list of decimals and builds a new decimal differing from the nth entry in its nth digit — guaranteeing it is missing from the list.",
+    "in": "16"
+  },
+  "mechanism": {
+    "def": "The philosophical view that human minds can in principle be explained as physical machines following definite rules.",
+    "in": "16"
+  },
+  "epimenides paradox": {
+    "def": "The ancient liar paradox (“This statement is false”), named after the Cretan poet Epimenides who reportedly said “All Cretans are liars.”",
+    "in": "16"
+  },
+  "constructive ordinal": {
+    "def": "An infinite ordinal that can be described by a finite, step-by-step rule or computer program.",
+    "in": "16"
+  },
+  "framing device": {
+    "def": "A cue or boundary (like a stage curtain, a picture frame, or a commercial jingle) that tells an audience how to interpret what sits inside it.",
+    "in": "16"
+  },
+  "interaction pollution": {
+    "def": "Sociologist Erving Goffman’s term for the distrust created when advertisers or publicists imitate unscripted, genuine cues, forcing audiences to doubt even ordinary interactions.",
+    "in": "16"
+  },
+  "content credentials": {
+    "def": "Open, cryptographically signed metadata (the C2PA standard) attached to digital images, audio or video to record how they were created or edited.",
+    "in": "16"
+  }
+}
