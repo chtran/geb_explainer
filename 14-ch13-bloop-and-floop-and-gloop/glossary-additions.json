@@ -1,0 +1,94 @@
+{
+  "aria": {
+    "def": "A lyrical solo piece or song-like melody, often used as the opening theme for a set of variations.",
+    "in": "14"
+  },
+  "ground bass": {
+    "def": "A repeating bass line (and chord pattern) that stays steady underneath while the upper melodies change from variation to variation.",
+    "in": "14"
+  },
+  "quodlibet": {
+    "def": "A playful musical patchwork that weaves familiar, unrelated folk tunes together at the same time — used by Bach as the finale of the Goldberg Variations.",
+    "in": "14"
+  },
+  "goldbach conjecture": {
+    "def": "Christian Goldbach’s 1742 conjecture that every even number greater than 2 (or greater than 4, using odd primes) is the sum of two primes; still unproved.",
+    "in": "14"
+  },
+  "collatz conjecture": {
+    "def": "The unsolved conjecture that starting from any positive whole number and repeatedly halving even numbers or replacing odd n with 3n + 1 always eventually reaches 1.",
+    "in": "14"
+  },
+  "primitive recursive": {
+    "def": "Describable by a calculation whose loops all have ceilings known before each loop starts — the exact class of functions and tests computable in BlooP.",
+    "in": "14"
+  },
+  "predicate": {
+    "def": "A yes-or-no property that a number (or tuple of numbers) either has or lacks, such as “is prime” or “is the sum of two odd primes”.",
+    "in": "14"
+  },
+  "bounded loop": {
+    "def": "A loop whose maximum number of repetitions (its ceiling) is fixed before the loop begins, guaranteeing it must eventually finish.",
+    "in": "14"
+  },
+  "upper bound": {
+    "def": "A ceiling: a number guaranteed to be at least as large as the quantity being measured, such as the maximum number of times a loop can run.",
+    "in": "14"
+  },
+  "control structure": {
+    "def": "An instruction in a programming language that steers the order of execution — such as looping, branching on an IF condition, or jumping out of a block.",
+    "in": "14"
+  },
+  "expressible": {
+    "def": "Of a number-theoretic property: translatable into a formula of a formal system, regardless of whether the system can prove its true cases.",
+    "in": "14"
+  },
+  "representable": {
+    "def": "Of a number-theoretic property: expressed by a formula of a formal system whose true instances are all theorems and whose false instances are all nontheorems.",
+    "in": "14"
+  },
+  "diagonal method": {
+    "def": "Georg Cantor’s technique of building an object that differs from every entry in a numbered list by using one index in two ways at once — row and column, or program number and input.",
+    "in": "14"
+  },
+  "real number": {
+    "def": "Any number on the continuous number line, including whole numbers, fractions, and endless non-repeating decimals such as π or √2.",
+    "in": "14"
+  },
+  "countable": {
+    "def": "Small enough (if infinite) to be matched one-to-one with the natural numbers 1, 2, 3, … in a numbered list.",
+    "in": "14"
+  },
+  "uncountable": {
+    "def": "Too large to be put into any numbered list, even an infinite one — as Cantor proved for the real numbers.",
+    "in": "14"
+  },
+  "μ-operator": {
+    "def": "Mathematical logic’s symbol for an open-ended search (“find the smallest number that satisfies this”), with no preset ceiling; modeled in FlooP by MU-LOOP.",
+    "in": "14"
+  },
+  "halting problem": {
+    "def": "The problem of deciding, from a program’s code alone, whether it will eventually stop or run forever; Alan Turing proved no general program can solve it.",
+    "in": "14"
+  },
+  "general recursive": {
+    "def": "Computable by a FlooP program (or Turing machine) that is guaranteed to halt on every input, even if no BlooP ceiling can predict how long it will take.",
+    "in": "14"
+  },
+  "partial recursive": {
+    "def": "Computable by a FlooP program (or Turing machine) that halts on some inputs and may run forever on others.",
+    "in": "14"
+  },
+  "church-turing thesis": {
+    "def": "The principle that every step-by-step calculation a human or machine can carry out is computable by a Turing machine (or equivalently, in FlooP).",
+    "in": "14"
+  },
+  "chain of thought": {
+    "def": "Intermediate reasoning steps that a language model writes out as text before giving its final answer, turning one fixed-depth pass into a multi-step serial calculation.",
+    "in": "14"
+  },
+  "busy beaver": {
+    "def": "Tibor Radó’s uncomputable function giving the maximum number of steps any halting n-state, 2-symbol Turing machine can run from a blank tape before stopping.",
+    "in": "14"
+  }
+}

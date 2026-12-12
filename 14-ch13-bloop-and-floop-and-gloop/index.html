@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · Aria with Diverse Variations + Chapter XIII: BlooP and FlooP and GlooP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* Code listing blocks for BlooP / FlooP */
+.prog{font:13px/1.55 "JetBrains Mono",monospace;background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:10px 0;white-space:pre;color:var(--ink)}
+.prog .kw{color:var(--godel);font-weight:600}
+.prog .cm{color:var(--ink2)}
+.prog .hi{background:var(--gold-hl);border-radius:3px;padding:0 2px}
+
+/* Comparison / spectrum table */
+.spec{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:12px 0}
+.spec th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
+.spec td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.spec td:first-child{font-weight:600;color:var(--ink)}
+.tbl-wrap{overflow-x:auto}
+@media (max-width:640px){.spec{font-size:13.5px}}
+
+/* BlooP & FlooP runner */
+.rwrap{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:start}
+.rwrap > *{min-width:0}
+@media (max-width:820px){.rwrap{grid-template-columns:1fr}}
+.rstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+@media (max-width:520px){.rstat{grid-template-columns:1fr}}
+.rbox{background:var(--well);border:1px solid var(--rule);border-radius:9px;padding:8px 11px;font:13px/1.35 Inter,sans-serif;color:var(--ink2)}
+.rbox b{display:block;font:600 16px/1.3 "JetBrains Mono",monospace;color:var(--ink);margin-top:2px;word-break:break-word}
+.rbar-wrap{margin:10px 0 6px;font:13px Inter,sans-serif;color:var(--ink2)}
+.rbar{height:10px;border-radius:6px;background:var(--grid);overflow:hidden;margin-top:4px}
+.rbar-fill{height:100%;width:0;background:var(--godel);transition:width .2s}
+.rbar-fill.free{background:var(--bach)}
+.rlog{font:12.5px/1.5 "JetBrains Mono",monospace;background:var(--well);border:1px solid var(--rule);border-radius:9px;padding:9px 11px;max-height:145px;overflow-y:auto;color:var(--ink2)}
+.rlog div{padding:1px 0}
+.rlog .ok{color:var(--escher);font-weight:600}
+.rlog .warn{color:var(--bach);font-weight:600}
+
+/* Exercise classifier */
+.ex-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media (max-width:740px){.ex-grid{grid-template-columns:1fr}}
+.ex-item{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:11px 14px;display:flex;flex-direction:column;gap:6px}
+.ex-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ex-name{font:600 13.5px "JetBrains Mono",monospace;color:var(--ink)}
+.ex-badge{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:12px;white-space:nowrap}
+.ex-badge.yes{background:var(--escher-tint);color:var(--escher)}
+.ex-badge.open{background:var(--gold-tint);color:var(--gold)}
+.ex-badge.no{background:var(--bach-tint);color:var(--bach)}
+.ex-desc{font:14px/1.45 Inter,sans-serif;color:var(--ink2);margin:0}
+.ex-ans{font:13.5px/1.45 Inter,sans-serif;color:var(--ink);border-top:1px dashed var(--rule);padding-top:6px;margin-top:2px}
+
+/* Cantor diagonal lab */
+.dtable-wrap{overflow-x:auto;margin:10px 0}
+.dtable{border-collapse:collapse;font:14px/1.4 "JetBrains Mono",monospace;width:100%}
+.dtable th,.dtable td{padding:6px 8px;border:1px solid var(--rule);text-align:center}
+.dtable th{background:var(--well);font:600 11.5px Inter,sans-serif;color:var(--ink2)}
+.dtable td.lbl{text-align:left;font-weight:600;color:var(--ink);background:var(--well);white-space:nowrap}
+.dtable td.diag{background:var(--gold-hl);color:var(--ink);font-weight:700}
+.dtable td.clash{background:var(--bach-tint);color:var(--bach);font-weight:700;outline:2px solid var(--bach)}
+.dres{background:var(--godel-wash);border:1px solid var(--godel-line);border-radius:10px;padding:11px 14px;font:14.5px/1.5 Inter,sans-serif;color:var(--ink);margin-top:10px}
+.dres .mono{font-weight:600;color:var(--godel)}
+
+/* Pool filter ladder */
+.ladder{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.lstep{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:10px;padding:9px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.lstep b{color:var(--ink);font-size:14px}
+.lstep.e{border-left-color:var(--escher)}
+.lstep.b{border-left-color:var(--bach)}
+.lstep.g{border-left-color:var(--gold)}
+@media (max-width:600px){.lstep{grid-template-columns:1fr;gap:2px}}
+
+/* Input styling */
+input[type=number]{font:14px "JetBrains Mono",monospace;padding:6px 8px;border-radius:7px;border:1px solid var(--rule);background:var(--field);color:var(--ink);width:84px}
+</style>
+</head>
+<body data-chapter="14-ch13-bloop-and-floop-and-gloop">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 14 · Part II: EGB</div>
+  <h1>Aria with Diverse Variations <span style="color:var(--ink2)">+</span> <em>BlooP and FlooP and GlooP</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">During a sleepless night of number theory modeled on Bach's <i>Goldberg Variations</i>, Achilles and the Tortoise uncover a chasm between searches guaranteed to end and searches that might run forever. Chapter XIII turns that chasm into three imaginary computer languages — BlooP, FlooP, and the mythical GlooP — proving why some arithmetic calculations defy every predictable ceiling and why no program can ever tell which programs halt.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc" aria-label="Chapter sections">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-filters">2 · Order &amp; filters</a>
+    <a href="#s-bloop">3 · BlooP</a>
+    <a href="#s-represent">4 · Exercises &amp; TNT</a>
+    <a href="#s-diagonal">5 · Cantor's diagonal</a>
+    <a href="#s-floop">6 · FlooP &amp; halting</a>
+    <a href="#s-gloop">7 · GlooP &amp; Church–Turing</a>
+    <a href="#s-recap">8 · Recap</a>
+    <a href="#s-modern">9 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>Aria with Diverse Variations</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>A sleepless night, Bach's Goldberg Variations, and two kinds of search</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> Plagued by insomnia, Achilles invites the Tortoise over for <span class="term">number theory</span>. The Tortoise tells the legend of insomniac Count Kaiserling in eighteenth-century Saxony, who commissioned Johann Sebastian Bach to write thirty keyboard variations for his court harpsichordist, Goldberg, rewarding Bach with a golden goblet holding a hundred Louis d'or. Bach titled the work <i>Aria with Diverse Variations</i>, opening with a serene <span class="term">aria</span> whose thirty-two-note <span class="term">ground bass</span> anchors thirty contrasting pieces.</p>
+      <p>Achilles recalls Christoph Wolff's 1974 Strasbourg find: fourteen unknown <span class="term">canons</span> on the back page of Bach's own copy, all built on the first eight bass notes — forty-four variations in all. The Tortoise notes that more could still turn up. Knowing Bach's true total <i>g</i> is finite tells you neither how big <i>g</i> is nor when the hunt is over.</p>
+      <p>The publication year 1742 sparks two <span class="term">prime</span> puzzles. First, 1742 = 1729 + 13, a sum of two odd primes — leading Achilles to the <span class="term">Goldbach conjecture</span>, sent to Euler in 1742 (after Achilles misremembers Goldbach as "Kupfergödel" and "Silberescher"). The Tortoise recounts the famous near misses: Schnirelmann (1931) proved every whole number is a sum of at most 300,000 primes; Vinogradov (1937) proved every odd number past some finite yet unknown cutoff <i>v</i> is a sum of at most three odd primes (making <i>v</i> just like <i>g</i>); and Chen showed every large even number is a prime plus a product of at most two primes.</p>
+      <p>Achilles then notices 1742 = 1747 − 5, a <i>difference</i> of two odd primes. The Tortoise names three properties: an even number has the <b>Goldbach property</b> if it is a sum of two odd primes, the <b>Tortoise property</b> if it is a difference of two odd primes, and the <b>Achilles property</b> if it lacks the Tortoise property (7 has it: 7 + 2 = 9 is composite, and 7 plus any odd prime is even).</p>
+      <p><b>The chasm between them.</b> Testing whether 1 trillion has the Goldbach property only checks primes below 1 trillion — a search <b>guaranteed to terminate</b> by a known deadline. Testing the Tortoise property has no ceiling at all: if no pair exists, a brute-force hunt runs forever without ever saying no.</p>
+      <p>Worse still, the Tortoise warns that some arithmetic properties have guaranteed-to-halt tests whose runtime is <i>provably unpredictable</i> — genuine chaos inside the natural numbers, echoing M. C. Escher's 1950 <span class="term">lithograph</span> <a href="https://mcescher.com/gallery/order-and-chaos/" target="_blank" rel="noopener"><i>Order and Chaos</i></a>. To show how wildly a simple rule can swing, he introduces <b>wondrous numbers</b> (the <span class="term">Collatz conjecture</span>): start with 15, sail up to 160, and land at 1 in 17 steps — or try 27, which rockets to 9,232 across 111 steps. No terminating test for wondrousness is known.</p>
+      <p><b>The musical form and hidden tricks.</b> Every third variation in Bach's <i>Goldberg Variations</i> is a canon whose second <span class="term">voice</span> enters at a wider <span class="term">interval</span> (unison, second, third … up to a ninth), ending in Variation 30's playful <span class="term">quodlibet</span> — a "post-ending ending." Hofstadter mirrors this in the dialogue itself. The Tortoise describes an author friend writing <i>Copper, Silver, Gold: an Indestructible Metallic Alloy</i> (Achilles prefers <i>Giraffes, Silver, Gold</i>, <i>Copper, Elephants, Gold</i>, or <i>Copper, Silver, Baboons</i> — smuggling <b>G, E, B</b> into the titles) who wants to pad his book's ending with unrelated pages so readers cannot feel the finish coming.</p>
+      <p>As the Tortoise leaves, Achilles gifts him a "very gold Asian box" (punning on <i>variation</i> and <i>Goldbach</i>) holding a hundred Louis d'or, engraved with a "Complete List of All Great Mathematicians": <b>D</b>e Morgan, A<b>b</b>el, Bo<b>o</b>le, Bro<b>u</b>wer, Sier<b>p</b>inski, Weier<b>s</b>trass. The bold diagonal spells <b>Dboups</b>; shifting each letter back by one — obeying <i>"Subtract 1 from the diagonal, to find Bach in Leipzig"</i> — spells <b>Cantor</b> (both Georg Cantor and Bach's title as <i>Cantor</i> in Leipzig). Suddenly two cops named <b>Silva</b> and <b>Gould</b> (Silver, Gold, and pianist Glenn Gould) burst in and arrest the Tortoise for stealing the box while Achilles cheers — the dialogue's own quodlibet hiding in plain sight.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Hear the Goldberg ground bass &amp; widening canons</h3>
+        <p class="small-note" style="margin-top:0">Original G-major sketches illustrating how Bach ties the <i>Goldberg Variations</i> together: a steady 8-note descending ground bass, canons widening step by step, and a playful two-tune quodlibet finale. <i>(Rhythm and voices simplified; every simultaneous interval is consonant.)</i></p>
+        <div class="row" id="gbBtns">
+          <button class="ghost small on" data-v="aria">Aria + ground bass</button>
+          <button class="ghost small" data-v="uni">Canon at unison</button>
+          <button class="ghost small" data-v="third">Canon at the 3rd</button>
+          <button class="ghost small" data-v="fifth">Canon at the 5th</button>
+          <button class="ghost small" data-v="quod">Quodlibet coda</button>
+        </div>
+        <canvas id="gbCanvas" height="190" aria-label="Piano roll of Goldberg Variations musical forms"></canvas>
+        <div class="legend" style="margin-top:8px">
+          <span><i class="sw" style="background:var(--godel)"></i>Ground bass / Voice 1</span>
+          <span><i class="sw" style="background:var(--bach)"></i>Upper melody / Voice 2</span>
+          <span><i class="sw" style="background:var(--escher)"></i>Second folk tune (Quodlibet)</span>
+        </div>
+        <div class="row">
+          <button id="gbPlay">▶ Play this sketch</button>
+          <span class="small-note" id="gbNote"></span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">Three flavors of search from the Dialogue</h3>
+        <div class="tbl-wrap">
+          <table class="spec">
+            <thead>
+              <tr><th>Example</th><th>Search behavior</th><th>Ceiling known?</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Goldbach property<br><span class="small-note">2<i>N</i> = <i>p</i> + <i>q</i></span></td>
+                <td>Check primes below 2<i>N</i>. Guaranteed to finish with YES or NO.</td>
+                <td>Yes — bounded by 2<i>N</i>.</td>
+              </tr>
+              <tr>
+                <td>Guaranteed yet chaotic<br><span class="small-note">Tortoise's warning</span></td>
+                <td>Provably halts on every input, yet no recipe can predict how long.</td>
+                <td>No universal ceiling exists.</td>
+              </tr>
+              <tr>
+                <td>Tortoise / Wondrous<br><span class="small-note">2<i>N</i> = <i>p</i> − <i>q</i>; 3<i>n</i>+1</span></td>
+                <td>Brute-force search has no known stopping point if answer is NO.</td>
+                <td>None known; might run forever.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intuit"><b>The idea the dialogue sets up</b><i>Aria with Diverse Variations</i> separates arithmetic questions by how predictable their searches are — from bounded checks like Goldbach, to guaranteed-yet-unpredictable tests, to open-ended hunts like the Tortoise property and wondrousness. Chapter XIII now invents three computer languages — BlooP, FlooP, and GlooP — to pin down those exact levels of computational power and reveal why no language can combine guaranteed termination with universal reach.</div>
+</section>
+
+<div class="half"><div class="hk">Chapter XIII</div><div class="ht"><em>BlooP and FlooP and GlooP</em></div></div>
+
+<!-- 2 -->
+<section id="s-filters">
+  <div class="sec-head"><div class="num">2</div><h2>Representability, Ganto's Ax, and choosing the right filter</h2></div>
+
+  <p>After two chapters on brains and minds, Chapter XIII pivots back to <span class="term">formal systems</span> and <span class="term">TNT</span> (<a class="xref" href="../09-ch08-typographical-number-theory/#s-say">page 09</a>). The leap is less abrupt than it looks: consciousness in Chapter XI hinged on a system modeling itself, and now we are going to inspect how a mathematical system achieves formal self-awareness — and why any system rich enough to mirror itself must harbor pockets of genuine chaos.</p>
+
+  <div class="step-h"><span class="sn">1</span>What makes a formal system "sufficiently powerful"?</div>
+  <p>Back in <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-dialogue"><i>Contracrostipunctus</i> (page 05)</a>, the Crab could never claim his refrigerator was a "Perfect" record player by setting a record on top of it: a refrigerator is too low-fidelity to play <i>any</i> sound, let alone the Tortoise's self-breaking record. The Tortoise's trick only works against record players that are genuinely hi-fi.</p>
+  <p>Formal number theories face the same test. The <span class="term">pq-system</span> (<a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/#s-pq">page 03</a>) produces true statements about addition, yet it is barely better than a refrigerator — it cannot even state multiplication, let alone primes. To qualify as "sufficiently powerful" for Gödel's theorem, a formal system must capture all the core, predictably computable truths of arithmetic: the <span class="term">primitive recursive</span> truths. They play the same role for number theory that Euclid's first four postulates played for geometry, disqualifying toy systems before the match begins.</p>
+
+  <div class="step-h"><span class="sn">2</span>Ganto's Ax in metamathematics</div>
+  <p>Recall the <span class="term">Zen</span> <span class="term">koan</span> of Ganto's Ax from <a class="xref" href="../10-ch09-mumon-and-godel/#s-zen">Chapter IX (page 10)</a>: no matter which way you answer, the ax falls. Number theory faces the exact same fork:</p>
+  <div class="words">
+    <b>Fork 1:</b> Your formal system is <i>sufficiently powerful</i> (captures all primitive recursive truths) → Gödel's method applies, so the system is <b>incomplete</b>.<br>
+    <b>Fork 2:</b> Your formal system is <i>not</i> sufficiently powerful → it already misses core primitive recursive truths, so it is <b>incomplete</b> right out of the gate.
+  </div>
+  <p>Either way, Gödel's Ax chops off the dream of a <span class="term">complete</span>, <span class="term">consistent</span> formalization of arithmetic. Hofstadter adds an honest caveat: Gödel's method actually works on far weaker systems too. Demanding all primitive recursive truths is like a burglar who only robs millionaires carrying a million dollars in cash — an overkill threshold, yet TNT happens to carry the million in cash.</p>
+
+  <div class="step-h"><span class="sn">3</span>Finding order by choosing the right filter</div>
+  <p>Before declaring that arithmetic contains inescapable chaos, Hofstadter gives Achilles's faith in hidden order a fair hearing, quoting physicist J. M. Jauch's Galilean dialogue <i>Are Quanta Real?</i>. Salviati shows Simplicio two sequences:</p>
+  <div class="worked">
+    <b>Sequence 1:</b> <span class="code">7, 8, 5, 3, 9, 8, 1, 6, 3, 3, 9, 7, 4, 4, 8, 3, 0, 9, 6, 1, 5, 6, 6, 0, 8, 4, …</span><br>
+    <b>Sequence 2:</b> <span class="code">1, −1/3, +1/5, −1/7, +1/9, −1/11, +1/13, −1/15, …</span>
+  </div>
+  <p>Simplicio declares Sequence 1 completely random, while immediately predicting <span class="code">+1/17</span> as the next term of Sequence 2. Salviati reveals the punchline: Sequence 1 is simply the decimal digits of the sum of Sequence 2 — namely π/4 (0.7853981633…). What looked like pure noise was actually a crystal-clear law viewed through the wrong representation, or "filter."</p>
+  <p>The same question hangs over wondrousness and Chapter V's wild <i>Q</i>-sequence (<a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-gplot">page 06</a>). Could <i>every</i> seemingly chaotic problem about whole numbers turn out to have a clever filter that tames it into a predictably short calculation? To settle that question with mathematical rigor, we first need an exact language for "predictably terminating calculations." That language is <b>BlooP</b>.</p>
+</section>
+
+<!-- 3 -->
+<section id="s-bloop">
+  <div class="sec-head"><div class="num">3</div><h2>BlooP: loops with ceilings</h2></div>
+  <p><b>BlooP</b> stands for <i>Bounded Loop</i>. Hofstadter invents it specifically to pin down what a "predictably terminating calculation" means. Every <span class="term">algorithm</span> combines elementary operations with <span class="term">control structures</span> that govern the order of steps. BlooP keeps both deliberately Spartan, built up in five small pieces:</p>
+
+  <div class="step-h"><span class="sn">1</span>Primordial operations and infinite-capacity cells</div>
+  <p>BlooP starts with four rock-bottom steps on <span class="term">natural numbers</span>: adding two numbers, multiplying two numbers, testing whether two numbers are equal, and testing which is larger or smaller. For scratch storage, a procedure uses numbered slots called <span class="code">CELL(0)</span>, <span class="code">CELL(1)</span>, <span class="code">CELL(2)</span>, … Unlike real computer <span class="term">words</span> (<a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-bits">Chapter X</a>), each cell can hold an arbitrarily large natural number with no overflow limit. The left arrow <span class="code">&lt;=</span> evaluates the right-hand side and stores the result in the cell on the left. Every procedure returns a special variable called <span class="code">OUTPUT</span>, which starts at <span class="code">0</span> by default.</p>
+
+  <div class="step-h"><span class="sn">2</span>Block structure and bounded loops</div>
+  <p>Statements are grouped into numbered units — <span class="code">BLOCK 0: BEGIN ... BLOCK 0: END.</span> — which may be nested inside one another. BlooP's defining rule is that <b>every loop is a <span class="term">bounded loop</span></b>: before it begins, you must supply a finite <span class="term">upper bound</span>. A loop with ceiling 300 may run 0, 7, or 300 times, never 301.</p>
+  <p>Crucially, a ceiling does not have to be a fixed number typed in by the programmer — an earlier loop can compute the ceiling for a later loop! For example, to compute 2<sup>3<sup><i>N</i></sup></sup>, Loop 1 runs <i>N</i> times to calculate 3<sup><i>N</i></sup> into <span class="code">CELL(0)</span>, and then Loop 2 uses <span class="code">CELL(0)</span> as its ceiling:</p>
+  <div class="prog"><span class="kw">DEFINE PROCEDURE</span> "TWO-TO-THE-THREE-TO-THE" [N]:
+<span class="kw">BLOCK 0: BEGIN</span>
+  CELL(0) &lt;= 1;
+  <span class="kw">LOOP</span> N <span class="kw">TIMES:</span>
+  <span class="kw">BLOCK 1: BEGIN</span>
+    CELL(0) &lt;= 3 × CELL(0);
+  <span class="kw">BLOCK 1: END;</span>
+  CELL(1) &lt;= 1;
+  <span class="kw">LOOP</span> CELL(0) <span class="kw">TIMES:</span>
+  <span class="kw">BLOCK 2: BEGIN</span>
+    CELL(1) &lt;= 2 × CELL(1);
+  <span class="kw">BLOCK 2: END;</span>
+  OUTPUT &lt;= CELL(1);
+<span class="kw">BLOCK 0: END.</span></div>
+  <p>Even for tiny <i>N</i> = 3, the second ceiling is already 3<sup>3</sup> = 27, producing 2<sup>27</sup> = 134,217,728 — huge, yet still completely predictable before the loop starts.</p>
+
+  <div class="step-h"><span class="sn">3</span>Branching downward: IF, QUIT, and ABORT</div>
+  <p>To handle decisions, BlooP includes <span class="code">IF ... THEN:</span> and two downward-only jump commands (you can never jump backward except through a bounded loop):</p>
+  <ul>
+    <li><span class="code">QUIT BLOCK n</span> jumps to the <span class="code">END</span> of block <i>n</i>. If block <i>n</i> is the body of a loop, quitting it skips the rest of the current pass and moves on to the next pass.</li>
+    <li><span class="code">ABORT LOOP n</span> jumps <i>past</i> the <span class="code">END</span> of loop <i>n</i>, ending the loop early. Whenever a loop might abort early, BlooP writes <span class="code">LOOP AT MOST ... TIMES:</span> as a reminder.</li>
+  </ul>
+  <p>With those two jumps, subtraction <span class="code">MINUS [M, N]</span> is easy: if <i>M</i> &lt; <i>N</i>, immediately <span class="code">QUIT BLOCK 0</span> (leaving <span class="code">OUTPUT</span> at its default 0); otherwise loop at most <i>M</i> + 1 times, incrementing <span class="code">OUTPUT</span> from 0 until <span class="code">OUTPUT + N = M</span>, then <span class="code">ABORT LOOP 1</span>.</p>
+
+  <div class="step-h"><span class="sn">4</span>Automatic chunking and BlooP tests</div>
+  <p>Once a procedure such as <span class="code">MINUS</span> or <span class="code">REMAINDER</span> has been defined, any later procedure can call it as a single step — automatic <span class="term">chunking</span>, like an ice skater building complex routines out of previously mastered moves so the repertoire grows, as Hofstadter puns, "by loops and bounds." To prevent circular infinite calls, a self-contained BlooP program is a one-way chain of procedure definitions where each procedure may call only procedures defined <i>above</i> it.</p>
+  <p>Finally, a BlooP procedure whose name ends in a question mark is a <b>test</b>: its <span class="code">OUTPUT</span> defaults to <span class="code">NO</span> and can be set to <span class="code">YES</span>. Thus <span class="code">PRIME? [N]</span> tries divisors from 2 up to <i>N</i> − 1 (using <span class="code">LOOP AT MOST MINUS[N, 2] TIMES</span>), quitting with <span class="code">NO</span> if any remainder is 0 and otherwise setting <span class="code">OUTPUT &lt;= YES</span>. Calling <span class="code">PRIME?</span> inside another bounded loop immediately builds <span class="code">GOLDBACH? [N]</span>. Any function computable in BlooP is a <b>primitive recursive function</b>; any property testable in BlooP is a <b>primitive recursive <span class="term">predicate</span></b>.</p>
+
+  <!-- Demo 2: BlooP & FlooP Live Runner -->
+  <div class="card" style="margin-top:18px" id="runnerCard">
+    <h3 style="margin-top:0">Interactive lab: Run BlooP ceilings vs. FlooP's free loop</h3>
+    <p class="small-note" style="margin-top:0">Pick a BlooP procedure to watch its loop counter climb beneath a known ceiling — or switch to FlooP's <span class="code">WONDROUS?</span> (3<i>n</i> + 1), which uses an unbounded <span class="code">MU-LOOP</span> and plots its unpredictable sky-climb on the graph below. Try <b>27</b> in <span class="code">WONDROUS?</span> to see the Tortoise's "large sheet of paper" joke in action!</p>
+    <div class="row" id="runBtns">
+      <button class="ghost small on" data-p="pow">TWO-TO-THE-THREE-TO-THE</button>
+      <button class="ghost small" data-p="minus">MINUS [M, N]</button>
+      <button class="ghost small" data-p="prime">PRIME? [N]</button>
+      <button class="ghost small" data-p="goldbach">GOLDBACH? [N]</button>
+      <button class="ghost small" data-p="wondrous">WONDROUS? [N] (FlooP)</button>
+    </div>
+    <div class="row">
+      <label class="ctl" id="inALbl">N = <input type="number" id="inA" value="2" min="0" max="999"></label>
+      <label class="ctl" id="inBLbl" style="display:none">N = <input type="number" id="inB" value="5" min="0" max="999"></label>
+      <button id="runBtn">Run program</button>
+      <span class="small-note" id="runHint"></span>
+    </div>
+    <div class="rwrap">
+      <div>
+        <div class="lbl-s">Program listing</div>
+        <div class="prog" id="runCode" style="margin-top:0"></div>
+      </div>
+      <div>
+        <div class="lbl-s">Execution trace</div>
+        <div class="rstat">
+          <div class="rbox">Output<b id="rOut">—</b></div>
+          <div class="rbox">Loop steps<b id="rSteps">—</b></div>
+          <div class="rbox">Loop ceiling<b id="rCeil">—</b></div>
+        </div>
+        <div class="rbar-wrap">
+          <span id="rBarTxt">Ceiling usage</span>
+          <div class="rbar"><div class="rbar-fill" id="rBarFill"></div></div>
+        </div>
+        <div class="rlog" id="rLog" aria-live="polite"></div>
+        <div id="wondPlotWrap" style="display:none;margin-top:10px">
+          <div class="lbl-s">Hailstone trajectory (log scale when peak &gt; 200)</div>
+          <canvas id="wondCanvas" height="140" aria-label="Collatz hailstone trajectory plot"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s-represent">
+  <div class="sec-head"><div class="num">4</div><h2>Expressibility, representability, and Hofstadter's exercise gallery</h2></div>
+
+  <p>Why did we build BlooP at all? To draw a sharp line between two things a formal system like TNT can do with an arithmetic <span class="term">predicate</span> — a line that powers Gödel's incompleteness theorem in <a class="xref" href="../15-ch14-on-formally-undecidable-propositions-of-tnt-and-related-systems/">Chapter XIV</a>.</p>
+
+  <div class="step-h"><span class="sn">1</span>Expressible vs. representable</div>
+  <p>A predicate is <span class="term">expressible</span> in TNT if you can translate it from English into a TNT formula with <span class="term">free variables</span>. Expressibility is purely a matter of vocabulary: TNT can easily express the Tortoise property ("there exist primes <i>p</i> and <i>q</i> such that <i>p</i> − <i>q</i> = <i>b</i>"). Expressing a property says nothing about whether TNT can <i>prove</i> which numbers have it.</p>
+  <p>A predicate is <span class="term">representable</span> in TNT if something much stronger happens: whenever you plug <span class="term">numerals</span> into its free variables, <b>every true instance is a <span class="term">theorem</span></b> and <b>every false instance is a nontheorem</b>. The <span class="term">pq-system</span> represents <span class="code">m + n = k</span> (every true addition is a theorem, every false one is not), yet it cannot even express multiplication. TNT, by contrast, is extraordinarily strong:</p>
+  <div class="intuit"><b>The bridge from BlooP to TNT</b>Every primitive recursive predicate — every property that a BlooP test can decide — is <i>represented</i> in TNT. If a computer with bounded loops can verify a numerical fact, TNT can prove it.</div>
+
+  <div class="step-h"><span class="sn">2</span>Can BlooP do it? Hofstadter's exercises</div>
+  <p>Hofstadter challenges the reader with a gallery of functions and predicates, culminating in seven metamathematical tests on Gödel-numbered strings of MIU and TNT. Some look hard yet secretly have a BlooP ceiling; others look simple yet defy every known ceiling — or are provably impossible! Click any card below to reveal whether BlooP can compute it and why.</p>
+
+  <!-- Demo 3 (compact interactive puzzle): Exercise Classifier -->
+  <div class="card" id="exCard">
+    <div class="row" style="justify-content:space-between;margin-top:0">
+      <div class="row" id="exFilt" style="margin:0">
+        <button class="ghost small on" data-f="all">All 10 highlights</button>
+        <button class="ghost small" data-f="yes">BlooP can do it</button>
+        <button class="ghost small" data-f="open">No ceiling known</button>
+        <button class="ghost small" data-f="no">Impossible in BlooP</button>
+      </div>
+      <button class="ghost small" id="exToggleAll">Reveal all answers</button>
+    </div>
+    <div class="ex-grid" id="exGrid"></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s-diagonal">
+  <div class="sec-head"><div class="num">5</div><h2>Cantor's diagonal method: breaking out of BlooP</h2></div>
+  <p>Wait: could <i>every</i> well-defined function of natural numbers secretly be BlooP-computable, if only we were clever enough to find the right filter and upper bound? Perhaps wondrousness and the Tortoise property only look wild because we haven't found their ceilings yet! Hofstadter demolishes Achilles's hope using one of the most famous ideas in mathematics: Georg Cantor's <span class="term">diagonal method</span>.</p>
+
+  <div class="step-h"><span class="sn">1</span>Filtering Pool B down to Blue Programs</div>
+  <p>Imagine <b>Pool B</b>, the infinite collection of all valid BlooP programs. Apply three clean filters:</p>
+  <div class="ladder">
+    <div class="lstep"><b>Filter 1 · Call-less</b><span>Keep only self-contained procedure chains (no trailing calls).</span></div>
+    <div class="lstep e"><b>Filter 2 · Functions</b><span>Drop yes/no tests; keep only programs whose final procedure outputs a number.</span></div>
+    <div class="lstep g"><b>Filter 3 · One input</b><span>Keep only programs whose final procedure takes exactly one input <span class="term">parameter</span>, <i>N</i>.</span></div>
+  </div>
+  <p>Call the surviving programs <b>Blue Programs</b>. Now put every Blue Program into an infinite numbered catalogue, sorted first by character length (Volume 1 has 1-character programs, Volume 2 has 2-character programs, and so on) and alphabetically within each volume using BlooP's 56-character alphabet. The first 55 volumes are empty; Volume 56 holds the very first Blue Program:</p>
+  <div class="prog"><span class="kw">DEFINE PROCEDURE</span> "A" [B]:
+<span class="kw">BLOCK 0: BEGIN</span>
+<span class="kw">BLOCK 0: END.</span>   <span class="cm">/* 56 characters; always returns 0 */</span></div>
+  <p>We never need to print this catalogue — all that matters is that every Blue Program now has a definite, unique index number <i>k</i>. Write <span class="code">Blueprogram{#k} [N]</span> for the output of the <i>k</i>-th Blue Program on input <i>N</i> (for instance, perhaps <span class="code">Blueprogram{#12} [N] = 2 × N</span>).</p>
+
+  <div class="step-h"><span class="sn">2</span>The diagonal twist: building <i>Bluediag</i></div>
+  <p>Now define a brand-new function of one variable by feeding each Blue Program <b>its own catalogue number</b> and adding 1:</p>
+  <div class="worked"><span class="code">Bluediag [N] = 1 + Blueprogram{#N} [N]</span></div>
+  <p>For any concrete <i>N</i>, we can compute <span class="code">Bluediag [N]</span> with zero mystery: look up Blue Program #<i>N</i> in the catalogue, run it on input <i>N</i> (it must halt, because every BlooP program halts!), and add 1. If <span class="code">Blueprogram{#12} [N] = 2N</span>, then <span class="code">Bluediag [12] = 25</span>.</p>
+  <p>Yet <b><i>Bluediag</i> cannot be anywhere in the catalogue of Blue Programs!</b> Suppose it were — say, it were Blue Program #<i>X</i>, so that <span class="code">Bluediag [N] = Blueprogram{#X} [N]</span> for every <i>N</i>. Now plug in <i>N</i> = <i>X</i>:</p>
+  <div class="worked">
+    By the definition of <i>Bluediag</i>: &nbsp;<span class="code">Bluediag [X] = 1 + Blueprogram{#X} [X]</span><br>
+    By the assumption it is #<i>X</i>: &nbsp;&nbsp;<span class="code">Bluediag [X] = Blueprogram{#X} [X]</span>
+  </div>
+  <p>No number can equal itself plus 1! The contradiction forces us to retract our only shaky assumption: <i>Bluediag</i> is <b>not BlooP-computable</b>. Here is the subtle twist Hofstadter highlights: for any <i>individual</i> input <i>N</i>, the runtime of <span class="code">Bluediag [N]</span> is completely predictable (just inspect Blue Program #<i>N</i>). Yet no single BlooP ceiling can predict the runtime across <i>all N at once</i> — an "infinite conspiracy" closely akin to an <span class="term">ω-incomplete</span> system.</p>
+
+  <div class="step-h"><span class="sn">3</span>Cantor's original proof — and what a diagonal argument really proves</div>
+  <p>Why "diagonal"? In 1891, Georg Cantor used the same trick on an imaginary numbered directory of all <span class="term">real numbers</span> between 0 and 1. Lay their endless decimal expansions out as rows <span class="code">r(1), r(2), r(3), …</span>, walk down the main diagonal (1st digit of row 1, 2nd digit of row 2, 3rd digit of row 3, …), and change every digit (say, subtract 1, wrapping 0 to 9). The resulting decimal <i>d</i> differs from row <i>k</i> at digit <i>k</i>, so <i>d</i> is missing from the entire infinite directory! Even if you try to patch the list by sneaking <i>d</i> in at the top, diagonalizing the new list immediately manufactures a fresh escapee <i>d'</i> — the exact same "insidious repeatability" by which the Tortoise broke every upgraded phonograph in <i>Contracrostipunctus</i> (Hofstadter jokes it might have been called <i>Cantorcrostipunctus</i>).</p>
+  <p>Crucially, notice <i>which</i> assumption collapses in each case — illustrated neatly by the Dialogue's engraved gold box (<span class="code">Dboups − 1 = Cantor</span>):</p>
+  <ul>
+    <li><b>Reals (or Great Mathematicians):</b> We know <i>d</i> really is a real number (and Cantor really is a great mathematician), so the <i>list</i> must be incomplete — the real numbers are <span class="term">uncountable</span>, a strictly larger infinity than the <span class="term">countable</span> natural numbers.</li>
+    <li><b>Blue Programs:</b> We know our catalogue really <i>does</i> contain every single Blue Program, so the diagonal item <i>Bluediag</i> must lie <i>outside</i> the category of primitive recursive functions.</li>
+  </ul>
+  <p>Beneath every diagonal proof lies one unifying mechanism: <b>using a single integer on two levels at once</b> — vertically as a row or program index, and horizontally as a digit position or input value.</p>
+
+  <!-- Demo 4: Cantor's Diagonal Machine -->
+  <div class="card" style="margin-top:18px" id="diagCard">
+    <h3 style="margin-top:0">Interactive lab: Cantor's Diagonal Machine</h3>
+    <p class="small-note" style="margin-top:0">See the exact same two-level trick operate on the Dialogue's gold box, on Cantor's real numbers, and on Blue Programs. In Reals mode, try sneaking the escapee <i>d</i> back into the list to watch the hook repeat!</p>
+    <div class="row" id="diagTabs">
+      <button class="ghost small on" data-m="math">1 · Dialogue's Gold Box</button>
+      <button class="ghost small" data-m="reals">2 · Cantor's Reals (0 to 1)</button>
+      <button class="ghost small" data-m="blue">3 · Blue Programs (Bluediag)</button>
+    </div>
+    <div class="row" id="diagActions"></div>
+    <div class="dtable-wrap" id="diagTable"></div>
+    <div class="dres" id="diagOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="s-floop">
+  <div class="sec-head"><div class="num">6</div><h2>FlooP, MU-loops, and the Halting Problem</h2></div>
+  <p>We broke out of BlooP because its loops were shackled to preset ceilings. What happens if we unchain BlooP? Hofstadter creates a second language, <b>FlooP</b> (<i>Free Loop</i>), identical to BlooP except for one new command: an unbounded <span class="code">MU-LOOP:</span> — named after mathematical logic's <span class="term">μ-operator</span> and echoing the Zen word <i>Mu</i>.</p>
+
+  <div class="step-h"><span class="sn">1</span>The price of freedom: nontermination</div>
+  <p>With <span class="code">MU-LOOP</span>, we can immediately program <span class="code">Bluediag</span>, <span class="code">TORTOISE?</span>, and <span class="code">WONDROUS?</span> (try it in the runner in <a class="xref" href="#s-bloop">section 3</a>!). Yet freedom carries an unavoidable price. On an input <i>N</i>, a FlooP test for <span class="code">WONDROUS?</span> now has <i>three</i> possible fates instead of two:</p>
+  <ol>
+    <li><i>N</i> reaches 1 → the loop aborts and outputs <span class="code">YES</span>.</li>
+    <li><i>N</i> enters a closed loop other than 1 → 4 → 2 → 1 (if one existed) → the program detects the repeat and outputs <span class="code">NO</span>.</li>
+    <li><i>N</i> climbs forever → the program <b>never halts</b>. Ironically, <span class="code">OUTPUT</span> is sitting at <span class="code">NO</span> the entire time, yet no one can ever read it — FlooP's way of answering "MU" by refusing to answer at all.</li>
+  </ol>
+
+  <div class="step-h"><span class="sn">2</span>Dreaming of a magic wand: TERMINATOR?</div>
+  <p>Naturally, we would love a mechanical filter — call it <span class="code">TERMINATOR?</span> — that inspects any FlooP program and tells us whether it is a <b>terminator</b> (halts on every input) or a <b>nonterminator</b> (runs forever on at least one input). Because BlooP and FlooP only accept numbers as input, we first turn each program's text into a <span class="term">Gödel number</span> using three-digit <span class="term">codons</span> (just as in <a class="xref" href="../10-ch09-mumon-and-godel/#s-numbers">Chapter IX, page 10</a>: <span class="code">DEFINE</span> becomes <span class="code">904, 905, 906, 909, 914, 905, …</span>).</p>
+  <p>Before destroying this dream, Hofstadter pauses to show how magical <span class="code">TERMINATOR?</span> would be. Want to know whether <i>every</i> even number has the Tortoise property (the unsolved Goldbach Variation)? Write a FlooP procedure <span class="code">TORTOISE? [N]</span> that halts with <span class="code">YES</span> if it finds two primes differing by <i>N</i>, and runs forever otherwise. Now don't run <span class="code">TORTOISE?</span> — simply hand its Gödel number to <span class="code">TERMINATOR?</span>! If <span class="code">TERMINATOR?</span> says <span class="code">YES</span>, every even number has the Tortoise property; if <span class="code">NO</span>, a counterexample exists. A single halting tester would act like a dowsing rod solving almost every open problem in number theory at once — echoing Achilles's fantasy in <a class="xref" href="../10-ch09-mumon-and-godel/#s-mu">Chapter IX</a> of testing a koan's <span class="term">Buddha-nature</span> by folding it into a string.</p>
+
+  <div class="step-h"><span class="sn">3</span>Green Programs, Red Programs, and the snag</div>
+  <p>Now watch what happens when we try to repeat Cantor's diagonal argument on <b>Pool F</b> (all FlooP programs):</p>
+  <div class="ladder">
+    <div class="lstep e"><b>Green Programs</b><span>Apply the same three filters (call-less, functions, one input) to Pool F. "Green" because a Green Program may go forever!</span></div>
+    <div class="lstep g"><b>The snag</b><span>Try defining <span class="code">Greendiag [N] = 1 + Greenprogram{#N} [N]</span>. It fails! Whenever <span class="code">Greenprogram{#N}</span> loops forever on input <i>N</i>, <span class="code">Greendiag [N]</span> has no value — so the diagonal contradiction cannot get off the ground.</span></div>
+    <div class="lstep b"><b>Red Programs</b><span>Now <i>assume</i> <span class="code">TERMINATOR?</span> exists and use it as a <b>fourth filter</b>, throwing out every nonterminator. The survivors — <b>Red Programs</b> ("red" because they must stop) — all halt on every input.</span></div>
+  </div>
+  <p>With Red Programs in hand, the diagonal proof snaps right back into action! Define:</p>
+  <div class="worked"><span class="code">Reddiag [N] = 1 + Redprogram{#N} [N]</span></div>
+  <p>Because every Red Program halts on every input, <span class="code">Reddiag [N]</span> is a completely well-defined, human-computable function — yet by the exact same diagonal contradiction (<span class="code">Reddiag [X] = 1 + Reddiag [X]</span>), <i>Reddiag</i> cannot be any Red Program! In other words, if <span class="code">TERMINATOR?</span> existed, we would have just described a clear step-by-step calculation that <b>FlooP cannot perform</b>.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-gloop">
+  <div class="sec-head"><div class="num">7</div><h2>GlooP is a myth — and the Church–Turing Thesis</h2></div>
+
+  <p>When <i>Bluediag</i> escaped BlooP, we invented FlooP by unchaining BlooP's loops. Now that <i>Reddiag</i> appears to escape FlooP, should we unchain FlooP to invent <b>GlooP</b>? There is just one problem: <b>how can you take the chains off twice?</b> FlooP has no chains left to remove!</p>
+
+  <div class="step-h"><span class="sn">1</span>The Church–Turing Thesis</div>
+  <p>Every general-purpose programming model ever invented — <span class="term">Turing machines</span>, Alonzo Church's lambda calculus, Lisp, Python, and FlooP — turns out to compute the <i>exact same</i> class of functions. They differ in speed and elegance, never in ultimate reach. In the 1930s, Alonzo Church and Alan Turing independently proposed the <span class="term">Church-Turing thesis</span> (explored in full in <a class="xref" href="../18-ch17-church-turing-tarski-and-others/">Chapter XVII</a>), which Hofstadter states in three linked forms:</p>
+  <div class="words">
+    <b>(1)</b> What is human-computable is machine-computable.<br>
+    <b>(2)</b> What is machine-computable is FlooP-computable.<br>
+    <b>(3)</b> Therefore, what is human-computable is FlooP-computable.
+  </div>
+  <p>If the Church–Turing thesis is true, <b>GlooP is a myth</b>: no algorithmic language can ever outrun FlooP. And that springs the trap on our earlier assumption! Since no human-computable function can escape FlooP, <i>Reddiag</i> cannot be computable at all — which means the shaky assumption that built the Red Program catalogue must collapse. <b>No <span class="code">TERMINATOR?</span> program can exist.</b> You cannot put FlooP programs in a centrifuge to separate terminators from nonterminators. (Alan Turing's own direct proof of the <span class="term">halting problem</span> — feeding a putative halting tester its own Gödel number — establishes this outright for all FlooP-equivalent languages without even needing the Church–Turing thesis; Chapter XIV shows the self-feeding trick in full.)</p>
+
+  <div class="step-h"><span class="sn">2</span>The three realms of computable functions — and TNT's true power</div>
+  <p>Chapter XIII closes by attaching standard mathematical names to the three realms we just mapped:</p>
+  <div class="tbl-wrap">
+    <table class="spec">
+      <thead>
+        <tr><th>Standard name</th><th>Language</th><th>Halting guarantee</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="term">Primitive recursive</span></td>
+          <td>BlooP (bounded loops)</td>
+          <td>Always halts, within a predictable ceiling</td>
+          <td><span class="code">FACTORIAL</span>, <span class="code">PRIME?</span>, <span class="code">GOLDBACH?</span>, <span class="code">MIU-PROOF-PAIR?</span></td>
+        </tr>
+        <tr>
+          <td><span class="term">General recursive</span><br><span class="small-note">(often just "recursive")</span></td>
+          <td>Terminating FlooP (<span class="code">MU-LOOP</span>)</td>
+          <td>Always halts, though runtime can outgrow every BlooP ceiling</td>
+          <td>All BlooP functions, plus <span class="code">Bluediag</span> (and Ackermann's function)</td>
+        </tr>
+        <tr>
+          <td><span class="term">Partial recursive</span></td>
+          <td>Nonterminating FlooP (<span class="code">MU-LOOP</span>)</td>
+          <td>Halts on some inputs; runs forever on others</td>
+          <td><span class="code">TORTOISE?</span> (if some even number lacks it), <span class="code">WONDROUS?</span> (if any orbit diverges)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>And what about TNT? It turns out TNT is so powerful that it represents not only every primitive recursive predicate, but <b>every general recursive predicate</b> as well. That sets the stage for the centerpiece of the entire book: in <a class="xref" href="../15-ch14-on-formally-undecidable-propositions-of-tnt-and-related-systems/">Chapter XIV</a>, Gödel will use that very strength — TNT's ability to represent bounded, BlooP-style proof-checking — to turn TNT back upon itself.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">8</div><h2>One-breath recap</h2></div>
+  <p class="big-idea">Bounded loops (BlooP) guarantee termination and map cleanly into TNT, yet Cantor's diagonal trick breaks straight out of them; freeing the loops (FlooP) reaches the ceiling of all possible computation — making GlooP a myth and proving that no program can ever infallibly tell which programs halt.</p>
+</section>
+
+<!-- 9 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">9</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Half a century after Hofstadter invented BlooP and FlooP, the boundary between bounded passes and open-ended loops sits at the heart of modern AI architectures, formal proof assistants, the Busy Beaver frontier, and the very prime and Collatz puzzles Achilles and the Tortoise stayed up debating.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · neural computation</div>
+      <h4>Single-pass transformers act like BlooP; chain of thought and recurrent depth unlock FlooP</h4>
+      <p class="mv-then"><b>In the book:</b> BlooP's bounded loops guarantee fast termination yet leave out simple-to-state functions, whereas FlooP's free <span class="code">MU-LOOP</span> unlocks universal computing power (<a class="xref" href="#s-bloop">sections 3</a> &amp; <a class="xref" href="#s-floop">6</a>).</p>
+      <p><b>Now:</b> A standard fixed-depth <span class="term">transformer</span> answering in a single forward pass faces a BlooP-like ceiling. <span class="term">Peer-reviewed</span> ICLR 2024 proofs by <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/3309b4112c9f04a993f2bbdd0274bba1-Abstract-Conference.html" target="_blank" rel="noopener">Zhiyuan Li and colleagues</a> and by <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/1f59721c106ea80f613299039112f651-Abstract-Conference.html" target="_blank" rel="noopener">William Merrill and Ashish Sabharwal</a> showed that constant-depth transformers without intermediate steps stay trapped inside shallow parallel circuit classes (<span class="code">AC<sup>0</sup></span> and <span class="code">TC<sup>0</sup></span>), unable to solve inherently serial tasks such as checking whether two nodes in a graph are connected. Letting the model write out a <span class="term">chain of thought</span> turns it into a serial machine whose power grows with its step budget (polynomial steps match all polynomial-time problems). At NeurIPS 2025, <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html" target="_blank" rel="noopener">Jonas Geiping and colleagues</a> demonstrated the same leap without emitting words, by looping a core block inside a 3.5-billion-weight model to arbitrary depth at test time.</p>
+      <p class="mv-so"><b>Why it matters:</b> Modern AI rediscovered the BlooP/FlooP divide: fixed-depth passes buy predictable latency, while unbounded reasoning loops buy universality — along with the risk of meandering or looping forever.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI &amp; software · formal verification</div>
+      <h4>Proof assistants stay BlooP-like on purpose, while AI searches in FlooP style</h4>
+      <p class="mv-then"><b>In the book:</b> verifying a finished derivation (<span class="code">MIU-PROOF-PAIR?</span>) is a bounded BlooP check, whereas hunting for a proof (<span class="code">TNT-THEOREM?</span>) is an open-ended search (<a class="xref" href="#s-represent">section 4</a>).</p>
+      <p><b>Now:</b> Modern <span class="term">proof assistants</span> such as Lean 4 bake that exact split into their kernel. As <a href="https://lean-lang.org/doc/reference/latest/The-Type-System/Functions/" target="_blank" rel="noopener">Lean's reference manual</a> explains, every recursive function admitted into its logic must be proven to terminate (a BlooP-like totality rule so a non-terminating loop can never fake a proof), while functions marked <span class="code">partial</span> are quarantined outside the logic. That fast, guaranteed-to-halt checker lets AI agents search freely without trusting their own guesses: in a November 2025 <a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener"><i>Nature</i> paper</a>, DeepMind's AlphaProof paired reinforcement learning with Lean's verifier to solve three of five non-geometry problems at the 2024 International Mathematical Olympiad (reaching silver-medal level alongside AlphaGeometry 2 after days of search, while noting that harder open research problems remain out of reach).</p>
+      <p class="mv-so"><b>Why it matters:</b> Splitting hard reasoning into a FlooP-style AI search guarded by a BlooP-style verifier has become one of the most reliable ways to trust machine-generated proofs and code.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Computability · Busy Beaver</div>
+      <h4>The fifth Busy Beaver number was proved in Coq — and the sixth hit a Collatz-like wall</h4>
+      <p class="mv-then"><b>In the book:</b> no universal <span class="code">TERMINATOR?</span> can exist, because a universal step ceiling for halting programs would settle open number-theory problems in one stroke (<a class="xref" href="#s-floop">section 6</a>).</p>
+      <p><b>Now:</b> The <span class="term">Busy Beaver</span> function <i>S</i>(<i>n</i>) turns that uncomputable ceiling into a concrete mathematical race on <i>n</i>-state, 2-symbol <span class="term">Turing machines</span>. In July 2024, the collaborative Busy Beaver Challenge (<a href="https://arxiv.org/abs/2509.12337" target="_blank" rel="noopener">2025/2026 paper</a>) formally verified in the Coq proof assistant that <i>S</i>(5) = 47,176,870, deciding all 181,385,789 five-state machines — the first new Busy Beaver value in over forty years. Yet turning to six states (<i>S</i>(6)) immediately hit <a href="https://bbchallenge.org/antihydra" target="_blank" rel="noopener">Antihydra</a>, a tiny six-state machine whose halting is equivalent to a Collatz-like puzzle about repeatedly adding half a number (rounded down) starting from 8.</p>
+      <p class="mv-so"><b>Why it matters:</b> Even six states is enough for a FlooP-equivalent machine to hide an unsolved number-theory problem — showing vividly why no mechanical centrifuge can separate terminators from nonterminators.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Mathematics · primes &amp; wondrousness</div>
+      <h4>Vinogradov's unknown cutoff vanished, prime gaps shrank to 246, and Collatz holds for "almost all" numbers</h4>
+      <p class="mv-then"><b>In the book:</b> Achilles and the Tortoise marvel at four open questions: Goldbach's conjecture, Vinogradov's unknown bound <i>v</i>, the Tortoise property (differences of two primes), and wondrousness (<a class="xref" href="#s-dialogue">section 1</a>).</p>
+      <p><b>Now:</b> One of the four is completely settled: in 2013, Harald Helfgott (<a href="https://arxiv.org/abs/1312.7748" target="_blank" rel="noopener">proof</a>) proved the ternary Goldbach conjecture for <i>every</i> odd number above 5, erasing Vinogradov's unknown <i>v</i> forever. Even Goldbach remains open, though <a href="https://www.ams.org/journals/mcom/2014-83-288/S0025-5718-2013-02787-1/S0025-5718-2013-02787-1.pdf" target="_blank" rel="noopener">Tomás Oliveira e Silva, Siegfried Herzog and Silvio Pardi (2014)</a> verified every even number up to 4 × 10<sup>18</sup>. For the Tortoise property (Polignac's conjecture), Yitang Zhang (2013), James Maynard, and the <a href="https://link.springer.com/article/10.1186/s40687-014-0012-7" target="_blank" rel="noopener">Polymath8b collaboration (2014)</a> proved that some even gap of at most 246 occurs infinitely often between primes, though whether <i>every</i> even gap occurs is still open. And for wondrousness, <a href="https://www.cambridge.org/core/journals/forum-of-mathematics-pi/article/almost-all-orbits-of-the-collatz-map-attain-almost-bounded-values/1008CC2DF91AF87F66D190C5E01C907F" target="_blank" rel="noopener">Terence Tao (2022)</a> proved that "almost all" starting numbers drop nearly as low as you like, while <a href="https://doi.org/10.1007/s11227-025-07337-0" target="_blank" rel="noopener">David Barina (2025)</a> verified every starting value up to 2<sup>71</sup> (about 2.36 × 10<sup>21</sup>) — yet a single rogue counterexample beyond that ceiling is still not ruled out.</p>
+      <p class="mv-so"><b>Why it matters:</b> Decades of supercomputers and deep mathematics have pushed back the horizon, yet the gulf between finite verification and infinite proof stands right where the Tortoise drew it.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>Aria with Diverse Variations</i> and Chapter XIII. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js"></script>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/terms.js" defer></script>
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/music.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Goldberg Variations Audio & Piano Roll ===== */
+const GB_BASS=[[55,2],[54,2],[52,2],[50,2],[47,2],[48,2],[50,2],[43,2]];
+const GB_ARIA=[[67,1],[71,1],[69,1],[74,1],[67,1],[71,1],[66,1],[69,1],[67,1],[62,1],[64,1],[67,1],[66,1],[69,1],[67,2]];
+const GB_UNI=[[67,1],[71,1],[74,1],[71,1],[67,1],[64,1],[67,1],[71,1],[74,1],[71,1],[67,1],[62,1],[67,2]];
+const GB_TH1=[[67,1],[71,1],[71,1],[74,1],[74,1],[71,1],[71,1],[67,1],[67,1],[64,1],[64,1],[67,1],[67,2]];
+const GB_SH3={64:67,66:69,67:71,69:72,71:74,72:76,74:78,76:79};
+const GB_TH2=GB_TH1.map(([p,d])=>[GB_SH3[p],d]);
+const GB_FI1=[[67,1],[64,1],[67,1],[67,1],[71,1],[67,1],[74,1],[71,1],[74,1],[74,1],[69,2]];
+const GB_FI2=GB_FI1.map(([p,d])=>[p+7,d]);
+const GB_Q1=[[74,1],[71,1],[74,1],[69,1],[71,1],[67,1],[69,1],[66,1],[74,1],[71,1],[72,1],[67,1],[69,1],[66,1],[67,2]];
+const GB_Q2=[[67,2],[69,2],[67,2],[74,2],[67,2],[64,2],[74,2],[71,2]];
+
+const GB_VAR={
+  aria:{
+    spb:0.42,
+    note:'The descending 8-note G-major ground bass (G–F♯–E–D–B–C–D–G) supports a singing upper Aria line — the same 8 bass notes behind Wolff’s 14 rediscovered canons.',
+    voices:[
+      {ev:toEvents(GB_BASS,0), color:'var(--godel)', gain:0.20, timbre:'soft'},
+      {ev:toEvents(GB_ARIA,0), color:'var(--bach)',  gain:0.22, timbre:'harpsi'}
+    ]
+  },
+  uni:{
+    spb:0.36,
+    note:'Variation 3’s idea: a strict canon at the unison — Voice 2 enters 2 beats later on the exact same pitches.',
+    voices:[
+      {ev:toEvents(GB_UNI,0), color:'var(--godel)', gain:0.20, timbre:'harpsi'},
+      {ev:toEvents(GB_UNI,2), color:'var(--bach)',  gain:0.20, timbre:'soft'}
+    ]
+  },
+  third:{
+    spb:0.36,
+    note:'Variation 9’s idea: a canon at the third — Voice 2 enters 2 beats later, two scale steps higher in G major.',
+    voices:[
+      {ev:toEvents(GB_TH1,0), color:'var(--godel)', gain:0.20, timbre:'harpsi'},
+      {ev:toEvents(GB_TH2,2), color:'var(--bach)',  gain:0.20, timbre:'soft'}
+    ]
+  },
+  fifth:{
+    spb:0.36,
+    note:'Variation 15’s idea: a canon at the fifth — Voice 2 enters 2 beats later, seven semitones higher.',
+    voices:[
+      {ev:toEvents(GB_FI1,0), color:'var(--godel)', gain:0.20, timbre:'harpsi'},
+      {ev:toEvents(GB_FI2,2), color:'var(--bach)',  gain:0.20, timbre:'soft'}
+    ]
+  },
+  quod:{
+    spb:0.38,
+    note:'Variation 30’s quodlibet: two contrasting folk-like melodies woven simultaneously over the exact same descending ground bass — a playful "post-ending ending".',
+    voices:[
+      {ev:toEvents(GB_BASS,0), color:'var(--godel)',  gain:0.18, timbre:'soft'},
+      {ev:toEvents(GB_Q1,0),   color:'var(--bach)',   gain:0.18, timbre:'harpsi'},
+      {ev:toEvents(GB_Q2,0),   color:'var(--escher)', gain:0.18, timbre:'soft'}
+    ]
+  }
+};
+let gbCur='aria';
+function drawGB(){
+  const d=GB_VAR[gbCur];
+  drawRoll($('gbCanvas'), d.voices);
+  $('gbNote').textContent=d.note;
+}
+playToggle($('gbPlay'),()=>{
+  const d=GB_VAR[gbCur];
+  playVoices($('gbCanvas'), d.voices, d.spb);
+});
+$('gbBtns').onclick=e=>{
+  const b=e.target.closest('[data-v]'); if(!b)return;
+  gbCur=b.dataset.v;
+  $('gbBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  const wasPlaying=$('gbPlay').classList.contains('on');
+  if(wasPlaying) stopSound();
+  drawGB();
+  if(wasPlaying) $('gbPlay').click();
+};
+
+/* ===== 2. BlooP & FlooP Live Runner ===== */
+const PROGS={
+  pow:{
+    name:'TWO-TO-THE-THREE-TO-THE',
+    lblA:'N =', defA:2, minA:0, maxA:3, showB:false,
+    hint:'Input capped at 0–3 so 2^(3^N) stays legible (N = 3 already gives 134,217,728).',
+    code:`DEFINE PROCEDURE "TWO-TO-THE-THREE-TO-THE" [N]:
+BLOCK 0: BEGIN
+  CELL(0) <= 1;
+  LOOP N TIMES:
+  BLOCK 1: BEGIN
+    CELL(0) <= 3 × CELL(0);
+  BLOCK 1: END;
+  CELL(1) <= 1;
+  LOOP CELL(0) TIMES:
+  BLOCK 2: BEGIN
+    CELL(1) <= 2 × CELL(1);
+  BLOCK 2: END;
+  OUTPUT <= CELL(1);
+BLOCK 0: END.`
+  },
+  minus:{
+    name:'MINUS',
+    lblA:'M =', defA:9, minA:0, maxA:200, showB:true, lblB:'N =', defB:5,
+    hint:'Try M < N (e.g. 2 and 5) to watch QUIT BLOCK 0 return default OUTPUT = 0.',
+    code:`DEFINE PROCEDURE "MINUS" [M, N]:
+BLOCK 0: BEGIN
+  IF M < N, THEN: QUIT BLOCK 0;
+  LOOP AT MOST M + 1 TIMES:
+  BLOCK 1: BEGIN
+    IF OUTPUT + N = M, THEN: ABORT LOOP 1;
+    OUTPUT <= OUTPUT + 1;
+  BLOCK 1: END;
+BLOCK 0: END.`
+  },
+  prime:{
+    name:'PRIME?',
+    lblA:'N =', defA:29, minA:0, maxA:999, showB:false,
+    hint:'Tries divisors from 2 up to N − 1; quits early on the first factor.',
+    code:`DEFINE PROCEDURE "PRIME?" [N]:
+BLOCK 0: BEGIN
+  IF N < 2, THEN: QUIT BLOCK 0;
+  CELL(0) <= 2;
+  LOOP AT MOST MINUS [N, 2] TIMES:
+  BLOCK 1: BEGIN
+    IF REMAINDER [N, CELL(0)] = 0, THEN: QUIT BLOCK 0;
+    CELL(0) <= CELL(0) + 1;
+  BLOCK 1: END;
+  OUTPUT <= YES;
+BLOCK 0: END.`
+  },
+  goldbach:{
+    name:'GOLDBACH?',
+    lblA:'N =', defA:42, minA:4, maxA:998, showB:false,
+    hint:'Checks pairs (c, N − c) up to ceiling N. Try 100 or 1742 (enter 998 max here).',
+    code:`DEFINE PROCEDURE "GOLDBACH?" [N]:
+BLOCK 0: BEGIN
+  CELL(0) <= 2;
+  LOOP AT MOST N TIMES:
+  BLOCK 1: BEGIN
+    IF {PRIME?[CELL(0)] AND PRIME?[MINUS[N, CELL(0)]]}, THEN:
+    BLOCK 2: BEGIN
+      OUTPUT <= YES;
+      QUIT BLOCK 0;
+    BLOCK 2: END;
+    CELL(0) <= CELL(0) + 1;
+  BLOCK 1: END;
+BLOCK 0: END.`
+  },
+  wondrous:{
+    name:'WONDROUS?',
+    lblA:'N =', defA:27, minA:1, maxA:999, showB:false,
+    hint:'FlooP MU-LOOP: no ceiling! Compare N = 15 (17 steps, peak 160) vs. N = 27 (111 steps, peak 9,232).',
+    code:`DEFINE PROCEDURE "WONDROUS?" [N]:   /* FlooP */
+BLOCK 0: BEGIN
+  CELL(0) <= N;
+  MU-LOOP:
+  BLOCK 1: BEGIN
+    IF CELL(0) = 1, THEN:
+    BLOCK 2: BEGIN
+      OUTPUT <= YES;
+      ABORT LOOP 1;
+    BLOCK 2: END;
+    IF REMAINDER [CELL(0), 2] = 0, THEN:
+      CELL(0) <= CELL(0) / 2;
+    ELSE:
+      CELL(0) <= 3 × CELL(0) + 1;
+  BLOCK 1: END;
+BLOCK 0: END.`
+  }
+};
+let runCur='pow', lastWond=null;
+function isPrime(n){
+  if(n<2) return false;
+  for(let d=2;d*d<=n;d++) if(n%d===0) return false;
+  return true;
+}
+function drawWondPlot(seq){
+  const cv=$('wondCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  if(!seq||seq.length<2)return;
+  const maxV=Math.max(...seq);
+  const useLog=maxV>200;
+  const mapY=v=>{
+    const t=useLog?Math.log10(Math.max(1,v))/Math.log10(maxV):v/maxV;
+    return H-18-(H-32)*t;
+  };
+  const mapX=i=>16+(W-32)*i/(seq.length-1);
+  // horizontal guide at start value
+  x.strokeStyle=col('--rule'); x.setLineDash([4,4]);
+  const sy=mapY(seq[0]);
+  x.beginPath(); x.moveTo(16,sy); x.lineTo(W-16,sy); x.stroke();
+  x.setLineDash([]);
+  // line
+  x.strokeStyle=col('--bach'); x.lineWidth=2;
+  x.beginPath();
+  seq.forEach((v,i)=>{if(i===0)x.moveTo(mapX(i),mapY(v)); else x.lineTo(mapX(i),mapY(v));});
+  x.stroke();
+  // peak marker
+  const pi=seq.indexOf(maxV);
+  x.fillStyle=col('--gold');
+  x.beginPath(); x.arc(mapX(pi),mapY(maxV),4.5,0,Math.PI*2); x.fill();
+  x.fillStyle=col('--ink'); x.font='600 11px Inter,sans-serif';
+  x.textAlign=pi>seq.length*0.65?'right':'left';
+  x.fillText('peak '+maxV.toLocaleString()+' (step '+pi+')', mapX(pi)+(pi>seq.length*0.65?-8:8), Math.max(13,mapY(maxV)+4));
+  x.fillStyle=col('--ink2'); x.font='10.5px Inter,sans-serif'; x.textAlign='left';
+  x.fillText('start '+seq[0], 18, H-4);
+  x.textAlign='right';
+  x.fillText('reaches 1 in '+(seq.length-1)+' steps', W-18, H-4);
+}
+function runProg(){
+  const p=PROGS[runCur];
+  let a=Math.floor(Number($('inA').value)||0);
+  a=Math.max(p.minA, Math.min(p.maxA, a));
+  $('inA').value=a;
+  let b=Math.floor(Number($('inB').value)||0);
+  b=Math.max(0, Math.min(200, b));
+  $('inB').value=b;
+
+  const logs=[];
+  let out='—', steps=0, ceil='—', pct=0, isFree=false;
+  $('wondPlotWrap').style.display='none';
+  lastWond=null;
+
+  if(runCur==='pow'){
+    let c0=1;
+    for(let i=1;i<=a;i++){c0*=3; logs.push(`Loop 1 step ${i}/${a}: CELL(0) <= ${c0}`);}
+    let c1=1;
+    for(let i=1;i<=c0;i++){
+      c1*=2;
+      if(i<=6||i===c0) logs.push(`Loop 2 step ${i}/${c0}: CELL(1) <= ${c1.toLocaleString()}`);
+      else if(i===7) logs.push(`… (${c0-7} middle steps omitted) …`);
+    }
+    steps=a+c0; ceil=`${a} + 3^${a} = ${a+c0}`; out=c1.toLocaleString(); pct=100;
+    logs.push(`DONE: OUTPUT <= ${out}`);
+  }else if(runCur==='minus'){
+    ceil=String(a+1);
+    if(a<b){
+      logs.push(`M (${a}) < N (${b}) → QUIT BLOCK 0 immediately.`);
+      logs.push(`DONE: OUTPUT stays at default 0.`);
+      out='0'; steps=0; pct=0;
+    }else{
+      let o=0;
+      for(let i=0;i<=a;i++){
+        steps++;
+        if(o+b===a){logs.push(`Step ${steps}: ${o} + ${b} = ${a} → ABORT LOOP 1.`); break;}
+        if(steps<=8) logs.push(`Step ${steps}: ${o} + ${b} ≠ ${a}, OUTPUT <= ${o+1}`);
+        else if(steps===9) logs.push(`…`);
+        o++;
+      }
+      out=String(o); pct=Math.min(100, Math.round(steps/(a+1)*100));
+      logs.push(`DONE: OUTPUT = ${out}`);
+    }
+  }else if(runCur==='prime'){
+    const maxLoop=Math.max(0, a-2);
+    ceil=String(maxLoop);
+    if(a<2){
+      logs.push(`N = ${a} < 2 → QUIT BLOCK 0 (OUTPUT stays NO).`);
+      out='NO'; steps=0; pct=0;
+    }else{
+      let found=null;
+      for(let d=2;d<=a-1;d++){
+        steps++;
+        if(a%d===0){found=d; logs.push(`Step ${steps}: REMAINDER[${a}, ${d}] = 0 → QUIT BLOCK 0.`); break;}
+        if(steps<=8) logs.push(`Step ${steps}: ${a} ÷ ${d} leaves remainder ${a%d}`);
+        else if(steps===9) logs.push(`… checking remaining divisors …`);
+      }
+      if(found){out='NO'; logs.push(`DONE: ${a} = ${found} × ${a/found} → OUTPUT = NO.`);}
+      else{out='YES'; logs.push(`Survived all ${steps} steps → OUTPUT <= YES.`);}
+      pct=maxLoop?Math.min(100, Math.round(steps/maxLoop*100)):100;
+    }
+  }else if(runCur==='goldbach'){
+    ceil=String(a);
+    let pair=null;
+    for(let c=2;c<=a;c++){
+      steps++;
+      if(isPrime(c)&&isPrime(a-c)){
+        pair=[c,a-c];
+        logs.push(`Step ${steps}: PRIME?[${c}] = YES and PRIME?[${a-c}] = YES → QUIT BLOCK 0.`);
+        break;
+      }
+      if(steps<=7) logs.push(`Step ${steps}: tried ${c} + ${a-c}`);
+      else if(steps===8) logs.push(`…`);
+    }
+    if(pair){out='YES'; logs.push(`DONE: ${a} = ${pair[0]} + ${pair[1]} → OUTPUT = YES.`);}
+    else{out='NO'; logs.push(`Exhausted ceiling ${a} with no prime pair → OUTPUT = NO.`);}
+    pct=Math.min(100, Math.round(steps/Math.max(1,a)*100));
+  }else{
+    isFree=true; ceil='NONE (MU-LOOP)';
+    let cur=a; const seq=[cur];
+    while(cur!==1 && steps<600){
+      steps++;
+      const nxt=cur%2===0?cur/2:3*cur+1;
+      if(steps<=10) logs.push(`Step ${steps}: ${cur} is ${cur%2===0?'even → '+nxt:'odd → 3n+1 = '+nxt}`);
+      else if(steps===11) logs.push(`… sailing through the sky …`);
+      cur=nxt; seq.push(cur);
+    }
+    out=cur===1?'YES':'still running…';
+    const peak=Math.max(...seq);
+    logs.push(`DONE: reached 1 in ${steps} steps (peak = ${peak.toLocaleString()}) → OUTPUT <= YES.`);
+    pct=100;
+    lastWond=seq;
+    $('wondPlotWrap').style.display='block';
+    requestAnimationFrame(()=>drawWondPlot(seq));
+  }
+
+  $('rOut').textContent=out;
+  $('rSteps').textContent=String(steps);
+  $('rCeil').textContent=ceil;
+  $('rBarFill').classList.toggle('free', isFree);
+  $('rBarFill').style.width=pct+'%';
+  $('rBarTxt').textContent=isFree
+    ? `Unbounded MU-LOOP — halted after ${steps} steps, with no advance guarantee`
+    : `Used ${steps} of ${ceil} allowed loop steps (${pct}%)`;
+  $('rLog').innerHTML=logs.map((l,i)=>`<div class="${i===logs.length-1?(out==='NO'?'warn':'ok'):''}">${l}</div>`).join('');
+}
+function loadProg(key){
+  runCur=key;
+  const p=PROGS[key];
+  $('runCode').textContent=p.code;
+  $('inALbl').firstChild.textContent=p.lblA+' ';
+  $('inA').min=p.minA; $('inA').max=p.maxA; $('inA').value=p.defA;
+  $('inBLbl').style.display=p.showB?'flex':'none';
+  if(p.showB){$('inBLbl').firstChild.textContent=p.lblB+' '; $('inB').value=p.defB;}
+  $('runHint').textContent=p.hint;
+  runProg();
+}
+$('runBtns').onclick=e=>{
+  const b=e.target.closest('[data-p]'); if(!b)return;
+  $('runBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  loadProg(b.dataset.p);
+};
+$('runBtn').onclick=runProg;
+
+/* ===== 3. Exercise Classifier ===== */
+const EXERCISES=[
+  {name:'FACTORIAL [N]', cat:'yes', badge:'BlooP: YES',
+   desc:'Compute N! = 1 × 2 × … × N.',
+   ans:'One bounded loop of N multiplications. Classic primitive recursive function.'},
+  {name:'PRIME-BEYOND [N]', cat:'yes', badge:'BlooP: YES',
+   desc:'Return the smallest prime strictly greater than N.',
+   ans:'Looks unbounded — until Euclid’s proof gives a guaranteed ceiling! There is always a prime ≤ N! + 1 (and by Bertrand’s postulate, ≤ 2N for N ≥ 2), so BlooP can loop up to that ceiling.'},
+  {name:'PERFECT? [N]', cat:'yes', badge:'BlooP: YES',
+   desc:'YES if N equals the sum of its proper divisors (e.g. 28 = 1+2+4+7+14).',
+   ans:'Only needs to test divisors from 1 up to N − 1 — an obvious ceiling.'},
+  {name:'PERFECT [N]', cat:'open', badge:'No ceiling known',
+   desc:'Return the N-th perfect number (e.g. PERFECT[2] = 28).',
+   ans:'Nobody knows if infinitely many perfect numbers even exist, let alone an upper bound on where the N-th one sits — so no BlooP ceiling is known.'},
+  {name:'FERMAT? [N]', cat:'yes', badge:'BlooP: YES (since 1995!)',
+   desc:'YES if A^N + B^N = C^N has positive whole-number solutions.',
+   ans:'In 1979 this was wide open! After Andrew Wiles proved Fermat’s Last Theorem in 1995, the answer is shockingly trivial in BlooP: YES if N = 1 or N = 2, and NO for every N ≥ 3.'},
+  {name:'TORTOISE-PAIR? [M, N]', cat:'yes', badge:'BlooP: YES',
+   desc:'YES if both M and M + N are prime.',
+   ans:'Just two bounded calls to PRIME? — completely primitive recursive.'},
+  {name:'TORTOISE? [N]', cat:'open', badge:'No ceiling known',
+   desc:'YES if N is the difference of two odd primes.',
+   ans:'Asks whether some M makes TORTOISE-PAIR?[M, N] true. With no known upper bound on M, we have no BlooP program (though FlooP can search endlessly).'},
+  {name:'MIU-PROOF-PAIR? [M, N]', cat:'yes', badge:'BlooP: YES',
+   desc:'YES if Gödel number M codes a valid MIU derivation ending in string N.',
+   ans:'Checking a finished derivation only inspects the finite digits already inside M — bounded and BlooP-computable! (The same holds for TNT-PROOF-PAIR?.)'},
+  {name:'MIU-THEOREM? [N]', cat:'yes', badge:'BlooP: YES',
+   desc:'YES if Gödel number N codes a theorem of the MIU-system.',
+   ans:'A brute-force tree search looks unbounded, but Chapter I’s shortcut saves us: a string is an MIU-theorem if and only if it starts with M, uses only I/U after, and its I-count is not a multiple of 3 — a simple BlooP test!'},
+  {name:'TNT-THEOREM? [N]', cat:'no', badge:'Impossible in BlooP',
+   desc:'YES if Gödel number N codes a theorem of TNT.',
+   ans:'Not BlooP-computable — and in fact Church’s theorem proves no terminating FlooP program can decide TNT theoremhood either! (FlooP can only semi-decide it by listing derivations forever.)'}
+];
+let exFilter='all', exRevealed=new Set();
+function drawEx(){
+  const items=EXERCISES.filter(x=>exFilter==='all'||x.cat===exFilter);
+  $('exGrid').innerHTML=items.map(x=>{
+    const open=exRevealed.has(x.name);
+    const bcls=x.cat==='yes'?'yes':(x.cat==='open'?'open':'no');
+    return `<div class="ex-item">
+      <div class="ex-top">
+        <span class="ex-name">${x.name}</span>
+        ${open?`<span class="ex-badge ${bcls}">${x.badge}</span>`:`<button class="ghost small" data-rev="${x.name}">Reveal</button>`}
+      </div>
+      <p class="ex-desc">${x.desc}</p>
+      ${open?`<div class="ex-ans">${x.ans}</div>`:''}
+    </div>`;
+  }).join('');
+  const allShown=items.length>0&&items.every(x=>exRevealed.has(x.name));
+  $('exToggleAll').textContent=allShown?'Hide all answers':'Reveal all answers';
+}
+$('exGrid').onclick=e=>{
+  const b=e.target.closest('[data-rev]'); if(!b)return;
+  exRevealed.add(b.dataset.rev); drawEx();
+};
+$('exFilt').onclick=e=>{
+  const b=e.target.closest('[data-f]'); if(!b)return;
+  exFilter=b.dataset.f;
+  $('exFilt').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawEx();
+};
+$('exToggleAll').onclick=()=>{
+  const items=EXERCISES.filter(x=>exFilter==='all'||x.cat===exFilter);
+  const allShown=items.every(x=>exRevealed.has(x.name));
+  if(allShown) items.forEach(x=>exRevealed.delete(x.name));
+  else items.forEach(x=>exRevealed.add(x.name));
+  drawEx();
+};
+
+/* ===== 4. Cantor's Diagonal Machine ===== */
+let diagMode='math', diagStep=false, diagClash=-1;
+let realRows=[
+  [1,4,1,5,9,2],
+  [3,3,3,3,3,3],
+  [7,1,8,2,8,1],
+  [4,1,4,2,1,3],
+  [5,0,0,0,0,0],
+  [2,7,1,8,2,8]
+];
+let realSnuck=0;
+
+function drawDiag(){
+  const act=$('diagActions'), tbl=$('diagTable'), out=$('diagOut');
+  if(diagMode==='math'){
+    const names=['De Morgan','Abel','Boole','Brouwer','Sierpinski','Weierstrass'];
+    const diag=names.map((n,i)=>n[i]);
+    const shifted=diag.map(ch=>String.fromCharCode(ch.charCodeAt(0)-1));
+    act.innerHTML=`<button class="small" id="dAct1">${diagStep?'Reset diagonal':'Subtract 1 from diagonal'}</button>`;
+    let h='<table class="dtable"><thead><tr><th>#</th>';
+    for(let c=0;c<6;c++) h+=`<th>Pos ${c+1}</th>`;
+    h+='<th>Rest of name</th></tr></thead><tbody>';
+    names.forEach((n,r)=>{
+      h+=`<tr><td class="lbl">${r+1}</td>`;
+      for(let c=0;c<6;c++){
+        const ch=n[c]||'';
+        const isD=c===r;
+        h+=`<td class="${isD?'diag':''}">${ch}</td>`;
+      }
+      h+=`<td style="text-align:left;color:var(--ink2)">${n.slice(6)}</td></tr>`;
+    });
+    h+='</tbody></table>';
+    tbl.innerHTML=h;
+    if(!diagStep){
+      out.innerHTML=`<b>Dialogue's gold box:</b> The bold diagonal reads <span class="mono">${diag.join('')}</span>. Click <b>Subtract 1 from diagonal</b> to follow the box's inscription ("find Bach in Leipzig").`;
+    }else{
+      out.innerHTML=`<b>Shifted −1 letter by letter:</b> <span class="mono">${diag.join('-')}</span> → <span class="mono">${shifted.join('')}</span>! Either the list is incomplete (it left out Georg Cantor!) or Cantor isn't a Great Mathematician — and Bach's own title in Leipzig was <i>Cantor</i>.`;
+    }
+    $('dAct1').onclick=()=>{diagStep=!diagStep; drawDiag();};
+  }else if(diagMode==='reals'){
+    const n=realRows.length;
+    const diag=realRows.map((row,i)=>row[i]);
+    const esc=diag.map(d=>(d+9)%10);
+    act.innerHTML=`<button class="small" id="dAct1">Sneak d into the list!</button>`+
+      `<button class="ghost small" id="dAct2">Randomize rows</button>`+
+      `<button class="ghost small" id="dAct3">Reset</button>`;
+    let h='<table class="dtable"><thead><tr><th>Row</th>';
+    for(let c=0;c<n;c++) h+=`<th>d<sub>${c+1}</sub></th>`;
+    h+='<th>…</th></tr></thead><tbody>';
+    realRows.forEach((row,r)=>{
+      h+=`<tr><td class="lbl">r(${r+1}) = .</td>`;
+      for(let c=0;c<n;c++){
+        h+=`<td class="${c===r?'diag':''}">${row[c]}</td>`;
+      }
+      h+='<td>…</td></tr>';
+    });
+    h+='</tbody></table>';
+    tbl.innerHTML=h;
+    out.innerHTML=`<b>Diagonal digits:</b> <span class="mono">${diag.join(' ')}</span> → subtract 1 (mod 10) → escapee <span class="mono">d = .${esc.join('')}…</span><br>`+
+      `Differs from r(1) at digit 1, from r(2) at digit 2, …, from r(${n}) at digit ${n}.`+
+      (realSnuck?` <b>Tried sneaking d in ${realSnuck} time${realSnuck>1?'s':''}</b> — and the diagonal immediately forged a brand-new escapee!`:'');
+    $('dAct1').onclick=()=>{
+      if(realRows.length>=9){realRows.pop();}
+      const nextLen=realRows.length+1;
+      const newD=esc.slice();
+      while(newD.length<nextLen) newD.push((newD.length*3+1)%10);
+      realRows.forEach((row,idx)=>{while(row.length<nextLen) row.push((row[row.length-1]+idx+2)%10);});
+      realRows.unshift(newD.slice(0,nextLen));
+      realSnuck++; drawDiag();
+    };
+    $('dAct2').onclick=()=>{
+      realRows=Array.from({length:6},()=>Array.from({length:6},()=>Math.floor(Math.random()*10)));
+      realSnuck=0; drawDiag();
+    };
+    $('dAct3').onclick=()=>{
+      realRows=[[1,4,1,5,9,2],[3,3,3,3,3,3],[7,1,8,2,8,1],[4,1,4,2,1,3],[5,0,0,0,0,0],[2,7,1,8,2,8]];
+      realSnuck=0; drawDiag();
+    };
+  }else{
+    const fns=[
+      {name:'#1: 0',       f:n=>0},
+      {name:'#2: N + 1',   f:n=>n+1},
+      {name:'#3: 2 × N',   f:n=>2*n},
+      {name:'#4: N²',      f:n=>n*n},
+      {name:'#5: N³',      f:n=>n*n*n}
+    ];
+    act.innerHTML=fns.map((fn,i)=>`<button class="ghost small ${diagClash===i?'on':''}" data-cl="${i}">Suppose Bluediag = #${i+1}</button>`).join('');
+    let h='<table class="dtable"><thead><tr><th>Blue Program</th>';
+    for(let n=1;n<=5;n++) h+=`<th>N = ${n}</th>`;
+    h+='</tr></thead><tbody>';
+    fns.forEach((fn,r)=>{
+      h+=`<tr><td class="lbl">${fn.name}</td>`;
+      for(let c=0;c<5;c++){
+        const val=fn.f(c+1);
+        const cls=r===c?(diagClash===r?'clash':'diag'):'';
+        h+=`<td class="${cls}">${val}</td>`;
+      }
+      h+='</tr>';
+    });
+    const bdiag=fns.map((fn,i)=>fn.f(i+1)+1);
+    h+=`<tr><td class="lbl" style="color:var(--godel)">Bluediag [N]</td>`;
+    bdiag.forEach((v,i)=>h+=`<td class="${diagClash===i?'clash':''}" style="font-weight:700;color:var(--godel)">${v}</td>`);
+    h+='</tr></tbody></table>';
+    tbl.innerHTML=h;
+    if(diagClash<0){
+      out.innerHTML=`<b>Bluediag [N] = 1 + Blueprogram{#N} [N]:</b> on N = 1..5 it gives <span class="mono">${bdiag.join(', ')}</span>. Click any button above to see what happens if you claim <i>Bluediag</i> is already on the list!`;
+    }else{
+      const k=diagClash+1, base=fns[diagClash].f(k);
+      out.innerHTML=`<b>Contradiction at N = ${k}!</b> Program #${k} gives <span class="mono">${base}</span> on input ${k}, while <i>Bluediag</i>[${k}] = 1 + ${base} = <span class="mono">${base+1}</span>. They cannot match at cell (${k}, ${k}), so <i>Bluediag</i> cannot be Blue Program #${k} — or any Blue Program at all!`;
+    }
+    act.onclick=e=>{
+      const b=e.target.closest('[data-cl]'); if(!b)return;
+      diagClash=+b.dataset.cl; drawDiag();
+    };
+  }
+}
+$('diagTabs').onclick=e=>{
+  const b=e.target.closest('[data-m]'); if(!b)return;
+  diagMode=b.dataset.m; diagStep=false; diagClash=-1;
+  $('diagTabs').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawDiag();
+};
+
+function drawAll(){
+  drawGB();
+  if(lastWond) drawWondPlot(lastWond);
+}
+loadProg('pow');
+drawEx();
+drawDiag();
+addEventListener('resize',()=>requestAnimationFrame(drawAll));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>requestAnimationFrame(drawAll)).observe(document.querySelector('main'));
+}
+requestAnimationFrame(drawAll);
+</script>
+</body>
+</html>
