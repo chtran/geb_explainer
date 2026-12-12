@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · SHRDLU, Toy of Man's Designing + Chapter XVIII: Artificial Intelligence: Retrospects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* SHRDLU blocks world & subgoal panel */
+.bw-log{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:11px 14px;margin-top:10px;font:14px/1.5 Inter,sans-serif;color:var(--ink2)}
+.bw-log .u{color:var(--godel);font-weight:600}
+.bw-log .r{color:var(--bach);font-weight:600;font-family:"JetBrains Mono",monospace;font-size:13px}
+.bw-stack{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.bw-stack li{font:13px/1.4 "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--escher);border-radius:6px;padding:5px 9px;color:var(--ink)}
+.bw-stack li.top{border-left-color:var(--gold);background:var(--gold-tint)}
+
+/* Turing objections & arithmetic clue */
+.obj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+@media (max-width:640px){.obj-grid{grid-template-columns:repeat(2,1fr)}}
+.obj-btn{text-align:left;padding:7px 10px;font-size:12.5px;line-height:1.3}
+.pout{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:0 10px 10px 0;padding:13px 16px;margin-top:10px}
+.pout .pk{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--godel)}
+.pout h4{margin:4px 0 6px;font-size:20px;font-weight:600}
+.pout p{margin:0 0 7px;font-size:16px}
+.pout p:last-child{margin-bottom:0}
+
+/* Comparison / spectrum table */
+.spec{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:12px 0}
+.spec th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
+.spec td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.spec td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+@media (max-width:640px){.spec td:first-child{white-space:normal}.spec{font-size:13.5px}}
+
+/* Terminal excerpt box (ELIZA / PARRY) */
+.termwin{font:13.5px/1.55 "JetBrains Mono",monospace;font-variant-ligatures:none;background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:12px 0}
+.termwin .p1{color:var(--bach);font-weight:600}
+.termwin .p2{color:var(--godel);font-weight:600}
+
+/* Domain taxonomy grid */
+.domgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+@media (max-width:680px){.domgrid{grid-template-columns:1fr}}
+.domcard{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--godel);border-radius:10px;padding:11px 14px;font:14px/1.45 Inter,sans-serif;color:var(--ink2)}
+.domcard b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:3px}
+.domcard.e{border-top-color:var(--escher)}
+.domcard.b{border-top-color:var(--bach)}
+.domcard.g{border-top-color:var(--gold)}
+
+/* Shandy dog-and-bone lab */
+.dmetrics{display:flex;gap:18px;flex-wrap:wrap;font:500 13.5px Inter,sans-serif;color:var(--ink2);margin:8px 0}
+.dmetrics b{color:var(--ink);font-size:18px;font-family:"JetBrains Mono",monospace}
+.dmetrics .warn{color:var(--bach)}
+.dmetrics .good{color:var(--escher)}
+
+/* Little Turing test & PLANNER stepper */
+.lt-quote{font:italic 18px/1.5 "EB Garamond",Georgia,serif;background:var(--field);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin:10px 0;color:var(--ink)}
+.lt-verdict{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--escher);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:10px;font:14.5px/1.5 Inter,sans-serif;color:var(--ink2)}
+.lt-verdict b{color:var(--ink)}
+
+.pl-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:740px){.pl-wrap{grid-template-columns:1fr}}
+.pl-goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.pl-goals li{font:13px/1.45 "JetBrains Mono",monospace;background:var(--well);border:1px solid var(--rule);border-radius:8px;padding:7px 10px;color:var(--ink2);transition:.2s}
+.pl-goals li.act{border-color:var(--gold);background:var(--gold-tint);color:var(--ink);font-weight:500}
+.pl-goals li.ok{border-color:var(--escher);background:var(--escher-tint);color:var(--ink)}
+.pl-goals li.fail{border-color:var(--bach);background:var(--bach-tint);color:var(--bach)}
+.pl-state{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:11px 14px;font:13.5px/1.5 Inter,sans-serif;color:var(--ink2)}
+.pl-state .bind{font:500 13px "JetBrains Mono",monospace;color:var(--ink);margin:4px 0 8px}
+
+/* Ladder steps */
+.ladder{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.lstep{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:10px;padding:9px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.lstep b{color:var(--ink);font-size:14px}
+.lstep.e{border-left-color:var(--escher)}
+.lstep.b{border-left-color:var(--bach)}
+.lstep.g{border-left-color:var(--gold)}
+@media (max-width:600px){.lstep{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body data-chapter="19-ch18-artificial-intelligence-retrospects">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 19 · Part II: EGB</div>
+  <h1>SHRDLU, Toy of Man's Designing <span style="color:var(--ink2)">+</span> <em>Artificial Intelligence: Retrospects</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">A simulated robot arm chats in crisp English about a tabletop of colored blocks, explaining not only what it moved but why. Chapter XVIII then surveys the first thirty years of Artificial Intelligence — from Alan Turing's imitation game through chess, geometry, computer music and gibberish generators — to uncover the field's deepest bottleneck: how knowledge is represented.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-turing">2 · Turing &amp; his test</a>
+    <a href="#s-eliza">3 · ELIZA, Parry &amp; Tesler</a>
+    <a href="#s-games">4 · Games &amp; originality</a>
+    <a href="#s-space">5 · Problem space</a>
+    <a href="#s-knowledge">6 · Knowledge</a>
+    <a href="#s-shrdlu">7 · Grammars &amp; SHRDLU</a>
+    <a href="#s-recap">8 · Recap</a>
+    <a href="#s-modern">9 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>SHRDLU, Toy of Man's Designing</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>A conversation in a tabletop world</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> Unlike every earlier dialogue, this one is adapted almost directly from a real computer transcript: Terry Winograd's 1972 paper on his MIT program <b>SHRDLU</b>. Hofstadter flips the roles for fun. Visitor <b>Eta Oin</b> enters the MIT AI Lab and meets the young program SHRDLU, who invites her to test a newly developed human named <b>Dr. Tony Earrwig</b>. As Eta Oin types commands about a simulated <span class="term">blocks world</span> of colored cubes, blocks, pyramids and a box, Dr. Earrwig leans over her shoulder commenting on how SHRDLU's mind works.</p>
+      <p>Across forty-four exchanges, SHRDLU looks startlingly intelligent inside its small universe. Told to pick up a big red block, it first moves a green cube out of the way unasked. Told to grasp "the pyramid," it refuses because three pyramids sit on the table; moments later, once a blue pyramid is mentioned, "the pyramid" resolves cleanly to that one. It handles negatives, nested clauses, invented superlatives ("the littlest pyramid"), logical combinations ("both of the red blocks and either a green cube or a pyramid"), and ambiguous phrasing — asking whether "on top of green cubes" means directly touching or anywhere above.</p>
+      <p>SHRDLU also remembers its own past motives. When Eta Oin asks <i>"Why?"</i> four times in a row, it climbs its plan one rung at a time — from clearing a green pyramid, to cleaning off the red cube, to placing it on a green cube, to stacking the tower, stopping at <i>"BECAUSE YOU ASKED ME TO."</i> It rejects a loaded question ("Why did you drop superblock?"), learns ownership facts, absorbs a new word definition ("a steeple is a stack which contains two green cubes and a pyramid"), and immediately builds one. Yet asked whether a pyramid can support a pyramid, it answers <i>"I DON'T KNOW"</i> — even though its code forbids it — because SHRDLU cannot inspect its own <span class="term">procedures</span>.</p>
+      <p><b>Wordplay and music.</b> "Dr. Tony Earrwig" is an anagram of <i>Terry Winograd</i>, and "Eta Oin" + "SHRDLU" spell <b>ETAOIN SHRDLU</b> — the twelve commonest English letters in order, arranged down the first two columns of a Linotype typesetting keyboard. The title puns on Bach's <i>Jesu, Joy of Man's Desiring</i> (<span class="term">Cantata</span> BWV 147), where a serene <span class="term">chorale</span> floats above rippling triplets — much as SHRDLU's English replies float above ceaseless underlying code.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Step through SHRDLU's blocks world</h3>
+        <p class="small-note" style="margin-top:0">Pick a moment from Eta Oin's session to see the tabletop shift and watch how SHRDLU resolves pronouns, plans subgoals, or disambiguates grammar. <i>(Simplified 2D view of Winograd's scene.)</i></p>
+        <div class="row" id="bwBtns">
+          <button class="ghost small on" data-st="0">1 · Clear &amp; pick up</button>
+          <button class="ghost small" data-st="1">2 · Resolve "one" &amp; "it"</button>
+          <button class="ghost small" data-st="2">3 · Stack red + green</button>
+          <button class="ghost small" data-st="3">4 · Four "Why?"s</button>
+          <button class="ghost small" data-st="4">5 · Ambiguity &amp; steeple</button>
+        </div>
+        <canvas id="bwCanvas" height="225" role="img" aria-label="Simplified 2D diagram of SHRDLU's blocks world"></canvas>
+        <div class="bw-log" id="bwLog"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">Hear the Cantata 147 texture</h3>
+        <p class="small-note" style="margin-top:0">A simplified G-major sketch inspired by <i>Jesu, Joy of Man's Desiring</i> (BWV 147): a steady chorale melody gliding over rippling triplets and a walking bass.</p>
+        <canvas id="bwvCanvas" height="150" role="img" aria-label="Piano roll of Cantata 147 chorale and triplet sketch"></canvas>
+        <div class="legend" style="margin-top:6px">
+          <span><i class="sw" style="background:var(--bach)"></i>Chorale melody</span>
+          <span><i class="sw" style="background:var(--godel)"></i>Rippling triplets</span>
+          <span><i class="sw" style="background:var(--escher)"></i>Bass line</span>
+        </div>
+        <div class="row">
+          <button id="bwvPlay">▶ Play Cantata 147 sketch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intuit"><b>The idea the dialogue sets up</b>SHRDLU shows that a program can carry on a remarkably coherent, purposeful conversation when its <span class="term">parser</span>, <span class="term">semantics</span> and world knowledge are woven tightly together — yet it remains confined to a tiny tabletop and blind to its own code. Chapter XVIII now steps back to tell the larger story of Artificial Intelligence, asking how we test whether a machine thinks, why early projects hit unexpected walls, and what makes SHRDLU tick under the hood.</div>
+</section>
+
+<div class="half"><div class="hk">Chapter XVIII</div><div class="ht"><em>Artificial Intelligence: Retrospects</em></div></div>
+
+<!-- 2 -->
+<section id="s-turing">
+  <div class="sec-head"><div class="num">2</div><h2>Alan Turing and the imitation game</h2></div>
+  <p>Chapter XVIII opens with <b>Alan Mathison Turing</b> (1912–1954), whose 1950 <i>Mind</i> article <i>"Computing Machinery and Intelligence"</i> launched the debate over thinking machines. In 1937 he invented the <span class="term">Turing machine</span> and proved the unsolvability of the <span class="term">halting problem</span> (<a class="xref" href="../18-ch17-church-turing-tarski-and-others/">Chapter XVII</a>); in the 1940s he helped build electronic computers in Britain and defended AI against early critics.</p>
+  <p>From his mother Sara's biography, Hofstadter sketches Turing the person: an eccentric, humorous runner, cyclist, self-taught violinist, Dickens fan (<i>The Pickwick Papers</i>), and student of biological <span class="term">morphogenesis</span>. With David Champernowne, he invented "round-the-house chess" and <b>Turochamp</b>, the first chess <span class="term">algorithm</span>. He died at forty-one of cyanide poisoning, leaving a legacy across all of computer science.</p>
+
+  <div class="step-h"><span class="sn">1</span>The three-party imitation game</div>
+  <p>Turing begins with <i>"Can machines think?"</i> Because "machine" and "think" are too blurry, he replaces the question with an operational experiment — the <b>imitation game</b>, or <span class="term">Turing test</span>. Three players participate: a man (A), a woman (B), and a hidden interrogator (C) linked only by teleprinter so voice and appearance stay hidden. First A tries to fool C into misidentifying who is the woman while B helps C; then a computer replaces A. Will C guess wrongly just as often against the machine as against a human?</p>
+  <p>The teleprinter separates intellect from anatomy — we should not penalize a machine for losing a beauty pageant, nor a human for losing a race to an airplane. Turing notes the test may even be biased against machines (a human impersonating a computer would be exposed by slow arithmetic) and that a machine might think in a non-human style. Still, if a machine passes, the objection vanishes. Turing predicted that by 2000, educated people would speak of machines thinking without expecting contradiction.</p>
+
+  <div class="step-h"><span class="sn">2</span>The subtle clue in Turing's sample dialogue</div>
+  <p>In Turing's imagined passing dialogue, the witness declines to write a sonnet on Scotland's Forth Bridge (<i>"I never could write poetry"</i>), pauses fifteen seconds before announcing a chess checkmate (<i>"R-R8 mate"</i>), and — asked to add <b>34,957 + 70,764</b> — pauses thirty seconds and answers <b>105,621</b>. Few readers notice the sum is wrong: the true answer is <b>105,721</b>, off by 100. For a human, that is an ordinary slip; for a machine, Hofstadter notes, five distinct explanations open up:</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Why did Turing's witness say 105,621?</h3>
+    <p class="small-note" style="margin-top:0">Click Hofstadter's five explanations for the thirty-second pause and wrong sum to see how the same surface mistake can point to completely different inner mechanisms.</p>
+    <div class="row" id="clueBtns">
+      <button class="ghost small on" data-c="0">1 · Hardware fluke</button>
+      <button class="ghost small" data-c="1">2 · Reproducible bug</button>
+      <button class="ghost small" data-c="2">3 · Programmer's ploy</button>
+      <button class="ghost small" data-c="3">4 · Honest epiphenomenon</button>
+      <button class="ghost small" data-c="4">5 · The machine's own joke</button>
+    </div>
+    <div class="pout" id="clueOut"></div>
+  </div>
+
+  <div class="step-h"><span class="sn">3</span>Turing's nine anticipated objections</div>
+  <p>Expecting fierce pushback, Turing cataloged nine objections to thinking machines and answered each with dry wit. Hofstadter lists all nine — noting that much of <i>Gödel, Escher, Bach</i> is his own extended reply to them — and singles out two in particular: Professor Jefferson's <b>Argument from Consciousness</b> (to which Turing replies with an imagined interrogation about Shakespeare's <i>"Shall I compare thee to a summer's day?"</i> and whether Mr. Pickwick makes Christmas count as a "winter's day"), and Objection 9, <b>Extra-Sensory Perception</b>. Hofstadter is struck both that some reprints quietly delete Objection 9 and that Turing himself reluctantly took ESP seriously out of strict deference to statistical studies of the day, whereas Hofstadter doubts ESP exists.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Explore all nine of Turing's objections</h3>
+    <p class="small-note" style="margin-top:0">Select any objection from Turing's 1950 paper to inspect its claim, Turing's counter-move, and where it connects to the rest of the book.</p>
+    <div class="obj-grid" id="objBtns">
+      <button class="ghost obj-btn on" data-o="0">1 · Theological</button>
+      <button class="ghost obj-btn" data-o="1">2 · Heads in the Sand</button>
+      <button class="ghost obj-btn" data-o="2">3 · Mathematical (Lucas)</button>
+      <button class="ghost obj-btn" data-o="3">4 · Consciousness</button>
+      <button class="ghost obj-btn" data-o="4">5 · Various Disabilities</button>
+      <button class="ghost obj-btn" data-o="5">6 · Lady Lovelace</button>
+      <button class="ghost obj-btn" data-o="6">7 · Nervous Continuity</button>
+      <button class="ghost obj-btn" data-o="7">8 · Informality</button>
+      <button class="ghost obj-btn" data-o="8">9 · Extra-Sensory (ESP)</button>
+    </div>
+    <div class="pout" id="objOut"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s-eliza">
+  <div class="sec-head"><div class="num">3</div><h2>ELIZA, PARRY, and Tesler's Theorem</h2></div>
+  <p>SHRDLU genuinely tracks a small world. By contrast, two famous early chatbots — Joseph Weizenbaum's <b>Doctor</b> (a script for his program <b>ELIZA</b>, imitating a nondirective psychotherapist) and Kenneth Colby's <b>PARRY</b> (imitating a paranoid patient) — relied on shallow keyword matching and fill-in-the-blank templates. When researchers wired the two programs together over a computer network, their mutual bluffing collapsed into comic repetition: PARRY muttered <i>"I don't get you,"</i> and Doctor dutifully swapped pronouns to ask <i>"Do you wish that you did get I?"</i></p>
+
+  <div class="termwin" aria-label="Paraphrased sketch of PARRY meeting Doctor">
+    <div><span class="p1">PARRY:</span> I don't understand your motives.</div>
+    <div><span class="p2">DOCTOR:</span> Why don't you understand my motives?</div>
+    <div><span class="p1">PARRY:</span> You harp on the same questions too much.</div>
+    <div><span class="p2">DOCTOR:</span> What does that similarity suggest to you?</div>
+    <div><span class="p1">PARRY:</span> I don't get you.</div>
+    <div><span class="p2">DOCTOR:</span> Do you wish that you did get I?</div>
+  </div>
+
+  <p>Yet when humans chatted with ELIZA, Weizenbaum reported in <i>Computer Power and Human Reason</i> that users demanded privacy and insisted, even after seeing the simple template code, that Doctor truly understood them. Without a model of how software works, people project their own mind onto fluent English — the <span class="term">ELIZA effect</span>.</p>
+  <p>Does that break the Turing test? Critics proposed upgrading the judge to a Nobel laureate or a computer, but Hofstadter disagrees: ELIZA's users were not playing an adversarial game. Under sharp, skeptical questioning, shallow templates shatter within minutes, so Turing's test stands unmodified.</p>
+
+  <div class="step-h"><span class="sn">1</span>Why awe fades: Tesler's Theorem</div>
+  <p>Surveying AI's history — from Pascal and Leibniz's calculating wheels, through Boole and De Morgan's "laws of thought" (<span class="term">Propositional Calculus</span>, <a class="xref" href="../08-ch07-the-propositional-calculus/#s-strings">Chapter VII</a>) and Charles Babbage's engine, to electronic computers — Hofstadter notes a curious shift. Early builders felt awe before a "Giant Electronic Brain," yet smarter modern programs barely raise an eyebrow. Larry Tesler captured this moving goalpost in <span class="term">Tesler's Theorem</span>: <i>"AI is whatever hasn't been done yet."</i> Once a mental skill becomes an algorithm, people stop calling it thinking.</p>
+  <p>Hofstadter maps the main domains AI had tackled by the late 1970s:</p>
+  <div class="domgrid">
+    <div class="domcard"><b>Language &amp; Translation</b>Dictionary lookup vs. internal meaning languages; parsing, paraphrasing, pronouns, and text or haiku generation.</div>
+    <div class="domcard e"><b>Games &amp; Math</b>Chess, checkers, Go, bridge, poker; logic and geometry theorem proving; symbolic integration.</div>
+    <div class="domcard b"><b>Perception (Vision &amp; Hearing)</b>Reading printed or handwritten characters (including Chinese and Japanese), scene segmentation, faces, and continuous speech.</div>
+    <div class="domcard g"><b>Creativity, Analogy &amp; Learning</b>Poetry, stories, art and music; geometric analogies; parameter tuning and concept formation.</div>
+  </div>
+  <p>AI's first practical task — <b>mechanical translation</b> — delivered its earliest wake-up call. Pioneers expected dictionary lookup plus word reordering to translate Russian into English, but programs drowned in ambiguity. Even a human with a dictionary cannot translate reliably without building a mental model of the situation described.</p>
+</section>
+
+<!-- 4 -->
+<section id="s-games">
+  <div class="sec-head"><div class="num">4</div><h2>Games, learning, and who counts as the author</h2></div>
+  <p><b>Computer chess</b> taught the same lesson. Early optimists expected blistering <span class="term">look-ahead</span> speed to crush human grandmasters, yet twenty-five years later programs still trailed top humans. As <a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-chunking">Chapter X</a> showed, grandmasters perceive meaningful configurations through <span class="term">chunking</span> and apply flexible <span class="term">heuristics</span> rather than inspecting sixty-four isolated squares.</p>
+  <p>Hofstadter notes an alternative to deep tree search: <i>look-ahead-less chess</i> — reading the board, forming a plan via heuristics, and picking a move directly. Good heuristics are "flattened" look-ahead, compressing searched futures into instant intuition. Could a program teach itself to flatten search into intuition?</p>
+
+  <div class="step-h"><span class="sn">1</span>Arthur Samuel's recursive checkers loop</div>
+  <p><b>Arthur Samuel</b> did exactly that for checkers in the late 1950s. His program scored each board two ways: a slow, dynamic look-ahead score <i>D</i> and a fast <span class="term">static evaluation function</span> <i>S</i> built from adjustable <span class="term">parameters</span>. On every move, it played using <i>D</i> and nudged <i>S</i>'s parameters to match <i>D</i> more closely.</p>
+  <p>Inside lies a neat recursive loop: searching seven moves ahead reaches thousands of end positions that must be scored by <i>S</i>. Improving <i>S</i> sharpens future searches <i>D</i>, giving <i>S</i> an even better target to flatten. Samuel's program reached championship play and routinely beat Samuel himself — puncturing the dismissal that a program "only reflects its programmer's skill" (just as a calculator outraces its builder on digits of &pi;). Yet a 1961 committee including former world champion Max Euwe estimated chess's vastly larger branching made the method a million times harder to transfer.</p>
+
+  <div class="step-h"><span class="sn">2</span>Originality, Pappus's proof, and the meta-author</div>
+  <p>When a program surprises its creator, who gets credit? Around 1960, <b>Herbert Gelernter</b> gave his geometry theorem-prover Euclid's <span class="term">pons asinorum</span> — prove the base angles of isosceles triangle <i>PAP'</i> (<i>AP</i> = <i>AP'</i>) are equal. Textbooks draw a bisecting line. Gelernter's program drew no extra line: it treated <i>PAP'</i> and its mirror reflection <i>P'AP</i> as two triangles with matching sides, declared them congruent, and concluded their base angles are equal — rediscovering Pappus's 300 A.D. gem.</p>
+  <p>Hofstadter's test for credit is crisp: if a surprise traces straight back to a simple, near-the-surface mechanism, it was lurking in the programmer's design (Gelernter's machine did not keep producing breakthroughs). Only when low-level code no longer explains <i>why</i> an insight emerged does the human become the <span class="term">meta-author</span> and the program the author.</p>
+
+  <div class="step-h"><span class="sn">3</span>Who composes computer music — and who is "I"?</div>
+  <p>At Bell Labs, <b>Max Mathews</b> fed a computer two marches — <i>When Johnny Comes Marching Home</i> (6/8, E minor) and <i>The British Grenadiers</i> (2/4, F major) — and wrote a deterministic recipe to morph one into the other and back. Mathews called the result rhythmically intriguing yet musically "nauseating," stressing that the computer was no composer; crediting it is like crediting a book to an automatic hyphenator.</p>
+  <p>That raises a deeper question: what does <b>"I"</b> or <b>"me"</b> attach to? Fingering <b>"WASH ME"</b> on a dusty truck jokes about shifting levels; in <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-dialogue"><i>Contracrostipunctus</i> (page 05)</a> and <span class="term">Gödel's sentence G</span>, "I" refers to the record or formula itself. In life, though, we trace "I" to a sentient being we can map ourselves onto. Until a music program holds rich <span class="term">active symbols</span> (<a class="xref" href="../12-ch11-brains-and-thoughts/#s-symbols">Chapter XI</a>) and a sense of self, Hofstadter will not call it a composer.</p>
+</section>
+
+<!-- 5 -->
+<section id="s-space">
+  <div class="sec-head"><div class="num">5</div><h2>Problem reduction, Shandy's fence, and changing space</h2></div>
+  <p>Early theorem-provers in the <span class="term">Predicate Calculus</span> faced a search much like hunting for <b>MU</b> in the MIU-system. By Church's Theorem (<a class="xref" href="../18-ch17-church-turing-tarski-and-others/">Chapter XVII</a>), no <span class="term">decision procedure</span> always knows which branch leads to a proof, so heuristics must steer the search.</p>
+  <p>The workhorse strategy is <span class="term">problem reduction</span>: split a hard goal into smaller subgoals and <span class="term">push</span> them onto a <span class="term">stack</span> until each piece is easy to solve directly. Used blindly, it risks infinite <span class="term">recursion</span> — like <span class="term">Zeno's paradoxes</span> (<a class="xref" href="../02-ch01-the-mu-puzzle/#s-race">page 02</a>) or <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-story"><i>Little Harmonic Labyrinth</i> (page 06)</a> — yet used wisely it beats brute-force look-ahead in chess endgames where even fifteen <span class="term">ply</span> of blind search misses a simple plan.</p>
+
+  <div class="step-h"><span class="sn">1</span>Shandy the dog and the hidden gate</div>
+  <p>Why does problem reduction stall? Imagine a dog named <b>Shandy</b> whose bone lands over a wire fence, while an open gate sits fifty feet away. One dog rushes straight to the wire and barks — its subgoal "get through the fence" is impossible. A smarter dog runs <i>away</i> from the bone to the gate, slips through, and doubles back.</p>
+  <p>Both dogs reduce problems; they differ in their <span class="term">problem space</span>. In raw physical space, stepping toward the gate increases straight-line distance to the bone. In a restructured gate-routed space — using a new <span class="term">metric</span> along unobstructed paths — every step toward the gate is steady progress. Humans do this effortlessly on a commute, yet turn into barking dogs whenever a conceptual puzzle hides an invisible fence.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Shandy's fence: switch the problem space</h3>
+    <p class="small-note" style="margin-top:0">Compare how the exact same step toward the open gate looks under two distance metrics. In physical space, a greedy reducer stalls at the fence; in the restructured space, every step lowers the distance to zero.</p>
+    <div class="row" id="dogMode">
+      <button class="ghost small on" data-m="phys">Physical-distance space (stuck)</button>
+      <button class="ghost small" data-m="gate">Restructured gate space (insight)</button>
+      <button id="dogStep" class="small">Step Shandy →</button>
+      <button id="dogReset" class="ghost small">Reset</button>
+    </div>
+    <canvas id="dogCanvas" height="215" role="img" aria-label="Diagram of Shandy the dog, wire fence, open gate, and bone"></canvas>
+    <div class="dmetrics" id="dogMet"></div>
+    <p class="small-note" id="dogNote" style="margin:4px 0 0"></p>
+  </div>
+
+  <div class="step-h"><span class="sn">2</span>M-mode, I-mode, and the Sphex wasp</div>
+  <p>Changing problem space is the heart of <span class="term">M-mode</span> versus <span class="term">I-mode</span> (<a class="xref" href="../02-ch01-the-mu-puzzle/#s-modes">Chapter I, page 02</a>). In the MU-puzzle, lengthening a string looks like retreat until you jump into I-mode and spot an invariant. Like Ramanujan revising his own hypotheses, intelligence works inside a framework <i>and</i> steps outside to judge it — whereas a Sphex wasp (<a class="xref" href="../12-ch11-brains-and-thoughts/#s-lift">Chapter XI</a>) loops in M-mode forever because noticing sameness already requires stepping outside.</p>
+  <p>In mathematics, MIT's <b>MACSYMA</b> (and its integrator <b>SIN</b>) captured a "mathematician's metric" via a complexity gradient that rivaled humans on symbolic integrals. Douglas Lenat's <b>AM</b> started with basic <span class="term">set</span> concepts and a handcrafted sense of "interesting," rediscovering counting, addition, multiplication, primes, and <span class="term">Goldbach's conjecture</span> — before stalling because it could not improve its own notion of interesting.</p>
+</section>
+
+<!-- 6 -->
+<section id="s-knowledge">
+  <div class="sec-head"><div class="num">6</div><h2>The crux of AI: representing knowledge</h2></div>
+  <p>Translation, chess, Shandy's fence and AM all converge on one bottleneck: <b>knowledge representation</b>. Early AI pictured knowledge as passive encyclopedia cards of <span class="term">declarative knowledge</span>, yet a pocket calculator stores its know-how for addition directly in wiring — pure <span class="term">procedural knowledge</span> (<a class="xref" href="../12-ch11-brains-and-thoughts/#s-knowledge">Chapter XI</a>).</p>
+
+  <div class="step-h"><span class="sn">1</span>Why cells keep both DNA and proteins</div>
+  <p>In principle, anything declarative can become procedural and vice versa (<a class="xref" href="../17-ch16-self-ref-and-self-rep/">Chapter XVI</a>). Proceduralists argue that rich data needs an <span class="term">interpreter</span> anyway, so why not make everything procedures? Hofstadter tests that against biology: if true, cells would ditch <span class="term">DNA</span> and store genes in <span class="term">proteins</span>. They don't because the two formats serve opposite needs: linear DNA is compact, easy to copy, and easy to recombine into a new <span class="term">genotype</span>, while folded 3D proteins are terrible templates to copy yet indispensable for reshaping molecules. Minds likewise thrive by switching fluently between facts and active procedures.</p>
+
+  <table class="spec">
+    <thead>
+      <tr><th>Dimension</th><th>Declarative (Data / DNA)</th><th>Procedural (Code / Proteins)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Where it lives</td><td>Explicit, readable entries in a database or tape</td><td>Woven into active routines or hardware wiring</td></tr>
+      <tr><td>Strength</td><td>Easy to inspect, copy, recombine and edit locally</td><td>Fast, direct execution and rich three-dimensional action</td></tr>
+      <tr><td>Weakness</td><td>Needs an interpreter; slow to use without guidance</td><td>Hard to inspect from inside (SHRDLU's blind spot)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="step-h"><span class="sn">2</span>Modularity, backwards chaining, and forgetting</div>
+  <p>Knowledge representation also raises <b>modularity</b>: how cleanly can you revise one piece without tearing the web? Adding a forgotten Axiom 1 to a <span class="term">TNT</span> (<a class="xref" href="../09-ch08-typographical-number-theory/#s-say">Chapter VIII</a>) generator takes a second, yet its consequences diffuse slowly like perfume across a room — and negating Axiom 1 requires erasing every theorem that ever depended on it. That is why transplanting French directly into human neurons is a pipe dream.</p>
+  <p>One AI school stored knowledge as logic formulas and answered queries by <span class="term">backwards chaining</span>: to test <i>"Is Principia Mathematica incomplete?"</i> from <i>"All formal arithmetics are incomplete,"</i> it posts the subgoal <i>"Is Principia Mathematica a formal arithmetic?"</i> and recurses toward known facts, answering <i>"I don't know"</i> if no chain closes. Logic gives crisp <b>deductive awareness</b>, yet struggles with <b>analogical awareness</b> — spotting loose resemblances across overlapping descriptions. And representation explodes the cliché that "computers never forget": bits sitting in <span class="term">memory</span> that no high-level pointer can reach when needed are effectively forgotten on a high level.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-shrdlu">
+  <div class="sec-head"><div class="num">7</div><h2>From nonsense grammars to SHRDLU's tangled knot</h2></div>
+  <p>Hofstadter's own respect for knowledge representation began with a hobby project inspired by "Computer Haiku" and Victor Yngve's work: an Algol <span class="term">Recursive Transition Network</span> (<a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-rtn">Chapter V, page 06</a>) that picked sentence structures at random and printed surreal lines like <i>"The businesslike relationship quacks."</i></p>
+  <p>The novelty faded quickly, revealing a law of boredom: <b>you get bored once you map the boundaries of the space an output comes from.</b> Upgrading the RTN into an <span class="term">ATN</span> with two layers of semantic classes produced eerily plausible prose — so he challenges readers to a "Little Turing Test," mixing nine program outputs with three real sentences from the conceptual-art journal <i>Art-Language</i>.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Try Hofstadter's "Little Turing Test"</h3>
+    <p class="small-note" style="margin-top:0">Below are four representative items from Chapter XVIII's language experiments (from <i>Art-Language</i>, Hofstadter's ATN generator, and Marsha Meredith's koan generator). Pick one, guess whether a human or a program wrote it, and reveal the tell.</p>
+    <div class="row" id="ltBtns">
+      <button class="ghost small on" data-l="0">Sample A</button>
+      <button class="ghost small" data-l="1">Sample B</button>
+      <button class="ghost small" data-l="2">Sample C</button>
+      <button class="ghost small" data-l="3">Sample D</button>
+    </div>
+    <div class="lt-quote" id="ltQuote"></div>
+    <div class="row">
+      <button class="small" id="ltHuman">Guess: Human</button>
+      <button class="small" id="ltProg">Guess: Program</button>
+      <button class="ghost small" id="ltHide">Reset guess</button>
+    </div>
+    <div class="lt-verdict" id="ltOut" style="display:none"></div>
+  </div>
+
+  <p>Behind his ATN's polished <span class="term">syntax</span> sat an utter void: no visual imagery, no model of a serf or an ambassador. Its words were empty formal tokens like <i>p</i> and <i>q</i> in the <span class="term">pq-system</span> (<a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/#s-pq">Chapter II</a>), onto which human readers projected meaning. Unlike Johann Amos Comenius's 1633 dream of a universal language where falsehoods are ungrammatical, surface grammar prints nonsense alongside truth.</p>
+  <p>The same gap appeared in <b>Marsha Meredith's</b> <span class="term">LISP</span> <span class="term">koans</span> generator (where a <span class="term">bug</span> leaked an internal node name — <code>"THE OLD MASTER WALKED FROM A WHITE STONY G0025"</code>) and in <b>music</b>: even though an ATN has universal computing power, great music triggers deep emotional structures in a listener's mind, requiring a grammar of human thought rather than mere note syntax.</p>
+
+  <div class="step-h"><span class="sn">1</span>Inside SHRDLU: syntax, semantics, and PLANNER</div>
+  <p>Now Chapter XVIII circles back to <b>Terry Winograd's SHRDLU</b> (MIT, 1968–70, alongside blocks-world vision projects Hofstadter pairs with Magritte's <i>Mental Arithmetic</i>). Instead of bolting parser, semantics, and deduction into three separate boxes, Winograd wove all three into one interdependent knot — messy to untangle, yet intelligible from the right angle like the orchard in <a class="xref" href="../10-ch09-mumon-and-godel/#s-dialogue"><i>A Mu Offering</i> (page 10)</a>.</p>
+  <p>In SHRDLU, <b>every utterance is a program</b> and <b>every word is a procedure</b>. Even <b>"the"</b> runs context heuristics; solving English's five commonest words — <i>the, of, and, a, to</i> — would mean solving AI (while the five commonest nouns are abstract: <i>time, people, way, water, words</i>). Defying the "number-cruncher" stereotype, SHRDLU could not read numeric digits and only counted to ten: like Aunt Hillary (<a class="xref" href="../12-ch11-brains-and-thoughts/#s-dialogue">page 12</a>), it knew nothing of the arithmetic churning at its lower hardware levels.</p>
+  <p>Consider Sentence 34: <i>"Put the blue pyramid on the block in the box."</i> When the parser tentatively groups <i>"the blue pyramid on the block,"</i> the semantic routine checks the scene, sees no blue pyramid on a block, and steers the parser to group <i>"on the block in the box"</i> as the destination. Syntax and semantics — separated cleanly for formal systems in <a class="xref" href="../18-ch17-church-turing-tarski-and-others/">Chapter XVII</a> — fuse in natural language.</p>
+  <p>Between English and LISP, Winograd placed Carl Hewitt's <span class="term">PLANNER</span> (MICROPLANNER), compiling phrases into short <code>GOAL</code> statements matched via <span class="term">backtracking</span>. Step through Winograd's example — finding <i>"a red cube which supports a pyramid"</i>:</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Trace PLANNER's automatic backtracking</h3>
+    <p class="small-note" style="margin-top:0">Watch PLANNER evaluate Winograd's five <code>GOAL</code> lines against a four-object blocks world: <b>B1</b> (big red rectangular block), <b>B2</b> (small red cube), <b>P1</b> (blue pyramid, in the box), and <b>P2</b> (green pyramid, sitting on B2).</p>
+    <div class="row">
+      <button id="plStep" class="small">Next step →</button>
+      <button id="plReset" class="ghost small">Reset trace</button>
+      <span class="small-note" id="plCount"></span>
+    </div>
+    <div class="pl-wrap" style="margin-top:8px">
+      <ul class="pl-goals" id="plGoals">
+        <li data-g="0">1. (GOAL (IS ?X1 BLOCK))</li>
+        <li data-g="1">2. (GOAL (COLOR-OF ?X1 RED))</li>
+        <li data-g="2">3. (GOAL (EQUIDIMENSIONAL ?X1))</li>
+        <li data-g="3">4. (GOAL (IS ?X2 PYRAMID))</li>
+        <li data-g="4">5. (GOAL (SUPPORT ?X1 ?X2))</li>
+      </ul>
+      <div class="pl-state" id="plState"></div>
+    </div>
+  </div>
+
+  <p>Later AI researchers backed away from PLANNER's blind automatic backtracking as too rigid for messy real-world tasks, yet Winograd's layered strategy — translating English partway into PLANNER, freeing higher levels while PLANNER's interpreter handles the search — left Hofstadter with the chapter's closing question: <b>how many levels should an intelligent system have, and how much intelligence belongs on each level?</b> That question hands directly off to Chapter XIX's look at the future of AI.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">8</div><h2>One-breath recap</h2></div>
+  <div class="big-idea">Early AI learned the hard way that intelligence is not raw speed or surface syntax: whether in Turing's imitation game, chess, geometry, language, or SHRDLU's blocks world, real understanding turns on how knowledge is represented, how syntax and world-models intertwine, and whether a mind can step outside its current problem space to choose a better one.</div>
+  <div class="ladder">
+    <div class="lstep"><b>Turing &amp; ELIZA</b><span>Turing replaced "Can machines think?" with an operational conversation test; ELIZA showed unguarded humans project minds onto templates, while Tesler's Theorem explained why solved AI stops looking like AI.</span></div>
+    <div class="lstep e"><b>Games &amp; credit</b><span>Samuel's checkers loop flattened look-ahead into static intuition; Gelernter's proof and Mathews's music sharpened the line between a human meta-author and an autonomous author.</span></div>
+    <div class="lstep g"><b>Problem space</b><span>Problem reduction works only inside a good representation; like Shandy finding the gate, insight means switching into I-mode and changing the metric.</span></div>
+    <div class="lstep b"><b>Knowledge &amp; SHRDLU</b><span>Minds need both declarative facts (DNA) and active procedures (proteins); SHRDLU achieved narrow understanding by fusing parser, semantics and PLANNER goals inside a tidy blocks world.</span></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">9</div><h2>Modern view: what we know now</h2></div>
+  <p class="small-note" style="margin-top:4px">As of December 2026</p>
+  <div class="mv">
+
+    <div class="mv-card">
+      <div class="mv-k">AI · the Turing test &amp; the ELIZA effect</div>
+      <h4>Large language models passed a controlled three-party Turing test</h4>
+      <p class="mv-then"><b>In the book:</b> Turing proposed the three-party imitation game (<a class="xref" href="#s-turing">section 2</a>), ELIZA fooled unguarded users, and Hofstadter argued the original test would stand (<a class="xref" href="#s-eliza">section 3</a>).</p>
+      <p><b>Now:</b> In a peer-reviewed <a href="https://www.pnas.org/doi/10.1073/pnas.2524472123" target="_blank" rel="noopener">May 2026 <i>PNAS</i> study</a> (<a href="https://arxiv.org/abs/2503.23674" target="_blank" rel="noopener">preprint</a>), Cameron Jones and Benjamin Bergen ran randomized, preregistered five-minute three-party Turing tests across two independent human populations. Prompted with a casual humanlike persona, the <span class="term">large language model</span> GPT-4.5 was judged human <b>73% of the time</b> — significantly more often than the actual human witnesses — and LLaMa-3.1-405B reached <b>56%</b>, while ELIZA scored <b>23%</b> and unprompted GPT-4o scored <b>21%</b>. The authors emphasize a crucial caveat: passing a five-minute chat measures persuasive social imitation, not necessarily humanlike reasoning or consciousness, and prompt-free models fell well below chance.</p>
+      <p class="mv-so"><b>Why it matters:</b> Turing's benchmark has been crossed in controlled trials, yet Tesler's Theorem immediately kicked in — researchers now treat short conversational imitation as insufficient proof of deep understanding.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · games &amp; flattened look-ahead</div>
+      <h4>Self-play realized Samuel's dream — and neural networks now play grandmaster chess with zero search</h4>
+      <p class="mv-then"><b>In the book:</b> Samuel flattened dynamic look-ahead into a static checkers function, the 1961 Euwe committee called the method a million times too hard for chess, and Hofstadter speculated about "look-ahead-less chess" (<a class="xref" href="#s-games">section 4</a>).</p>
+      <p><b>Now:</b> Brute-force search beat human world champions first (Deep Blue in 1997), but in 2018 DeepMind's <a href="https://www.science.org/doi/10.1126/science.aar6404" target="_blank" rel="noopener">AlphaZero (<i>Science</i>)</a> scaled Samuel's exact dynamic-to-static feedback loop using <span class="term">reinforcement learning</span> and deep <span class="term">neural networks</span>, mastering chess, shogi and Go from self-play alone. Going even closer to Hofstadter's thought experiment, a 2024 Google DeepMind paper, <a href="https://arxiv.org/abs/2402.04494" target="_blank" rel="noopener"><i>Grandmaster-Level Chess Without Search</i></a>, trained a 270-million-parameter <span class="term">transformer</span> on 10 million games annotated by Stockfish 16; with <b>zero look-ahead search</b>, its single-pass static evaluation reached a <b>2,895 Lichess blitz Elo</b> against humans (though it still falls short of full search engines on deep tactical traps).</p>
+      <p class="mv-so"><b>Why it matters:</b> Both of Chapter XVIII's chess visions came true — first distilling tree search into neural intuition, then compressing grandmaster tactics into a purely static glance.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI &amp; Math · theorem proving</div>
+      <h4>AI moved from Gelernter's triangle proof to Olympiad gold medals and formal proof assistants</h4>
+      <p class="mv-then"><b>In the book:</b> Gelernter's machine rediscovered Pappus's <i>pons asinorum</i> proof, MACSYMA handled symbolic integrals, and Lenat's AM stalled once it could not improve its own sense of "interesting" (<a class="xref" href="#s-space">section 5</a>).</p>
+      <p><b>Now:</b> In November 2025, Google DeepMind published <a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener">AlphaProof in <i>Nature</i></a>: combining reinforcement learning with the Lean <span class="term">proof assistant</span> (which mechanically verifies every step), AlphaProof and AlphaGeometry 2 reached silver-medal level (4 of 6 problems, 28 points) on the 2024 International Mathematical Olympiad using multi-day compute. One year later, in July 2025, an advanced <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener">Gemini with Deep Think</a> model solved 5 of 6 problems (35 of 42 points) in plain natural language within the 4.5-hour exam limit, officially graded at gold-medal standard by IMO coordinators — though autonomous discovery of genuinely new mathematical concepts, Lenat's deeper challenge, remains largely open.</p>
+      <p class="mv-so"><b>Why it matters:</b> Today's math systems pair neural intuition (a learned "mathematician's metric") with formal verification, bridging the gap between M-mode rigor and I-mode insight.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI &amp; Robotics · beyond the blocks world</div>
+      <h4>Vision-language-action models carry SHRDLU's tabletop out into messy physical rooms</h4>
+      <p class="mv-then"><b>In the book:</b> SHRDLU fused syntax, semantics and planning only by shrinking the world to a tidy simulated table of blocks (<a class="xref" href="#s-shrdlu">section 7</a>).</p>
+      <p><b>Now:</b> Modern large language models effortlessly handle Hofstadter's "top five words" (<i>the, of, and, a, to</i>) by fusing syntax and semantics inside shared neural weights, and <span class="term">vision-language-action models</span> extend that fusion to real robot hardware. In March 2025, Google DeepMind introduced <a href="https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/" target="_blank" rel="noopener">Gemini Robotics</a> (<a href="https://arxiv.org/abs/2503.20020" target="_blank" rel="noopener">technical report</a>), a generalist model built on Gemini 2.0 that translates open-ended English instructions and live camera feeds directly into dexterous physical movements — packing lunches, folding origami, and adapting to unseen objects across different robot bodies. Yet researchers note that real-world reliability over long, multi-step plans still lags far behind human dexterity, and <span class="term">mechanistic interpretability</span> continues to investigate how much coherent world-modeling versus brittle surface correlation lives inside these networks.</p>
+      <p class="mv-so"><b>Why it matters:</b> AI has finally stepped outside SHRDLU's toy tabletop into physical rooms, while Hofstadter's core question — what kind of internal representation produces genuine, flexible understanding — remains the central frontier.</p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>SHRDLU, Toy of Man's Designing</i> and Chapter XVIII. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=3d583def"></script>
+<script src="../assets/glossary.js?v=88fddc4d"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. SHRDLU Blocks World & Subgoal Explorer ===== */
+const BW_STEPS=[
+  {
+    usr:'1. Eta Oin: "Pick up a big red block."',
+    rep:'SHRDLU: OK.',
+    note:'A green cube was sitting on top of the big red block. Without being told, SHRDLU planned a subgoal to find free table space, clear off the green cube, and then grasp the red block.',
+    stack:['TOP GOAL: PICKUP(big-red-block)','SUBGOAL: CLEARTOP(big-red-block) → move green-cube to table','ACTION: GRASP(big-red-block) — holding'],
+    arm:{x:0.28,y:0.25,hold:'bigRed'},
+    objs:[
+      {id:'bigRed',t:'block',c:'bach',x:0.28,y:0.35,w:0.13,h:0.19,lbl:'Big Red'},
+      {id:'gCube1',t:'cube',c:'escher',x:0.10,y:0.74,w:0.10,h:0.12,lbl:'Green'},
+      {id:'blueBlk',t:'block',c:'godel',x:0.46,y:0.62,w:0.11,h:0.24,lbl:'Tall Blue'},
+      {id:'redCube',t:'cube',c:'bach',x:0.61,y:0.76,w:0.08,h:0.10,lbl:'Red'},
+      {id:'gPyr',t:'pyr',c:'escher',x:0.61,y:0.64,w:0.08,h:0.12,lbl:'Grn Pyr'},
+      {id:'box',t:'box',c:'gold',x:0.75,y:0.68,w:0.20,h:0.18,lbl:'Box'},
+      {id:'bPyr',t:'pyr',c:'godel',x:0.84,y:0.62,w:0.08,h:0.12,lbl:'Blue Pyr'}
+    ]
+  },
+  {
+    usr:'3. Eta Oin: "Find a block which is taller than the one you are holding and put it into the box."',
+    rep:'SHRDLU: BY "IT", I ASSUME YOU MEAN THE BLOCK WHICH IS TALLER THAN THE ONE I AM HOLDING. OK.',
+    note:'SHRDLU deduces "the one" = big red block, uses heuristics to bind "it" to the taller blue block, sets down the red block first, and places the tall blue block into the box beside the blue pyramid.',
+    stack:['RESOLVE "one" → big-red-block (currently held)','RESOLVE "it" → tall-blue-block (taller than big-red-block)','SUBGOAL: PUTON(big-red-block, table) → free hand','ACTION: PUTIN(tall-blue-block, box)'],
+    arm:{x:0.80,y:0.26,hold:null},
+    objs:[
+      {id:'bigRed',t:'block',c:'bach',x:0.26,y:0.67,w:0.13,h:0.19,lbl:'Big Red'},
+      {id:'gCube1',t:'cube',c:'escher',x:0.10,y:0.74,w:0.10,h:0.12,lbl:'Green'},
+      {id:'redCube',t:'cube',c:'bach',x:0.46,y:0.76,w:0.08,h:0.10,lbl:'Red'},
+      {id:'gPyr',t:'pyr',c:'escher',x:0.46,y:0.64,w:0.08,h:0.12,lbl:'Grn Pyr'},
+      {id:'box',t:'box',c:'gold',x:0.72,y:0.68,w:0.23,h:0.18,lbl:'Box'},
+      {id:'blueBlk',t:'block',c:'godel',x:0.75,y:0.58,w:0.10,h:0.22,lbl:'Blue'},
+      {id:'bPyr',t:'pyr',c:'godel',x:0.87,y:0.68,w:0.07,h:0.12,lbl:'B.Pyr'}
+    ]
+  },
+  {
+    usr:'17. Eta Oin: "Will you please stack up both of the red blocks and either a green cube or a pyramid?"',
+    rep:'SHRDLU: OK.',
+    note:'Even though phrased as a polite question, SHRDLU treats it as a command: it places a free green cube onto the large red block, clears the green pyramid off the small red cube, and puts the red cube on top.',
+    stack:['GOAL: STACK(big-red, green-cube, small-red-cube)','SUBGOAL 1: PUTON(green-cube, big-red-block)','SUBGOAL 2: CLEARTOP(small-red-cube) → remove green pyramid','SUBGOAL 3: PUTON(small-red-cube, green-cube)'],
+    arm:{x:0.27,y:0.22,hold:null},
+    objs:[
+      {id:'bigRed',t:'block',c:'bach',x:0.24,y:0.67,w:0.13,h:0.19,lbl:'Big Red'},
+      {id:'gCube1',t:'cube',c:'escher',x:0.255,y:0.55,w:0.10,h:0.12,lbl:'Green'},
+      {id:'redCube',t:'cube',c:'bach',x:0.265,y:0.45,w:0.08,h:0.10,lbl:'Red'},
+      {id:'gPyr',t:'pyr',c:'escher',x:0.46,y:0.74,w:0.08,h:0.12,lbl:'Grn Pyr'},
+      {id:'box',t:'box',c:'gold',x:0.72,y:0.68,w:0.23,h:0.18,lbl:'Box'},
+      {id:'blueBlk',t:'block',c:'godel',x:0.75,y:0.58,w:0.10,h:0.22,lbl:'Blue'},
+      {id:'bPyr',t:'pyr',c:'godel',x:0.87,y:0.68,w:0.07,h:0.12,lbl:'B.Pyr'}
+    ]
+  },
+  {
+    usr:'25–29. Eta Oin: "Why?" → "Why did you do that?" (×4)',
+    rep:'"TO GET RID OF IT." → "TO CLEAN OFF THE RED CUBE." → "TO PUT IT ON A LARGE GREEN CUBE." → "TO STACK UP..." → "BECAUSE YOU ASKED ME TO."',
+    note:'Because SHRDLU saves its subgoal tree in memory, each "Why?" climbs one rung higher — showing a genuine, though narrow, grasp of its own motives.',
+    stack:['WHY 4 → "BECAUSE YOU ASKED ME TO." (user command)','WHY 3 → "TO STACK UP THE RED CUBE, LARGE RED BLOCK, AND GREEN CUBE."','WHY 2 → "TO PUT IT ON A LARGE GREEN CUBE."','WHY 1 → "TO CLEAN OFF THE RED CUBE / TO GET RID OF THE GREEN PYRAMID."'],
+    arm:{x:0.49,y:0.32,hold:null},
+    objs:[
+      {id:'bigRed',t:'block',c:'bach',x:0.24,y:0.67,w:0.13,h:0.19,lbl:'Big Red'},
+      {id:'gCube1',t:'cube',c:'escher',x:0.255,y:0.55,w:0.10,h:0.12,lbl:'Green'},
+      {id:'redCube',t:'cube',c:'bach',x:0.265,y:0.45,w:0.08,h:0.10,lbl:'Red'},
+      {id:'gPyr',t:'pyr',c:'escher',x:0.46,y:0.74,w:0.08,h:0.12,lbl:'Moved!'},
+      {id:'box',t:'box',c:'gold',x:0.72,y:0.68,w:0.23,h:0.18,lbl:'Box'},
+      {id:'blueBlk',t:'block',c:'godel',x:0.75,y:0.58,w:0.10,h:0.22,lbl:'Blue'},
+      {id:'bPyr',t:'pyr',c:'godel',x:0.87,y:0.68,w:0.07,h:0.12,lbl:'B.Pyr'}
+    ]
+  },
+  {
+    usr:'34 & 39. "Put the blue pyramid on the block in the box." / "Build a steeple."',
+    rep:'SHRDLU: OK. (Disambiguates from the scene, then stacks two green cubes + red pyramid.)',
+    note:'In #34, checking the scene rules out "blue pyramid on the block" (none exists), redirecting the parser to "onto [the block in the box]". In #39, Eta Oin\'s brand-new definition of "steeple" immediately becomes a construction plan.',
+    stack:['#34 DISAMBIGUATE: no blue pyramid sits on a block → put blue pyramid ON (block in box)','#37 LEARN: "steeple" = stack(2 green cubes + 1 pyramid)','#39 BUILD STEEPLE: stack green cube + green cube + red pyramid'],
+    arm:{x:0.42,y:0.18,hold:null},
+    objs:[
+      {id:'bigRed',t:'block',c:'bach',x:0.11,y:0.67,w:0.13,h:0.19,lbl:'Superblock'},
+      {id:'gCube1',t:'cube',c:'escher',x:0.37,y:0.74,w:0.10,h:0.12,lbl:'Green 1'},
+      {id:'gCube2',t:'cube',c:'escher',x:0.37,y:0.62,w:0.10,h:0.12,lbl:'Green 2'},
+      {id:'rPyr',t:'pyr',c:'bach',x:0.37,y:0.48,w:0.10,h:0.14,lbl:'Steeple!'},
+      {id:'box',t:'box',c:'gold',x:0.71,y:0.68,w:0.24,h:0.18,lbl:'Box'},
+      {id:'blueBlk',t:'block',c:'godel',x:0.78,y:0.58,w:0.10,h:0.22,lbl:'Blue'},
+      {id:'bPyr',t:'pyr',c:'godel',x:0.79,y:0.46,w:0.08,h:0.12,lbl:'B.Pyr'}
+    ]
+  }
+];
+let bwCur=0;
+function drawBW(){
+  const cv=$('bwCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const st=BW_STEPS[bwCur];
+  const rule=col('--rule'), ink=col('--ink'), ink2=col('--ink2'), well=col('--well');
+  // table surface
+  const ty=H*0.86;
+  x.strokeStyle=col('--line'); x.lineWidth=2;
+  x.beginPath(); x.moveTo(12,ty); x.lineTo(W-12,ty); x.stroke();
+  x.fillStyle=ink2; x.font='600 10px Inter,sans-serif'; x.textAlign='left';
+  x.fillText('TABLE',14,H-8);
+
+  // robot arm
+  const ax=st.arm.x*W, ay=st.arm.y*H;
+  x.strokeStyle=ink2; x.lineWidth=2.5;
+  x.beginPath(); x.moveTo(ax,0); x.lineTo(ax,ay); x.stroke();
+  x.beginPath(); x.moveTo(ax-12,ay); x.lineTo(ax+12,ay); x.stroke();
+  x.beginPath(); x.moveTo(ax-12,ay); x.lineTo(ax-12,ay+10); x.moveTo(ax+12,ay); x.lineTo(ax+12,ay+10); x.stroke();
+
+  // objects
+  const pal={bach:col('--bach'), escher:col('--escher'), godel:col('--godel'), gold:col('--gold')};
+  const tint={bach:col('--bach-tint'), escher:col('--escher-tint'), godel:col('--godel-tint'), gold:col('--gold-tint')};
+  for(const o of st.objs){
+    const ox=o.x*W, oy=o.y*H, ow=o.w*W, oh=o.h*H;
+    x.save();
+    if(o.t==='box'){
+      x.fillStyle=tint.gold; x.strokeStyle=pal.gold; x.lineWidth=2;
+      x.fillRect(ox,oy,ow,oh); x.strokeRect(ox,oy,ow,oh);
+      x.fillStyle=ink2; x.font='600 10px Inter,sans-serif'; x.textAlign='right';
+      x.fillText(o.lbl, ox+ow-4, oy+oh-5);
+    }else if(o.t==='pyr'){
+      x.fillStyle=tint[o.c]; x.strokeStyle=pal[o.c]; x.lineWidth=2;
+      x.beginPath(); x.moveTo(ox+ow/2,oy); x.lineTo(ox+ow,oy+oh); x.lineTo(ox,oy+oh); x.closePath();
+      x.fill(); x.stroke();
+      x.fillStyle=ink; x.font='600 9.5px Inter,sans-serif'; x.textAlign='center';
+      x.fillText(o.lbl, ox+ow/2, oy-4);
+    }else{
+      x.fillStyle=tint[o.c]; x.strokeStyle=pal[o.c]; x.lineWidth=2;
+      x.beginPath(); if(x.roundRect)x.roundRect(ox,oy,ow,oh,4); else x.rect(ox,oy,ow,oh);
+      x.fill(); x.stroke();
+      x.fillStyle=ink; x.font='600 10px Inter,sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+      x.fillText(o.lbl, ox+ow/2, oy+oh/2);
+    }
+    x.restore();
+  }
+  $('bwLog').innerHTML=
+    `<div class="u">${st.usr}</div>`+
+    `<div class="r" style="margin-top:3px">${st.rep}</div>`+
+    `<p style="margin:6px 0 0;font-size:13.5px">${st.note}</p>`+
+    `<ul class="bw-stack">${st.stack.map((s,i)=>`<li class="${i===0?'top':''}">${s}</li>`).join('')}</ul>`;
+}
+$('bwBtns').onclick=e=>{
+  const b=e.target.closest('[data-st]'); if(!b)return;
+  bwCur=+b.dataset.st;
+  $('bwBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawBW();
+};
+
+/* ===== 1b. Cantata 147 (Jesu, Joy of Man's Desiring) texture sketch ===== */
+// Pure G-major diatonic harmony (zero clashes): G, C, D, Em, C, D, G
+const BWV_VOICES=[
+  {
+    // Chorale melody (enters on beat 3, steady whole-beat notes)
+    ev:toEvents([[null,3],[71,1],[72,1],[74,1],[76,1],[74,1],[71,1],[72,1],[69,1],[67,2]]),
+    color:'var(--bach)', gain:0.20, timbre:'soft'
+  },
+  {
+    // Rippling triplets in G major (3 notes per beat, every note a chord tone)
+    ev:toEvents([
+      [67,1/3],[71,1/3],[74,1/3], [72,1/3],[76,1/3],[79,1/3], [66,1/3],[69,1/3],[74,1/3],
+      [67,1/3],[71,1/3],[74,1/3], [67,1/3],[72,1/3],[76,1/3], [67,1/3],[71,1/3],[74,1/3],
+      [64,1/3],[67,1/3],[71,1/3], [66,1/3],[69,1/3],[74,1/3], [67,1/3],[71,1/3],[74,1/3],
+      [67,1/3],[72,1/3],[76,1/3], [66,1/3],[69,1/3],[74,1/3], [67,1/3],[71,1/3],[74,1/3],[79,1]
+    ]),
+    color:'var(--godel)', gain:0.14
+  },
+  {
+    // Steady bass line matching each chord
+    ev:toEvents([[55,1],[48,1],[50,1],[55,1],[48,1],[55,1],[52,1],[50,1],[55,1],[48,1],[50,1],[55,2]]),
+    color:'var(--escher)', gain:0.18, timbre:'soft'
+  }
+];
+function drawBWV(){drawRoll($('bwvCanvas'),BWV_VOICES);}
+playToggle($('bwvPlay'),()=>playVoices($('bwvCanvas'),BWV_VOICES,0.62));
+
+/* ===== 2a. Turing's 105,621 arithmetic clue ===== */
+const CLUES=[
+  {k:'Explanation 1 · Hardware level',t:'An irreproducible run-time fluke',p:'A stray electrical glitch flipped a single digit during the calculation. Run it again and the machine would probably print 105,721.'},
+  {k:'Explanation 2 · Implementation bug',t:'A reproducible hardware or programming error',p:'A genuine bug in the arithmetic circuitry or code causes carry mistakes on sums like this every time — a flaw, not intelligence.'},
+  {k:'Explanation 3 · Designer\'s deception',t:'A deliberate programmer\'s ploy',p:'The builder deliberately added a 30-second wait and occasional wrong digits to disguise computer-fast perfection and fool human judges.'},
+  {k:'Explanation 4 · Epiphenomenon',t:'An honest mistake by an abstract thinker',p:'Like a human doing mental math without using a built-in calculator, the program\'s high-level reasoning struggled with multi-digit carries and slipped — an unplanned side effect of how it thinks.'},
+  {k:'Explanation 5 · Autonomous wit',t:'A joke on the part of the machine itself',p:'The machine knew the right answer instantly, realized the interrogator was testing for robotic perfection, and teased the judge with a cheeky slip.'}
+];
+let clueCur=0;
+function drawClue(){
+  const c=CLUES[clueCur];
+  $('clueOut').innerHTML=`<div class="pk">${c.k}</div><h4>${c.t}</h4><p>${c.p}</p>`;
+}
+$('clueBtns').onclick=e=>{
+  const b=e.target.closest('[data-c]'); if(!b)return;
+  clueCur=+b.dataset.c;
+  $('clueBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawClue();
+};
+
+/* ===== 2b. Turing's 9 Objections Explorer ===== */
+const OBJS=[
+  {k:'Objection 1',t:'The Theological Objection',c:'"Thinking is a function of an immortal soul, granted only to humans — never to animals or machines."',r:'Turing answers that claiming God could not give a soul to a suitable machine restricts divine omnipotence; building a thinking machine would be no more irreverent than having children.'},
+  {k:'Objection 2',t:'The "Heads in the Sand" Objection',c:'"The consequences of machines thinking would be too dreadful; let us hope and believe they cannot."',r:'Turing notes this is a wish, not an argument — consolation is needed rather than refutation, and humans will have to live without the comfort of guaranteed intellectual supremacy.'},
+  {k:'Objection 3',t:'The Mathematical Objection (Gödel / Lucas)',c:'"Gödel\'s theorem shows every formal system has true statements it cannot prove, whereas humans can see their truth — so machines are inferior."',r:'Turing replies that humans are not guaranteed to be consistent either, and no proof shows a machine cannot match human fallibility. Hofstadter unpacks this objection at length in Chapters XV and XVII.'},
+  {k:'Objection 4',t:'The Argument from Consciousness (Professor Jefferson)',c:'"Until a machine writes a sonnet from felt emotion — feeling grief when its valves fuse or pleasure at success — it only mimics thought."',r:'Turing points out that pushing this to the extreme leads to solipsism (you cannot prove other humans feel either), and imagines a lively viva voce where the witness defends "summer\'s day" over "winter\'s day" even when teased with Mr. Pickwick and Christmas.'},
+  {k:'Objection 5',t:'Arguments from Various Disabilities',c:'"You will never make a machine that can be kind, fall in love, enjoy strawberries and cream, have humor, make mistakes, learn, or be the subject of its own thought."',r:'Turing notes these lists usually rest on generalizing from yesterday\'s small machines, and shows how several items (learning, making mistakes, self-reference) are already conceivable in software.'},
+  {k:'Objection 6',t:'Lady Lovelace\'s Objection',c:'"Babbage\'s Analytical Engine has no pretensions to originate anything; it can only do whatever we know how to order it to perform."',r:'Turing replies that machines surprise him "with great frequency" — and a learning machine that modifies its own behavior can produce outcomes its programmer never foresaw.'},
+  {k:'Objection 7',t:'Continuity in the Nervous System',c:'"Brains are continuous analog systems where tiny impulse shifts matter, whereas digital computers jump between discrete states."',r:'Turing points out that a discrete-state machine can simulate a continuous one closely enough that an interrogator over a teleprinter cannot tell the difference.'},
+  {k:'Objection 8',t:'Informality of Behavior',c:'"If humans followed fixed rules of conduct, they would be machines; since human life has no complete rulebook, humans are not machines."',r:'Turing distinguishes "rules of conduct" (conscious guidelines) from "laws of behavior" (underlying physics or neural wiring). Following fixed low-level laws does not require rigid high-level habits.'},
+  {k:'Objection 9',t:'Extra-Sensory Perception (ESP)',c:'"In a card-guessing imitation game, a telepathic human could beat chance (say 130 of 400) while a computer can only guess (~100)."',r:'Remarkably, Turing took 1950s ESP statistics seriously enough to suggest a "telepathy-proof room." Hofstadter disagrees that ESP exists, and notes with surprise that some reprints quietly omit this objection.'}
+];
+let objCur=0;
+function drawObj(){
+  const o=OBJS[objCur];
+  $('objOut').innerHTML=`<div class="pk">${o.k}</div><h4>${o.t}</h4><p><b>The claim:</b> ${o.c}</p><p><b>Turing\'s move:</b> ${o.r}</p>`;
+}
+$('objBtns').onclick=e=>{
+  const b=e.target.closest('[data-o]'); if(!b)return;
+  objCur=+b.dataset.o;
+  $('objBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawObj();
+};
+
+/* ===== 3. Shandy's Fence: Problem Space Lab ===== */
+const DOG_PATHS={
+  phys:[
+    {x:0.20,y:0.62,note:'Start: Shandy sees the luscious bone straight across the wire fence (24 ft away).'},
+    {x:0.35,y:0.62,note:'Step 1: Moving straight east shrinks straight-line distance from 24 ft to 14 ft. Feels great!'},
+    {x:0.46,y:0.62,note:'Step 2: Nose pressed against the wire fence (6 ft from bone). Any move toward the gate INCREASES straight-line distance — so a greedy reducer refuses to back off and just barks!'}
+  ],
+  gate:[
+    {x:0.20,y:0.62,note:'Start: Shandy restructures the space — measuring distance THROUGH the open gate (total path: 72 ft).'},
+    {x:0.34,y:0.38,note:'Step 1: Running north-east toward the gate increases straight-line distance, yet SHRINKS gate-path distance from 72 ft to 50 ft!'},
+    {x:0.50,y:0.20,note:'Step 2: Passing right through the open gate! Path distance drops to 31 ft.'},
+    {x:0.60,y:0.42,note:'Step 3: Doubling back on the far side of the fence — path distance down to 14 ft.'},
+    {x:0.62,y:0.62,note:'Step 4: Bone reached! What looked like a retreat in physical space was steady forward motion in the right problem space.'}
+  ]
+};
+let dogMode='phys', dogIdx=0;
+function drawDog(){
+  const cv=$('dogCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const path=DOG_PATHS[dogMode], pt=path[dogIdx];
+  const ink=col('--ink'), ink2=col('--ink2'), rule=col('--rule'), bach=col('--bach'), escher=col('--escher'), godel=col('--godel'), gold=col('--gold');
+  const fx=W*0.50, gateTop=H*0.10, gateBot=H*0.30;
+  const bx=W*0.62, by=H*0.62;
+
+  // fence
+  x.strokeStyle=bach; x.lineWidth=4;
+  x.beginPath(); x.moveTo(fx,10); x.lineTo(fx,gateTop); x.moveTo(fx,gateBot); x.lineTo(fx,H-12); x.stroke();
+  // gate opening highlight
+  x.strokeStyle=escher; x.lineWidth=2; x.setLineDash([4,4]);
+  x.beginPath(); x.moveTo(fx,gateTop); x.lineTo(fx,gateBot); x.stroke(); x.setLineDash([]);
+  x.fillStyle=escher; x.font='600 11px Inter,sans-serif'; x.textAlign='center';
+  x.fillText('OPEN GATE', fx, gateTop-4);
+  x.fillStyle=bach; x.fillText('WIRE FENCE', fx+42, H-16);
+
+  // planned/visited trail
+  x.strokeStyle=dogMode==='phys'?bach:escher; x.lineWidth=2.5; x.setLineDash([5,4]);
+  x.beginPath();
+  path.forEach((p,i)=>{ if(i===0)x.moveTo(p.x*W,p.y*H); else if(i<=dogIdx)x.lineTo(p.x*W,p.y*H); });
+  x.stroke(); x.setLineDash([]);
+
+  // direct sightline (dashed)
+  x.strokeStyle=rule; x.lineWidth=1.5;
+  x.beginPath(); x.moveTo(pt.x*W,pt.y*H); x.lineTo(bx,by); x.stroke();
+
+  // bone
+  x.fillStyle=col('--gold-tint'); x.strokeStyle=gold; x.lineWidth=2;
+  x.beginPath(); if(x.roundRect)x.roundRect(bx-24,by-13,48,26,12); else x.rect(bx-24,by-13,48,26);
+  x.fill(); x.stroke();
+  x.fillStyle=ink; x.font='600 11px Inter,sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+  x.fillText('BONE', bx, by);
+
+  // Shandy
+  const sx=pt.x*W, sy=pt.y*H;
+  x.fillStyle=col('--godel-tint'); x.strokeStyle=godel; x.lineWidth=2.5;
+  x.beginPath(); x.arc(sx,sy,18,0,Math.PI*2); x.fill(); x.stroke();
+  x.fillStyle=ink; x.font='600 10.5px Inter,sans-serif';
+  x.fillText('Shandy', sx, sy);
+
+  if(dogMode==='phys' && dogIdx===path.length-1){
+    x.fillStyle=bach; x.font='700 11.5px Inter,sans-serif';
+    x.fillText('WOOF! (stuck)', sx-4, sy-26);
+  }
+
+  // compute honest distances (scaled so 0.42 width ≈ 24 ft)
+  const scale=58;
+  const straight=Math.round(Math.hypot(bx/W - pt.x, (by/H - pt.y)*0.75)*scale);
+  const gx=0.50, gy=0.20;
+  let viaGate=0;
+  if(pt.x < gx){
+    viaGate=Math.round((Math.hypot(gx-pt.x,(gy-pt.y)*0.75)+Math.hypot(bx/W-gx,(by/H-gy)*0.75))*scale);
+  }else{
+    viaGate=straight;
+  }
+  const cls=dogMode==='phys'?(dogIdx===2?'warn':''):'good';
+  $('dogMet').innerHTML=
+    `<span>Straight-line distance: <b class="${dogMode==='phys'?cls:''}">${straight} ft</b></span>`+
+    `<span>Gate-path distance: <b class="${dogMode==='gate'?'good':''}">${viaGate} ft</b></span>`;
+  $('dogNote').textContent=pt.note;
+}
+$('dogMode').onclick=e=>{
+  const b=e.target.closest('[data-m]'); if(!b)return;
+  dogMode=b.dataset.m; dogIdx=0;
+  $('dogMode').querySelectorAll('[data-m]').forEach(k=>k.classList.toggle('on',k===b));
+  drawDog();
+};
+$('dogStep').onclick=()=>{
+  const path=DOG_PATHS[dogMode];
+  dogIdx=Math.min(dogIdx+1, path.length-1);
+  drawDog();
+};
+$('dogReset').onclick=()=>{dogIdx=0; drawDog();};
+
+/* ===== 4a. Hofstadter's Little Turing Test ===== */
+const LT_ITEMS=[
+  {
+    q:'"Blurting may be considered as the reciprocal substitution of semiotic material (dubbing) for a semiotic dialogical product in a dynamic reflexion."',
+    who:'human',
+    exp:'Written by a human! This sentence (number 1 in Hofstadter\'s test) comes from the serious conceptual-art journal <i>Art-Language</i> — showing how dense academic prose can sound remarkably machine-like.'
+  },
+  {
+    q:'"Of course, until the upheavals, the ambassador was slightly gradually mollycoddling the rabble."',
+    who:'prog',
+    exp:'Generated by Hofstadter\'s ATN program! Semantic tags keep "ambassador" animate and "rabble" a valid object, yet the double adverb "slightly gradually" and lack of real-world imagery betray a surface grammar.'
+  },
+  {
+    q:'"An attitude will often be held by the serfs of a strife-torn nation."',
+    who:'prog',
+    exp:'Generated by Hofstadter\'s ATN program! Selected to show occasional bursts of total lucidity — yet inside the computer, "serf" and "nation" are empty formal symbols with no mental picture behind them.'
+  },
+  {
+    q:'"THE CONFUSED MASTER ASKED A LARGE OLD MASTER. THE OLD MASTER WALKED FROM A WHITE STONY G0025. THE OLD MASTER GOT LOST."',
+    who:'prog',
+    exp:'Generated by Marsha Meredith\'s LISP koan program! That bizarre "G0025" is a bug leaking an internal LISP atom name instead of an English noun — a comic peephole into a lower level of the program.'
+  }
+];
+let ltCur=0;
+function drawLT(){
+  $('ltQuote').textContent=LT_ITEMS[ltCur].q;
+  $('ltOut').style.display='none';
+}
+function checkLT(guess){
+  const it=LT_ITEMS[ltCur];
+  const right=(guess===it.who);
+  $('ltOut').style.display='block';
+  $('ltOut').style.borderLeftColor=right?'var(--escher)':'var(--bach)';
+  $('ltOut').innerHTML=`<b>${right?'Spot on!':'Fooled!'}</b> ${it.exp}`;
+}
+$('ltBtns').onclick=e=>{
+  const b=e.target.closest('[data-l]'); if(!b)return;
+  ltCur=+b.dataset.l;
+  $('ltBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawLT();
+};
+$('ltHuman').onclick=()=>checkLT('human');
+$('ltProg').onclick=()=>checkLT('prog');
+$('ltHide').onclick=()=>{$('ltOut').style.display='none';};
+
+/* ===== 4b. PLANNER Backtracking Stepper ===== */
+const PL_STEPS=[
+  {g:0,st:['act','','','',''],bind:'?X1 = B1 (big red rectangular block),  ?X2 = unbound',msg:'Goal 1 searches the database for a BLOCK and tentatively binds ?X1 = B1.'},
+  {g:1,st:['ok','act','','',''],bind:'?X1 = B1 (red ✓),  ?X2 = unbound',msg:'Goal 2 checks COLOR-OF(B1, RED) → True! Proceeds downward.'},
+  {g:2,st:['ok','ok','fail','',''],bind:'?X1 = B1 (not a cube ✗) → BACKTRACK!',msg:'Goal 3 checks EQUIDIMENSIONAL(B1) → False! B1 is a long rectangular block, not a cube. PLANNER automatically rewinds to Goal 1.'},
+  {g:0,st:['act','','','',''],bind:'?X1 = B2 (small red cube),  ?X2 = unbound',msg:'Backtracked to Goal 1: tries the next BLOCK in the database, binding ?X1 = B2.'},
+  {g:2,st:['ok','ok','ok','',''],bind:'?X1 = B2 (block ✓, red ✓, cube ✓),  ?X2 = unbound',msg:'Goal 2 (RED) and Goal 3 (EQUIDIMENSIONAL) both succeed for B2!'},
+  {g:3,st:['ok','ok','ok','act',''],bind:'?X1 = B2,  ?X2 = P1 (blue pyramid in box)',msg:'Goal 4 looks for a PYRAMID and tentatively binds ?X2 = P1.'},
+  {g:4,st:['ok','ok','ok','ok','fail'],bind:'?X1 = B2,  ?X2 = P1 (in box, not on B2 ✗) → BACKTRACK!',msg:'Goal 5 checks SUPPORT(B2, P1) → False! PLANNER rewinds only to Goal 4 (keeping ?X1 = B2).'},
+  {g:4,st:['ok','ok','ok','ok','ok'],bind:'?X1 = B2 (small red cube),  ?X2 = P2 (green pyramid) ✓',msg:'Goal 4 binds ?X2 = P2; Goal 5 checks SUPPORT(B2, P2) → True! Found "a red cube which supports a pyramid" with zero explicit loops.'}
+];
+let plIdx=0;
+function drawPL(){
+  const s=PL_STEPS[plIdx];
+  $('plCount').textContent=`Step ${plIdx+1} of ${PL_STEPS.length}`;
+  $('plGoals').querySelectorAll('li').forEach((li,i)=>{
+    li.className=s.st[i]||'';
+  });
+  $('plState').innerHTML=`<div class="lbl-s">Active variable bindings</div><div class="bind">${s.bind}</div><p style="margin:0">${s.msg}</p>`;
+}
+$('plStep').onclick=()=>{plIdx=(plIdx+1)%PL_STEPS.length; drawPL();};
+$('plReset').onclick=()=>{plIdx=0; drawPL();};
+
+function drawAll(){drawBW();drawBWV();drawClue();drawObj();drawDog();drawLT();drawPL();}
+addEventListener('resize',()=>requestAnimationFrame(drawAll));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>requestAnimationFrame(drawAll)).observe(document.querySelector('main'));
+}
+requestAnimationFrame(drawAll);
+</script>
+</body>
+</html>

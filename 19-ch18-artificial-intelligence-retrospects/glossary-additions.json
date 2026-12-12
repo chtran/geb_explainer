@@ -1,0 +1,110 @@
+{
+  "blocks world": {
+    "def": "A simplified simulated tabletop of colored blocks, cubes, pyramids and a box, used in early AI to study language, planning and vision without the clutter of the real world.",
+    "in": "19"
+  },
+  "cantata": {
+    "def": "A vocal work in several movements, usually for singers and instruments, often written for church services — Bach wrote over two hundred.",
+    "in": "19"
+  },
+  "chorale": {
+    "def": "A traditional German Lutheran hymn tune, typically sung in steady, stately notes.",
+    "in": "19"
+  },
+  "parser": {
+    "def": "A program that breaks a sentence into its grammatical parts (subjects, verbs, clauses) so the computer can analyze its structure.",
+    "in": "19"
+  },
+  "semantics": {
+    "def": "The meaning of words and sentences — what they refer to and whether they make sense in a world — as distinct from their grammatical form.",
+    "in": "19"
+  },
+  "heuristic": {
+    "def": "A practical rule of thumb that steers a search toward promising choices without guaranteeing the best answer.",
+    "in": "19"
+  },
+  "turing test": {
+    "def": "Alan Turing’s 1950 “imitation game”: a hidden human interrogator types with a person and a machine to see whether the machine can pass as human.",
+    "in": "19"
+  },
+  "halting problem": {
+    "def": "The problem of deciding, for any given program and input, whether the program will eventually stop or run forever. Alan Turing proved in 1936–37 that no general algorithm can solve it.",
+    "in": "19"
+  },
+  "morphogenesis": {
+    "def": "The biological process by which cells and tissues develop into organized shapes and patterns, such as stripes or limbs.",
+    "in": "19"
+  },
+  "eliza effect": {
+    "def": "The human tendency to read deep understanding, feelings or consciousness into a computer program that is only matching simple surface patterns.",
+    "in": "19"
+  },
+  "tesler's theorem": {
+    "def": "Larry Tesler’s quip, quoted by Hofstadter: “AI is whatever hasn’t been done yet” — once a mental task is programmed, people stop calling it real intelligence.",
+    "in": "19"
+  },
+  "look-ahead": {
+    "def": "Evaluating a game move by tracing a branching tree of possible future moves and countermoves several turns ahead.",
+    "in": "19"
+  },
+  "static evaluation function": {
+    "def": "A formula that scores a game position on the spot from its current features, without searching future moves.",
+    "in": "19"
+  },
+  "ply": {
+    "def": "One half-move in a two-player game — a single move by one side (so two plies make one full turn).",
+    "in": "19"
+  },
+  "pons asinorum": {
+    "def": "Latin for “bridge of asses”: Euclid’s theorem that the two base angles of an isosceles triangle are equal, traditionally a first stumbling block for geometry students.",
+    "in": "19"
+  },
+  "meta-author": {
+    "def": "The human creator of a program that generates an original work or discovery — the author of the author of the result.",
+    "in": "19"
+  },
+  "predicate calculus": {
+    "def": "A formal system of logic that extends the Propositional Calculus with variables, relations and quantifiers (“for all” and “there exists”).",
+    "in": "19"
+  },
+  "problem reduction": {
+    "def": "Tackling a large goal by breaking it into smaller subgoals, and breaking those into sub-subgoals until each piece is simple enough to solve.",
+    "in": "19"
+  },
+  "problem space": {
+    "def": "A mental or mathematical map of all possible states of a problem and the moves connecting them, which determines what counts as moving closer to the goal.",
+    "in": "19"
+  },
+  "metric": {
+    "def": "A rule for measuring the distance between any two points or states in a space.",
+    "in": "19"
+  },
+  "i-mode": {
+    "def": "Hofstadter’s “intelligent mode”: stepping outside a formal system to observe its patterns, spot repetitions or choose a better representation.",
+    "in": "19"
+  },
+  "goldbach's conjecture": {
+    "def": "Christian Goldbach’s 1742 claim that every even whole number greater than 2 is the sum of two primes; checked to huge numbers, yet still unproved.",
+    "in": "19"
+  },
+  "backwards chaining": {
+    "def": "A reasoning strategy that starts from a desired goal and works backward through rules to find subgoals that would establish it.",
+    "in": "19"
+  },
+  "planner": {
+    "def": "An early AI programming language (developed by Carl Hewitt at MIT) with built-in goal-directed search and automatic backtracking.",
+    "in": "19"
+  },
+  "backtracking": {
+    "def": "Undoing a tentative choice when a search path hits a dead end, rewinding to the last branch point to try another option.",
+    "in": "19"
+  },
+  "reinforcement learning": {
+    "def": "A way of training AI systems through trial and error, adjusting internal parameters to earn higher rewards over many attempts.",
+    "in": "19"
+  },
+  "vision-language-action model": {
+    "def": "An AI model that takes camera images and plain-language instructions as input and directly outputs physical motor commands for a robot.",
+    "in": "19"
+  }
+}
