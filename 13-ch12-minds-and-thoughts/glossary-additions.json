@@ -1,0 +1,82 @@
+{
+  "suite": {
+    "def": "A Baroque set of dance movements, usually in the same key, contrasted in rhythm and mood. Bach wrote English Suites, French Suites, and German Partitas.",
+    "in": "13"
+  },
+  "portmanteau": {
+    "def": "A word invented by blending the sounds and meanings of two existing words, such as Lewis Carroll\u2019s \u201cslithy\u201d (lithe + slimy).",
+    "in": "13"
+  },
+  "semantic network": {
+    "def": "A diagram of concepts drawn as nodes connected by links showing which ideas are closely related or trigger one another.",
+    "in": "13"
+  },
+  "quasi-isomorphism": {
+    "def": "A partial, approximate structural match between two complex systems, strong at major shared hubs even when fine details differ.",
+    "in": "13"
+  },
+  "asu": {
+    "def": "Hofstadter\u2019s \u201cAlternative Structure of the Union\u201d: an imagined personal map of the United States built from memory and guesswork on top of a blank geological outline.",
+    "in": "13"
+  },
+  "etherware": {
+    "def": "Hofstadter\u2019s playful name for the abstract conceptual skeleton behind a program or text, independent of both hardware and specific programming language.",
+    "in": "13"
+  },
+  "memory dump": {
+    "def": "A raw printout of everything stored in a computer\u2019s memory at one moment, shown as numbers or bit patterns.",
+    "in": "13"
+  },
+  "subsystem": {
+    "def": "A constellation of active symbols so rich and tightly linked that it acts almost like an independent sub-brain inside the larger brain.",
+    "in": "13"
+  },
+  "self-symbol": {
+    "def": "The brain\u2019s overgrown symbol (or subsystem) representing the person themselves, monitoring which other symbols are active.",
+    "in": "13"
+  },
+  "shared code": {
+    "def": "Program code that two or more tasks can run simultaneously under different contexts without keeping separate copies; also called reentrant code.",
+    "in": "13"
+  },
+  "reentrant code": {
+    "def": "Another name for shared code: instructions written so multiple running programs can use the same copy at once without interfering with one another.",
+    "in": "13"
+  },
+  "timesharing": {
+    "def": "Running several programs on one computer at the same time by rapidly switching the processor between them.",
+    "in": "13"
+  },
+  "primordial concept": {
+    "def": "A basic, nearly universal concept rooted in shared physical experience \u2014 such as gravity, snow, fatigue, or color \u2014 that one mind can safely assume another shares.",
+    "in": "13"
+  },
+  "soulist": {
+    "def": "Hofstadter\u2019s label for someone who explains consciousness by positing a non-physical soul that observes the brain\u2019s activity from outside.",
+    "in": "13"
+  },
+  "mechanist": {
+    "def": "Someone who argues that a mind operates by physical, step-by-step mechanisms understandable in terms of its parts.",
+    "in": "13"
+  },
+  "super-critical": {
+    "def": "Alan Turing\u2019s analogy to a nuclear fission pile: a brain or machine complex enough that incoming ideas set off rich, self-sustaining chains of thought rather than stock responses.",
+    "in": "13"
+  },
+  "functional alignment": {
+    "def": "A technique in neuroscience that maps brain-activity patterns from one person onto another\u2019s by matching how both brains respond to the same shared movies or stories.",
+    "in": "13"
+  },
+  "fmri": {
+    "def": "Functional magnetic resonance imaging: a non-invasive brain scan that tracks blood-oxygen changes across the brain to see which regions are active.",
+    "in": "13"
+  },
+  "attribution graph": {
+    "def": "A circuit map built by interpretability researchers showing which internal features in a language model cause other features to fire on a given prompt.",
+    "in": "13"
+  },
+  "activation steering": {
+    "def": "Adding or subtracting a pattern of internal neural activity inside an AI model while it runs, to test how that pattern affects its behavior.",
+    "in": "13"
+  }
+}
