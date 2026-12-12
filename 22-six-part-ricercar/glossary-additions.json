@@ -1,0 +1,62 @@
+{
+  "analytical engine": {
+    "def": "Charles Babbage’s 1830s design for a mechanical general-purpose computer programmed with punched cards, never completed in his lifetime.",
+    "in": "22"
+  },
+  "turing test": {
+    "def": "Alan Turing’s 1950 imitation game: a human judge chats via text with a person and a machine without seeing either, and tries to tell which is which.",
+    "in": "22"
+  },
+  "program music": {
+    "def": "Instrumental music written to depict a specific story, scene or character rather than standing purely as abstract musical form.",
+    "in": "22"
+  },
+  "continuo": {
+    "def": "In Baroque chamber music, the steady bass line and chords (typically played on harpsichord or piano alongside a cello) that anchor the upper melodies.",
+    "in": "22"
+  },
+  "fortepiano": {
+    "def": "An early eighteenth-century piano whose name literally means “loud-soft” because, unlike the harpsichord, pressing its keys harder or softer changed the volume.",
+    "in": "22"
+  },
+  "anagram": {
+    "def": "A word or phrase formed by rearranging the exact letters of another, such as “Madstop” from “Potsdam”.",
+    "in": "22"
+  },
+  "retrograde": {
+    "def": "Playing a melody backwards, from its last note to its first.",
+    "in": "22"
+  },
+  "inversion": {
+    "def": "In music, flipping a melody upside down so every upward step becomes an equal downward step, and vice versa.",
+    "in": "22"
+  },
+  "mordent": {
+    "def": "A quick musical ornament that dips to a neighbouring note and snaps right back (punned in the dialogue with “mordant”, meaning bitingly witty).",
+    "in": "22"
+  },
+  "quotation": {
+    "def": "Referring to a symbol or expression as an object in its own right — like putting quotes around “cat” to talk about the three-letter word rather than the animal.",
+    "in": "22"
+  },
+  "confabulation": {
+    "def": "Making up a plausible-sounding explanation after the fact for a choice or response, without actually having access to the real cause.",
+    "in": "22"
+  },
+  "self-play": {
+    "def": "A training method in which an AI program plays millions of games against copies of itself to discover strong strategies without human examples.",
+    "in": "22"
+  },
+  "reinforcement learning": {
+    "def": "Training an AI system by trial and error, rewarding actions that lead to good outcomes (such as winning a game) and penalizing those that do not.",
+    "in": "22"
+  },
+  "introspection": {
+    "def": "Examining and reporting on your own internal thoughts or mental states.",
+    "in": "22"
+  },
+  "triad": {
+    "def": "A three-note chord built from a root note plus two notes stacked above it; major triads sound bright and minor triads sound darker.",
+    "in": "22"
+  }
+}

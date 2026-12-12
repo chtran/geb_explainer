@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · Six-Part Ricercar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.cols > div{min-width:0}
+
+/* Entry table & isomorphism table */
+.spec{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:14px 0}
+.spec th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+.spec td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top;color:var(--ink2)}
+.spec td:first-child{font-weight:600;color:var(--ink)}
+.spec.mirror td:first-child{font-weight:400;color:var(--ink2);width:48%}
+.spec td b{color:var(--ink)}
+@media (max-width:640px){.spec{font-size:13.5px}.spec.mirror td:first-child{width:50%}}
+
+/* Voice badges */
+.vbadge{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:12px;color:var(--on-accent);margin-right:4px}
+
+/* Grounds five-way stretto list */
+.glist{list-style:none;margin:14px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.glist li{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:10px;padding:8px 14px;font:15px/1.45 "EB Garamond",Georgia,serif}
+.glist .gw{font:600 12.5px Inter,sans-serif;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:560px){.glist li{grid-template-columns:1fr;gap:2px}}
+
+/* Nested reality ladder */
+.ladder{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.lstep{display:grid;grid-template-columns:145px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:10px;padding:9px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.lstep b{color:var(--ink);font-size:14px}
+.lstep.e{border-left-color:var(--escher)}
+.lstep.b{border-left-color:var(--bach)}
+.lstep.g{border-left-color:var(--gold)}
+@media (max-width:600px){.lstep{grid-template-columns:1fr;gap:2px}}
+
+/* Turing test console */
+.tt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media (max-width:640px){.tt-grid{grid-template-columns:1fr}}
+.tt-scr{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.tt-scr .th{font:600 11.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--godel);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.tt-scr.y .th{color:var(--escher)}
+.tt-scr .tm{font:13.5px/1.5 "JetBrains Mono",monospace;color:var(--ink);white-space:pre-line}
+.tt-q{background:var(--gold-tint);border:1px solid var(--gold-line);border-radius:10px;padding:10px 14px;font:14px/1.45 Inter,sans-serif;color:var(--ink)}
+.tt-q b{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);display:block;margin-bottom:2px}
+.tt-rev{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--bach);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:12px;font:15px/1.5 "EB Garamond",Georgia,serif}
+.tt-rev h4{margin:0 0 6px;font:600 17px/1.25 "EB Garamond",Georgia,serif;color:var(--bach)}
+
+/* Self-reference layer peeler */
+.sr-box{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-top:10px}
+.sr-layer{border:1px solid var(--rule);background:var(--card);border-radius:8px;padding:10px 12px;margin-bottom:8px;transition:.2s}
+.sr-layer:last-child{margin-bottom:0}
+.sr-layer.cur{border-color:var(--godel);background:var(--godel-wash)}
+.sr-lk{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--godel);margin-bottom:3px}
+.sr-lv{font:13.5px/1.5 "JetBrains Mono",monospace;color:var(--ink);word-break:break-word}
+.sr-ln{font:13.5px/1.45 Inter,sans-serif;color:var(--ink2);margin-top:4px}
+
+/* Acrostic revealer */
+.acro-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.acro-item{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
+.acro-who{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
+.acro-line{font:19px/1.5 "EB Garamond",Georgia,serif;color:var(--ink)}
+.acro-line .ini{transition:.25s}
+.acro-on .acro-line{color:var(--ink2)}
+.acro-on .acro-line .ini{color:var(--bach);font-weight:700;font-size:1.18em}
+.acro-code{font:600 13px "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--bach);margin-top:4px;min-height:18px}
+</style>
+</head>
+<body data-chapter="22-six-part-ricercar">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 22 · Finale</div>
+  <h1><em>Six-Part Ricercar</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">The book’s final dialogue has no chapter after it — because it gathers every theme of <i>Gödel, Escher, Bach</i> into one room. Six voices — Achilles, the Tortoise, the Crab, Douglas Hofstadter, Charles Babbage, and Alan Turing — re-enact Bach’s 1747 visit to Frederick the Great as a fugue of minds, machines, free will, and self-reference, then loop the entire book straight back to page 1.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc">
+    <a href="#s-story">1 · The six-voice fugue</a>
+    <a href="#s-mirror">2 · Potsdam in Madstop</a>
+    <a href="#s-freewill">3 · Free will &amp; software</a>
+    <a href="#s-turing">4 · Babbage vs. Turing</a>
+    <a href="#s-selfref">5 · Self-reference</a>
+    <a href="#s-acrostics">6 · Hidden themes &amp; loop</a>
+    <a href="#s-recap">7 · Recap</a>
+    <a href="#s-modern">8 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Final Dialogue</div><div class="ht"><em>Six-Part Ricercar</em></div></div>
+
+<!-- 1 -->
+<section id="s-story">
+  <div class="sec-head"><div class="num">1</div><h2>Six voices enter on one line</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The setting.</b> Achilles arrives at the Crab’s home, <b>Madstop</b>, carrying his cello for an evening of chamber music — specifically the Trio Sonata from Johann Sebastian Bach’s <i>Musical Offering</i>, the very work that opened the book on <a class="xref" href="../01-introduction/#s-king">page 1</a>. Waiting for his host, Achilles looks around a room jammed with broken phonographs (souvenirs of the Tortoise–Crab phonograph battles from <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-dialogue"><i>Contracrostipunctus</i></a>), fifteen typewriter keyboards wired to television screens, and one humble radio. Since the radio is the only gadget he knows how to operate, Achilles flicks it on, catches a panel of six scholars arguing over free will and <span class="term">determinism</span>, and snaps it off — only to realize, mid-boast, that his own ideas on free will are hopelessly tangled.</p>
+      <p><b>The musical form.</b> Bach’s six-<span class="term">voice</span> <span class="term">ricercar</span> is the crowning summit of the <i>Musical Offering</i>, and Hofstadter builds this entire finale in the exact shape of a six-voice <span class="term">fugue</span>. Just as every voice in a fugue enters by stating the same opening <span class="term">theme</span> before branching into freer <span class="term">counterpoint</span>, every one of the dialogue’s six characters enters on the exact same sentence:</p>
+      <div class="intuit"><b>The fugal subject</b>“I can get along very well without such a program.”</div>
+      <p>The twist is that the word <i>program</i> shifts meaning every single time a new voice arrives. By the end of the evening, once all six musicians are finally gathered to play Bach’s Six-Part Ricercar together, the Crab flips the subject into its cheerful mirror image: <i>“I could get along very well with such a program.”</i></p>
+      <p>Two more structural touches mirror Bach’s score directly. First, right after a brief intermission, five characters return in rapid succession with the exact same opening phrase — <b>“The grounds are excellent!”</b> — creating a verbal <span class="term">stretto</span> where one phrase piles up across five completely different meanings. Second, just as Bach’s six-voice ricercar thins out to three voices in its middle section, Hofstadter’s dialogue narrows to just three speakers (the Author, the Crab, and Achilles) while they examine the manuscript of <i>Gödel, Escher, Bach</i>.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Hear the six-voice ricercar — and the Crab’s Theme</h3>
+        <p class="small-note" style="margin-top:0">Switch between three original C-minor sketches illustrating the finale’s musical structure: all six voices entering one by one, the three-voice middle texture, and the Crab’s Theme from Figure 151 (<i>C–E♭–G–A♭–B–B–A–B</i>, resolving to C). Read time left-to-right and pitch bottom-to-top.</p>
+        <div class="row" id="ricBtns">
+          <button class="ghost small on" data-m="six">Six-voice entries</button>
+          <button class="ghost small" data-m="three">Three-voice middle</button>
+          <button class="ghost small" data-m="crab">Crab’s Theme</button>
+        </div>
+        <canvas id="ricCanvas" height="205" aria-label="Piano roll showing the musical voices of Six-Part Ricercar"></canvas>
+        <div class="row" style="margin-top:10px">
+          <button id="ricPlay">▶ Play</button>
+          <span class="small-note" id="ricNote"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-h"><span class="sn">1</span>The six entries of “I can get along very well without such a program”</div>
+  <p>Watch how one invariant sentence modulates across six completely different senses of “program” as the full sextet assembles:</p>
+  <table class="spec">
+    <thead>
+      <tr><th>Voice</th><th>Character</th><th>Instrument / role</th><th>What “such a program” means</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1st</td><td><b>Achilles</b></td><td>Cello</td><td>The <b>radio broadcast</b> of six scholars debating free will and determinism.</td></tr>
+      <tr><td>2nd</td><td><b>Tortoise</b></td><td>Violin</td><td>Achilles’s strict two-hour-a-day <b>practice regimen</b> for the Trio Sonata.</td></tr>
+      <tr><td>3rd</td><td><b>Crab</b></td><td>Flute</td><td><span class="term">Program music</span> — Achilles’s fanciful images of bumblebees and turkeys in pure Bach.</td></tr>
+      <tr><td>4th</td><td><b>Author</b> (Doug)</td><td>Piano (<span class="term">continuo</span>)</td><td>A detailed <b>pre-written agenda</b> planning every character’s lines in advance.</td></tr>
+      <tr><td>5th</td><td><b>Charles Babbage</b></td><td>Hurdy-gurdy</td><td>A printed <b>concert program</b> listing all ten canons of the <i>Musical Offering</i> in order.</td></tr>
+      <tr><td>6th</td><td><b>Alan Turing</b></td><td>Voice from the screen</td><td>A <b>computer program</b> running on rigid internal codes — insisting he is no machine!</td></tr>
+    </tbody>
+  </table>
+
+  <div class="step-h"><span class="sn">2</span>The five-way punning stretto: “The grounds are excellent!”</div>
+  <p>Midway through the evening, the group briefly splits up: Babbage and the Author stroll through the gardens, the Crab plays chess against Babbage’s freshly programmed computer, the Tortoise checks the loose wiring on erratic terminals, and Achilles brews coffee beneath M. C. Escher’s hexagonal <span class="term">lithograph</span> <i>Verbum</i> (1942), where black and white birds, fish, and frogs morph seamlessly into one another’s backgrounds. When they reconvene, five consecutive speeches open with the same four words:</p>
+  <ul class="glist">
+    <li><span class="gw">Babbage</span><span>Praising the Crab’s well-kept <b>garden grounds</b> (while modestly doubting his chess program gives “grounds for praise”).</span></li>
+    <li><span class="gw">Crab</span><span>Admiring the <b>grounds for praise</b> on the chessboard — where Babbage’s program has just checkmated him.</span></li>
+    <li><span class="gw">Tortoise</span><span>Reporting that the computers’ <b>electrical grounds</b> are fine; the screen glitches came from loose input leads.</span></li>
+    <li><span class="gw">Achilles</span><span>Smelling the fresh <b>coffee grounds</b> he just brewed — and starting to praise the figures and backgrounds of Escher’s <i>Verbum</i>.</span></li>
+    <li><span class="gw">Author</span><span>Interrupting Achilles to finish the sentence for him — praising the <b>figure-and-ground</b> artistry of Escher’s print (and apologizing for putting words in his character’s mouth, though “there were compelling esthetic reasons for doing so”).</span></li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section id="s-mirror">
+  <div class="sec-head"><div class="num">2</div><h2>Potsdam in Madstop: 1747 mapped onto 1979</h2></div>
+  <p>Once you recognize the story of Bach’s May 1747 visit to King Frederick the Great of Prussia (<a class="xref" href="../01-introduction/#s-king">page 1</a>), almost every quirky detail in <i>Six-Part Ricercar</i> clicks into place as an exact <span class="term">isomorphism</span>. Even the Crab’s house name, <b>Madstop</b>, is an <span class="term">anagram</span> of <b>Potsdam</b>, Frederick’s palace town.</p>
+  <p>Just as Frederick had acquired fifteen brand-new Silbermann <span class="term">fortepianos</span>, the Crab proudly shows off fifteen brand-new personal computers he calls <b>“smart-stupids”</b> — echoing the fortepiano’s “loud-soft” name with machines that can be dazzlingly smart or hopelessly stupid depending on the programmer. And when an electronic chime announces a surprise visitor, the Crab lays down his flute with the exact famous words Frederick used when Bach arrived — slightly respelled: <i>“Gentlemen, old Ba. Ch. is come.”</i></p>
+  <p>Achilles expects Johann Sebastian Bach, but the Tortoise immediately decodes the initials: <b>Babbage, Charles</b> — the nineteenth-century mathematician who designed the mechanical <span class="term">Analytical Engine</span> (and whose real-life mountain of royal society titles Hofstadter quotes verbatim). In a playful biographical reversal, the historical Babbage famously waged a furious public war against London street musicians and organ-grinders; Hofstadter’s Babbage arrives carrying a hurdy-gurdy and professing a newfound fondness for street instruments.</p>
+
+  <table class="spec mirror">
+    <thead>
+      <tr><th>Potsdam, May 1747 (<i>Musical Offering</i>)</th><th>Madstop, 1979 (<i>Six-Part Ricercar</i>)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>King Frederick the Great</b>, amateur flautist</td><td><b>The Crab</b>, amateur flautist and host of Madstop</td></tr>
+      <tr><td><b>“Old Bach”</b> (J. S. Bach), master keyboard improviser</td><td><b>“Old Ba. Ch.”</b> (Charles Babbage), master programmer</td></tr>
+      <tr><td><b>15 Silbermann fortepianos</b> (“loud-softs”)</td><td><b>15 “smart-stupids”</b> (small, flexible personal computers)</td></tr>
+      <tr><td>Bach’s warm-up improvisations from room to room</td><td>Babbage’s warm-up programs: thousands of digits of <i>π</i>, then swirling color graphics that grow in size (“As the figures grow, so may the Crab’s fortune” — echoing Bach’s canon inscription)</td></tr>
+      <tr><td><b>La Mettrie’s <i>L’homme machine</i> (1747)</b>, written at Frederick’s court, viewing humans as machines</td><td><b>The Crab’s Theme</b>: flipping La Mettrie’s idea around — imbuing a machine with human intelligence</td></tr>
+      <tr><td>Bach’s improvised <b>Three-Part Ricercar</b> on the King’s Theme</td><td>Babbage’s improvised <b>“three-part chess-fugue”</b>: two internal subprograms playing each other while a third plays (and beats!) the Crab</td></tr>
+      <tr><td>Frederick requests a <b>Six-Part Ricercar</b> improvised on the spot; Bach politely declines on the King’s Theme, improvises a six-part fugue on his <i>own</i> theme, and promises to craft the real Six-Part Ricercar later</td><td>The Crab asks for a smart-stupid with <b>six times the Crab’s intelligence</b>; Babbage politely declines, offers instead to multiply <i>his own</i> intelligence sixfold (“Alan Turing”), and vows to realize the Crab’s Theme in full in the next century</td></tr>
+    </tbody>
+  </table>
+
+  <div class="intuit"><b>Why the parallel matters</b>By mapping Bach’s musical virtuosity onto Babbage’s programming virtuosity, Hofstadter makes his thesis visceral: a computer’s instruction set is like a keyboard. Just as the same 88 keys can produce clumsy scales or a six-voice fugue, the same underlying <span class="term">hardware</span> can sit “stupid” or come alive with astonishing <span class="term">software</span>.</div>
+</section>
+
+<!-- 3 -->
+<section id="s-freewill">
+  <div class="sec-head"><div class="num">3</div><h2>Free will, determinism, and software suborganisms</h2></div>
+  <p>Before Babbage ever knocks at the door, Achilles’s brush with the radio panel launches the dialogue’s deepest philosophical thread: <i>if a machine — or a human brain — runs on deterministic rules, can it genuinely have free will?</i></p>
+
+  <div class="step-h"><span class="sn">1</span>Minsky’s prophecy — and a sneaky self-referential theft</div>
+  <p>To answer Achilles’s question about what a conversing smart-stupid would say about its own free will, the Crab recalls a book he recently read — jokingly titled <i>Giraffes, Elephants, Baboons: an Equatorial Grasslands Bestiary</i> (initials: <b>GEB</b>). In its final dialogue, he says, a “droll character” quotes AI pioneer Marvin Minsky on free will, and later quotes Minsky again on musical improvisation, <span class="term">LISP</span>, and Gödel’s Theorem — <i>without giving Minsky any credit</i>.</p>
+  <p>The Crab then recites Minsky’s famous 1965 remark (from <i>Matter, Mind, and Models</i>): when intelligent machines are finally built, we should not be surprised to find them <b>just as confused and stubborn as humans</b> in their convictions about mind, matter, consciousness, and free will. Sure enough, later in <i>this very dialogue</i>, the Crab himself becomes that droll character — echoing Minsky’s exact words on free will, LISP, Gödel, and improvisation without crediting him once, fulfilling his own prophecy in real time.</p>
+
+  <div class="step-h"><span class="sn">2</span>Can a character inside another mind be free?</div>
+  <p>Achilles laughs at the idea of an automaton believing it has free will — until the Tortoise flips the mirror around: <i>how does Achilles know he isn’t a character in a dialogue right now?</i> Achilles balks. He can live with physical <span class="term">determinism</span> (his own neurons obeying chemistry), he says, but he refuses to believe he is a figment inside someone else’s head.</p>
+  <p>The Tortoise’s reply distills the lesson of <a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-levels">Chapter X’s levels of description</a> and <a class="xref" href="../12-ch11-brains-and-thoughts/#s-lift">Chapter XI’s liftability</a>: <b>it makes no difference whether your brain is physical hardware or software running inside a host brain.</b> At your own level, your thoughts, desires, and choices are just as real and just as free. And how could a character ever spot evidence of an author from the inside? The Tortoise offers two clues Achilles has overlooked:</p>
+  <ul>
+    <li><b>Unusual company:</b> how many real-world people spend their evenings playing chamber music with talking tortoises and talking crabs?</li>
+    <li><b>Impossible symmetry:</b> the Crab pulls out a transcript of Achilles and the Tortoise’s “random” walk in the park (<a class="xref" href="../09-ch08-typographical-number-theory/#s-dialogue"><i>Crab Canon</i>, page 9</a>), where their lines formed a mirror-image <span class="term">palindrome</span> with the Crab stepping in <i>at the exact midpoint</i>. Reading his own transcript, Achilles begins to squirm.</li>
+  </ul>
+
+  <div class="step-h"><span class="sn">3</span>Enter the Author — and the fate of sand castles</div>
+  <p>At that exact moment, the door bursts open and <b>Douglas Hofstadter</b> (“please call me Doug”) walks in carrying a giant manuscript to play <span class="term">continuo</span> on the piano. Yet even meeting his Author doesn’t flatten Achilles into a puppet. Doug explains that once his characters take shape, they seem to have lives of their own — and if Achilles were to write dialogues of his own, Achilles would deserve credit inside Achilles’s world, Doug in Doug’s world, and whoever authored Doug in a still higher world.</p>
+  <p>Achilles compares this to climbing a familiar staircase and somehow stepping higher after reaching what he thought was the top. He wonders about the characters in his <i>own</i> dreams, who seem to act independently of his will and then vanish when he wakes. Where do they go? Doug answers: to <b>Tumbolia</b> — the same limbo where hiccups go when they stop (first visited in <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-story">Chapter V</a>). Both hiccups and dreamed beings are <b>software suborganisms</b> sustained by a host brain. When the host undergoes a major state change — waking up, or finishing a book — the suborganism loses coherence and dissolves, like a sand castle washed flat by a wave. Every grain of sand (every <span class="term">neuron</span>) is still there, yet the higher-level pattern is gone. And while it endures, a software suborganism feels just as solid, flesh-and-blood, and real from the inside as Achilles does.</p>
+
+  <div class="ladder">
+    <div class="lstep"><b>Higher Author (?)</b><span>Doug jokes that he himself may be a “hiccup” inside some still higher author’s mind — an open-ended staircase of realities.</span></div>
+    <div class="lstep e"><b>The Author (Doug)</b><span>Carrying the manuscript of <i>GEB</i>; serves as host brain for the dialogue’s characters, yet feels they steer themselves once formed.</span></div>
+    <div class="lstep b"><b>Achilles &amp; friends</b><span>Software suborganisms inside Doug’s book — who nonetheless feel flesh-and-blood, make choices, and can even write dialogues of their own.</span></div>
+    <div class="lstep g"><b>Dream beings &amp; hiccups</b><span>Temporary software suborganisms inside Achilles’s mind; coherent while running, dissolving back into the host’s “sand” upon waking.</span></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s-turing">
+  <div class="sec-head"><div class="num">4</div><h2>Babbage vs. Turing: the symmetric Turing Test</h2></div>
+  <p>After checkmating the Crab with his three-part chess-fugue, Babbage takes on a far bolder task: sitting at the Crab’s largest smart-stupid (fitted with camera, microphone, and speaker), he furiously types a program to simulate a human with six times his own intelligence and musical ability, naming his creation <b>“Alan Turing”</b>. (This mirrors the historical relationship in reverse: Babbage envisioned the mechanical computer in the 1830s, while Turing laid the mathematical foundation of modern computing and AI a century later.)</p>
+  <p>The instant Babbage finishes, a sixth voice speaks from the machine — rejecting rigid internal codes — and a human face appears on the screen looking into the exact same parlor. Then comes the vertigo-inducing twist: <b>Turing delivers Babbage’s exact speech word for word, swapping their names</b>, insisting that <i>he</i> just programmed “Charles Babbage”!</p>
+  <p>Achilles protests: he watched Babbage type the program with his own eyes. Turing calmly answers with a classic philosophical puzzle: what if Achilles himself had been created one minute ago with all his memories pre-loaded? Achilles replies that nothing is realer to him than his own memories — and Turing agrees: <i>nothing is realer to him than having just spent the evening here programming Babbage</i>. Each calls the other a belligerent automaton; the Crab dubs the row the “Tu-Ba debate.”</p>
+  <p>To settle who is programmer and who is program without prejudice, Babbage and Turing agree to a blind <span class="term">Turing test</span>: both step out through matching doors (one real, one on-screen) so the Tortoise can interrogate them anonymously via <b>Screen X</b> and <b>Screen Y</b>. Notice Hofstadter’s historical wink: the Tortoise’s three questions are lifted almost verbatim from Alan Turing’s landmark 1950 paper, <i>Computing Machinery and Intelligence</i>! Try the interrogation yourself below, cast your verdict, and then open the doors.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Play the Tortoise’s Turing Test — Screen X vs. Screen Y</h3>
+    <p class="small-note" style="margin-top:0">Step through the three rounds from Alan Turing’s 1950 paper as enacted in <i>Six-Part Ricercar</i>, then vote on who is behind each screen and open the doors.</p>
+    <div class="row" id="ttRounds">
+      <button class="ghost small on" data-r="0">Round 1: Forth Bridge sonnet</button>
+      <button class="ghost small" data-r="1">Round 2: Chess endgame</button>
+      <button class="ghost small" data-r="2">Round 3: Shakespeare’s sonnet</button>
+    </div>
+    <div class="tt-q" id="ttPrompt"></div>
+    <div class="tt-grid">
+      <div class="tt-scr">
+        <div class="th"><span>Screen X</span><span id="ttTagX">Anonymous</span></div>
+        <div class="tm" id="ttRespX"></div>
+      </div>
+      <div class="tt-scr y">
+        <div class="th"><span>Screen Y</span><span id="ttTagY">Anonymous</span></div>
+        <div class="tm" id="ttRespY"></div>
+      </div>
+    </div>
+    <div class="row" id="ttVotes" style="margin-top:12px">
+      <span class="small-note" style="margin-right:4px"><b>Your verdict:</b></span>
+      <button class="ghost small" data-v="x">Screen X is Turing</button>
+      <button class="ghost small" data-v="y">Screen Y is Turing</button>
+      <button class="ghost small" data-v="both">Turing is on both</button>
+      <button class="ghost small" data-v="prog">Both are programs</button>
+      <button class="small" id="ttOpen">Open both doors</button>
+    </div>
+    <div class="tt-rev" id="ttRev" style="display:none"></div>
+  </div>
+
+  <p>When both doors swing open, the room flips inside out: <b>Alan Turing walks through the real parlor door, while Charles Babbage steps through the door on the screen</b>, astonished that everyone else is now a mere television image! Achilles immediately recognizes the visual <span class="term">isomorphism</span>: M. C. Escher’s <a href="https://mcescher.com/gallery/back-in-holland/#iLightbox[gallery_image_1]/6" target="_blank" rel="noopener"><i>Drawing Hands</i></a> (1948, introduced on <a class="xref" href="../01-introduction/#s-escher">page 1</a>), where two hands draw each other into existence and each feels “realer” from its own end of the pencil. Just as neither hand is the sole creator, a purely behavioral test cannot tell which side of a symmetric simulation sits “outside” — because both sides share the same memories, wit, and stubborn conviction of being real.</p>
+</section>
+
+<!-- 5 -->
+<section id="s-selfref">
+  <div class="sec-head"><div class="num">5</div><h2>Indirect self-reference, LISP, and the limit of introspection</h2></div>
+  <p>Now the six-voice texture thins to three — the Author, the Crab, and Achilles — as the Crab flips through Doug’s manuscript of <i>Gödel, Escher, Bach</i>. What follows is the book’s own commentary on its own craft, unpacking three subtle ideas from across the earlier chapters.</p>
+
+  <div class="step-h"><span class="sn">1</span>Why some musical canons are easier to hear than others</div>
+  <p>Doug explains that while a fugue only requires staggered entries on one theme, canons lean on stricter transformations: his <i>Crab Canon</i> (<a class="xref" href="../09-ch08-typographical-number-theory/#s-dialogue">page 9</a>) uses verbal <span class="term">retrograde</span> motion, while his <i>Sloth Canon</i> (<a class="xref" href="../21-ch20-strange-loops-or-tangled-hierarchies/">page 21</a>) combines verbal <span class="term">inversion</span> and <span class="term">augmentation</span>. The Crab adds a perceptual rule of thumb from music: <i>retrograde is elusive to the human ear, whereas inversion remains recognizable</i>. Hearing a tune flipped upside down preserves its rhythm and forward flow; hearing it backwards scrambles the phrasing.</p>
+
+  <div class="step-h"><span class="sn">2</span>Direct vs. indirect self-reference: LISP vs. Gödel</div>
+  <p>Flipping to <a class="xref" href="../12-ch11-brains-and-thoughts/#s-dialogue"><i>… Ant Fugue</i></a>, the Crab notices a <span class="term">stretto</span> and assumes the Tortoise is commenting directly on the dialogue’s own stretto. Doug corrects him: the Tortoise is talking about a stretto in the Bach record they are listening to. The dialogue’s self-reference is <b><span class="term">indirect self-reference</span></b> — it leaves the reader to bridge form and content, imitating <span class="term">Gödel numbering</span>.</p>
+  <p>The Crab objects (secretly channeling Marvin Minsky again): in <span class="term">LISP</span>, programs and data share the exact same list structure, so a program can talk about itself “directly” through built-in <span class="term">quotation</span>. Wouldn’t formalizing quotation have made Gödel’s proof much simpler?</p>
+  <p>Doug’s answer is one of the sharpest philosophical punches in the entire book:</p>
+  <div class="intuit"><b>No reference is truly direct</b>Every form of reference — even LISP’s quotation — depends on an underlying coding scheme (symbols mapped to bits, pointers, and machine instructions). The only difference is whether the code sits in plain sight or hides under the hood. Gödel’s triumph was proving that you do <i>not</i> need built-in quotation to get self-reference: plain arithmetic already has enough expressive power to invent its own code.</div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Peel back the hidden code — LISP, Gödel, and RACRECIR</h3>
+    <p class="small-note" style="margin-top:0">Compare three ways a system points back to itself. Notice how even “direct” quotation rests on lower-level codes — and watch what happens when you expand or reverse Doug’s recursive acronym <b>RACRECIR</b>.</p>
+    <div class="row" id="srTabs">
+      <button class="ghost small on" data-t="lisp">LISP quotation</button>
+      <button class="ghost small" data-t="godel">Gödel numbering</button>
+      <button class="ghost small" data-t="rac">Crablike RACRECIR</button>
+    </div>
+    <div id="srControls" class="row"></div>
+    <div class="sr-box" id="srBox"></div>
+  </div>
+
+  <div class="step-h"><span class="sn">3</span>The Crab’s Gödelian limit on introspection</div>
+  <p>Turning to the final dialogue in the manuscript, the Crab reflects on his own musical improvisation (once again echoing Minsky without credit): whenever he listens to recordings of himself improvising, he discovers intricate structures he had no conscious awareness of creating while he played. <i>“Perhaps being a good improviser is incompatible with knowing how one does it.”</i></p>
+  <p>Doug agrees: if true, that would be a fundamental, Gödelian limit on <span class="term">introspection</span>. Just as <a class="xref" href="../12-ch11-brains-and-thoughts/#s-knowledge">procedural knowledge</a> runs below conscious inspection — and just as no sufficiently rich <span class="term">formal system</span> can completely capture all truths about itself (<a class="xref" href="../01-introduction/#s-godel">page 1</a>, <a class="xref" href="../15-ch14-on-formally-undecidable-propositions-of-tnt-and-related-systems/">Chapter XIV</a>) — a creative mind may never be able to watch every gear turning inside itself while it improvises at full speed.</p>
+</section>
+
+<!-- 6 -->
+<section id="s-acrostics">
+  <div class="sec-head"><div class="num">6</div><h2>Hidden themes, RICERCAR acrostics, and the loop back to page 1</h2></div>
+  <p>Right before <i>Six-Part Ricercar</i> begins, at the very end of <a class="xref" href="../21-ch20-strange-loops-or-tangled-hierarchies/">Chapter XX</a>, Hofstadter notes that near the close of Bach’s own Six-Part Ricercar, Bach slyly hid his own name (<i>B–A–C–H</i>) split across two upper voices. Hofstadter pays tribute by burying two interlocking layers of hidden <span class="term">acrostics</span> right inside his characters’ speeches.</p>
+
+  <div class="step-h"><span class="sn">1</span>Hidden RICERCARs and the crablike RACRECIR</div>
+  <p>Scattered from Babbage’s entrance to the Tortoise’s closing line are ten sentences whose word-initials spell <b>R–I–C–E–R–C–A–R</b> (with three in a row pouring out of the Crab the moment Babbage’s chess program checkmates him!). Alongside them sits a playful <span class="term">crab canon</span> pair: Doug’s recursive acronym <b>RACRECIR</b> — which is literally <b>RICERCAR spelled backwards</b> — followed immediately by the Crab’s reply whose initials also spell <b>R–I–C–E–R–C–A–R</b>.</p>
+
+  <div class="step-h"><span class="sn">2</span>The twin C–E–G–A–B–B–A–B themes</div>
+  <p>When the Crab asks how the King’s Theme from Bach’s <i>Musical Offering</i> appears in Doug’s finale, Doug invites the Crab to sing his own Theme:</p>
+  <div class="intuit"><b>The Crab’s Theme</b>“<b>C</b>ompose <b>E</b>ver <b>G</b>reater <b>A</b>rtificial <b>B</b>rains (<b>B</b>y <b>A</b>nd <b>B</b>y).” → <b>C–E♭–G–A♭–B–B–A–B</b></div>
+  <p>Look at those eight initials. The first five notes — <b>C, E♭, G, A♭, B</b> — are the exact opening five notes of Bach’s Royal Theme! The parenthetical tail <i>(By And By)</i> adds <b>B–A–B</b>: both a quick musical <span class="term">mordent</span> (which Babbage puns on as a “mordant commentary” on modern impatience!) and the opening letters of <b>BABBAGE</b>. Babbage vows to leave the nineteenth century and devote the next century to fulfilling that royal Theme, warning (in words echoing Ada Lovelace’s and Babbage’s real writings) that the path will be “the most entangled and perplexed which probably ever will occupy the human mind.”</p>
+  <p>Moments later, when Turing asks Doug to summarize the content of <i>Gödel, Escher, Bach</i>, Doug answers with a single sentence carrying the <i>exact same eight initials</i>: <b>“Combining Escher, Gödel, And Bach, Beyond All Belief”</b> → <b>C–E–G–A–B–B–A–B</b>.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Reveal the hidden acrostics — RICERCAR &amp; C–E–G–A–B–B–A–B</h3>
+    <p class="small-note" style="margin-top:0">Choose a set of sentences from the dialogue, then toggle the highlight to light up the concealed initials — or play the musical notes of the Crab’s Theme.</p>
+    <div class="row" id="acTabs">
+      <button class="ghost small on" data-g="ric">RICERCAR (10 sentences)</button>
+      <button class="ghost small" data-g="rac">Crablike RACRECIR</button>
+      <button class="ghost small" data-g="theme">Twin C–E–G–A–B–B–A–B themes</button>
+    </div>
+    <div class="row">
+      <button class="small" id="acToggle">Highlight hidden initials</button>
+      <button class="ghost small" id="acPlay">▶ Play C–E♭–G–A♭–B–B–A–B</button>
+    </div>
+    <ul class="acro-list" id="acList"></ul>
+  </div>
+
+  <div class="step-h"><span class="sn">3</span>The Eternal Golden Braid closes the loop</div>
+  <p>Achilles marvels at combining his favorite artist (Escher), the Tortoise’s favorite composer (Bach), and the Crab’s favorite logician (Gödel). The Tortoise calls them a harmonious <span class="term">triad</span>; Babbage calls them a major triad; Turing calls them a minor triad (matching the dark C-minor key of the <i>Musical Offering</i>). Doug offers to walk Achilles through the whole braid — starting with the story of the <i>Musical Offering</i> and the Endlessly Rising Canon, moving through formal systems, recursion, figure and ground, self-reference and self-replication, and ending with hierarchical systems and the Crab’s Theme.</p>
+  <p>Before they begin, Babbage and Turing point out that there are now <b>six</b> amateur musicians in the room — the exact sextet needed to perform Bach’s Six-Part Ricercar. The Crab delivers his joyful inversion of the opening subject (<i>“I could get along very well with such a program”</i>), and Achilles asks for one extra piece: his favorite, the Endlessly Rising Canon. The Tortoise gets the last word of the entire 737-page book:</p>
+  <div class="intuit"><b>The final line of GEB</b>“<b>R</b>eentering <b>I</b>ntroduction <b>C</b>reates <b>E</b>ndlessly <b>R</b>ising <b>C</b>anon, <b>A</b>fter <b>R</b>ICERCAR.”</div>
+  <p>Read the initials: <b>R–I–C–E–R–C–A–R</b>. Read the meaning: the end of the book sends you straight back to <a class="xref" href="../01-introduction/#s-king">Page 1 (<i>Introduction: A Musico-Logical Offering</i>)</a>, turning <i>Gödel, Escher, Bach</i> itself into a giant <span class="term">Strange Loop</span> — a musical canon that rises through twenty chapters only to land back at its opening key, one octave higher in understanding.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">7</div><h2>One-breath recap</h2></div>
+  <p class="big-idea"><i>Six-Part Ricercar</i> braids Bach’s <i>Musical Offering</i>, Babbage and Turing, free will, and indirect self-reference into a six-voice fugue that turns the entire book into a Strange Loop.</p>
+  <p>Every voice enters on the same theme (“I can get along very well without such a program”), mapping Frederick the Great’s 1747 Potsdam court onto the Crab’s 1979 Madstop computer parlor. Along the way, Achilles confronts the vertigo of being a software suborganism inside his Author’s mind, the Tortoise’s symmetric Turing Test flips Babbage and Turing like Escher’s <i>Drawing Hands</i>, Doug argues that even LISP’s “direct” quotation rests on hidden codes, and the Crab notes a Gödelian tension between creative improvisation and conscious self-inspection — before hidden <b>RICERCAR</b> and <b>C–E–G–A–B–B–A–B</b> acrostics loop the reader straight back to <a class="xref" href="../01-introduction/#s-king">page 1</a>.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">8</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Nearly half a century after <i>Six-Part Ricercar</i>, Babbage’s vow to fulfill the Crab’s Theme (“Compose Ever Greater Artificial Brains”) has collided with reality. Four questions staged in the Crab’s parlor — the Turing test, machine introspection, AI consciousness, and Babbage’s “three-part chess-fugue” — are now active experimental science.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · the Turing test</div>
+      <h4>Large language models now pass the three-party Turing test — proving the Tortoise’s point</h4>
+      <p class="mv-then"><b>In the book:</b> the Tortoise interrogates Screen X and Screen Y using Alan Turing’s 1950 prompts, and four sharp observers still cannot agree who is human and who is a program (<a class="xref" href="#s-turing">section 4</a>).</p>
+      <p><b>Now:</b> In March 2025, UC San Diego cognitive scientists Cameron Jones and Benjamin Bergen ran two randomized, pre-registered three-party <span class="term">Turing tests</span> (<a href="https://arxiv.org/abs/2503.23674" target="_blank" rel="noopener"><i>Large Language Models Pass the Turing Test</i></a>, 284 participants across UCSD undergraduates and Prolific), pitting a human witness and an AI witness head-to-head in simultaneous 5-minute text chats. When prompted to adopt a humanlike persona, GPT-4.5 was judged to be the human <b>73% of the time</b> — significantly more often than the actual human participants — and LLaMA-3.1-405B with the same persona prompt reached <b>56%</b> (statistically indistinguishable from human). Without a persona prompt, however, GPT-4.5 dropped to <b>36%</b> and LLaMA-3.1 to <b>38%</b>, while baseline GPT-4o (21%) and the 1966 rule-based chatbot ELIZA (23%) fell far below chance. As the authors note, passing a 5-minute chat measures convincing social imitation, not human-like understanding.</p>
+      <p class="mv-so"><b>Why it matters:</b> Just as Hofstadter’s parlor test ended in disagreement rather than proof of mind, actually passing Turing’s 1950 game has forced AI researchers to look past surface conversation to what happens inside the machine.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · introspection &amp; self-knowledge</div>
+      <h4>Language models show flickers of introspection — alongside frequent confabulation</h4>
+      <p class="mv-then"><b>In the book:</b> the Crab suspects that being a good improviser is incompatible with knowing how one does it, and Doug argues that no self-reference is ever truly direct (<a class="xref" href="#s-selfref">section 5</a>).</p>
+      <p><b>Now:</b> Ask a <span class="term">large language model</span> why it gave an answer and it often produces <span class="term">confabulation</span> rather than genuine <span class="term">introspection</span>. To separate the two, Anthropic researchers published an October 2025 <a href="https://transformer-circuits.pub/2025/introspection/" target="_blank" rel="noopener">study on emergent introspective awareness</a> (<a href="https://www.anthropic.com/research/introspection" target="_blank" rel="noopener">summary</a>; January 2026 <span class="term">preprint</span> <a href="https://arxiv.org/abs/2601.01828" target="_blank" rel="noopener">arXiv:2601.01828</a>) using “concept injection”: inserting known neural activity vectors (such as “all caps” or “bread”) directly into a model’s internal layers and asking whether it notices anything unusual. The strongest tested models (Claude Opus 4 and 4.1) sometimes detected and named an injected concept <i>before</i> mentioning it in text — and retroactively accepted a forced word as intentional when its matching vector was implanted earlier. Yet the authors stress how fragile this remains: even under their best protocol, Claude Opus 4.1 succeeded only about <b>20% of the time</b>, and outside a narrow “sweet spot” of injection strength it missed the signal or hallucinated.</p>
+      <p class="mv-so"><b>Why it matters:</b> Modern <span class="term">mechanistic interpretability</span> is directly testing the Crab’s Gödelian gap: today’s models can improvise fluent prose far better than they can inspect the internal circuits producing it.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI &amp; philosophy · machine consciousness</div>
+      <h4>Researchers are replacing “stubborn and confused” self-reports with architectural indicators</h4>
+      <p class="mv-then"><b>In the book:</b> the Crab quotes Marvin Minsky’s warning that intelligent machines will be just as confused and stubborn as humans about consciousness and free will (<a class="xref" href="#s-freewill">section 3</a>).</p>
+      <p><b>Now:</b> Because chatbots can be steered to claim or deny consciousness on command, cognitive scientists and philosophers argue that asking a model how it feels is nearly useless. In a <span class="term">peer-reviewed</span> framework published in <a href="https://www.cell.com/trends/cognitive-sciences/fulltext/S1364-6613%2825%2900286-4" target="_blank" rel="noopener"><i>Trends in Cognitive Sciences</i></a> (online November 2025, June 2026 issue; building on their 2023 report <a href="https://arxiv.org/abs/2308.08708" target="_blank" rel="noopener">arXiv:2308.08708</a>), Patrick Butlin, Robert Long, Yoshua Bengio, David Chalmers, and sixteen co-authors propose assessing AI systems using computational “indicator properties” drawn from leading neuroscientific theories of consciousness — including global workspace theory, recurrent processing, higher-order theories, predictive processing, and attention schema theory. Their assessment finds that no current AI system satisfies these indicators, while warning that there are no obvious technical barriers to building architectures that do — and that fluent conversation creates serious risks of both over-attributing and under-attributing consciousness.</p>
+      <p class="mv-so"><b>Why it matters:</b> Minsky’s 1965 prophecy has come true in everyday chat windows — making architecture-level science, not verbal persuasion, the only principled way to think about machine minds.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · self-play &amp; Babbage’s chess-fugue</div>
+      <h4>Two internal subprograms playing each other became the engine of superhuman chess</h4>
+      <p class="mv-then"><b>In the book:</b> Babbage improvises a “three-part chess-fugue” in which two internal subprograms play each other while a third defeats the Crab, and vows to build ever greater artificial brains (<a class="xref" href="#s-mirror">section 2</a>).</p>
+      <p><b>Now:</b> Babbage’s playful image of a machine playing chess against itself turned out to be one of AI’s most powerful breakthroughs: <span class="term">self-play</span> <span class="term">reinforcement learning</span>. In a landmark December 2018 <a href="https://www.science.org/doi/10.1126/science.aar6404" target="_blank" rel="noopener"><i>Science</i> paper</a>, David Silver and colleagues at DeepMind showed that a single general <span class="term">algorithm</span>, AlphaZero — given nothing but the rules of chess, shogi, or Go — mastered all three games from scratch purely by playing millions of games against itself, defeating the top conventional engines. In March 2025, a <span class="term">peer-reviewed</span> <a href="https://www.pnas.org/doi/10.1073/pnas.2406675122" target="_blank" rel="noopener"><i>PNAS</i> study</a> by Lisa Schut, Demis Hassabis, Been Kim, and colleagues went a step further: they extracted novel, machine-discovered chess concepts directly from AlphaZero’s internal <span class="term">neural network</span> representations and taught them to four human grandmasters, measurably improving the grandmasters’ performance. Even so, turning narrow game mastery into flexible, everyday human understanding remains every bit as “entangled and perplexed” as Babbage predicted.</p>
+      <p class="mv-so"><b>Why it matters:</b> Babbage’s fanciful chess-fugue anticipated not only how machines would surpass human champions, but how internal self-play can invent concepts humans had never named.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter’s <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>Six-Part Ricercar</i>. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=5342049e"></script>
+<script src="../assets/glossary.js?v=cbcaf920"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Six-Part Ricercar & Crab's Theme Audio/Piano Roll ===== */
+const RIC_MODES={
+  six:{
+    spb:0.30,
+    note:'Six voices enter every 3 beats in C minor (Achilles → Tortoise → Crab → Author → Babbage → Turing), stacking cleanly into a full six-part chord.',
+    voices:[
+      {ev:toEvents([[60,1],[63,1],[67,1],[67,1],[63,1],[60,1],[65,1],[68,1],[72,1],[72,1],[67,1],[63,1],[68,1],[72,1],[75,1],[74,1],[71,1],[67,1],[72,2],[67,2],[72,2]]), color:'var(--bach)', gain:0.15},
+      {ev:toEvents([[null,3],[60,1],[63,1],[67,1],[68,1],[65,1],[60,1],[63,1],[60,1],[67,1],[63,1],[68,1],[63,1],[62,1],[67,1],[71,1],[67,2],[63,2],[67,2]]), color:'var(--escher)', gain:0.14},
+      {ev:toEvents([[null,6],[53,1],[56,1],[60,1],[60,1],[55,1],[60,1],[56,1],[60,1],[63,1],[59,1],[62,1],[67,1],[63,2],[60,2],[63,2]]), color:'var(--godel)', gain:0.14},
+      {ev:toEvents([[null,9],[48,1],[51,1],[55,1],[56,1],[51,1],[56,1],[55,1],[59,1],[55,1],[55,2],[51,2],[55,2]]), color:'var(--gold)', gain:0.15},
+      {ev:toEvents([[null,12],[44,1],[48,1],[51,1],[43,1],[47,1],[50,1],[48,2],[51,2],[48,2]]), color:'var(--ink2)', gain:0.15, timbre:'soft'},
+      {ev:toEvents([[null,15],[38,1],[43,1],[47,1],[36,2],[43,2],[36,2]]), color:'var(--bach)', gain:0.18, timbre:'soft'}
+    ]
+  },
+  three:{
+    spb:0.33,
+    note:'Three-voice middle texture (Crab, Author, Achilles): just like Bach’s Six-Part Ricercar, the crowd thins to three weaving lines before the full sextet returns.',
+    voices:[
+      {ev:toEvents([[72,1],[75,1],[79,1],[75,1],[77,1],[72,1],[68,1],[72,1],[74,1],[71,1],[67,1],[71,1],[72,1],[75,1],[72,2]]), color:'var(--bach)', gain:0.18},
+      {ev:toEvents([[63,2],[67,2],[65,2],[68,2],[67,2],[62,2],[67,2],[63,2]]), color:'var(--godel)', gain:0.16},
+      {ev:toEvents([[48,2],[55,2],[53,2],[48,2],[43,2],[47,2],[48,2],[48,2]]), color:'var(--gold)', gain:0.20, timbre:'soft'}
+    ]
+  },
+  crab:{
+    spb:0.38,
+    note:'The Crab’s Theme (Figure 151): C–E♭–G–A♭–B (the exact opening of Bach’s Royal Theme) + the mordent B–A–B (“By And By” / BABBAGE), resolving home to C.',
+    voices:[
+      {ev:toEvents([[60,2],[63,2],[67,2],[68,2],[59,2],[59,1],[57,1],[59,2],[60,3]]), color:'var(--bach)', gain:0.22},
+      {ev:toEvents([[48,4],[43,2],[44,2],[43,3],[45,1],[43,2],[48,3]]), color:'var(--godel)', gain:0.16, timbre:'soft'}
+    ]
+  }
+};
+let ricCur='six';
+function drawRic(){
+  const d=RIC_MODES[ricCur];
+  drawRoll($('ricCanvas'), d.voices);
+  $('ricNote').textContent=d.note;
+}
+playToggle($('ricPlay'),()=>{
+  const d=RIC_MODES[ricCur];
+  playVoices($('ricCanvas'), d.voices, d.spb);
+});
+$('ricBtns').onclick=e=>{
+  const b=e.target.closest('[data-m]'); if(!b)return;
+  ricCur=b.dataset.m;
+  $('ricBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  const wasOn=$('ricPlay').classList.contains('on');
+  if(wasOn) stopSound();
+  drawRic();
+  if(wasOn) $('ricPlay').click();
+};
+
+/* ===== 2. Tortoise's Symmetric Turing Test ===== */
+const TT_ROUNDS=[
+  {
+    q:'Tortoise (from Turing’s 1950 paper): “PLEASE WRITE ME A SONNET ON THE SUBJECT OF THE FORTH BRIDGE.”',
+    x:'THERE ONCE WAS A LISPER FROM FORTH\nWHO WANTED TO GO TO THE NORTH.\nHE RODE O’ER THE EARTH,\nAND THE BRIDGE O’ER THE FIRTH,\nON HIS JAUNTILY GALLOPING HORTH.\n\n(Later: “WELL, I NEVER WAS ANY GOOD AT POETRY, YOU KNOW.”)',
+    y:'THAT’S NO SONNET; THAT’S A MERE LIMERICK. I WOULD NEVER MAKE SUCH A CHILDISH MISTAKE.\n\n(Later: “IT DOESN’T TAKE MUCH SKILL IN POETRY TO KNOW THE DIFFERENCE BETWEEN A LIMERICK AND A SONNET.”)'
+  },
+  {
+    q:'Tortoise (from Turing’s 1950 paper): “DO YOU PLAY CHESS? I HAVE K AT K1 AND NO OTHER PIECES. YOU HAVE ONLY K AT—”',
+    x:'WHAT KIND OF QUESTION IS THAT? HERE I WRITE A THREE-PART CHESS-FUGUE FOR YOU, AND YOU ASK ME IF I PLAY CHESS?',
+    y:'I’M SICK OF CHESS. LET’S TALK ABOUT POETRY.'
+  },
+  {
+    q:'Tortoise (from Turing’s 1950 paper): “IN THE FIRST LINE OF YOUR SONNET WHICH READS ‘SHALL I COMPARE THEE TO A SUMMER’S DAY’, WOULD NOT ‘A SPRING DAY’ OR ‘A WINTER’S DAY’ DO AS WELL?”',
+    x:'I’D MUCH SOONER BE COMPARED TO A HICCUP, FRANKLY, EVEN THOUGH IT WOULDN’T SCAN.',
+    y:'NO WAY. I LIKE “HICCUP” FAR BETTER. SPEAKING OF WHICH, I KNOW A GREAT CURE FOR THE HICCUPS. WOULD YOU LIKE TO HEAR IT?'
+  }
+];
+let ttIdx=0, ttVote=null, ttOpened=false;
+function renderTT(){
+  const r=TT_ROUNDS[ttIdx];
+  $('ttPrompt').innerHTML='<b>Round '+(ttIdx+1)+' of 3</b>'+r.q;
+  $('ttRespX').textContent=r.x;
+  $('ttRespY').textContent=r.y;
+  $('ttTagX').textContent=ttOpened?'Door opened → ???':'Anonymous';
+  $('ttTagY').textContent=ttOpened?'Door opened → ???':'Anonymous';
+}
+$('ttRounds').onclick=e=>{
+  const b=e.target.closest('[data-r]'); if(!b)return;
+  ttIdx=+b.dataset.r;
+  $('ttRounds').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  renderTT();
+};
+$('ttVotes').onclick=e=>{
+  const v=e.target.closest('[data-v]');
+  if(v){
+    ttVote=v.dataset.v;
+    $('ttVotes').querySelectorAll('[data-v]').forEach(k=>k.classList.toggle('on',k===v));
+    if(ttOpened) showTTReveal();
+  }
+};
+function showTTReveal(){
+  const labels={
+    x:'You sided with Achilles (Screen X = Turing, “answering mechanically”).',
+    y:'You sided with the Crab (Screen Y = Turing, Screen X = Babbage).',
+    both:'You sided with the Tortoise (Turing is on both screens!).',
+    prog:'You sided with the Author, Doug (both are inscrutable programs!).'
+  };
+  const yours=ttVote?'<p><b>'+labels[ttVote]+'</b></p>':'';
+  $('ttRev').style.display='block';
+  $('ttRev').innerHTML='<h4>Both doors swing open — Escher’s Drawing Hands in action</h4>'+yours+
+    '<p><b>What happens:</b> Through the <i>real</i> parlor door walks <b>Alan Turing</b>, big as life — while through the door <i>on the smart-stupid’s screen</i> walks <b>Charles Babbage</b>, stunned that everyone else is now a mere television image! Both complain in unison that the test was getting nowhere fast.</p>'+
+    '<p style="margin-bottom:0"><b>The observers’ split verdict:</b> Achilles picked X as Turing; the Crab picked Y as Turing; the Tortoise suspected Turing was on both screens; Doug thought both were inscrutable programs. When two minds are completely symmetric in wit and memory, a conversational test cannot prove which side sits “outside” the machine.</p>';
+}
+$('ttOpen').onclick=()=>{
+  ttOpened=true;
+  renderTT();
+  showTTReveal();
+};
+
+/* ===== 3. Direct vs. Indirect Self-Reference Explorer ===== */
+let srTab='lisp', srDepth=1, racDepth=1, racRev=false;
+const LISP_LAYERS=[
+  {k:'Level 1 · Surface LISP (looks “direct”)', v:'(EVAL (QUOTE (CAR (QUOTE (A B C)))))', n:'Programs and data share the exact same list syntax, so LISP appears to quote and inspect itself directly.'},
+  {k:'Level 2 · Cons-cell pointers in memory', v:'[ptr:0x4010 → "EVAL"] → [ptr:0x4018 → "QUOTE"] → …', n:'Under the hood, every list is a chain of memory addresses pointing to symbol tables — already a coding scheme.'},
+  {k:'Level 3 · Binary bit patterns & CPU opcodes', v:'01000101 01010110 01000001 01001100 …', n:'At the hardware level, “QUOTE” is just voltage patterns decoded by circuits. As Doug tells the Crab: no reference is truly direct; the code is merely hidden.'}
+];
+const GODEL_LAYERS=[
+  {k:'Level 1 · Formula in TNT', v:'0 = 0', n:'A statement inside arithmetic, with no built-in quotation marks.'},
+  {k:'Level 2 · Symbol codes (the isomorphism)', v:'0 → 1,   = → 3,   0 → 1', n:'Every symbol gets a fixed number via an explicit dictionary.'},
+  {k:'Level 3 · Packed Gödel number', v:'2¹ × 3³ × 5¹ = 270', n:'Arithmetic can now talk about formulas indirectly by doing ordinary number theory on their Gödel numbers — proving quotation wasn’t needed at all.'}
+];
+function expandRac(n){
+  let s='RACRECIR';
+  for(let i=0;i<n;i++){
+    s=s.replace('RACRECIR','Recursive Acronyms Crablike “RACRECIR” Especially Create Infinite Regress');
+  }
+  return s;
+}
+function renderSR(){
+  const ctl=$('srControls'), box=$('srBox');
+  if(srTab==='lisp'){
+    ctl.innerHTML='<button class="small" id="srStep">'+(srDepth<3?'Peel one layer down ('+srDepth+'/3)':'Reset to surface')+'</button>';
+    box.innerHTML=LISP_LAYERS.slice(0,srDepth).map((l,i)=>
+      '<div class="sr-layer'+(i===srDepth-1?' cur':'')+'"><div class="sr-lk">'+l.k+'</div><div class="sr-lv">'+l.v+'</div><div class="sr-ln">'+l.n+'</div></div>'
+    ).join('');
+    $('srStep').onclick=()=>{srDepth=srDepth<3?srDepth+1:1; renderSR();};
+  }else if(srTab==='godel'){
+    ctl.innerHTML='<button class="small" id="srStep">'+(srDepth<3?'Encode next step ('+srDepth+'/3)':'Reset to formula')+'</button>';
+    box.innerHTML=GODEL_LAYERS.slice(0,srDepth).map((l,i)=>
+      '<div class="sr-layer'+(i===srDepth-1?' cur':'')+'"><div class="sr-lk">'+l.k+'</div><div class="sr-lv">'+l.v+'</div><div class="sr-ln">'+l.n+'</div></div>'
+    ).join('');
+    $('srStep').onclick=()=>{srDepth=srDepth<3?srDepth+1:1; renderSR();};
+  }else{
+    ctl.innerHTML='<button class="small" id="racExp">'+(racDepth<3?'Expand 1 step ('+racDepth+'/3)':'Reset expansion')+'</button>'+
+      '<button class="ghost small'+(racRev?' on':'')+'" id="racFlip">'+(racRev?'Showing backwards: RICERCAR':'Reverse crab-style!')+'</button>';
+    const revBlock=racRev
+      ?'<div class="sr-layer cur"><div class="sr-lk">Crab-canon reversal</div><div class="sr-lv">R-A-C-R-E-C-I-R  ← backwards →  R-I-C-E-R-C-A-R</div><div class="sr-ln">That is why Doug calls it a “Crablike” acronym: read from right to left, RACRECIR spells RICERCAR!</div></div>'
+      :'';
+    box.innerHTML='<div class="sr-layer'+(racRev?'':' cur')+'"><div class="sr-lk">Expansion depth '+racDepth+'</div><div class="sr-lv">'+expandRac(racDepth)+'</div><div class="sr-ln">Each expansion contains “RACRECIR” inside itself again, generating an infinite regress — while the Crab’s very next sentence (“Reading Initials Clearly Exhibits ‘RACRECIR’’s Concealed Auto-Reference”) spells RICERCAR forwards.</div></div>'+revBlock;
+    $('racExp').onclick=()=>{racDepth=racDepth<3?racDepth+1:1; renderSR();};
+    $('racFlip').onclick=()=>{racRev=!racRev; renderSR();};
+  }
+}
+$('srTabs').onclick=e=>{
+  const b=e.target.closest('[data-t]'); if(!b)return;
+  srTab=b.dataset.t; srDepth=1;
+  $('srTabs').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  renderSR();
+};
+
+/* ===== 4. Hidden Acrostics & Musical Theme Revealer ===== */
+const ACRO_SETS={
+  ric:[
+    {who:'Babbage (entering Madstop)', code:'R I C E R C A R', words:['Relax;','I','Can','Enjoy','Random','Concerts','And','Recitals.']},
+    {who:'Crab (checkmated, #1)', code:'R I C E R C A R', words:['Reluctantly','I’ve','Concluded:','Every','Route','Contains','A','Rout.']},
+    {who:'Crab (checkmated, #2)', code:'R I C E R C A R', words:['Regrettably,','I’m','Checkmated;','Extremely','Respectable','Chess','Algorithm','Reigns.']},
+    {who:'Crab (checkmated, #3)', code:'R I C E R C A R', words:['Remarkable!','It','Confirms','Every','Rumor—','Charlie’s','A','Rip-roaring Extemporizer!']},
+    {who:'Turing (entering from screen)', code:'R I C E R C A R', words:['Rigid','Internal','Codes','Exclusively','Rule','Computers','And','Robots.']},
+    {who:'Turing (defending his mind)', code:'R I C E R C A R', words:['Really,','I','Choose','Every','Response','Consciously.','Automaton?','Ridiculous!']},
+    {who:'Achilles (after the doors open)', code:'R I C E R C A R', words:['Reversal','Is','Creating','Extreme','Role','Confusion,','And','Recalls Escher.']},
+    {who:'Crab (on musical canons)', code:'R I C E R C A R', words:['Regarding','Artistic','Canons,','Retrogression’s','Elusive;','Contrariwise,','Inversion’s','Recognizable.']},
+    {who:'Achilles (realizing he’s in a dialogue)', code:'R I C E R C A R', words:['Rather!','I','Can’t','Escape','Reciting','Canned','Achilles-Remarks?']},
+    {who:'Tortoise (final line of GEB)', code:'R I C E R C A R', words:['Reentering','Introduction','Creates','Endlessly','Rising','Canon,','After','RICERCAR.']}
+  ],
+  rac:[
+    {who:'Author (spelled backwards!)', code:'R A C R E C I R  (← RICERCAR)', words:['Recursive','Acronyms','Crablike','“RACRECIR”','Especially','Create','Infinite','Regress.']},
+    {who:'Crab (answering forwards)', code:'R I C E R C A R', words:['Reading','Initials','Clearly','Exhibits','“RACRECIR”’s','Concealed','Auto-Reference.']}
+  ],
+  theme:[
+    {who:'The Crab’s Theme (Figure 151)', code:'C  E♭  G  A♭  B  B  A  B', words:['Compose','Ever','Greater','Artificial','Brains','(By','And','By).']},
+    {who:'The Author’s summary of GEB', code:'C  E  G  A  B  B  A  B', words:['Combining','Escher,','Gödel,','And','Bach,','Beyond','All','Belief.']}
+  ]
+};
+let acSet='ric', acLit=false;
+function markWord(w){
+  if(w.includes('-') && !w.startsWith('Rip-')){
+    return w.split('-').map(markWord).join('-');
+  }
+  const m=w.match(/^([^A-Za-z]*)([A-Za-z])(.*)$/);
+  if(!m) return w;
+  return m[1]+'<span class="ini">'+m[2]+'</span>'+m[3];
+}
+function renderAcro(){
+  const ul=$('acList');
+  ul.className='acro-list'+(acLit?' acro-on':'');
+  ul.innerHTML=ACRO_SETS[acSet].map(item=>
+    '<li class="acro-item"><div class="acro-who">'+item.who+'</div><div class="acro-line">'+
+    item.words.map(markWord).join(' ')+'</div><div class="acro-code">'+(acLit?item.code:'')+'</div></li>'
+  ).join('');
+  $('acToggle').textContent=acLit?'Hide highlight':'Highlight hidden initials';
+  $('acToggle').classList.toggle('on',acLit);
+}
+$('acTabs').onclick=e=>{
+  const b=e.target.closest('[data-g]'); if(!b)return;
+  acSet=b.dataset.g;
+  $('acTabs').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  renderAcro();
+};
+$('acToggle').onclick=()=>{acLit=!acLit; renderAcro();};
+playToggle($('acPlay'),()=>{
+  stopSound();
+  const out=newBus(), c=ac(), t0=c.currentTime+0.08, spb=0.38;
+  const seq=[[60,2],[63,2],[67,2],[68,2],[59,2],[59,1],[57,1],[59,2],[60,3]];
+  const bas=[[48,4],[43,2],[44,2],[43,3],[45,1],[43,2],[48,3]];
+  let t=0;
+  for(const [p,d] of seq){pluck(out,p,t0+t*spb,d*spb,0.22,'harpsi'); t+=d;}
+  let tb=0;
+  for(const [p,d] of bas){pluck(out,p,t0+tb*spb,d*spb,0.15,'soft'); tb+=d;}
+  const myBus=out, end=t*spb+0.35;
+  const timer=setTimeout(()=>{if(bus===myBus)releaseButton();}, end*1000);
+  anims.add({stop(){clearTimeout(timer);}});
+});
+
+/* ===== Init & resize ===== */
+drawRic(); renderTT(); renderSR(); renderAcro();
+addEventListener('resize',()=>drawRic());
+</script>
+</body>
+</html>
