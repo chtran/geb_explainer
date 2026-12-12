@@ -117,7 +117,7 @@
     <div>
       <p><b>The story.</b> Unlike every earlier dialogue, this one is adapted almost directly from a real computer transcript: Terry Winograd's 1972 paper on his MIT program <b>SHRDLU</b>. Hofstadter flips the roles for fun. Visitor <b>Eta Oin</b> enters the MIT AI Lab and meets the young program SHRDLU, who invites her to test a newly developed human named <b>Dr. Tony Earrwig</b>. As Eta Oin types commands about a simulated <span class="term">blocks world</span> of colored cubes, blocks, pyramids and a box, Dr. Earrwig leans over her shoulder commenting on how SHRDLU's mind works.</p>
       <p>Across forty-four exchanges, SHRDLU looks startlingly intelligent inside its small universe. Told to pick up a big red block, it first moves a green cube out of the way unasked. Told to grasp "the pyramid," it refuses because three pyramids sit on the table; moments later, once a blue pyramid is mentioned, "the pyramid" resolves cleanly to that one. It handles negatives, nested clauses, invented superlatives ("the littlest pyramid"), logical combinations ("both of the red blocks and either a green cube or a pyramid"), and ambiguous phrasing — asking whether "on top of green cubes" means directly touching or anywhere above.</p>
-      <p>SHRDLU also remembers its own past motives. When Eta Oin asks <i>"Why?"</i> four times in a row, it climbs its plan one rung at a time — from clearing a green pyramid, to cleaning off the red cube, to placing it on a green cube, to stacking the tower, stopping at <i>"BECAUSE YOU ASKED ME TO."</i> It rejects a loaded question ("Why did you drop superblock?"), learns ownership facts, absorbs a new word definition ("a steeple is a stack which contains two green cubes and a pyramid"), and immediately builds one. Yet asked whether a pyramid can support a pyramid, it answers <i>"I DON'T KNOW"</i> — even though its code forbids it — because SHRDLU cannot inspect its own <span class="term">procedures</span>.</p>
+      <p>SHRDLU also remembers its own past motives. When Eta Oin asks <i>"Why?"</i> five times in a row, it climbs its plan one rung at a time — from clearing a green pyramid, to cleaning off the red cube, to placing it on a green cube, to stacking the tower, stopping at <i>"BECAUSE YOU ASKED ME TO."</i> It rejects a loaded question ("Why did you drop superblock?"), learns ownership facts, absorbs a new word definition ("a steeple is a stack which contains two green cubes and a pyramid"), and immediately builds one. Yet asked whether a pyramid can support a pyramid, it answers <i>"I DON'T KNOW"</i> — even though its code forbids it — because SHRDLU cannot inspect its own <span class="term">procedures</span>.</p>
       <p><b>Wordplay and music.</b> "Dr. Tony Earrwig" is an anagram of <i>Terry Winograd</i>, and "Eta Oin" + "SHRDLU" spell <b>ETAOIN SHRDLU</b> — the twelve commonest English letters in order, arranged down the first two columns of a Linotype typesetting keyboard. The title puns on Bach's <i>Jesu, Joy of Man's Desiring</i> (<span class="term">Cantata</span> BWV 147), where a serene <span class="term">chorale</span> floats above rippling triplets — much as SHRDLU's English replies float above ceaseless underlying code.</p>
     </div>
 
@@ -129,7 +129,7 @@
           <button class="ghost small on" data-st="0">1 · Clear &amp; pick up</button>
           <button class="ghost small" data-st="1">2 · Resolve "one" &amp; "it"</button>
           <button class="ghost small" data-st="2">3 · Stack red + green</button>
-          <button class="ghost small" data-st="3">4 · Four "Why?"s</button>
+          <button class="ghost small" data-st="3">4 · Five "Why?"s</button>
           <button class="ghost small" data-st="4">5 · Ambiguity &amp; steeple</button>
         </div>
         <canvas id="bwCanvas" height="225" role="img" aria-label="Simplified 2D diagram of SHRDLU's blocks world"></canvas>
@@ -330,7 +330,7 @@
   </div>
 
   <p>Behind his ATN's polished <span class="term">syntax</span> sat an utter void: no visual imagery, no model of a serf or an ambassador. Its words were empty formal tokens like <i>p</i> and <i>q</i> in the <span class="term">pq-system</span> (<a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/#s-pq">Chapter II</a>), onto which human readers projected meaning. Unlike Johann Amos Comenius's 1633 dream of a universal language where falsehoods are ungrammatical, surface grammar prints nonsense alongside truth.</p>
-  <p>The same gap appeared in <b>Marsha Meredith's</b> <span class="term">LISP</span> <span class="term">koans</span> generator (where a <span class="term">bug</span> leaked an internal node name — <code>"THE OLD MASTER WALKED FROM A WHITE STONY G0025"</code>) and in <b>music</b>: even though an ATN has universal computing power, great music triggers deep emotional structures in a listener's mind, requiring a grammar of human thought rather than mere note syntax.</p>
+  <p>The same gap appeared in <b>Marsha Meredith's</b> <span class="term">LISP</span> <span class="term">koan</span> generator (where a <span class="term">bug</span> leaked an internal node name — <code>"THE OLD MASTER WALKED FROM A WHITE STONY G0025"</code>) and in <b>music</b>: even though an ATN has universal computing power, great music triggers deep emotional structures in a listener's mind, requiring a grammar of human thought rather than mere note syntax.</p>
 
   <div class="step-h"><span class="sn">1</span>Inside SHRDLU: syntax, semantics, and PLANNER</div>
   <p>Now Chapter XVIII circles back to <b>Terry Winograd's SHRDLU</b> (MIT, 1968–70, alongside blocks-world vision projects Hofstadter pairs with Magritte's <i>Mental Arithmetic</i>). Instead of bolting parser, semantics, and deduction into three separate boxes, Winograd wove all three into one interdependent knot — messy to untangle, yet intelligible from the right angle like the orchard in <a class="xref" href="../10-ch09-mumon-and-godel/#s-dialogue"><i>A Mu Offering</i> (page 10)</a>.</p>
@@ -383,7 +383,7 @@
       <div class="mv-k">AI · the Turing test &amp; the ELIZA effect</div>
       <h4>Large language models passed a controlled three-party Turing test</h4>
       <p class="mv-then"><b>In the book:</b> Turing proposed the three-party imitation game (<a class="xref" href="#s-turing">section 2</a>), ELIZA fooled unguarded users, and Hofstadter argued the original test would stand (<a class="xref" href="#s-eliza">section 3</a>).</p>
-      <p><b>Now:</b> In a peer-reviewed <a href="https://www.pnas.org/doi/10.1073/pnas.2524472123" target="_blank" rel="noopener">May 2026 <i>PNAS</i> study</a> (<a href="https://arxiv.org/abs/2503.23674" target="_blank" rel="noopener">preprint</a>), Cameron Jones and Benjamin Bergen ran randomized, preregistered five-minute three-party Turing tests across two independent human populations. Prompted with a casual humanlike persona, the <span class="term">large language model</span> GPT-4.5 was judged human <b>73% of the time</b> — significantly more often than the actual human witnesses — and LLaMa-3.1-405B reached <b>56%</b>, while ELIZA scored <b>23%</b> and unprompted GPT-4o scored <b>21%</b>. The authors emphasize a crucial caveat: passing a five-minute chat measures persuasive social imitation, not necessarily humanlike reasoning or consciousness, and prompt-free models fell well below chance.</p>
+      <p><b>Now:</b> In a peer-reviewed <a href="https://www.pnas.org/doi/10.1073/pnas.2524472123" target="_blank" rel="noopener">May 2026 <i>PNAS</i> study</a> (<a href="https://arxiv.org/abs/2503.23674" target="_blank" rel="noopener">preprint</a>), Cameron Jones and Benjamin Bergen ran randomized, preregistered five-minute three-party Turing tests across two independent human populations. Prompted with a casual humanlike persona, the <span class="term">large language model</span> GPT-4.5 was judged human <b>73% of the time</b> — significantly more often than the actual human witnesses — and LLaMa-3.1-405B reached <b>56%</b>, while ELIZA scored <b>23%</b> and baseline-prompted GPT-4o scored <b>21%</b>. The authors emphasize a crucial caveat: passing a five-minute chat measures persuasive social imitation, not necessarily humanlike reasoning or consciousness, and models without a persona prompt fell well below chance.</p>
       <p class="mv-so"><b>Why it matters:</b> Turing's benchmark has been crossed in controlled trials, yet Tesler's Theorem immediately kicked in — researchers now treat short conversational imitation as insufficient proof of deep understanding.</p>
     </div>
 
@@ -399,7 +399,7 @@
       <div class="mv-k">AI &amp; Math · theorem proving</div>
       <h4>AI moved from Gelernter's triangle proof to Olympiad gold medals and formal proof assistants</h4>
       <p class="mv-then"><b>In the book:</b> Gelernter's machine rediscovered Pappus's <i>pons asinorum</i> proof, MACSYMA handled symbolic integrals, and Lenat's AM stalled once it could not improve its own sense of "interesting" (<a class="xref" href="#s-space">section 5</a>).</p>
-      <p><b>Now:</b> In November 2025, Google DeepMind published <a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener">AlphaProof in <i>Nature</i></a>: combining reinforcement learning with the Lean <span class="term">proof assistant</span> (which mechanically verifies every step), AlphaProof and AlphaGeometry 2 reached silver-medal level (4 of 6 problems, 28 points) on the 2024 International Mathematical Olympiad using multi-day compute. One year later, in July 2025, an advanced <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener">Gemini with Deep Think</a> model solved 5 of 6 problems (35 of 42 points) in plain natural language within the 4.5-hour exam limit, officially graded at gold-medal standard by IMO coordinators — though autonomous discovery of genuinely new mathematical concepts, Lenat's deeper challenge, remains largely open.</p>
+      <p><b>Now:</b> In November 2025, Google DeepMind published <a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener">AlphaProof in <i>Nature</i></a>: combining reinforcement learning with the Lean <span class="term">proof assistant</span>, AlphaProof and AlphaGeometry 2 reached silver-medal level (4 of 6 problems, 28 points) on the 2024 International Mathematical Olympiad using multi-day compute. At the July 2025 IMO, an advanced <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener">Gemini with Deep Think</a> model solved 5 of 6 problems (35 of 42 points) in plain natural language within the 4.5-hour exam limit, officially graded at gold-medal standard by IMO coordinators — though autonomous discovery of genuinely new mathematical concepts, Lenat's deeper challenge, remains largely open.</p>
       <p class="mv-so"><b>Why it matters:</b> Today's math systems pair neural intuition (a learned "mathematician's metric") with formal verification, bridging the gap between M-mode rigor and I-mode insight.</p>
     </div>
 
@@ -420,8 +420,8 @@
   An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>SHRDLU, Toy of Man's Designing</i> and Chapter XVIII. Summaries and paraphrases are original; music is synthesized live in your browser.
 </footer>
 
-<script src="../assets/toc.js?v=3d583def"></script>
-<script src="../assets/glossary.js?v=88fddc4d"></script>
+<script src="../assets/toc.js?v=5342049e"></script>
+<script src="../assets/glossary.js?v=cbcaf920"></script>
 <script src="../assets/terms.js?v=056fc7ec" defer></script>
 <script src="../assets/nav.js?v=55d02fb1" defer></script>
 <script src="../assets/music.js?v=65649e48"></script>
@@ -435,11 +435,11 @@ const BW_STEPS=[
     rep:'SHRDLU: OK.',
     note:'A green cube was sitting on top of the big red block. Without being told, SHRDLU planned a subgoal to find free table space, clear off the green cube, and then grasp the red block.',
     stack:['TOP GOAL: PICKUP(big-red-block)','SUBGOAL: CLEARTOP(big-red-block) → move green-cube to table','ACTION: GRASP(big-red-block) — holding'],
-    arm:{x:0.28,y:0.25,hold:'bigRed'},
+    arm:{x:0.345,y:0.25,hold:'bigRed'},
     objs:[
       {id:'bigRed',t:'block',c:'bach',x:0.28,y:0.35,w:0.13,h:0.19,lbl:'Big Red'},
       {id:'gCube1',t:'cube',c:'escher',x:0.10,y:0.74,w:0.10,h:0.12,lbl:'Green'},
-      {id:'blueBlk',t:'block',c:'godel',x:0.46,y:0.62,w:0.11,h:0.24,lbl:'Tall Blue'},
+      {id:'blueBlk',t:'block',c:'godel',x:0.46,y:0.62,w:0.11,h:0.24,lbl:'Blue'},
       {id:'redCube',t:'cube',c:'bach',x:0.61,y:0.76,w:0.08,h:0.10,lbl:'Red'},
       {id:'gPyr',t:'pyr',c:'escher',x:0.61,y:0.64,w:0.08,h:0.12,lbl:'Grn Pyr'},
       {id:'box',t:'box',c:'gold',x:0.75,y:0.68,w:0.20,h:0.18,lbl:'Box'},
@@ -482,7 +482,13 @@ const BW_STEPS=[
     usr:'25–29. Eta Oin: "Why?" → "Why did you do that?" (×4)',
     rep:'"TO GET RID OF IT." → "TO CLEAN OFF THE RED CUBE." → "TO PUT IT ON A LARGE GREEN CUBE." → "TO STACK UP..." → "BECAUSE YOU ASKED ME TO."',
     note:'Because SHRDLU saves its subgoal tree in memory, each "Why?" climbs one rung higher — showing a genuine, though narrow, grasp of its own motives.',
-    stack:['WHY 4 → "BECAUSE YOU ASKED ME TO." (user command)','WHY 3 → "TO STACK UP THE RED CUBE, LARGE RED BLOCK, AND GREEN CUBE."','WHY 2 → "TO PUT IT ON A LARGE GREEN CUBE."','WHY 1 → "TO CLEAN OFF THE RED CUBE / TO GET RID OF THE GREEN PYRAMID."'],
+    stack:[
+      'WHY 5 → "BECAUSE YOU ASKED ME TO." (user command)',
+      'WHY 4 → "TO STACK UP THE RED CUBE, A LARGE RED BLOCK AND A LARGE GREEN CUBE."',
+      'WHY 3 → "TO PUT IT ON A LARGE GREEN CUBE."',
+      'WHY 2 → "TO CLEAN OFF THE RED CUBE."',
+      'WHY 1 → "TO GET RID OF IT." (the green pyramid)'
+    ],
     arm:{x:0.49,y:0.32,hold:null},
     objs:[
       {id:'bigRed',t:'block',c:'bach',x:0.24,y:0.67,w:0.13,h:0.19,lbl:'Big Red'},
@@ -642,18 +648,26 @@ $('objBtns').onclick=e=>{
 };
 
 /* ===== 3. Shandy's Fence: Problem Space Lab ===== */
+const DOG_SCALE=58, DOG_GATE={x:0.50,y:0.20}, DOG_BONE={x:0.62,y:0.62};
+function dogDists(p){
+  const straight=Math.round(Math.hypot(DOG_BONE.x - p.x, (DOG_BONE.y - p.y)*0.75)*DOG_SCALE);
+  const viaGate=p.x < DOG_GATE.x
+    ? Math.round((Math.hypot(DOG_GATE.x-p.x,(DOG_GATE.y-p.y)*0.75)+Math.hypot(DOG_BONE.x-DOG_GATE.x,(DOG_BONE.y-DOG_GATE.y)*0.75))*DOG_SCALE)
+    : straight;
+  return {straight, viaGate};
+}
 const DOG_PATHS={
   phys:[
-    {x:0.20,y:0.62,note:'Start: Shandy sees the luscious bone straight across the wire fence (24 ft away).'},
-    {x:0.35,y:0.62,note:'Step 1: Moving straight east shrinks straight-line distance from 24 ft to 14 ft. Feels great!'},
-    {x:0.46,y:0.62,note:'Step 2: Nose pressed against the wire fence (6 ft from bone). Any move toward the gate INCREASES straight-line distance — so a greedy reducer refuses to back off and just barks!'}
+    {x:0.20,y:0.62,note:d=>`Start: Shandy sees the luscious bone straight across the wire fence (${d.straight} ft away).`},
+    {x:0.35,y:0.62,note:(d,d0)=>`Step 1: Moving straight east shrinks straight-line distance from ${d0.straight} ft to ${d.straight} ft. Feels great!`},
+    {x:0.46,y:0.62,note:d=>`Step 2: Nose pressed against the wire fence (${d.straight} ft from bone). Any move toward the gate INCREASES straight-line distance — so a greedy reducer refuses to back off and just barks!`}
   ],
   gate:[
-    {x:0.20,y:0.62,note:'Start: Shandy restructures the space — measuring distance THROUGH the open gate (total path: 72 ft).'},
-    {x:0.34,y:0.38,note:'Step 1: Running north-east toward the gate increases straight-line distance, yet SHRINKS gate-path distance from 72 ft to 50 ft!'},
-    {x:0.50,y:0.20,note:'Step 2: Passing right through the open gate! Path distance drops to 31 ft.'},
-    {x:0.60,y:0.42,note:'Step 3: Doubling back on the far side of the fence — path distance down to 14 ft.'},
-    {x:0.62,y:0.62,note:'Step 4: Bone reached! What looked like a retreat in physical space was steady forward motion in the right problem space.'}
+    {x:0.20,y:0.62,note:d=>`Start: Shandy restructures the space — measuring distance THROUGH the open gate (total path: ${d.viaGate} ft).`},
+    {x:0.34,y:0.38,note:(d,d0)=>`Step 1: Running north-east toward the gate increases straight-line distance, yet SHRINKS gate-path distance from ${d0.viaGate} ft to ${d.viaGate} ft!`},
+    {x:0.50,y:0.20,note:d=>`Step 2: Passing right through the open gate! Path distance drops to ${d.viaGate} ft.`},
+    {x:0.60,y:0.42,note:d=>`Step 3: Doubling back on the far side of the fence — path distance down to ${d.viaGate} ft.`},
+    {x:0.62,y:0.62,note:()=>'Step 4: Bone reached! What looked like a retreat in physical space was steady forward motion in the right problem space.'}
   ]
 };
 let dogMode='phys', dogIdx=0;
@@ -662,8 +676,8 @@ function drawDog(){
   x.clearRect(0,0,W,H);
   const path=DOG_PATHS[dogMode], pt=path[dogIdx];
   const ink=col('--ink'), ink2=col('--ink2'), rule=col('--rule'), bach=col('--bach'), escher=col('--escher'), godel=col('--godel'), gold=col('--gold');
-  const fx=W*0.50, gateTop=H*0.10, gateBot=H*0.30;
-  const bx=W*0.62, by=H*0.62;
+  const fx=W*DOG_GATE.x, gateTop=H*0.10, gateBot=H*0.30;
+  const bx=W*DOG_BONE.x, by=H*DOG_BONE.y;
 
   // fence
   x.strokeStyle=bach; x.lineWidth=4;
@@ -671,9 +685,10 @@ function drawDog(){
   // gate opening highlight
   x.strokeStyle=escher; x.lineWidth=2; x.setLineDash([4,4]);
   x.beginPath(); x.moveTo(fx,gateTop); x.lineTo(fx,gateBot); x.stroke(); x.setLineDash([]);
-  x.fillStyle=escher; x.font='600 11px Inter,sans-serif'; x.textAlign='center';
-  x.fillText('OPEN GATE', fx, gateTop-4);
-  x.fillStyle=bach; x.fillText('WIRE FENCE', fx+42, H-16);
+  x.fillStyle=escher; x.font='600 11px Inter,sans-serif'; x.textAlign='left'; x.textBaseline='middle';
+  x.fillText('OPEN GATE', fx+26, (gateTop+gateBot)/2);
+  x.fillStyle=bach; x.textBaseline='alphabetic';
+  x.fillText('WIRE FENCE', fx+8, H-16);
 
   // planned/visited trail
   x.strokeStyle=dogMode==='phys'?bach:escher; x.lineWidth=2.5; x.setLineDash([5,4]);
@@ -695,30 +710,23 @@ function drawDog(){
   // Shandy
   const sx=pt.x*W, sy=pt.y*H;
   x.fillStyle=col('--godel-tint'); x.strokeStyle=godel; x.lineWidth=2.5;
-  x.beginPath(); x.arc(sx,sy,18,0,Math.PI*2); x.fill(); x.stroke();
+  x.beginPath(); x.arc(sx,sy,22,0,Math.PI*2); x.fill(); x.stroke();
   x.fillStyle=ink; x.font='600 10.5px Inter,sans-serif';
   x.fillText('Shandy', sx, sy);
 
   if(dogMode==='phys' && dogIdx===path.length-1){
-    x.fillStyle=bach; x.font='700 11.5px Inter,sans-serif';
-    x.fillText('WOOF! (stuck)', sx-4, sy-26);
+    x.fillStyle=bach; x.font='700 11.5px Inter,sans-serif'; x.textAlign='right';
+    x.fillText('WOOF! (stuck)', fx-8, sy-30);
   }
 
   // compute honest distances (scaled so 0.42 width ≈ 24 ft)
-  const scale=58;
-  const straight=Math.round(Math.hypot(bx/W - pt.x, (by/H - pt.y)*0.75)*scale);
-  const gx=0.50, gy=0.20;
-  let viaGate=0;
-  if(pt.x < gx){
-    viaGate=Math.round((Math.hypot(gx-pt.x,(gy-pt.y)*0.75)+Math.hypot(bx/W-gx,(by/H-gy)*0.75))*scale);
-  }else{
-    viaGate=straight;
-  }
+  const d=dogDists(pt), d0=dogDists(path[0]);
+  const {straight, viaGate}=d;
   const cls=dogMode==='phys'?(dogIdx===2?'warn':''):'good';
   $('dogMet').innerHTML=
     `<span>Straight-line distance: <b class="${dogMode==='phys'?cls:''}">${straight} ft</b></span>`+
     `<span>Gate-path distance: <b class="${dogMode==='gate'?'good':''}">${viaGate} ft</b></span>`;
-  $('dogNote').textContent=pt.note;
+  $('dogNote').textContent=pt.note(d,d0);
 }
 $('dogMode').onclick=e=>{
   const b=e.target.closest('[data-m]'); if(!b)return;
