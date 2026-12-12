@@ -50,5 +50,9 @@
   "content credentials": {
     "def": "Open, cryptographically signed metadata (the C2PA standard) attached to digital images, audio or video to record how they were created or edited.",
     "in": "16"
+  },
+  "reinforcement learning": {
+    "def": "A machine-learning method in which a system improves by trial and error, earning reward signals for actions that succeed.",
+    "in": "16"
   }
 }
