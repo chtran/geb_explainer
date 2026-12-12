@@ -1,0 +1,74 @@
+{
+  "contrary motion": {
+    "def": "In music, two voices moving in opposite pitch directions: when one steps up, the other steps down.",
+    "in": "21"
+  },
+  "inversion": {
+    "def": "In music, flipping a melody upside down so every upward jump becomes a downward jump of the same size, and vice versa.",
+    "in": "21"
+  },
+  "inviolate level": {
+    "def": "Hofstadter\u2019s name (also called the I-level) for the protected, unchanging layer of rules or hardware underneath a tangled hierarchy that cannot be altered by it.",
+    "in": "21"
+  },
+  "tangled level": {
+    "def": "Hofstadter\u2019s name (also called the T-level) for the layer where rules and objects loop back to modify one another, resting on an inviolate level below.",
+    "in": "21"
+  },
+  "infinite regress": {
+    "def": "A chain of explanations or rules that keeps demanding a higher rule to justify the previous one, never reaching a starting point.",
+    "in": "21"
+  },
+  "klein bottle": {
+    "def": "A closed mathematical surface with only one side and no clear inside or outside, passing through itself in three-dimensional space.",
+    "in": "21"
+  },
+  "statistical mechanics": {
+    "def": "The branch of physics that explains large-scale properties such as temperature and pressure from the collective random motion of vast numbers of tiny particles.",
+    "in": "21"
+  },
+  "use-mention distinction": {
+    "def": "The difference between using a word or symbol to talk about what it stands for (a dog barks) and mentioning the symbol itself (\u201cdog\u201d has three letters).",
+    "in": "21"
+  },
+  "frame effect": {
+    "def": "The way placing an ordinary object inside a gallery or labeling it as art automatically invites viewers to search it for hidden meaning.",
+    "in": "21"
+  },
+  "henkin sentence": {
+    "def": "A self-referential formula in number theory that asserts \u201cI am provable in this system\u201d \u2014 and turns out to be both true and provable.",
+    "in": "21"
+  },
+  "self-symbol": {
+    "def": "A high-level active symbol (or subsystem of symbols) inside a brain or mind that represents the organism itself and interacts with its other symbols.",
+    "in": "21"
+  },
+  "downward causation": {
+    "def": "The idea that high-level patterns or mental states can exert real causal influence back down on the lower-level physical parts that sustain them.",
+    "in": "21"
+  },
+  "uncertainty principle": {
+    "def": "Werner Heisenberg\u2019s law of quantum physics stating that measuring one property of a particle more precisely makes a paired property less sharply measurable at the same time.",
+    "in": "21"
+  },
+  "i-mode": {
+    "def": "Hofstadter\u2019s \u201cintelligent mode\u201d: stepping outside a formal system to spot patterns, invariants and meanings rather than mechanically applying rules.",
+    "in": "21"
+  },
+  "activation steering": {
+    "def": "A technique for guiding or probing an AI model by adding a known pattern of internal neural activity directly into its layers while it runs.",
+    "in": "21"
+  },
+  "adversarial collaboration": {
+    "def": "A scientific study in which rival theorists agree in advance on one shared experiment and what outcomes would count against each theory.",
+    "in": "21"
+  },
+  "droste effect": {
+    "def": "A visual recursion in which a picture contains a smaller copy of itself, which contains an even smaller copy, and so on indefinitely.",
+    "in": "21"
+  },
+  "elliptic curve": {
+    "def": "A smooth, donut-shaped mathematical surface defined by a cubic equation, widely used in number theory and geometry.",
+    "in": "21"
+  }
+}

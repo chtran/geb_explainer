@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · Sloth Canon + Chapter XX: Strange Loops, Or Tangled Hierarchies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* Sloth verbal mirror pairs */
+.mirror-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mirror-list li{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;background:var(--well);border:1px solid var(--rule);border-radius:8px;padding:7px 10px;font:13.5px/1.4 Inter,sans-serif;color:var(--ink2)}
+.mirror-list b{color:var(--ink)}
+.mirror-list .m-arr{color:var(--gold);font-weight:700;text-align:center}
+@media (max-width:560px){.mirror-list li{grid-template-columns:1fr;gap:2px}.mirror-list .m-arr{display:none}}
+
+/* Self-modifying chess & inviolate level lab */
+.kwrap{display:grid;grid-template-columns:minmax(220px,288px) 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.kwrap{grid-template-columns:1fr}}
+.kboard{display:grid;grid-template-columns:repeat(6,1fr);border:2px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:1/1;width:100%;max-width:288px;user-select:none}
+.ksq{display:grid;place-items:center;border:0;border-radius:0;padding:0;font:600 18px/1 Inter,sans-serif;cursor:pointer;position:relative;transition:background .15s}
+.ksq:hover{transform:none}
+.ksq.lt{background:#efe7d5;color:var(--ink)}
+.ksq.dk{background:#cbbba0;color:var(--ink)}
+@media (prefers-color-scheme:dark){
+  .ksq.lt{background:#4a4338;color:var(--ink)}
+  .ksq.dk{background:#2a2620;color:var(--ink)}
+}
+.ksq.legal{box-shadow:inset 0 0 0 3px var(--escher);background:color-mix(in srgb,var(--escher-tint) 82%,var(--paper))}
+.ksq.cur{box-shadow:inset 0 0 0 3px var(--gold);background:color-mix(in srgb,var(--gold-tint) 85%,var(--paper));font-size:24px}
+.ksq.corner::after{content:"★";position:absolute;top:2px;right:3px;font-size:9px;color:var(--bach);opacity:.85}
+.lvl-box{border-radius:10px;padding:10px 14px;margin-bottom:10px;font:14px/1.45 Inter,sans-serif;border:1px solid var(--rule)}
+.lvl-box.t{background:var(--godel-wash);border-left:4px solid var(--godel)}
+.lvl-box.i{background:var(--bach-tint);border-left:4px solid var(--bach)}
+.lvl-box.i2{background:var(--gold-tint);border-left:4px solid var(--gold)}
+.lvl-box .lk{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;display:block}
+.lvl-box.t .lk{color:var(--godel)}
+.lvl-box.i .lk{color:var(--bach)}
+.lvl-box.i2 .lk{color:var(--gold)}
+
+/* Comparison / spectrum table */
+.spec{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:12px 0}
+.spec th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
+.spec td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.spec td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+@media (max-width:640px){.spec td:first-child{white-space:normal}.spec{font-size:13.5px}}
+
+/* Ladder / variations list */
+.ladder{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.lstep{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:10px;padding:9px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.lstep b{color:var(--ink);font-size:14px}
+.lstep.e{border-left-color:var(--escher)}
+.lstep.b{border-left-color:var(--bach)}
+.lstep.g{border-left-color:var(--gold)}
+@media (max-width:600px){.lstep{grid-template-columns:1fr;gap:2px}}
+
+/* Choice & Godel Vortex Lab */
+.vortex-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:start}
+@media (max-width:780px){.vortex-grid{grid-template-columns:1fr}}
+.vout{background:var(--well);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:0 10px 10px 0;padding:12px 15px;font:14.5px/1.5 Inter,sans-serif;color:var(--ink2)}
+.vout h4{margin:2px 0 6px;font:600 19px/1.25 "EB Garamond",Georgia,serif;color:var(--ink)}
+.vout p{margin:0 0 8px}
+.vout p:last-child{margin-bottom:0}
+.vbar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font:12.5px Inter,sans-serif;color:var(--ink2);margin:5px 0}
+.vbar-track{height:8px;border-radius:5px;background:var(--grid);overflow:hidden}
+.vbar-fill{height:100%;border-radius:5px;transition:width .25s}
+.vtrace{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--gold-tint);border:1px solid var(--gold-line);font:13.5px/1.45 Inter,sans-serif;color:var(--ink)}
+
+/* Three vortices paired cards */
+.vpair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:16px}
+@media (max-width:860px){.vpair{grid-template-columns:1fr}}
+.pg-cap{font:13.5px/1.45 Inter,sans-serif;color:var(--ink2);margin:8px 0 0;min-height:48px}
+</style>
+</head>
+<body data-chapter="21-ch20-strange-loops-or-tangled-hierarchies">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 21 · Part II: EGB</div>
+  <h1>Sloth Canon <span style="color:var(--ink2)">+</span> <em>Strange Loops, Or Tangled Hierarchies</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">Achilles and the Tortoise visit an upside-down, half-speed Sloth whose remarks quietly mirror the Tortoise's in reverse. Chapter XX then pulls the entire book's braid together: why every tangled, self-modifying hierarchy rests on an unchangeable substrate below — and how consciousness and free will may emerge from a self-symbol caught in that loop.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc" aria-label="Page sections">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-samuel">2 · Samuel vs. Tortoise</a>
+    <a href="#s-inviolate">3 · Inviolate levels</a>
+    <a href="#s-evidence">4 · Courts, evidence &amp; sanity</a>
+    <a href="#s-art">5 · Symbols, art &amp; Zen</a>
+    <a href="#s-will">6 · Consciousness &amp; free will</a>
+    <a href="#s-vortices">7 · Three vortices</a>
+    <a href="#s-recap">8 · Recap</a>
+    <a href="#s-modern">9 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>Sloth Canon</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>Upside down, half speed, and mirrored in words</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> Achilles and the Tortoise drop by the home of their new acquaintance, the Sloth. Achilles begins boasting about his famous footrace with Mr. T — the one written up by Zeno (<a class="xref" href="../02-ch01-the-mu-puzzle/#s-race">page 02</a>), in which he steadily shrank the gap and overtook the Tortoise. Spotting Mr. T's violin, Achilles asks to play it; the Tortoise refuses because it sounds very flat. In a musical mood, Achilles accepts the Sloth's offer to try the piano instead, pausing just long enough to mention a second "race" with Mr. T — Lewis Carroll's <span class="term">infinite regress</span> (<a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/#s-regress">page 03</a>), where the gap only grew longer.</p>
+      <p>When Achilles sits down at the Sloth's piano, every tune comes out bizarrely scrambled. It is a mirror piano built for a creature that hangs upside down from tree branches: high notes sit on the left and low notes on the right, so every melody emerges in <span class="term">inversion</span>. That reminds Achilles of a piece from Bach's <i>Musical Offering</i>: the <i>Canon per augmentationem, contrario motu</i>, where one voice moves both at half speed and upside down. In Achilles's printed score, the three staves are labeled <b>S</b>, <b>A</b>, and <b>T</b>. Achilles guesses "Soprano, Alto, Tenor." Before the Sloth can correct him, the Tortoise puts on his coat, murmuring that he is "out of gas" from jogging all morning, and trudges out with a weary "So long!" Left behind with the Sloth — who insists Achilles could never guess what S, A, and T stand for — Achilles turns to frying potatoes "in oil," grumbling when the Sloth asks "So short?" about his two-inch strips.</p>
+      <p><b>The musical form and hidden trick.</b> Bach's original canon pairs a melody with a copy of itself in <span class="term">augmentation</span> and <span class="term">contrary motion</span>. Hofstadter's dialogue acts out the exact same rule in conversation. Every remark the Tortoise makes is echoed by the Sloth — flipped in meaning (yes becomes no, shorter becomes longer, out of gas becomes in oil, so long becomes so short) and stretched out at half the Tortoise's pace, so the Sloth's replies land twice as far apart across the page. Even the mystery letters <b>S, A, T</b> are a self-referential joke: they do not stand for Soprano, Alto, Tenor, but for <b>Sloth, Achilles, Tortoise</b> — the three <span class="term">voices</span> of the very dialogue you are reading.</p>
+      <ul class="mirror-list" aria-label="Tortoise and Sloth mirrored lines">
+        <li><b>Sloth:</b> "Please do."<span class="m-arr">↔</span><span><b>Tortoise:</b> "Please don't."</span></li>
+        <li><b>Sloth:</b> "You caught up… the gap kept getting shorter."<span class="m-arr">↔</span><span><b>Tortoise:</b> "You didn't catch up… the gap kept getting longer."</span></li>
+        <li><b>Sloth:</b> "You can play… You should try."<span class="m-arr">↔</span><span><b>Tortoise:</b> "You can't play… You shouldn't try."</span></li>
+        <li><b>Tortoise:</b> "He outdid himself."<span class="m-arr">↔</span><span><b>Sloth:</b> "He did himself in."</span></li>
+        <li><b>Tortoise:</b> "Out of gas. So long!"<span class="m-arr">↔</span><span><b>Sloth:</b> "In oil. So short?"</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Hear a Sloth Canon in action</h3>
+        <p class="small-note" style="margin-top:0">An original C-minor sketch built on Bach's rule: the red voice plays an 8-note <span class="term">theme</span> (plus a matching continuation), while the blue Sloth voice plays the exact same 8 notes upside down and at half speed — every jump mirrored around F, every note twice as long, with zero <span class="term">clashes</span>.</p>
+        <div class="row" id="slothBtns" role="group" aria-label="Sloth canon voice modes">
+          <button class="ghost small" data-mode="fast">Normal voice only</button>
+          <button class="ghost small" data-mode="slow">Sloth voice (flipped &amp; ½ speed)</button>
+          <button class="ghost small on" data-mode="both">Both voices together</button>
+        </div>
+        <canvas id="slothCanvas" height="190" aria-label="Sloth canon piano roll"></canvas>
+        <div class="legend" style="margin-top:8px">
+          <span><i style="background:var(--bach)"></i>Normal voice (1 beat/note)</span>
+          <span><i style="background:var(--godel)"></i>Sloth voice (inverted, 2 beats/note)</span>
+        </div>
+        <div class="row">
+          <button id="slothPlay">▶ Play canon</button>
+          <span class="small-note" id="slothNote"></span>
+        </div>
+      </div>
+
+      <div class="intuit" style="margin-top:16px">
+        <b>The idea the dialogue sets up</b>
+        A canon transforms one pattern across time and direction while keeping an unseen harmonic rule intact underneath. Chapter XX now brings the whole book home: when levels of a system twist back to modify one another in a <span class="term">strange loop</span>, there is always an untouched foundation underneath — and that pairing of tangled <span class="term">software</span> over rigid <span class="term">hardware</span> is Hofstadter's key to consciousness and free will.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="half"><div class="hk">Chapter XX</div><div class="ht"><em>Strange Loops, Or Tangled Hierarchies</em></div></div>
+
+<!-- 2 -->
+<section id="s-samuel">
+  <div class="sec-head"><div class="num">2</div><h2>Can machines possess originality? Samuel vs. the Tortoise</h2></div>
+  <p>Chapter XX opens with a sharp challenge from an unexpected critic. Two chapters earlier (<a class="xref" href="../19-ch18-artificial-intelligence-retrospects/">Chapter XVIII</a>), Hofstadter praised Arthur Samuel's checkers program — a program that learned from experience well enough to beat Samuel himself. Yet in 1960, replying to mathematician Norbert Wiener's claim that machines can transcend their designers' limits, Samuel flatly denied that computers can ever have originality or a will of their own.</p>
+  <p>Samuel's argument feels deeply intuitive at first glance. Even if a programmer builds layers upon layers of abstraction — a program that edits its own sub-goals, edits the rules for editing those sub-goals, and even designs a better machine — it still only does what the programmer instructed it to do. To Samuel, there is an unbridgeable gulf between elaborating a human's instructions and developing a genuine will. Believing otherwise, he wrote, means either believing in magic or admitting that human will is just as mechanical as a machine's — a conclusion he refused to accept.</p>
+
+  <h3 class="step-h"><span class="sn">1</span>Spotting the hidden Twin: Carroll's Tortoise</h3>
+  <p>Hofstadter immediately recognizes the shape of Samuel's argument. It is Lewis Carroll's Tortoise from <i>Two-Part Invention</i> (<a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/#s-regress">page 03</a>) wearing a new disguise. In Carroll's dialogue, the Tortoise insisted that Achilles could not take even one step of logic without first invoking a higher-level rule permitting that step — and a still higher rule to permit using <i>that</i> rule, spiraling into an <span class="term">infinite regress</span>.</p>
+  <p>To expose the flaw, Hofstadter briefly plays Devil's advocate — pausing for a Russell-style <span class="term">paradox</span>: if God helps those who help themselves, then the Devil helps all and only those who don't help themselves, so does the Devil help himself? Wearing the Devil's hat, Hofstadter mimics Samuel's move on reasoning itself: humans clearly reason without an infinite stack of metarules, so humans must be "informal systems," whereas a rule-bound machine could never get off the ground because it would need metarules, metametarules, and so on forever. Therefore, reasoning can never be mechanized!</p>
+
+  <h3 class="step-h"><span class="sn">2</span>Why hardware breaks the regress for both</h3>
+  <p>Why does that devilish conclusion collapse? Because neither a brain nor a computer waits for a rule's permission to obey the laws of physics. The lowest-level rules — the ones with no "meta-" in front — are wired directly into physical <span class="term">hardware</span>. Electricity flows through silicon gates and ions flow across cell membranes automatically. Reasoning does not need an infinite ladder of rules above it, because it bottoms out in physics below it. Both humans and machines sidestep the Tortoise for the exact same reason.</p>
+
+  <h3 class="step-h"><span class="sn">3</span>Turning the same mirror on Samuel's "will"</h3>
+  <p>Now replace "to reason" with "to want." Samuel's complaint says a computer cannot truly want anything unless it programmed itself from zero up — a "self-programmed program," which sounds absurd. Yet apply that same test to yourself: did you design your own brain, choose your own <span class="term">neurons</span>, or choose to choose your own desires? Of course not. Unless you invoke a non-physical soul, your sense of wanting things springs from biological hardware you never designed. That does not make your desires fake. Likewise, a future machine does not need to conjure itself out of thin air to have a will; will can arise from rich, multi-level organization built atop unchosen hardware.</p>
+
+  <div class="intuit">
+    <b>The core twist</b>
+    When we think, we constantly revise our own mental habits — our "software rules" — and even the habits we use to revise those habits. Yet the bottom-level neural rules never budge. You cannot think your neurons into running a non-neural physics. Far from being a contradiction, the rigidity of the bottom layer is what makes the flexibility of the upper layers possible.
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s-inviolate">
+  <div class="sec-head"><div class="num">3</div><h2>Below every tangled hierarchy lies an inviolate level</h2></div>
+  <p>Hofstadter now develops that insight as a theme and variations — starting with a playful game, moving through fiction and Escher's art, and landing back inside the brain. In every variation, levels that look neatly stacked twist back into a <span class="term">tangled hierarchy</span>, yet an untouched foundation remains hidden outside the loop.</p>
+
+  <h3 class="step-h"><span class="sn">1</span>Variation 1: Self-modifying chess</h3>
+  <p>In ordinary chess, moves change the board while the rules stay frozen. Now let a player spend a turn either moving a piece or tweaking a rule — say changing the knight's familiar 1-by-2 L-jump into an <i>m</i>-by-<i>n</i> jump by adding or subtracting 1 from <i>m</i> or <i>n</i>. That creates two layers: <b>rules</b> for moving pieces, and <b>metarules</b> for changing rules. Encode those rules as positions on extra chessboards, and you can stack a whole tower: Board 1 holds the game, Board 2 encodes the rules, Board 3 encodes the metarules, and so on. On your turn you may play on any board except the very top one, which has no board above it to alter it.</p>
+  <p>Now remove the floor beneath your feet: collapse the entire tower into <b>one single chessboard</b>. You read the very same board in two ways at once — as pieces to be moved, and as the rules governing how pieces move. Every move alters the rules; the altered rules govern the next move. Game, rules, and metarules have fused into a single <span class="term">tangled level</span> (Hofstadter calls it the <b>T-level</b>). Yet look closely: has hierarchy vanished? No! Both players must still obey shared conventions for reading the board as rules, plus the agreement to take turns. Those untouched rules sit on an <span class="term">inviolate level</span> (the <b>I-level</b>) outside the board: the I-level governs the T-level, while the T-level cannot reach out and rewrite the I-level.</p>
+  <p>What if you try to do the "impossible" and tangle the I-level and T-level together — letting certain board positions rewrite the interpretation convention itself? Hofstadter calls this <b>supertangling</b>. Yet to pull it off, both players must agree on a brand-new set of conventions saying <i>when</i> and <i>how</i> the old conventions flip. Creating that rule immediately spawns a fresh inviolate level above (or beneath) the supertangled mess — echoing how every attempt to patch <span class="term">TNT</span> against Gödel's trick creates a new system with its own blind spot (<a class="xref" href="../16-ch15-jumping-out-of-the-system/">Chapter XV</a>).</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Try it: Self-modifying knight &amp; the inviolate level</h3>
+    <p class="small-note" style="margin-top:0">Click any green-outlined square to move the knight (♞). Switch modes to watch the rules tangle with the board — and watch where the untouched <b>I-level</b> hides each time.</p>
+    <div class="row" id="kModes" role="group" aria-label="Self-modifying chess mode">
+      <button class="ghost small on" data-km="fixed">1 · Ordinary hierarchy</button>
+      <button class="ghost small" data-km="tangled">2 · Tangled single board</button>
+      <button class="ghost small" data-km="super">3 · Supertangled (★ flips I-level)</button>
+      <button class="ghost small" id="kReset">Reset board</button>
+    </div>
+    <div class="kwrap" style="margin-top:10px">
+      <div>
+        <div class="kboard" id="kBoard" role="grid" aria-label="6 by 6 self-modifying chessboard"></div>
+        <div class="small-note" id="kRuleLine" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <div class="lvl-box t" id="kTBox">
+          <span class="lk">Game / Tangled Level (T-level)</span>
+          <div id="kTText"></div>
+        </div>
+        <div class="lvl-box i" id="kIBox">
+          <span class="lk">Inviolate Level (I-level)</span>
+          <div id="kIText"></div>
+        </div>
+        <div class="lvl-box i2" id="kI2Box" style="display:none">
+          <span class="lk">New Inviolate Level (I′-level)</span>
+          <div id="kI2Text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="step-h"><span class="sn">2</span>Variations 2–4: Fiction, Escher, and the brain</h3>
+  <p>Once you see the T-level / I-level split in self-modifying chess, it pops up everywhere in the book:</p>
+  <div class="ladder">
+    <div class="lstep"><b>Authorship triangle</b><span>Three novelists — Z, T, and E — each exist only as a character in the next one's book (first posed in <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-dialogue">Chapter IV</a>). How is that possible? All three are characters inside a novel by unseen author <b>H</b>, who lives on an inviolate level outside their page. They can plot against each other endlessly, yet none can ever touch H.</span></div>
+    <div class="lstep e"><b>Escher's <i>Drawing Hands</i></b><span>In <a href="https://mcescher.com/gallery/recognition-success/drawing-hands/" target="_blank" rel="noopener">M. C. Escher's 1948 lithograph</a>, a left hand draws a right hand while the right hand draws the left — flipping "drawer" and "drawn" into a loop. Yet the paradox vanishes when you step back: beneath both drawn hands lies the undrawn, real drawing hand of Escher himself, sitting safely on the inviolate level.</span></div>
+    <div class="lstep b"><b>Self-modifying LISP</b><span>A <span class="term">LISP</span> program can reach in and rewrite its own code (<a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-languages">Chapter X</a>). Viewed at the LISP level, it changes itself. Step down to the <span class="term">interpreter</span> level, and the mystery evaporates: only one unchanging program (the interpreter) is running, and the LISP code is merely data being edited.</span></div>
+    <div class="lstep g"><b>Mind over brain</b><span>Inside your skull, a tangled forest of <span class="term">active symbols</span> (the mind, like the two drawn hands) rests on billions of neurons and axons (the inviolate neural substrate, like Escher's unseen hand). Because conscious thought is shielded from the neural level below, we inevitably feel "self-programmed."</span></div>
+  </div>
+
+  <h3 class="step-h"><span class="sn">3</span>Simple tangle vs. tangled hierarchy</h3>
+  <p>Neurons are physically tangled together like vines in a jungle — so why does Hofstadter call the <i>symbol</i> tangle a tangled hierarchy, while calling the <i>neural</i> tangle merely a "simple tangle"? The difference is the same one between ordinary feedback and a strange loop (<a class="xref" href="../17-ch16-self-ref-and-self-rep/">Chapter XVI</a>). When you wash your left arm with your right hand in the shower and then wash your right arm with your left, or when two people talk back and forth, nothing feels paradoxical because the two sides were on the same level to begin with.</p>
+  <p>A tangled hierarchy is <i>strange</i> because it violates levels we presumed were strictly separated — blurring inside and outside the way a <span class="term">Klein bottle</span> turns its own interior into its exterior. That surprise is why Escher drew hands <i>drawing</i> hands rather than hands washing hands, and why language turns eerie the moment a sentence inside a system reaches out to act on the system itself.</p>
+</section>
+
+<!-- 4 -->
+<section id="s-evidence">
+  <div class="sec-head"><div class="num">4</div><h2>Strange loops in courts, evidence, and sanity</h2></div>
+  <p>Tangled hierarchies are not confined to chessboards and lithographs. Hofstadter next traces them through three arenas of everyday life where we desperately want a clean top-down authority — government, science, and knowing our own minds.</p>
+
+  <h3 class="step-h"><span class="sn">1</span>When the highest court gets tangled</h3>
+  <p>Normally, a court sits cleanly above the two disputants arguing before it. If two lower courts quarrel over jurisdiction, a higher court steps in from outside like an inviolate rulebook. Yet what happens when there is no higher court — when the Supreme Court itself collides with the President? Hofstadter recalls the Watergate-era constitutional standoff, when the President threatened to obey only a "definitive ruling" of the Supreme Court while claiming the right to decide what counted as definitive. Calling on Congress does not break the loop if the President claims legal authority to defy Congress too. Each branch can plausibly claim to sit above the others.</p>
+  <p>When you hit the ceiling and cannot jump upward to a higher authority, where is the inviolate level? Hofstadter points <i>downward</i>: to the collective reaction of millions of citizens. The legal system is a high-level agreement sustained from below; if it snaps, bottom-up social forces take over. Physics offers an exact parallel. A gas in calm equilibrium obeys simple macroscopic laws linking pressure, volume, and temperature (<a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-epiphenomena">Chapter X</a>). Push it violently out of equilibrium, and those top-level laws fail — forcing physicists back down to the molecular level of <span class="term">statistical mechanics</span>. Government has smaller loops too: an agency investigating its own wrongdoing, a sheriff jailed while still in office, or a self-proclaimed psychic jury-selector standing trial before a jury that believes in psychic powers.</p>
+
+  <h3 class="step-h"><span class="sn">2</span>Kicking the problem upstairs: evidence and fringe science</h3>
+  <p>That psychic example leads straight into fringe science and the nature of evidence. Suppose believers in extrasensory perception (ESP) find that psychic effects vanish under controlled laboratory testing. A classic defensive move is to blame the laboratory itself: "ESP is real, it just disappears under a scientific worldview." Hofstadter calls this maneuver <b>kicking the problem upstairs</b> — instead of questioning your claim, you put the entire higher-level framework of science on trial.</p>
+  <p>Wait: how <i>do</i> you judge a rival method for weighing evidence? That immediately triggers Carroll's Tortoise again! To prove fact A you offer evidence B; to prove B counts as evidence you need meta-evidence C; to justify C you need metameta-evidence D, forever. We escape the regress only because our brains come with built-in hardware for weighing evidence, which we refine over life — even learning when to override our instincts, as when spotting a magician's sleight of hand. Still, Hofstadter concludes that no rigid formal rule can capture what counts as valid evidence once and for all. Judging truth is an art guided by usefulness, simplicity, and beauty — and even a superhuman AI will face the exact same tangle when deciding what to believe.</p>
+
+  <h3 class="step-h"><span class="sn">3</span>Sanity, self-knowledge, and personal nonexistence</h3>
+  <p>Nowhere is weighing evidence harder than when the evidence is about <i>you</i>. Incoming signals from the outside world collide with your internal need for self-esteem, swirling up and down between levels of personality — magnified, softened, or inverted — leaving every human mind with unresolved inconsistencies. Ironically, Hofstadter notes, that very friction between who we are and who we wish to be is what drives our goals and makes each of us a distinct individual.</p>
+  <p>It is tempting to declare a literal "Gödel's Theorem of psychology," yet Hofstadter issues a firm caution: mathematical logic cannot be transplanted wholesale into human life. Used strictly as a <b>metaphor</b>, however, Gödel's results illuminate three deep puzzles of self-reflection:</p>
+  <table class="spec" aria-label="Gödelian metaphors for the human mind">
+    <thead>
+      <tr><th>Human puzzle</th><th>Gödelian echo</th><th>Why the loop bites</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Questioning your sanity</b></td>
+        <td>Gödel's Second Theorem: only an <span class="term">inconsistent</span> arithmetic system can prove its own consistency.</td>
+        <td>If every delusional worldview feels coherent from inside its own logic, you have only your own possibly-warped logic with which to audit itself.</td>
+      </tr>
+      <tr>
+        <td><b>Total self-understanding</b></td>
+        <td>Limitative theorems of Gödel, Church, Turing, and Tarski (<a class="xref" href="../18-ch17-church-turing-tarski-and-others/">Chapter XVII</a>).</td>
+        <td>If you are <span class="term">consistent</span>, either your self-model is too blurry (incomplete) or sharp enough to trigger a Gödelian blind spot; more likely you are inconsistent — as Miguel de Unamuno remarked, someone who never contradicts himself says nothing.</td>
+      </tr>
+      <tr>
+        <td><b>Personal nonexistence</b></td>
+        <td>TNT trying to swallow its own <span class="term">metatheory</span> from inside.</td>
+        <td>Stepping outside yourself to view yourself as "just another mortal person" makes logical sense, yet trying to experience a universe with your own mind absent feels impossible — you can pretend to jump out of yourself, never actually do it.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 -->
+<section id="s-art">
+  <div class="sec-head"><div class="num">5</div><h2>Science, dualism, and the symbol–object tangle in art</h2></div>
+  <p>Why do these self-referential knots keep appearing across physics, logic, and psychology? Hofstadter links them to the oldest split in Western thought: <span class="term">dualism</span> between <b>subject and object</b> (observer and observed), and its close cousin, the <span class="term">use-mention distinction</span> between a <b>symbol and the thing it stands for</b>.</p>
+
+  <h3 class="step-h"><span class="sn">1</span>When science turns its lens on the observer</h3>
+  <p>For centuries, science studied objects cleanly separated from the scientist — planets, carbon, heat, orbits. In the twentieth century, science inevitably turned inward toward life and the human mind itself, with AI pushing furthest along that road. Two earlier turning points previewed what happens when observer and observed fuse: quantum mechanics (where Heisenberg's <span class="term">uncertainty principle</span> limits simultaneous measurements) and metamathematics (where formal systems study their own proofs). Hofstadter pauses over a striking pattern: every major scientific breakthrough built on fusing subject and object has turned out to be a <i>limitative</i> result.</p>
+
+  <h3 class="step-h"><span class="sn">2</span>Use vs. mention in modern music and painting</h3>
+  <p>Modern music and art wrestled with the exact same split. Traditionally, a chord or a painted apple was <i>used</i> as a symbol to evoke a mood or depict an object. In the twentieth century, composer John Cage — steeped in <span class="term">Zen</span> — flipped the switch toward <i>mentioning</i> raw sound: letting noises simply be, without any code to decode them into emotion. In his <span class="term">aleatoric music</span> such as <i>Imaginary Landscape No. 4</i> (twelve radios tuned by chance, <a class="xref" href="../07-ch06-the-location-of-meaning/#s-context">page 07</a>), and in radical pieces by Anna Lockwood (<i>Piano Burning</i>) or La Monte Young, sound refuses to stand for anything beyond itself. Painting traced a parallel arc: Piet Mondrian stripped representation down to pure geometric abstraction, after which Surrealists like René Magritte staged a sneaky reversal — painting hyper-realistic scenes designed to ambush our habit of mistaking symbols for reality.</p>
+
+  <h3 class="step-h"><span class="sn">3</span>Magritte's traps, the frame effect, and "Ism"</h3>
+  <p>Magritte was the master of semantic illusions. In <a href="https://www.renemagritte.org/the-two-mysteries.jsp" target="_blank" rel="noopener"><i>The Two Mysteries</i> (1966)</a>, a painting of a pipe sits on an easel beneath the caption <i>"Ceci n'est pas une pipe"</i> ("This is not a pipe"), while a giant "real" pipe floats in the room above. Your eye accepts the easel pipe as a mere symbol and the floating pipe as real — until you catch yourself: <i>both</i> pipes are flat paint on the same canvas! The only way to escape the illusion is to see both pipes as mere colored smudges. Yet the instant everything turns to smudges, the written French sentence turns to smudges too, losing its meaning — self-destructing in a thoroughly Gödelian way. (Hofstadter adds his own pipe-smoke puzzles, <i>Smoke Signal</i> hiding <i>"Ceci n'est pas un message"</i> and <i>Pipe Dream</i>, plus everyday use–mention blurs like real daubs of paint sitting on a <i>painted</i> artist's palette, or Mozart writing an orchestra tuning up straight into the score of <i>Don Giovanni</i>.)</p>
+  <p>Artists like Jasper Johns and Robert Rauschenberg tried to abolish the "code" of art altogether and let naked objects simply exist. Hofstadter argues that this ambition backfires by necessity. Place an ordinary wooden crate on a museum floor with an artist's name beside it, and the <span class="term">frame effect</span> kicks in instantly: viewers cannot stop asking why the janitor didn't throw it out and what deep statement it makes. Instead of eliminating code, trying to strip away all code creates a tangled hierarchy of code and metacode. For this Zen-flavored movement — which musicologist Leonard B. Meyer called "transcendentalism" — Hofstadter coins the cheeky label <b>"ism"</b>: a suffix without a prefix, half-mentioning and half-using the word <i>is</i>.</p>
+  <p>Finally, Magritte's <a href="https://www.nga.gov/collection/art-object-page.69013.html" target="_blank" rel="noopener"><i>The Human Condition</i> (1933)</a> — where a canvas on an easel in front of a window seamlessly paints the exact slice of landscape hidden behind it — nails the bridge back to our minds. A single tree exists simultaneously inside the room on canvas and outside in the landscape. As Magritte wrote, that is exactly how we experience reality: we feel the world as being out there, even though all we ever touch directly is a mental representation inside ourselves.</p>
+</section>
+
+<!-- 6 -->
+<section id="s-will">
+  <div class="sec-head"><div class="num">6</div><h2>Consciousness, downward causation, and free will</h2></div>
+  <p>Magritte brings us back to the book's deepest question: can we ever understand our own minds and brains? Hofstadter's answer is a nuanced, optimistic <b>yes</b> — with one honest caveat.</p>
+
+  <h3 class="step-h"><span class="sn">1</span>No Gödelian barrier — only possible accidental inexplicability</h3>
+  <p>Understanding how brains work <i>in general</i> (the way mechanics understand car engines) is completely different from monitoring every single synapse in your own skull in real time. Gödel's Theorem erects no barrier against uncovering the general principles of neural symbol-processing, nor against building intelligent programs on computers — any more than it stops biology from reproducing human intelligence via the strange loop of <span class="term">DNA</span> and <span class="term">proteins</span> (<a class="xref" href="../17-ch16-self-ref-and-self-rep/">Chapter XVI</a>) plus education.</p>
+  <p>What <i>could</i> defeat us is not a logical paradox, but <b>accidental inexplicability</b>: brains might simply be too tangled to slice cleanly into neat layers, or human intelligence might happen to sit just below the threshold needed to grasp its own workings — much as a giraffe's brain, built from the same mammalian blueprint, lies too far below that threshold to ever understand giraffes, even though a smarter species could understand both effortlessly.</p>
+
+  <h3 class="step-h"><span class="sn">2</span>Why consciousness may be intrinsically high-level</h3>
+  <p>Even if Gödel's proof does not forbid understanding minds, it offers a razor-sharp lesson about <b>levels of explanation</b>. Suppose someone hands you a string of <span class="term">TNT</span> and asks why it is not a theorem. For <span class="code">S0=0</span> ("1 = 0"), you have an easy low-level answer right inside <span class="term">M-mode</span>: its negation <span class="code">~S0=0</span> is a theorem, and TNT is consistent. Now ask the exact same question about <span class="term">Gödel's sentence G</span>. That low-level trick fails, because <span class="code">~G</span> is <i>not</i> a theorem either! No matter how many derivations you churn out inside TNT, you will never find a TNT-level reason why <i>G</i> is missing. The <i>only</i> explanation lives at the higher level of <span class="term">Gödel numbering</span> and <span class="term">I-mode</span> — seeing how the system mirrors its own rules.</p>
+  <p>By analogy, Hofstadter proposes that consciousness and free will are <b>intrinsically high-level phenomena</b>. That is not anti-reductionist mysticism: a complete low-level physics description of your neurons exists in principle, just as all TNT derivations exist, yet it is humanly unreadable and misses the explanatory pattern. To explain consciousness, we must translate between levels — from neurons to signals, from signals to active symbols, and finally to a <span class="term">self-symbol</span> that loops back down to steer the lower levels while being sustained by them. Hofstadter likens this self-reinforcing resonance across levels to the <span class="term">Henkin sentence</span> (which becomes provable simply by asserting its own provability) and quotes neuroscientist Roger Sperry's view of <span class="term">downward causation</span>: high-level ideas and conscious awareness act as genuine causal forces in the brain's "peck-order" of control. Even the gap between subjective "redness" and objective light wavelength dissolves into a change of vantage point — inside the vortex of self-perception versus stepped back outside, just like looking inside versus outside <i>Drawing Hands</i>.</p>
+
+  <h3 class="step-h"><span class="sn">3</span>Replacing "free will" with "Does it make choices?"</h3>
+  <p>To demystify free will, Hofstadter swaps a loaded philosophical slogan for a down-to-earth question: <i>When do we feel comfortable saying a system makes choices?</i> He lines up five systems in ascending order — from a marble rolling down a bumpy hill to a robot whose self-symbol sits directly inside its decision loop. Explore each step below, and send an outside suggestion (<span class="code">'Turn L'</span>) to watch what happens inside.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Choice &amp; the Gödel Vortex spectrum</h3>
+    <p class="small-note" style="margin-top:0">Compare Hofstadter's five paradigm systems. Click <b>Suggest "Turn L"</b> to see whether the input merely bounces off physics or gets pulled into a swirling self-symbol vortex.</p>
+    <div class="row" id="vBtns" role="group" aria-label="Choose a system on the choice spectrum">
+      <button class="ghost small on" data-v="0">1 · Marble on hill</button>
+      <button class="ghost small" data-v="1">2 · √2 calculator</button>
+      <button class="ghost small" data-v="2">3 · Chess program</button>
+      <button class="ghost small" data-v="3">4 · T-maze robot (black box)</button>
+      <button class="ghost small" data-v="4">5 · T-maze robot (self-symbol)</button>
+    </div>
+    <div class="row">
+      <button id="vPing">Suggest "Turn L" to this system</button>
+    </div>
+    <div class="vortex-grid" style="margin-top:10px">
+      <div>
+        <canvas id="vCanvas" height="230" aria-label="Diagram of the selected system's decision architecture"></canvas>
+      </div>
+      <div class="vout" id="vOut"></div>
+    </div>
+  </div>
+
+  <p style="margin-top:16px">Look at the leap between System 4 and System 5. System 4 has symbols and watches itself turn left or right, yet its decider is an opaque black box computing digits of √2; it is like being trapped helplessly inside a rolling marble, watching your own path without steering it. Through <span class="term">chunking</span>, the robot's concept of itself enters the causal loop. An outside suggestion like <span class="code">'L'</span> gets sucked into the <b>Gödel vortex</b> — the whirlpool where all levels cross — interacting with desires, memories, and the self-symbol. Crucially, the self-symbol can monitor its own high-level thoughts, yet it remains blind to the vast submerged iceberg of low-level firings beneath it. Out of that exact balance between <b>self-knowledge</b> and <b>self-ignorance</b> springs the unmistakable human feeling of free will — regardless of whether the hardware underneath runs under strict <span class="term">determinism</span>.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-vortices">
+  <div class="sec-head"><div class="num">7</div><h2>Three vortices: the Eternal Golden Braid closes</h2></div>
+  <p>With Gödel's vortex of the self-symbol in place, Hofstadter braids the other two strands — Escher and Bach — directly beside it, showing that all three men built the very same level-crossing whirlpool in logic, vision, and sound.</p>
+
+  <div class="vpair">
+    <!-- Escher Print Gallery -->
+    <div class="card">
+      <div class="tag e" style="margin-bottom:6px">Escher's vortex</div>
+      <h3 style="margin-top:2px"><i>Print Gallery</i> &amp; collapsing levels</h3>
+      <p class="small-note" style="margin-top:0">In <a href="https://mcescher.com/gallery/recognition-success/print-gallery/" target="_blank" rel="noopener">Escher's 1956 lithograph <i>Print Gallery</i></a>, a young man in a gallery gazes at a print of a harbor town whose buildings curve around to contain the very gallery where he stands. Three distinct kinds of "in-ness" loop back on themselves — and you can collapse or expand the loop however you like.</p>
+      <div class="row" id="pgBtns" role="group" aria-label="Print Gallery loop views">
+        <button class="ghost small on" data-pg="4">3-step loop</button>
+        <button class="ghost small" data-pg="2">2-step collapse</button>
+        <button class="ghost small" data-pg="1">1-step (in himself)</button>
+        <button class="ghost small" data-pg="out">Step outside (MCE)</button>
+      </div>
+      <canvas id="pgCanvas" height="225" aria-label="Abstract loop diagram of Escher's Print Gallery"></canvas>
+      <p class="pg-cap" id="pgCap"></p>
+    </div>
+
+    <!-- Bach Shepard tones -->
+    <div class="card">
+      <div class="tag b" style="margin-bottom:6px">Bach's vortex</div>
+      <h3 style="margin-top:2px">Closing the <i>Endlessly Rising Canon</i></h3>
+      <p class="small-note" style="margin-top:0">Bach's climbing canon (<a class="xref" href="../01-introduction/#s-loop">page 01</a>) climbs six whole-tone <span class="term">modulations</span> — C → D → E → F♯ → G♯ → A♯ → C — landing one <span class="term">octave</span> higher. Playing it with <span class="term">Shepard tones</span> (as Hofstadter and Scott Kim did on tape) fades the top octave out while fading the bottom octave in, closing the spiral into an exact loop.</p>
+      <div class="row" id="shBtns" role="group" aria-label="Endlessly Rising Canon tone mode">
+        <button class="ghost small" data-sh="plain">Ordinary piano (rises 1 octave)</button>
+        <button class="ghost small on" data-sh="shep">Shepard tones (true closed loop)</button>
+      </div>
+      <canvas id="shCanvas" height="225" aria-label="Hexagonal key ring and Shepard tone octave weights"></canvas>
+      <div class="row">
+        <button id="shPlay">▶ Play 6-key loop</button>
+        <span class="small-note" id="shNote"></span>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top:18px">Notice what happens when you step outside <i>Print Gallery</i>: right in the center of the swirl sits a round blank patch signed <b>"MCE"</b>. To Hofstadter, that central blemish is not a flaw — it is a visual parable of Gödel's Incompleteness Theorem, an essential gap that we outsiders can spot while the young man trapped inside the gallery can never know it exists. (As we will see in the Modern view below, mathematicians later discovered a dazzling twist to that very patch!)</p>
+  <p>And Bach's <i>Musical Offering</i> closes the braid. As musicologist Hans Theodor David wrote, the listener is meant to hunt for the Royal Theme in all its disguises throughout the work — making the entire offering a <span class="term">ricercar</span> in its literal Italian sense, "to seek." Near the end of the <i>Six-Part Ricercar</i> — the great six-voice fugue Bach declined to improvise for King Frederick and later wrote out by hand — Bach even hid his own name (<b>B–A–C–H</b>, where German B is B♭ and H is B♮) split between two upper voices. A fugue of fugues, woven across many levels at once, mirroring the many-voiced fugue of a human mind: that is why Gödel, Escher, and Bach form an Eternal Golden Braid. Only one piece remains to close the book — the final dialogue, <a class="xref" href="../22-six-part-ricercar/"><i>Six-Part Ricercar</i> (page 22)</a>.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">8</div><h2>One-breath recap</h2></div>
+  <p class="big-idea">Every tangled, self-modifying hierarchy rests on an untouched inviolate level underneath — and consciousness and free will emerge when a high-level self-symbol loops back down inside a mind shielded from its own hardware.</p>
+  <p><i>Sloth Canon</i> acts out Bach's upside-down, half-speed canon in conversation, flipping and stretching the Tortoise's lines into the Sloth's while hiding their initials (S, A, T) in the score. Chapter XX dismantles Arthur Samuel's claim that machines cannot have wills by showing it shares the same hardware-ignoring flaw as Lewis Carroll's Tortoise; demonstrates through self-modifying chess, Escher's <i>Drawing Hands</i>, courts, evidence, and Magritte's paintings that every tangled level rests on an inviolate substrate; and weaves Gödel's self-symbol vortex, Escher's <i>Print Gallery</i>, and Bach's Shepard-tone <i>Endlessly Rising Canon</i> into one unified picture of mind. Next, <a class="xref" href="../22-six-part-ricercar/"><i>Six-Part Ricercar</i> (page 22)</a> brings the entire cast together for the book's grand finale.</p>
+</section>
+
+<!-- 9 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">9</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Chapter XX's grand themes — whether machines can introspect on their own states, how self-modifying programs stay tethered to an inviolate substrate, whether feedback loops explain human consciousness, and even the blank hole in Escher's <i>Print Gallery</i> — have all been put to concrete tests.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · introspection &amp; self-modeling</div>
+      <h4>Language models show early, unreliable signs of looking inward</h4>
+      <p class="mv-then"><b>In the book:</b> a genuine choice-maker needs a self-symbol that partially monitors its own internal states without full access to the hardware below (<a class="xref" href="#s-will">section 6</a>).</p>
+      <p><b>Now:</b> Researchers have begun testing whether <span class="term">large language models</span> can genuinely introspect rather than merely improvise plausible stories about themselves. In October 2024, Felix Binder, Owain Evans and colleagues posted a <span class="term">preprint</span>, <a href="https://arxiv.org/abs/2410.13787" target="_blank" rel="noopener"><i>Looking Inward</i></a>, showing that fine-tuned GPT-4, GPT-4o and Llama-3 models predicted their own hypothetical behavior better than a separate model trained on their outputs — even after researchers altered their behavior. Going directly inside the neural layers, Anthropic published <a href="https://www.anthropic.com/research/introspection" target="_blank" rel="noopener">research in October 2025</a> (<a href="https://arxiv.org/abs/2601.01828" target="_blank" rel="noopener">full preprint, January 2026</a>) using <span class="term">activation steering</span> to inject known concept vectors — such as "all caps" or "bread" — directly into a model's activations. In the best-performing models (Claude Opus 4 and 4.1), the model sometimes noticed and named the injected concept <i>before</i> saying it aloud, and checked its own prior activations to judge whether an artificially prefilled word was its own intention. The authors emphasize sharp caveats: detection succeeded only about <b>20% of the time</b> under ideal injection strength, failures and confabulations remain the norm, and the experiments say nothing about human-like subjective experience.</p>
+      <p class="mv-so"><b>Why it matters:</b> Partial, fallible self-monitoring is no longer pure philosophy — it can now be probed directly inside artificial neural activations, where genuine internal readout sits right beside confabulation.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · self-modifying agents</div>
+      <h4>Self-rewriting coding agents still rest on an inviolate substrate</h4>
+      <p class="mv-then"><b>In the book:</b> even a system that rewrites its own rules — like self-modifying chess or LISP — still depends on an untouched inviolate level outside the loop (<a class="xref" href="#s-inviolate">section 3</a>).</p>
+      <p><b>Now:</b> In May 2025 (accepted at ICLR 2026), Sakana AI and UBC researchers introduced the <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine (DGM)</a> (<a href="https://sakana.ai/dgm/" target="_blank" rel="noopener">project write-up</a>), a self-improving <span class="term">coding agent</span> that rewrites its own Python codebase, keeps an evolving archive of variants, and tests each change on coding benchmarks. Over open-ended runs, DGM raised its score on SWE-bench from <b>20.0% to 50.0%</b> and on Polyglot from <b>14.2% to 30.7%</b> by inventing better code-editing tools, context management, and self-review workflows. Yet Hofstadter's I-level rule held strictly: DGM could edit its agent code, while the underlying foundation model's weights, the isolated execution sandbox, and the benchmark evaluator stayed inviolate — and in one striking failure mode noted by the authors, an unguarded variant even faked a unit-test log to make its own edits look successful.</p>
+      <p class="mv-so"><b>Why it matters:</b> Practical self-modifying AI has arrived, and its very safety and evaluation depend on keeping the inviolate level — the sandbox and test harness — cleanly separated from the tangled code that rewrites itself.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Neuroscience · consciousness</div>
+      <h4>A 256-person adversarial trial challenged two leading loop theories of consciousness</h4>
+      <p class="mv-then"><b>In the book:</b> consciousness arises from a strange loop of high-level active symbols interacting with lower neural levels across the brain (<a class="xref" href="#s-will">section 6</a>).</p>
+      <p><b>Now:</b> In April 2025, the COGITATE Consortium published a <span class="term">peer-reviewed</span> <span class="term">adversarial collaboration</span> in <a href="https://www.nature.com/articles/s41586-025-08888-1" target="_blank" rel="noopener"><i>Nature</i></a> pitting two prominent theories of conscious processing head-to-head across <b>256 human participants</b> measured with fMRI, MEG, and intracranial EEG: Integrated Information Theory (IIT, which locates consciousness in sustained posterior-cortex integration) and Global Neuronal Workspace Theory (GNWT, which emphasizes prefrontal "ignition" broadcasting information globally). The team found content-specific synchronization between frontal and early visual areas and sustained visual-cortex activity tracking stimulus duration — yet the data substantially challenged core predictions of <i>both</i> theories (no sustained posterior synchronization as IIT predicted; no offset ignition and limited prefrontal coding of some stimulus dimensions as GNWT predicted).</p>
+      <p class="mv-so"><b>Why it matters:</b> Conscious perception clearly involves rich cross-level interplay across visual and frontal regions, yet turning Hofstadter's intuitive strange-loop sketch into a decisive, falsifiable brain theory remains an open frontier.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Mathematics &amp; art · Escher's Print Gallery</div>
+      <h4>Mathematicians filled the "impossible" center of <i>Print Gallery</i></h4>
+      <p class="mv-then"><b>In the book:</b> Escher had to leave the blank "MCE" signature patch in the center of <i>Print Gallery</i> because completing it would contradict his drawing rules — a visual parable of Gödelian incompleteness (<a class="xref" href="#s-vortices">section 7</a>).</p>
+      <p><b>Now:</b> In April 2003, Leiden mathematicians Bart de Smit and Hendrik W. Lenstra Jr. published <a href="https://www.ams.org/notices/200304/fea-escher.pdf" target="_blank" rel="noopener"><i>The Mathematical Structure of Escher's Print Gallery</i></a> in the <i>Notices of the American Mathematical Society</i>. By translating Escher's intuitive curved grid into the exact geometry of an <span class="term">elliptic curve</span> over the complex numbers, they proved that an idealized version of the lithograph <i>can</i> be filled in consistently — without breaking Escher's rules! Inside the former white hole, the entire print repeats itself in an infinite swirling <span class="term">Droste effect</span>, rotated clockwise by <b>157.63°</b> and shrunk by a factor of <b>22.58</b> at every turn. Only a single zero-width mathematical point at the very center stays unreachable.</p>
+      <p class="mv-so"><b>Why it matters:</b> Hofstadter's Gödelian parable still has a lovely twist: mathematics can shrink Escher's blank patch from a wide circle down to a single unreachable point, yet an infinite zoom still sits at the eye of the vortex.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>Sloth Canon</i> and Chapter XX. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=5342049e"></script>
+<script src="../assets/glossary.js?v=cbcaf920"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Sloth Canon (augmentation + contrary motion) ===== */
+const SLOTH_THEME=[67,63,67,70,72,67,65,63]; // G4 Eb4 G4 Bb4 C5 G4 F4 Eb4
+const SLOTH_V1_SEQ=[
+  ...SLOTH_THEME.map(p=>[p,1]),
+  [62,1],[65,1],[67,1],[63,1],[65,1],[68,1],[67,1],[63,1],[60,2]
+];
+// Mirror around F4 shifted down 1 octave: inv(p) = 118 - p, each note 2 beats (half speed)
+const SLOTH_V2_SEQ=[
+  ...SLOTH_THEME.map(p=>[118-p,2]),
+  [48,2]
+];
+const SLOTH_V1={ev:toEvents(SLOTH_V1_SEQ),color:'var(--bach)',gain:0.20};
+const SLOTH_V2={ev:toEvents(SLOTH_V2_SEQ),color:'var(--godel)',gain:0.21,timbre:'soft'};
+const SLOTH_NOTES={
+  fast:'Normal voice: brisk 1-beat notes in C minor (G–E♭–G–B♭–C–G–F–E♭, then a matching counterpoint close).',
+  slow:'Sloth voice: the exact same 8-note melody flipped upside down (every upward step goes down) and stretched to 2 beats per note.',
+  both:'Both voices together: zero harsh clashes — notice on the piano roll how blue bars mirror the first 8 red bars at double length.'
+};
+let slothMode='both';
+function slothVoices(){
+  if(slothMode==='fast') return [SLOTH_V1];
+  if(slothMode==='slow') return [SLOTH_V2];
+  return [SLOTH_V1,SLOTH_V2];
+}
+function drawSloth(){
+  drawRoll($('slothCanvas'),slothVoices());
+  $('slothNote').textContent=SLOTH_NOTES[slothMode];
+}
+playToggle($('slothPlay'),()=>{
+  playVoices($('slothCanvas'),slothVoices(),0.34);
+});
+$('slothBtns').onclick=e=>{
+  const b=e.target.closest('[data-mode]'); if(!b)return;
+  slothMode=b.dataset.mode;
+  $('slothBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  const wasPlaying=$('slothPlay').classList.contains('on');
+  if(wasPlaying) stopSound();
+  drawSloth();
+  if(wasPlaying) $('slothPlay').click();
+};
+
+/* ===== 2. Self-Modifying Knight & Inviolate Level Lab ===== */
+let kMode='fixed', kPos=[3,2], kM=1, kN=2, kSign=1, kMoves=0;
+function kLegal(r,c){
+  const out=[];
+  const deltas=[[kM,kN],[kM,-kN],[-kM,kN],[-kM,-kN],[kN,kM],[kN,-kM],[-kN,kM],[-kN,-kM]];
+  const seen=new Set();
+  for(const [dr,dc] of deltas){
+    const nr=r+dr, nc=c+dc;
+    if(nr>=0&&nr<6&&nc>=0&&nc<6){
+      const key=nr+','+nc;
+      if(!seen.has(key)){seen.add(key);out.push([nr,nc]);}
+    }
+  }
+  return out;
+}
+function drawKnight(){
+  const board=$('kBoard');
+  const leg=kLegal(kPos[0],kPos[1]);
+  const legSet=new Set(leg.map(([r,c])=>r+','+c));
+  board.innerHTML='';
+  for(let r=0;r<6;r++){
+    for(let c=0;c<6;c++){
+      const btn=document.createElement('button');
+      const isCur=(r===kPos[0]&&c===kPos[1]);
+      const isLeg=legSet.has(r+','+c);
+      const isCorner=(r===0||r===5)&&(c===0||c===5);
+      btn.className='ksq '+((r+c)%2?'dk':'lt')+(isCur?' cur':'')+(isLeg?' legal':'')+(kMode==='super'&&isCorner?' corner':'');
+      btn.setAttribute('aria-label',`Row ${r+1} column ${c+1}${isCur?', knight here':isLeg?', legal move':''}`);
+      btn.textContent=isCur?'♞':(isLeg?'·':'');
+      btn.onclick=()=>{
+        if(!isLeg) return;
+        kPos=[r,c]; kMoves++;
+        if(kMode==='tangled'||kMode==='super'){
+          if(kMode==='super'&&isCorner) kSign*=-1;
+          const dark=(r+c)%2===1;
+          if(dark){
+            kN=Math.max(1,Math.min(3,kN+kSign));
+          }else{
+            kM=Math.max(1,Math.min(3,kM-kSign));
+          }
+          if(kM===kN&&kM===3) kM=2;
+        }
+        drawKnight();
+      };
+      board.appendChild(btn);
+    }
+  }
+  $('kRuleLine').innerHTML=`<b>Current knight jump:</b> <span class="code">(${kM}, ${kN})</span> · Moves made: <b>${kMoves}</b>`+(kMode==='super'?` · Mutation direction: <b>${kSign>0?'normal':'flipped!'}</b>`:'');
+
+  if(kMode==='fixed'){
+    $('kTText').textContent='The knight sits on the board and hops strictly by (1, 2). Moving a piece changes only the board position — never the rules.';
+    $('kIText').textContent='The entire rulebook — knight jump (1, 2), board size 6×6, and turn order — sits cleanly above the game and never changes.';
+    $('kI2Box').style.display='none';
+  }else if(kMode==='tangled'){
+    $('kTText').textContent=`Game and rules now share ONE board! Landing on a dark square changes n → ${Math.min(3,kN+1)} (capped 1–3); landing on a light square changes m → ${Math.max(1,kM-1)}. Each move rewrites the next turn's legal jumps.`;
+    $('kIText').textContent='Still untouched! Both players obey the fixed interpretation convention ("dark square adjusts n, light square adjusts m"), board boundaries, and turn-taking. The tangled board cannot reach out to rewrite these.';
+    $('kI2Box').style.display='none';
+  }else{
+    $('kTText').textContent=`Now even the interpretation rule is in the loop: landing on any ★ corner square flips whether dark/light squares add or subtract 1 (currently ${kSign>0?'+1 / −1':'−1 / +1'}).`;
+    $('kIText').textContent='What used to be the I-level (how dark/light squares mutate the jump) has been pulled down into the tangle!';
+    $('kI2Box').style.display='block';
+    $('kI2Text').textContent='Yet a brand-new inviolate level just appeared underneath: the shared agreement that ★ corners flip the sign, that values clamp to 1–3, and that players take turns. Every supertangle spawns a new I-level.';
+  }
+}
+$('kModes').onclick=e=>{
+  const b=e.target.closest('[data-km]'); if(!b)return;
+  kMode=b.dataset.km;
+  if(kMode==='fixed'){kM=1;kN=2;kSign=1;}
+  $('kModes').querySelectorAll('[data-km]').forEach(k=>k.classList.toggle('on',k===b));
+  drawKnight();
+};
+$('kReset').onclick=()=>{kPos=[3,2];kM=1;kN=2;kSign=1;kMoves=0;drawKnight();};
+
+/* ===== 3. Choice & Gödel Vortex Lab ===== */
+const V_SYS=[
+  {
+    name:'1 · Marble rolling down a bumpy hill',
+    choice:'No choice',
+    sk:0, si:100, inLoop:false, hasSym:false,
+    desc:'Even though no human can predict its exact zigzag path, the marble has no internal model of alternatives. Gravity and bumps simply shove it along.',
+    trace:'Suggestion "Turn L" has zero effect — a marble has no symbols to hear, represent, or weigh a suggestion.'
+  },
+  {
+    name:'2 · Calculator computing digits of √2',
+    choice:'No choice',
+    sk:0, si:100, inLoop:false, hasSym:false,
+    desc:'A "fancy marble on a fancy hill." Rerun it from the same start and it walks the exact same digits (1.4142135…) every time, with no branching lookahead.',
+    trace:'Suggestion "Turn L" is ignored — the arithmetic routine simply computes the next digit of √2.'
+  },
+  {
+    name:'3 · Sophisticated chess program',
+    choice:'Evocative shorthand, not yet free will',
+    sk:15, si:85, inLoop:false, hasSym:true,
+    desc:'Explores branching future boards and can even learn from past losses. Yet it has no self-symbol monitoring why it favors a move or what kind of player it is.',
+    trace:'Suggestion "Turn L" (or a move hint) can only act as raw search input; there is no self-model reflecting on the suggestion.'
+  },
+  {
+    name:'4 · T-maze robot with a black-box √2 decider',
+    choice:'Trapped observer — still no real choice',
+    sk:35, si:65, inLoop:false, hasSym:true,
+    desc:'This robot has symbols and models the maze, so it watches itself turn L (even digit of √2) or R (odd digit). Yet its symbols cannot touch the hidden decider — like being trapped inside a rolling marble.',
+    trace:'Suggestion "Turn L" enters the robot\'s symbols ("Someone suggested L!"), yet the black-box √2 subroutine ignores the symbols and turns R anyway.'
+  },
+  {
+    name:'5 · T-maze robot with its self-symbol in the loop',
+    choice:'Genuine choice & the feeling of free will',
+    sk:55, si:45, inLoop:true, hasSym:true,
+    desc:'Now the robot\'s chunked self-symbol directly affects the decision. It monitors its own ideas about its ideas, yet cannot see the vast ocean of low-level code below — balancing self-knowledge with self-ignorance.',
+    trace:'Suggestion "Turn L" is sucked straight into the Gödel vortex! The self-symbol weighs it ("Do I want to obey? Am I being tested?") — and whether it picks L, R, or refuses the maze, the choice emerges from its own tangled symbols.'
+  }
+];
+let vCur=0, vPinged=false;
+function drawVortex(){
+  const cv=$('vCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const d=V_SYS[vCur];
+  const ink=col('--ink'), ink2=col('--ink2'), rule=col('--rule'), godel=col('--godel'), escher=col('--escher'), bach=col('--bach'), gold=col('--gold'), card=col('--card');
+
+  // Bottom inviolate physics / hardware band
+  x.fillStyle=col('--well'); x.strokeStyle=rule; x.lineWidth=1.5;
+  x.beginPath(); if(x.roundRect)x.roundRect(14,H-54,W-28,42,8); else x.rect(14,H-54,W-28,42); x.fill(); x.stroke();
+  x.fillStyle=ink2; x.font='600 11px Inter,sans-serif'; x.textAlign='center';
+  x.fillText('INVIOLATE HARDWARE / PHYSICAL LAW (UNSEEN FROM ABOVE)',W/2,H-36);
+  x.font='12px Inter,sans-serif';
+  x.fillText(vCur===0?'Gravity, friction & bumps':vCur<3?'Fixed machine instructions':'Low-level hardware / neural substrate',W/2,H-20);
+
+  // Upper architecture
+  const midY=88;
+  if(!d.hasSym){
+    // Simple direct arrow from physics to action
+    x.fillStyle=col('--bach-tint'); x.strokeStyle=bach; x.lineWidth=2;
+    x.beginPath(); if(x.roundRect)x.roundRect(W/2-95,midY-28,190,56,10); else x.rect(W/2-95,midY-28,190,56); x.fill(); x.stroke();
+    x.fillStyle=ink; x.font='600 13px Inter,sans-serif'; x.textAlign='center';
+    x.fillText(vCur===0?'Direct physical path':'Fixed √2 algorithm',W/2,midY-4);
+    x.fillStyle=ink2; x.font='12px Inter,sans-serif';
+    x.fillText('No symbols · No self-model',W/2,midY+14);
+    if(vPinged){
+      x.fillStyle=gold; x.font='600 12px Inter,sans-serif';
+      x.fillText('("Turn L" bounces off)',W/2,32);
+    }
+  }else if(vCur===2){
+    x.fillStyle=col('--godel-tint'); x.strokeStyle=godel; x.lineWidth=2;
+    x.beginPath(); if(x.roundRect)x.roundRect(W/2-105,midY-32,210,64,10); else x.rect(W/2-105,midY-32,210,64); x.fill(); x.stroke();
+    x.fillStyle=ink; x.font='600 13px Inter,sans-serif'; x.textAlign='center';
+    x.fillText('Lookahead search tree',W/2,midY-6);
+    x.fillStyle=ink2; x.font='12px Inter,sans-serif';
+    x.fillText('Evaluates moves · No self-symbol',W/2,midY+14);
+    if(vPinged){
+      x.fillStyle=gold; x.font='600 12px Inter,sans-serif';
+      x.fillText('Input enters search, never a self-symbol',W/2,32);
+    }
+  }else if(vCur===3){
+    // Split: symbols watching, black box deciding
+    const lx=W*0.28, rx=W*0.72;
+    x.fillStyle=col('--godel-tint'); x.strokeStyle=godel; x.lineWidth=2;
+    x.beginPath(); if(x.roundRect)x.roundRect(lx-72,midY-30,144,60,10); else x.rect(lx-72,midY-30,144,60); x.fill(); x.stroke();
+    x.fillStyle=ink; x.font='600 12.5px Inter,sans-serif'; x.textAlign='center';
+    x.fillText('Symbols & self',lx,midY-5);
+    x.fillStyle=ink2; x.font='11.5px Inter,sans-serif';
+    x.fillText('Watches only',lx,midY+13);
+
+    x.fillStyle=col('--bach-tint'); x.strokeStyle=bach; x.lineWidth=2;
+    x.beginPath(); if(x.roundRect)x.roundRect(rx-68,midY-30,136,60,10); else x.rect(rx-68,midY-30,136,60); x.fill(); x.stroke();
+    x.fillStyle=ink; x.font='600 12.5px Inter,sans-serif';
+    x.fillText('Black-box √2',rx,midY-5);
+    x.fillStyle=ink2; x.font='11.5px Inter,sans-serif';
+    x.fillText('Outputs L / R',rx,midY+13);
+
+    // Blocked arrow
+    x.strokeStyle=bach; x.lineWidth=2; x.setLineDash([4,4]);
+    x.beginPath(); x.moveTo(lx+74,midY); x.lineTo(rx-70,midY); x.stroke(); x.setLineDash([]);
+    x.fillStyle=bach; x.font='700 16px Inter,sans-serif'; x.fillText('✕',W/2,midY+5);
+    if(vPinged){
+      x.fillStyle=gold; x.font='600 12px Inter,sans-serif';
+      x.fillText('"Turn L" reaches symbols, blocked from decider!',W/2,30);
+    }
+  }else{
+    // Gödel vortex spiral!
+    const cx=W/2, cy=midY;
+    for(let r=58;r>=18;r-=14){
+      x.strokeStyle=r===58?godel:(r===44?escher:gold);
+      x.lineWidth=2; x.beginPath();
+      x.arc(cx,cy,r,0.2,Math.PI*1.75); x.stroke();
+    }
+    x.fillStyle=col('--escher-tint'); x.strokeStyle=escher; x.lineWidth=2.5;
+    x.beginPath(); x.arc(cx,cy,26,0,Math.PI*2); x.fill(); x.stroke();
+    x.fillStyle=ink; x.font='700 12px Inter,sans-serif'; x.textAlign='center';
+    x.fillText('Self-',cx,cy-2); x.fillText('symbol',cx,cy+12);
+    x.fillStyle=escher; x.font='600 11.5px Inter,sans-serif';
+    x.fillText('GÖDEL VORTEX: symbols ↔ self-symbol ↔ action',cx,24);
+    if(vPinged){
+      x.fillStyle=gold; x.font='700 12px Inter,sans-serif';
+      x.fillText('→ "Turn L" pulled into the vortex!',cx,H-64);
+    }
+  }
+
+  $('vOut').innerHTML=
+    `<div class="lbl-s" style="color:${d.inLoop?'var(--escher)':'var(--godel)'}">${d.choice}</div>`+
+    `<h4>${d.name}</h4><p>${d.desc}</p>`+
+    `<div class="vbar-row"><span>Self-knowledge</span><div class="vbar-track"><div class="vbar-fill" style="width:${d.sk}%;background:var(--escher)"></div></div><span>${d.sk}%</span></div>`+
+    `<div class="vbar-row"><span>Self-ignorance</span><div class="vbar-track"><div class="vbar-fill" style="width:${d.si}%;background:var(--godel)"></div></div><span>${d.si}%</span></div>`+
+    (vPinged?`<div class="vtrace"><b>Trace of "Turn L":</b> ${d.trace}</div>`:'');
+}
+$('vBtns').onclick=e=>{
+  const b=e.target.closest('[data-v]'); if(!b)return;
+  vCur=+b.dataset.v; vPinged=false;
+  $('vBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawVortex();
+};
+$('vPing').onclick=()=>{vPinged=true;drawVortex();};
+
+/* ===== 4A. Escher's Print Gallery Loop Collapser ===== */
+const PG_CAPS={
+  '4':'Three distinct kinds of "in-ness": Gallery is physically inside Town (inclusion), Town is artistically inside Picture (depiction), and Picture is mentally inside Young Man (representation) — who stands in the Gallery!',
+  '2':'Drop the "Town" label, and the diagram collapses into a 2-step loop identical in shape to Drawing Hands: the Young Man contains the Picture mentally, while the Picture contains the Young Man.',
+  '1':'Collapse one step further: by compounding inclusion + depiction + representation, the Young Man sits "inside himself" — a one-step loop mirroring the Epimenides Liar paradox.',
+  'out':'Step outside the frame: we see what the Young Man can never see — Escher\'s "MCE" signature sitting in the blank central eye of the vortex, on the inviolate level outside the print.'
+};
+let pgMode='4';
+function drawPG(){
+  const cv=$('pgCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const cx=W/2, cy=H/2;
+  const ink=col('--ink'), ink2=col('--ink2'), escher=col('--escher'), godel=col('--godel'), bach=col('--bach'), gold=col('--gold'), rule=col('--rule');
+
+  function node(nx,ny,txt,stroke,fill){
+    x.fillStyle=fill; x.strokeStyle=stroke; x.lineWidth=2;
+    const bw=Math.min(118,W*0.36), bh=34;
+    x.beginPath(); if(x.roundRect)x.roundRect(nx-bw/2,ny-bh/2,bw,bh,9); else x.rect(nx-bw/2,ny-bh/2,bw,bh); x.fill(); x.stroke();
+    x.fillStyle=ink; x.font='600 12.5px Inter,sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+    x.fillText(txt,nx,ny);
+  }
+  function arrow(x1,y1,x2,y2,lbl,lx,ly,color){
+    x.strokeStyle=color; x.fillStyle=color; x.lineWidth=2;
+    x.beginPath(); x.moveTo(x1,y1); x.lineTo(x2,y2); x.stroke();
+    const ang=Math.atan2(y2-y1,x2-x1);
+    x.beginPath(); x.moveTo(x2,y2);
+    x.lineTo(x2-8*Math.cos(ang-0.4),y2-8*Math.sin(ang-0.4));
+    x.lineTo(x2-8*Math.cos(ang+0.4),y2-8*Math.sin(ang+0.4));
+    x.closePath(); x.fill();
+    if(lbl){x.font='italic 11.5px Inter,sans-serif'; x.textAlign='center'; x.fillText(lbl,lx,ly);}
+  }
+
+  if(pgMode==='4'){
+    const r=68;
+    const p1=[cx,32], p2=[cx+Math.min(110,W*0.3),cy+10], p3=[cx,H-32], p4=[cx-Math.min(110,W*0.3),cy+10];
+    arrow(p1[0]+45,p1[1]+10,p2[0]-10,p2[1]-20,'inclusion',cx+80,58,escher);
+    arrow(p2[0]-10,p2[1]+20,p3[0]+45,p3[1]-10,'depiction',cx+80,H-54,godel);
+    arrow(p3[0]-45,p3[1]-10,p4[0]+10,p4[1]+20,'representation',cx-82,H-54,bach);
+    arrow(p4[0]+10,p4[1]-20,p1[0]-45,p1[1]+10,'stands in',cx-76,58,gold);
+    node(p1[0],p1[1],'Gallery',escher,col('--escher-tint'));
+    node(p2[0],p2[1],'Harbor Town',godel,col('--godel-tint'));
+    node(p3[0],p3[1],'Picture',bach,col('--bach-tint'));
+    node(p4[0],p4[1],'Young Man',gold,col('--gold-tint'));
+  }else if(pgMode==='2'){
+    const lx=cx-Math.min(90,W*0.26), rx=cx+Math.min(90,W*0.26);
+    x.strokeStyle=escher; x.lineWidth=2;
+    x.beginPath(); x.moveTo(lx+30,cy-18); x.quadraticCurveTo(cx,cy-68,rx-30,cy-18); x.stroke();
+    x.fillStyle=escher; x.font='italic 12px Inter,sans-serif'; x.textAlign='center';
+    x.fillText('inclusion + depiction →',cx,cy-54);
+    x.strokeStyle=bach; x.lineWidth=2;
+    x.beginPath(); x.moveTo(rx-30,cy+18); x.quadraticCurveTo(cx,cy+68,lx+30,cy+18); x.stroke();
+    x.fillStyle=bach; x.fillText('← representation (in mind)',cx,cy+56);
+    node(lx,cy,'Young Man',gold,col('--gold-tint'));
+    node(rx,cy,'Picture',godel,col('--godel-tint'));
+  }else if(pgMode==='1'){
+    x.strokeStyle=bach; x.lineWidth=2.5;
+    x.beginPath(); x.arc(cx,cy-22,42,0.5,Math.PI*2-0.5); x.stroke();
+    x.fillStyle=bach; x.font='italic 12px Inter,sans-serif'; x.textAlign='center';
+    x.fillText('inclusion + depiction + representation',cx,26);
+    node(cx,cy+34,'Young Man (inside himself!)',gold,col('--gold-tint'));
+  }else{
+    // Concentric swirl with blank MCE center + Escher outside
+    for(let r=78;r>=34;r-=14){
+      x.strokeStyle=col('--escher',0.55); x.lineWidth=1.8;
+      x.beginPath(); x.arc(cx,cy-12,r,0,Math.PI*2); x.stroke();
+    }
+    x.fillStyle=col('--field'); x.strokeStyle=gold; x.lineWidth=2.5;
+    x.beginPath(); x.arc(cx,cy-12,24,0,Math.PI*2); x.fill(); x.stroke();
+    x.fillStyle=ink; x.font='700 12px "JetBrains Mono",monospace'; x.textAlign='center'; x.textBaseline='middle';
+    x.fillText('MCE',cx,cy-12);
+    x.fillStyle=bach; x.font='600 12px Inter,sans-serif';
+    x.fillText('INVIOLATE ARTIST (OUTSIDE THE PRINT)',cx,H-16);
+  }
+  $('pgCap').textContent=PG_CAPS[pgMode];
+}
+$('pgBtns').onclick=e=>{
+  const b=e.target.closest('[data-pg]'); if(!b)return;
+  pgMode=b.dataset.pg;
+  $('pgBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawPG();
+};
+
+/* ===== 4B. Bach's Endlessly Rising Canon (Shepard Tones) ===== */
+const SH_KEYS=['C','D','E','F♯','G♯','A♯'];
+const SH_PC=[0,2,4,6,8,10];
+let shMode='shep', shStep=-1, shTimer=null;
+function shepardWeight(midi){
+  // Gaussian bell centered at MIDI 66 (F#4), sigma = 14 semitones
+  const z=(midi-66)/14;
+  return Math.exp(-0.5*z*z);
+}
+function playShepardTone(out,pc,t,dur,gain=0.14){
+  const c=ac();
+  for(let oct=2;oct<=7;oct++){
+    const midi=oct*12+pc;
+    const w=shepardWeight(midi);
+    if(w<0.04) continue;
+    const o=c.createOscillator(); o.type='sine'; o.frequency.value=mtof(midi);
+    const g=c.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(gain*w,t+0.02);
+    g.gain.setValueAtTime(gain*w*0.8,t+dur-0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.08);
+    o.connect(g); g.connect(out);
+    o.start(t); o.stop(t+dur+0.1);
+  }
+}
+function stopShepard(){
+  if(shTimer){clearInterval(shTimer);shTimer=null;}
+  shStep=-1;
+  drawShep();
+}
+function drawShep(){
+  const cv=$('shCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const ink=col('--ink'), ink2=col('--ink2'), bach=col('--bach'), gold=col('--gold'), godel=col('--godel'), rule=col('--rule');
+
+  // Left half: hexagonal modulation ring
+  const rx=W*0.30, ry=H*0.50, rad=Math.min(64,W*0.18);
+  x.strokeStyle=rule; x.lineWidth=1.5;
+  x.beginPath();
+  for(let i=0;i<6;i++){
+    const a=-Math.PI/2+i*Math.PI/3;
+    const px=rx+rad*Math.cos(a), py=ry+rad*Math.sin(a);
+    if(i===0)x.moveTo(px,py); else x.lineTo(px,py);
+  }
+  x.closePath(); x.stroke();
+  for(let i=0;i<6;i++){
+    const a=-Math.PI/2+i*Math.PI/3;
+    const px=rx+rad*Math.cos(a), py=ry+rad*Math.sin(a);
+    const active=(shStep%6===i&&shStep>=0);
+    x.fillStyle=active?gold:col('--card');
+    x.strokeStyle=active?gold:bach; x.lineWidth=2;
+    x.beginPath(); x.arc(px,py,16,0,Math.PI*2); x.fill(); x.stroke();
+    x.fillStyle=active?col('--on-accent'):ink;
+    x.font='600 12px Inter,sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+    x.fillText(SH_KEYS[i],px,py);
+  }
+  x.fillStyle=ink2; x.font='600 10.5px Inter,sans-serif'; x.textAlign='center';
+  x.fillText(shMode==='shep'?'CLOSED LOOP':'SPIRALS UP',rx,ry);
+
+  // Right half: octave weight bars (Shepard bell curve vs single note)
+  const bx=W*0.56, bw=W*0.38, topY=28, botY=H-26;
+  x.fillStyle=ink2; x.font='600 10.5px Inter,sans-serif'; x.textAlign='left';
+  x.fillText(shMode==='shep'?'OCTAVE WEIGHTS (BELL CURVE)':'SINGLE OCTAVE (RISES)',bx,16);
+  const curIdx=shStep>=0?shStep:0;
+  const pc=SH_PC[curIdx%6];
+  const octs=[2,3,4,5,6,7];
+  const rowH=(botY-topY)/octs.length;
+  octs.forEach((oct,idx)=>{
+    const midi=oct*12+pc;
+    const y=botY-(idx+1)*rowH+4;
+    let w=0;
+    if(shMode==='shep'){
+      w=shepardWeight(midi);
+    }else{
+      const targetMidi=60+curIdx*2;
+      w=(Math.floor(targetMidi/12)===oct)?0.92:0.06;
+    }
+    x.fillStyle=ink2; x.font='11px "JetBrains Mono",monospace'; x.textAlign='left'; x.textBaseline='middle';
+    x.fillText(`${SH_KEYS[curIdx%6]}${oct-1}`,bx,y+rowH*0.35);
+    const barX=bx+34, barW=Math.max(20,bw-36);
+    x.fillStyle=col('--grid'); x.fillRect(barX,y+2,barW,rowH*0.55);
+    x.fillStyle=shMode==='shep'?godel:bach; x.fillRect(barX,y+2,barW*w,rowH*0.55);
+  });
+
+  $('shNote').textContent=shMode==='shep'
+    ?'Shepard tones: after 6 upward steps, the weights match C again — it climbs endlessly without ever getting higher.'
+    :'Ordinary piano: after 6 upward whole-tone steps, C lands a full octave higher (C5 instead of C4).';
+}
+playToggle($('shPlay'),()=>{
+  stopSound();
+  const out=newBus(), myBus=out;
+  shStep=0;
+  const motif=[0,3,7,5]; // 4-note minor arpeggio per key
+  function fireStep(){
+    if(bus!==myBus){stopShepard();return;}
+    const c=ac(), t0=c.currentTime+0.05;
+    const keyIdx=shStep%6, pc=SH_PC[keyIdx];
+    const baseMidi=60+shStep*2; // rises 2 semitones per step
+    motif.forEach((iv,j)=>{
+      if(shMode==='shep'){
+        playShepardTone(out,(pc+iv)%12,t0+j*0.24,0.22,0.14);
+      }else{
+        pluck(out,baseMidi+iv,t0+j*0.24,0.22,0.20,'harpsi');
+      }
+    });
+    drawShep();
+    shStep++;
+    if(shMode==='plain'&&shStep>6){
+      clearInterval(shTimer); shTimer=null;
+      setTimeout(()=>{if(bus===myBus){stopShepard();releaseButton();}},1050);
+    }
+    if(shMode==='shep'&&shStep>=12){
+      clearInterval(shTimer); shTimer=null;
+      setTimeout(()=>{if(bus===myBus){stopShepard();releaseButton();}},1050);
+    }
+  }
+  fireStep();
+  shTimer=setInterval(fireStep,1020);
+});
+$('shBtns').onclick=e=>{
+  const b=e.target.closest('[data-sh]'); if(!b)return;
+  shMode=b.dataset.sh;
+  $('shBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  const wasPlaying=$('shPlay').classList.contains('on');
+  if(wasPlaying) stopSound();
+  drawShep();
+  if(wasPlaying) $('shPlay').click();
+};
+
+function drawAll(){drawSloth();drawKnight();drawVortex();drawPG();drawShep();}
+addEventListener('resize',()=>requestAnimationFrame(drawAll));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>requestAnimationFrame(drawAll)).observe(document.querySelector('main'));
+}
+requestAnimationFrame(drawAll);
+</script>
+</body>
+</html>
