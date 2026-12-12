@@ -1,0 +1,198 @@
+{
+  "quining": {
+    "def": "Making a new phrase by taking a phrase and placing it right after its own quotation — for example, turning “yields falsehood” into ““yields falsehood” yields falsehood”.",
+    "in": "17"
+  },
+  "self-ref": {
+    "def": "Hofstadter’s shorthand for any self-referring sentence, formula, picture or system.",
+    "in": "17"
+  },
+  "self-rep": {
+    "def": "Hofstadter’s shorthand for any self-reproducing program, molecule or system.",
+    "in": "17"
+  },
+  "use-mention distinction": {
+    "def": "The difference between using a word or string to carry out its meaning (active) and mentioning it as a quoted object to inspect or copy (passive).",
+    "in": "17"
+  },
+  "typogenetics": {
+    "def": "Short for “Typographical Genetics”: Hofstadter’s solitaire game of letter strands and symbol-shunting enzymes that models the logic of DNA and proteins.",
+    "in": "17"
+  },
+  "base": {
+    "def": "One of the four chemical building-block letters of DNA (A, C, G, T) or RNA (A, C, G, U) that distinguish one nucleotide from another.",
+    "in": "17"
+  },
+  "enzyme": {
+    "def": "A protein that acts as a chemical catalyst, selectively speeding up a specific reaction in a cell without being used up itself.",
+    "in": "17"
+  },
+  "purine": {
+    "def": "Either of the two larger DNA or RNA bases, adenine (A) or guanine (G).",
+    "in": "17"
+  },
+  "pyrimidine": {
+    "def": "One of the smaller DNA or RNA bases: cytosine (C) or thymine (T) in DNA, or uracil (U) in RNA.",
+    "in": "17"
+  },
+  "complementary base pairing": {
+    "def": "The lock-and-key matching between opposite bases across two nucleic acid strands: A pairs with T (or U in RNA), and C pairs with G.",
+    "in": "17"
+  },
+  "amino acid": {
+    "def": "One of the twenty small molecular building blocks strung together in chains to form proteins (or one of the fifteen three-letter commands in Typogenetics).",
+    "in": "17"
+  },
+  "primary structure": {
+    "def": "The one-dimensional sequence of amino acids strung along a protein chain.",
+    "in": "17"
+  },
+  "secondary structure": {
+    "def": "Local repeating folds along a protein chain, such as the corkscrew-like alpha helix.",
+    "in": "17"
+  },
+  "tertiary structure": {
+    "def": "The full three-dimensional folded shape of a single protein chain, which determines what chemical job it can do.",
+    "in": "17"
+  },
+  "quaternary structure": {
+    "def": "A larger molecular complex built by assembling several already-folded protein chains together.",
+    "in": "17"
+  },
+  "gene": {
+    "def": "A stretch of DNA (or of a Typogenetics strand) that carries the code for one specific protein or enzyme.",
+    "in": "17"
+  },
+  "ribosome": {
+    "def": "A tiny cellular machine, made of RNA and proteins, that reads messenger RNA codons and stitches amino acids together into proteins.",
+    "in": "17"
+  },
+  "central dogma": {
+    "def": "Francis Crick’s principle of molecular biology that sequence information flows from DNA to RNA to proteins, and never backwards from proteins to DNA.",
+    "in": "17"
+  },
+  "nucleotide": {
+    "def": "One chemical link in a DNA or RNA chain, consisting of a phosphate group, a sugar, and one of the four bases.",
+    "in": "17"
+  },
+  "covalent bond": {
+    "def": "A strong chemical bond formed when atoms share electrons, holding together the backbone of DNA and the chain of a protein.",
+    "in": "17"
+  },
+  "hydrogen bond": {
+    "def": "A weaker chemical attraction mediated by a shared hydrogen atom, holding the two strands of DNA together so they can unzip easily.",
+    "in": "17"
+  },
+  "nucleus": {
+    "def": "The membrane-enclosed central compartment of most cells where DNA is stored.",
+    "in": "17"
+  },
+  "cytoplasm": {
+    "def": "The fluid-filled interior of a cell outside the nucleus, where ribosomes build proteins and most chemical work happens.",
+    "in": "17"
+  },
+  "rna": {
+    "def": "Ribonucleic acid: a chain of nucleotides similar to DNA (using uracil U instead of thymine T) that carries messages, transfers amino acids, and helps build ribosomes.",
+    "in": "17"
+  },
+  "mrna": {
+    "def": "Messenger RNA: a single-stranded RNA copy transcribed from a gene in DNA that carries its blueprint out to ribosomes.",
+    "in": "17"
+  },
+  "transcription": {
+    "def": "The process by which an enzyme (RNA polymerase) copies a gene’s base sequence from DNA onto a complementary strand of RNA.",
+    "in": "17"
+  },
+  "translation": {
+    "def": "The process by which a ribosome reads an mRNA strand three bases (one codon) at a time and assembles the matching chain of amino acids into a protein.",
+    "in": "17"
+  },
+  "trna": {
+    "def": "Transfer RNA: a small clover-shaped RNA molecule carrying one specific amino acid on one end and its matching three-base anticodon on the other.",
+    "in": "17"
+  },
+  "anticodon": {
+    "def": "The three-base sequence on a transfer RNA molecule that pairs with its complementary codon on messenger RNA during translation.",
+    "in": "17"
+  },
+  "reading frame": {
+    "def": "The way a sequence of DNA or RNA bases is grouped into non-overlapping triplets (codons); shifting the starting point by one base produces a completely different reading.",
+    "in": "17"
+  },
+  "polyribosome": {
+    "def": "Several ribosomes moving one after another along the same strand of messenger RNA, producing identical proteins staggered in time like a musical canon.",
+    "in": "17"
+  },
+  "catalyst": {
+    "def": "A substance that speeds up a specific chemical reaction without being consumed by it.",
+    "in": "17"
+  },
+  "active site": {
+    "def": "The pocket or cleft on a folded enzyme’s surface where its target molecule fits and undergoes a chemical reaction.",
+    "in": "17"
+  },
+  "substrate": {
+    "def": "The specific molecule that binds to an enzyme’s active site and is chemically altered by it.",
+    "in": "17"
+  },
+  "gene expression": {
+    "def": "The full process of reading a gene in DNA and producing the working protein it encodes.",
+    "in": "17"
+  },
+  "epigenesis": {
+    "def": "The physical unfolding of a whole living organism (phenotype) from its DNA (genotype) through cell division and development.",
+    "in": "17"
+  },
+  "bacteriophage": {
+    "def": "A virus that infects bacteria (often shortened to “phage”), such as the T4 phage that injects its DNA into E. coli.",
+    "in": "17"
+  },
+  "methylation": {
+    "def": "Attaching a small chemical tag (a methyl group) to DNA bases, used by bacteria to mark their own DNA as native rather than foreign.",
+    "in": "17"
+  },
+  "henkin sentence": {
+    "def": "A self-referential sentence in a formal system that asserts its own provability (“I am a theorem”) — the positive counterpart to Gödel’s sentence G.",
+    "in": "17"
+  },
+  "self-assembly": {
+    "def": "The spontaneous snapping together of molecular parts into a larger structure (such as a virus coat or ribosome) guided only by their shapes and chemical affinities, without a separate builder enzyme.",
+    "in": "17"
+  },
+  "cellular differentiation": {
+    "def": "The process by which cells sharing identical DNA specialize into different types (such as liver, nerve or blood cells) by turning different genes on or off.",
+    "in": "17"
+  },
+  "morphogenesis": {
+    "def": "The biological “birth of form”: how local interactions among dividing cells produce the large-scale anatomy of an organism.",
+    "in": "17"
+  },
+  "inhibition": {
+    "def": "Turning down a cellular assembly line by clogging the active site of an enzyme so it can no longer act.",
+    "in": "17"
+  },
+  "repression": {
+    "def": "Preventing a gene from being transcribed into mRNA by blocking RNA polymerase on the DNA.",
+    "in": "17"
+  },
+  "operon": {
+    "def": "A cluster of related genes sitting side by side on bacterial DNA and controlled together by a single on/off switch (the operator).",
+    "in": "17"
+  },
+  "repressor": {
+    "def": "A regulatory protein that binds to an operator site on DNA to block transcription of the genes behind it.",
+    "in": "17"
+  },
+  "inducer": {
+    "def": "A molecule that binds to a repressor protein and pulls it off the DNA, turning transcription of an operon back on.",
+    "in": "17"
+  },
+  "crispr-cas": {
+    "def": "A bacterial adaptive immune system that stores snippets of past viral DNA and uses them to recognize and cut matching invaders; also adapted by scientists for gene editing.",
+    "in": "17"
+  },
+  "ribozyme": {
+    "def": "An RNA molecule that acts as an enzyme, catalyzing a chemical reaction itself without needing a protein.",
+    "in": "17"
+  }
+}
