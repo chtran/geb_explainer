@@ -64,9 +64,23 @@ ol.deriv li.last{font-weight:500;background:var(--gold-hl);border-radius:4px}
 .chips span.hit .k{color:var(--on-accent)}
 .chips{min-height:30px}
 .chips span.hy{font-size:13px;padding:2px 8px;word-break:normal}
-.seq{font:500 20px "JetBrains Mono",monospace;letter-spacing:.02em;line-height:1.9}
-.seq{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}
-.seq i{font:500 13px Inter,sans-serif;font-style:normal;color:var(--escher);position:relative;top:-12px}
+/* two-row figure-ground sequence */
+.seq{display:block}
+.ff-wrap{overflow-x:auto;margin:2px 0 8px}
+.ff-table{border-collapse:separate;border-spacing:6px 6px;font:500 16px "JetBrains Mono",monospace}
+.ff-table th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:right;padding-right:6px;white-space:nowrap}
+.ff-table td{text-align:center;min-width:40px;padding:5px 7px;border-radius:7px;border:1px solid var(--rule);background:var(--field)}
+.ff-table td.fig{background:var(--godel-tint);border-color:var(--godel);color:var(--ink)}
+.ff-table td.gnd{background:var(--gold-hl);border-color:var(--gold);color:var(--ink);font-size:14.5px}
+.ff-table td.q{border-style:dashed;color:var(--ink2)}
+.ff-table td.ell{border:0;background:none;color:var(--ink2);min-width:20px;padding:0 2px}
+/* DF stepper trail */
+.df-trail{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 12px;font:500 13.5px "JetBrains Mono",monospace}
+.df-trail .node{padding:4px 9px;border-radius:8px;border:1px solid var(--rule);background:var(--field);color:var(--ink2);transition:.2s}
+.df-trail .node.done{border-color:var(--godel);color:var(--ink);background:var(--godel-tint)}
+.df-trail .node.now{border-color:var(--gold);background:var(--gold);color:var(--on-accent)}
+.df-trail .node.now .k{color:var(--on-accent)}
+.df-trail .arr{color:var(--ink2);font-family:Inter,sans-serif}
 </style>
 </head>
 <body data-chapter="04-ch03-figure-and-ground">
@@ -300,6 +314,19 @@ ol.deriv li.last{font-weight:500;background:var(--gold-hl);border-radius:4px}
     <div class="rule"><div class="rn">One extra axiom</div><div class="rs">P --</div><p>2 is prime. It needs its own axiom because there is nothing between 2 and itself to check.</p></div>
   </div>
   <p>Call all of this together the P-system. Every rule in it is a typographical operation: compare shapes, copy hyphens. None asks what is <i>not</i> a theorem. Yet <b class="hy">P</b> followed by <i>n</i> hyphens is a theorem exactly when <i>n</i> is prime.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Walk through a prime: building <span class="hy">P-----</span> (5 is prime)</h3>
+    <div class="df-trail" id="dfTrail"></div>
+    <div class="row" id="dfBtns">
+      <button class="ghost small" data-step="0">1 · DF--</button>
+      <button class="ghost small" data-step="1">2 · DF---</button>
+      <button class="ghost small" data-step="2">3 · DF----</button>
+      <button class="ghost small" data-step="3">4 · P-----</button>
+      <button class="small" id="dfNext">Next step ▶</button>
+    </div>
+    <ol class="deriv" id="dfDeriv" style="margin-top:10px"></ol>
+    <div class="steps" id="dfMsg" style="min-height:42px"></div>
+  </div>
   <div class="step-h"><span class="sn">3</span>Run both systems side by side</div>
   <p>Here are section 7's two machines. Pick a number and run them. The picture is simplified: it shows only each system's <b class="hy">C</b> and <b class="hy">P</b> theorems, smallest first, one per step. To save space, <span class="hy"><span class="k">C</span>·6</span> stands for <b class="hy">C</b> followed by 6 hyphens.</p>
   <div class="card">
@@ -542,10 +569,21 @@ function seqAndGaps(limit){
 const SQ=seqAndGaps(100), SHOWN=10;
 let sqGapsOn=false, sqDone=false;
 function sqDraw(){
-  let h='';
-  for(let i=0;i<SHOWN;i++) h+=`<span>${SQ.s[i]}</span> `+((sqGapsOn&&i<SHOWN-1)||sqDone?`<i>+${SQ.d[i]}</i> `:'');
-  h+=sqDone?`<span>${SQ.s[SHOWN]}</span> <span>…</span>`:'<span>?</span>';
-  $('sqSeq').innerHTML=h;
+  const showGnd=sqGapsOn||sqDone;
+  let r1='<tr><th>Figure</th>';
+  for(let i=0;i<SHOWN;i++) r1+=`<td class="fig">${SQ.s[i]}</td>`;
+  r1+=sqDone?`<td class="fig">${SQ.s[SHOWN]}</td><td class="ell">…</td>`:'<td class="q">?</td>';
+  r1+='</tr>';
+  let r2='';
+  if(showGnd){
+    r2='<tr><th>Ground</th>';
+    const gCount=sqDone?SHOWN:SHOWN-1;
+    for(let i=0;i<gCount;i++) r2+=`<td class="gnd">+${SQ.d[i]}</td>`;
+    r2+=sqDone?'<td class="ell"></td><td class="ell">…</td>':'<td class="q">?</td><td class="ell"></td>';
+    r2+='</tr>';
+  }
+  const note=showGnd?'<p class="small-note" style="margin:2px 0 0">Each figure number + the ground number directly below it = the next figure number: <b>1 + 2 = 3</b>, <b>3 + 4 = 7</b>, <b>7 + 5 = 12</b>, …</p>':'';
+  $('sqSeq').innerHTML=`<div class="ff-wrap"><table class="ff-table">${r1}${r2}</table></div>${note}`;
 }
 $('sqGaps').onclick=()=>{if(sqDone)return; sqGapsOn=true;sqDraw();
   $('sqMsg').innerHTML=`The gaps are ${SQ.d.slice(0,SHOWN-1).join(', ')}. They climb, but some numbers never turn up as a gap. Which ones, and where have you seen them?`;};
@@ -559,6 +597,51 @@ $('sqReset').onclick=()=>{sqGapsOn=sqDone=false;$('sqGaps').disabled=false;sqDra
 sqDraw();
 
 /* ===== Section 9: DND, DF and P ===== */
+const DF_STEPS=[
+  {tag:'-----DF--', msg:'<b>Step 1 (Start rule):</b> build <code>--DND-----</code> (2 does not divide 5) from the DND axiom and rule, then apply <code>-- DND z → z DF --</code> to get <code>-----DF--</code>.',
+   lines:[
+     {s:'--DND-', why:'DND axiom: 2 does not divide 1'},
+     {s:'--DND---', why:'DND rule: add 2 on the right → 2 does not divide 3'},
+     {s:'--DND-----', why:'DND rule: add 2 on the right → 2 does not divide 5'},
+     {s:'-----DF--', why:'Start rule: 5 is divisor-free up to 2'}
+   ]},
+  {tag:'-----DF---', msg:'<b>Step 2 (One more rule):</b> prove <code>---DND-----</code> (3 does not divide 5), then pair it with <code>-----DF--</code> to extend the check to 3: <code>-----DF---</code>.',
+   lines:[
+     {s:'---DND--', why:'DND axiom: 3 does not divide 2'},
+     {s:'---DND-----', why:'DND rule: add 3 on the right → 3 does not divide 5'},
+     {s:'-----DF---', why:'One more rule: 5 is divisor-free up to 3'}
+   ]},
+  {tag:'-----DF----', msg:'<b>Step 3 (One more rule):</b> prove <code>----DND-----</code> (4 does not divide 5), then pair it with <code>-----DF---</code> to extend the check to 4: <code>-----DF----</code>.',
+   lines:[
+     {s:'----DND-', why:'DND axiom: 4 does not divide 1'},
+     {s:'----DND-----', why:'DND rule: add 4 on the right → 4 does not divide 5'},
+     {s:'-----DF----', why:'One more rule: 5 is divisor-free up to 4'}
+   ]},
+  {tag:'P-----', msg:'<b>Step 4 (Prime rule):</b> <code>-----DF----</code> has 5 hyphens on the left and 4 (one fewer) on the right, so <code>z- DF z → P z-</code> fires and prints <code>P-----</code>: 5 is prime.',
+   lines:[
+     {s:'P-----', why:'Prime rule: divisor-free up to 4, so 5 is prime'}
+   ]}
+];
+let dfCur=0;
+function dfRender(){
+  $('dfTrail').innerHTML=DF_STEPS.map((st,i)=>(i?'<span class="arr">→</span>':'')+`<span class="node ${i<dfCur?'done':i===dfCur?'now':''}">${kw(st.tag)}</span>`).join('');
+  document.querySelectorAll('#dfBtns [data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===dfCur));
+  let all=[], n=0;
+  for(let i=0;i<=dfCur;i++){
+    const isNew=i===dfCur;
+    for(const l of DF_STEPS[i].lines){n++; all.push(`<li value="${n}" class="${isNew?'last':''}">${kw(l.s)}<span class="why">${l.why}</span></li>`);}
+  }
+  $('dfDeriv').innerHTML=all.join('');
+  $('dfMsg').innerHTML=DF_STEPS[dfCur].msg;
+  $('dfNext').textContent=dfCur<DF_STEPS.length-1?'Next step ▶':'Start over ↺';
+}
+$('dfBtns').onclick=e=>{
+  const b=e.target.closest('[data-step]');
+  if(b){dfCur=+b.dataset.step;dfRender();}
+};
+$('dfNext').onclick=()=>{dfCur=(dfCur+1)%DF_STEPS.length;dfRender();};
+dfRender();
+
 function dndDeriv(d,n){ // d does not divide n
   const r=n%d, L=[{s:H(d)+'DND'+H(r),why:`axiom: ${d} does not divide ${r}`}];
   for(let m=r+d;m<=n;m+=d) L.push({s:H(d)+'DND'+H(m),why:`DND rule: ${d} does not divide ${m}`});

@@ -68,6 +68,10 @@ ol.deriv li span.why{white-space:normal;font:12.5px Inter,sans-serif;color:var(-
 .euc b{color:var(--ink)}
 .euc .big{font:500 20px "JetBrains Mono",monospace;color:var(--ink);word-break:break-all}
 .euc input[type=range]{width:100%;max-width:420px}
+.de-flip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--field);margin-bottom:10px}
+.de-flip .pq{font-size:20px}
+.de-flip .de-read{font:600 18px "JetBrains Mono",monospace;color:var(--godel)}
+.de-flip .de-read.alt{color:var(--bach)}
 </style>
 </head>
 <body data-chapter="03-ch02-meaning-and-form-in-mathematics">
@@ -140,7 +144,7 @@ ol.deriv li span.why{white-space:normal;font:12.5px Inter,sans-serif;color:var(-
   </div>
   <p>Every new line is true, and the Tortoise accepts every one. None of them helps. The line Achilles needs is always the next one. In Carroll's story the narrator leaves and comes back months later. Achilles is still writing, the Tortoise counts a thousand and one steps so far, and there are millions still to come. Carroll ends with a pun: each is given a name that sounds like the other's. Achilles is to be called "Taught-Us" and the Tortoise "A Kill-Ease" (say them aloud).</p>
   <p>It is Zeno's race again, moved from running to reasoning: there is always one more step before the end. If every step of an argument first had to be written down and agreed to, no argument could ever reach its conclusion.</p>
-  <div class="intuit"><b>What went wrong?</b>Carroll doesn't say. The usual answer is this. Z does follow from A and B, and the Tortoise is wrong to refuse it. What he shows is that no written line can make anyone take the step. Taking a step needs a <b>rule</b> for getting from statements you accept to a new one (logicians call it a <span class="term">rule of inference</span>), and a rule is something you do, not one more statement on the page. Hofstadter returns to this endless chain several times, and late in the book asks what stops it in a mind or a machine.</div>
+  <div class="intuit"><b>What went wrong?</b>Carroll doesn't say. The usual answer is this. Z does follow from A and B, and the Tortoise is wrong to refuse it. His trick is a <b>level-mixing move</b>: he turns a rule <i>about</i> the notebook — <b>modus ponens</b>, the <span class="term">rule of inference</span> that lets you step from A and B to Z — into another written line <i>inside</i> the notebook (C, D, E, …). A rule is something you <i>do</i>, not one more statement on the page, which is why the notebook can never close. Hofstadter returns to this endless chain several times, and late in the book asks what stops it in a mind or a machine.</div>
   <p>The symbol games of <a class="xref" href="../02-ch01-the-mu-puzzle/">Chapter I (page 02)</a>, rows of letters rewritten by fixed rules, are called <span class="term">formal systems</span>, and they are built on this difference. A rule is never one of the rows of symbols in the game. It is an instruction to whoever is playing, and the player just carries it out.</p>
   <p><b>The chapter now takes a new symbol game and asks where the meaning of its rows of symbols comes from.</b> It ends on a question that is the Tortoise's challenge in a better form: can the steps of reasoning themselves be turned into the rules of such a game?</p>
 </section>
@@ -235,7 +239,16 @@ ol.deriv li span.why{white-space:normal;font:12.5px Inter,sans-serif;color:var(-
   <p>It isn't. It has three <span class="pq">p</span>'s, so it is not even well-formed, and neither the axioms nor the rule can ever make it. The sentence it "says" is true, but that has no power over the system. A formal system has only <span class="term">passive meaning</span>: the rules alone decide what is a theorem, and the meaning only watches. We may read a theorem as a sum. We may not add a theorem because the sum is right. That would be changing the system, by adding a new rule or a new axiom.</p>
   <h3>A second meaning</h3>
   <p>Is "plus" and "equals" at least <i>the</i> meaning of the pq-system? No. Hofstadter gives another interpretation that passes the same test: read <span class="pq">p</span> as "equals" and <span class="pq">q</span> as "taken from".</p>
-  <div class="card"><table class="ctable stack s3" id="deTab"></table></div>
+  <div class="card">
+    <div class="de-flip">
+      <span class="pq">--p---q-----</span>
+      <span style="color:var(--ink2)">→</span>
+      <span class="de-read" id="deRead"></span>
+      <button class="ghost small" id="deFlip" style="margin-left:auto">Flip interpretation</button>
+    </div>
+    <p class="small-note" id="deNote" style="margin-top:0"></p>
+    <table class="ctable stack s3" id="deTab"></table>
+  </div>
   <p>Every theorem is true under both readings. Both interpretations are meaningful, and neither is the real one. A string of symbols doesn't carry one meaning inside it. It has as many meanings as there are parts of the world it lines up with.</p>
   <p>Much later, the book's central result (due to the logician Kurt Gödel) rests on a statement about numbers which, read through a second, cleverly built interpretation, also says something about itself.</p>
 </section>
@@ -467,6 +480,21 @@ ipRender();
 
 /* ===== Section 6: two meanings ===== */
 (function(){
+  let deAlt=false;
+  function deFlipRender(){
+    const r=$('deRead'), n=$('deNote');
+    r.classList.toggle('alt',deAlt);
+    if(!deAlt){
+      r.textContent='2 + 3 = 5';
+      n.innerHTML='<b>Interpretation 1</b> (reading <span class="pq">p</span> as <b>+</b> and <span class="pq">q</span> as <b>=</b>): "2 plus 3 equals 5." The same string wears two meanings, like a duck-rabbit illusion.';
+    } else {
+      r.textContent='2 = 5 − 3';
+      n.innerHTML='<b>Interpretation 2</b> (reading <span class="pq">p</span> as <b>=</b> and <span class="pq">q</span> as <b>−</b>, "taken from"): "2 equals 3 taken from 5." Same marks, second true meaning, like a duck-rabbit illusion.';
+    }
+    n.querySelectorAll('.pq').forEach(e=>e.innerHTML=pqHTML(e.textContent));
+  }
+  $('deFlip').onclick=()=>{deAlt=!deAlt;deFlipRender();};
+  deFlipRender();
   let h='<tr><th>String</th><th>Theorem?</th><th>p = plus, q = equals</th><th>p = equals, q = taken from</th></tr>';
   for(const [x,y,z] of [[2,3,5],[1,1,2],[4,2,6],[2,2,5]]){
     const s=pqStr(x,y,z), th=isTheorem(s), a=x+y===z, b=x===z-y;
