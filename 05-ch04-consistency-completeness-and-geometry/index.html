@@ -7,7 +7,7 @@
 <title>GEB · Contracrostipunctus + Chapter IV: Consistency, Completeness, and Geometry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/geb.css?v=ecb022cd">
+<link rel="stylesheet" href="../assets/geb.css?v=2250bb33">
 <style>
 .pq{font-family:"JetBrains Mono",monospace;letter-spacing:.04em;white-space:nowrap}
 .pq .p,.pq.p{color:var(--godel);font-weight:500} .pq .q,.pq.q{color:var(--bach);font-weight:500}
@@ -352,7 +352,7 @@ ul.layers li b{font-family:Inter,sans-serif;font-size:14px}
 <script src="../assets/terms.js?v=056fc7ec" defer></script>
 <script src="../assets/nav.js?v=55d02fb1" defer></script>
 <script src="../assets/music.js?v=65649e48"></script>
-<script src="../assets/regions.js?v=05a76f95"></script>
+<script src="../assets/regions.js?v=e5f1b022"></script>
 <script>
 const $=id=>document.getElementById(id);
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -587,15 +587,15 @@ function updateRegCh4(read){
     });
   } else {
     regCh4.update({
-      truths:{x:36,y:58,w:280,h:136,label:'Truths (q = equals, or +1)'},
-      theorems:thmFixed,
+      truths:{x:52,y:82,w:248,h:100,label:'',coincide:true},
+      theorems:{...thmFixed,label:'Truths = Theorems'},
       axioms:axFixed,
       pins:[
         {id:'t1',text:'--p-q---',x:114,y:118,kind:'ok',w:86},
         {id:'t2',text:'--p-q--',x:210,y:118,kind:'ok',w:78},
         {id:'t3',text:'--p--q-',x:366,y:126,kind:'neutral',w:84}
       ],
-      caption:'Tightening <code>q</code> pulls <b>Truths</b> snug around <b>Theorems</b>: <code>--p--q-</code> is no longer true, and the gap closes (consistent and complete).'
+      caption:'Tightening <code>q</code> snaps <b>Truths</b> directly onto <b>Theorems</b>: <code>--p--q-</code> is no longer true, and the gap closes completely (consistent and complete).'
     });
   }
 }

@@ -7,7 +7,7 @@
 <title>GEB · Sonata for Unaccompanied Achilles + Chapter III: Figure and Ground</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/geb.css?v=ecb022cd">
+<link rel="stylesheet" href="../assets/geb.css?v=2250bb33">
 <style>
 /* hyphen strings */
 .hy{font-family:"JetBrains Mono",monospace;letter-spacing:.02em;white-space:nowrap}
@@ -399,7 +399,7 @@ ol.deriv li.last{font-weight:500;background:var(--gold-hl);border-radius:4px}
 <script src="../assets/terms.js?v=056fc7ec" defer></script>
 <script src="../assets/nav.js?v=55d02fb1" defer></script>
 <script src="../assets/music.js?v=65649e48"></script>
-<script src="../assets/regions.js?v=05a76f95"></script>
+<script src="../assets/regions.js?v=e5f1b022"></script>
 <script>
 const $=id=>document.getElementById(id);
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -433,15 +433,15 @@ function showRegCh3(mode){
     });
   } else {
     regCh3.update({
-      truths:{x:36,y:58,w:488,h:136,label:'Truths (C and P statements)'},
-      theorems:{x:50,y:82,w:458,h:100,label:'Theorems (C-system + P-system)'},
-      axioms:{x:64,y:132,w:176,h:40,label:'Axioms'},
+      truths:{x:36,y:58,w:488,h:136,label:'',coincide:true},
+      theorems:{x:36,y:58,w:488,h:136,label:'Truths = Theorems (C-system + P-system)'},
+      axioms:{x:54,y:132,w:176,h:44,label:'Axioms'},
       pins:[
-        {id:'c6',text:'C------',x:258,y:116,kind:'ok',w:84},
-        {id:'p2',text:'P--',x:148,y:152,kind:'ok',w:62},
-        {id:'p5',text:'P-----',x:364,y:138,kind:'ok',w:84}
+        {id:'c6',text:'C------',x:262,y:106,kind:'ok',w:84},
+        {id:'p2',text:'P--',x:142,y:154,kind:'ok',w:62},
+        {id:'p5',text:'P-----',x:374,y:136,kind:'ok',w:84}
       ],
-      caption:'Section 9 adds positive rules for <code>P</code> (with <code>P--</code> as an axiom). The theorem boundary widens to reach every prime truth.'
+      caption:'Section 9 adds positive rules for <code>P</code> (with <code>P--</code> as an axiom). The theorem boundary expands to coincide with every C and P truth — no gap remains.'
     });
   }
 }

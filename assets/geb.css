@@ -247,6 +247,7 @@ a.sd-i:hover{background:var(--paper)}
 .reg-svg .rg-wff{fill:var(--card);stroke:var(--line);stroke-width:1.4}
 .reg-svg .rg-box{transition:x .45s ease,y .45s ease,width .45s ease,height .45s ease,stroke .3s ease,fill .3s ease}
 .reg-svg .rg-truth{fill:var(--escher-tint);fill-opacity:.78;stroke:var(--escher);stroke-width:2}
+.reg-svg .rg-truth.coincide{stroke-width:5.5;fill-opacity:0}
 .reg-svg .rg-thm{fill:var(--godel-tint);fill-opacity:.78;stroke:var(--godel);stroke-width:2}
 .reg-svg .rg-thm.bad{fill:var(--bach-tint);fill-opacity:.62;stroke:var(--bach);stroke-dasharray:6 4}
 .reg-svg .rg-ax{fill:var(--godel-wash);stroke:var(--godel-soft);stroke-width:1.5}

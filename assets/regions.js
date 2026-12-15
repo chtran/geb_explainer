@@ -50,6 +50,8 @@
         setBox(rTruth,tTruth,cfg.truths,'Truths');
         setBox(rThm,tThm,cfg.theorems,'Theorems');
         setBox(rAx,tAx,cfg.axioms,'Axioms');
+        rTruth.classList.toggle('coincide',!!cfg.truths.coincide);
+        tTruth.style.display=cfg.truths.coincide?'none':'';
         rThm.classList.toggle('bad',!!cfg.theorems.bad);
         tThm.classList.toggle('bad',!!cfg.theorems.bad);
 
