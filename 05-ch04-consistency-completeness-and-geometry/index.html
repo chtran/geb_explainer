@@ -560,18 +560,19 @@ function pqGrid(rootId,opts){
 }
 const regCh4=GEBRegions($('regCh4'));
 function updateRegCh4(read){
-  const thmFixed={x:52,y:82,w:248,h:100,label:'Theorems (unchanged)',bad:read==='eq'};
-  const axFixed={x:66,y:140,w:110,h:34,label:'Axioms'};
+  const thmFixed={x:52,y:82,w:268,h:104,label:'Theorems (unchanged)',bad:read==='eq'};
+  const axFixed={x:64,y:130,w:244,h:48,label:'Axioms'};
   if(read==='eq'){
     regCh4.update({
-      truths:{x:36,y:58,w:176,h:136,label:'Truths (q = equals)'},
+      truths:{x:36,y:58,w:174,h:136,label:'Truths (q = equals)'},
       theorems:thmFixed,
       axioms:axFixed,
       pins:[
-        {id:'t1',text:'--p-q---',x:114,y:118,kind:'ok',w:86},
-        {id:'t2',text:'--p-q--',x:218,y:118,kind:'bad',w:78}
+        {id:'t0',text:'-p--q---',x:114,y:113,kind:'ok',w:86},
+        {id:'t1',text:'--p-q---',x:114,y:158,kind:'ok',w:86},
+        {id:'t2',text:'--p-q--',x:220,y:158,kind:'bad',w:78}
       ],
-      caption:'Reading <code>q</code> as “equals” shrinks <b>Truths</b> so the extra theorems spill outside it: <code>--p-q--</code> (“2 + 1 = 2”) is a false theorem — the nesting breaks (inconsistent).'
+      caption:'Reading <code>q</code> as “equals” shrinks <b>Truths</b> so both <b>Axioms</b> and <b>Theorems</b> spill outside it: the extra axiom <code>--p-q--</code> (“2 + 1 = 2”) is false — the nesting breaks (inconsistent).'
     });
   } else if(read==='ge'){
     regCh4.update({
@@ -579,21 +580,23 @@ function updateRegCh4(read){
       theorems:thmFixed,
       axioms:axFixed,
       pins:[
-        {id:'t1',text:'--p-q---',x:114,y:118,kind:'ok',w:86},
-        {id:'t2',text:'--p-q--',x:210,y:118,kind:'ok',w:78},
-        {id:'t3',text:'--p--q-',x:366,y:126,kind:'gap',w:84}
+        {id:'t0',text:'-p--q---',x:114,y:113,kind:'ok',w:86},
+        {id:'t1',text:'--p-q---',x:114,y:158,kind:'ok',w:86},
+        {id:'t2',text:'--p-q--',x:220,y:158,kind:'ok',w:78},
+        {id:'t3',text:'--p--q-',x:380,y:126,kind:'gap',w:84}
       ],
-      caption:'<b>Theorems</b> did not move — only the <b>Truths</b> boundary expanded. Every theorem is now true (consistent), but truths like <code>--p--q-</code> (“2 + 2 ≥ 1”) sit outside Theorems (incomplete).'
+      caption:'<b>Theorems</b> and <b>Axioms</b> did not move — only the <b>Truths</b> boundary expanded. Every axiom and theorem is now true (consistent), but truths like <code>--p--q-</code> (“2 + 2 ≥ 1”) sit outside Theorems (incomplete).'
     });
   } else {
     regCh4.update({
-      truths:{x:52,y:82,w:248,h:100,label:'',coincide:true},
+      truths:{x:52,y:82,w:268,h:104,label:'',coincide:true},
       theorems:{...thmFixed,label:'Truths = Theorems'},
       axioms:axFixed,
       pins:[
-        {id:'t1',text:'--p-q---',x:114,y:118,kind:'ok',w:86},
-        {id:'t2',text:'--p-q--',x:210,y:118,kind:'ok',w:78},
-        {id:'t3',text:'--p--q-',x:366,y:126,kind:'neutral',w:84}
+        {id:'t0',text:'-p--q---',x:114,y:113,kind:'ok',w:86},
+        {id:'t1',text:'--p-q---',x:114,y:158,kind:'ok',w:86},
+        {id:'t2',text:'--p-q--',x:220,y:158,kind:'ok',w:78},
+        {id:'t3',text:'--p--q-',x:380,y:126,kind:'neutral',w:84}
       ],
       caption:'Tightening <code>q</code> snaps <b>Truths</b> directly onto <b>Theorems</b>: <code>--p--q-</code> is no longer true, and the gap closes completely (consistent and complete).'
     });
