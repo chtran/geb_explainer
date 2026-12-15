@@ -184,7 +184,7 @@ window.GEB_GLOSSARY = {
   "hilbert's program": {def:"David Hilbert’s plan, from the 1920s, to prove that the formal systems of mathematics are consistent using only very simple, safe reasoning.", in:"09"},
   "zen":               {def:"A school of Buddhism, begun in China and best known from Japan, that teaches through meditation and koans and distrusts explanations in words.", in:"10"},
   "mumon":             {def:"A Chinese Zen master (1183–1260; Wumen in Chinese) who collected 48 koans, with his own comments and poems, in a book called the Gateless Gate.", in:"10"},
-  "dualism":           {def:"Thinking in pairs of opposites: this and not-this, yes and no. Zen treats it as the obstacle to enlightenment.", in:"10"},
+  "dualism":           {def:"In philosophy of mind, the view that mind is a separate non-physical substance from matter. In Zen (Chapter IX), thinking in pairs of opposites — this and not-this, yes and no.", in:"01"},
   "buddha-nature":     {def:"In Buddhism, the capacity to wake up to the truth, which every living being is said to have.", in:"10"},
   "enlightenment":     {def:"In Zen, the waking-up to how things really are that the teaching aims at.", in:"10"},
   "holism":            {def:"The view that things can only be understood as wholes, not by taking them apart.", in:"10"},
@@ -496,5 +496,11 @@ window.GEB_GLOSSARY = {
   "confabulation":     {def:"Making up a plausible-sounding explanation after the fact for a choice or response, without actually having access to the real cause.", in:"22"},
   "self-play":         {def:"A training method in which an AI program plays millions of games against copies of itself to discover strong strategies without human examples.", in:"22"},
   "introspection":     {def:"Examining and reporting on your own internal thoughts or mental states.", in:"22"},
-  "triad":             {def:"A three-note chord built from a root note plus two notes stacked above it; major triads sound bright and minor triads sound darker.", in:"22"}
+  "triad":             {def:"A three-note chord built from a root note plus two notes stacked above it; major triads sound bright and minor triads sound darker.", in:"22"},
+  "materialism":       {def:"The view in philosophy of mind that mental states and consciousness arise entirely from physical matter and processes.", in:"01"},
+  "tail recursion":    {def:"Recursion that happens at the very end of a phrase or procedure, so you do not have to remember unfinished work on a stack.", in:"06"},
+  "center-embedding":  {def:"Nesting a clause right in the middle of another clause, forcing your working memory to hold unfinished beginnings until the matching endings arrive.", in:"06"},
+  "inclusive or":      {def:"Logical “or” (∨): true when at least one of the two statements is true, including when both are true.", in:"08"},
+  "exclusive or":      {def:"Everyday “either… or…” (not both): true when exactly one of the two statements is true, false when both are true.", in:"08"},
+  "aphantasia":        {def:"The inability to form voluntary visual images in the mind’s eye.", in:"12"}
 };
