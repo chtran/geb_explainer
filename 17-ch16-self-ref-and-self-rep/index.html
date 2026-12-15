@@ -170,6 +170,14 @@
 
   <p>The secret of <code>ENIUQ</code> is the <span class="term">use-mention distinction</span>. Inside the single quotes, the template is never executed as code — the computer treats it as inert text, no different from <code>DOUBLE-BUBBLE</code>. Outside the quotes, those identical characters run as instructions. One string serves first as program, then as data. That exact duality will reappear inside every living cell.</p>
 
+  <details class="primer">
+    <summary><span class="pm-title">Quining vs. a quine that doesn't quine</span><span class="pm-sub">Why Hofstadter's verb is narrower than the programmer's noun</span><span class="pm-sub pm-open">Click to close</span></summary>
+    <div class="primer-body">
+      <p>In <i>GEB</i>, <b>quining</b> names one specific mechanism: feeding a template its own quoted copy so the same text serves once as active instructions and once as passive data. Programmers later broadened the noun <b>"quine"</b> (popularized by this chapter) to mean <i>any</i> program that prints its own source code without reading its own file — including clever self-reproducing programs that reconstruct their text procedurally without storing a literal quoted copy of themselves.</p>
+      <p>Both are genuine self-reps, so you can write a "quine" in the programmer's sense that never actually quines in Hofstadter's sense — though the template-plus-copy split remains the clearest mirror of how DNA works inside a cell.</p>
+    </div>
+  </details>
+
   <div class="step-h"><span class="sn">2</span><span>How explicit is explicit? And what counts as a "copy"?</span></div>
   <p>Explicitness is a matter of degree. If a programming language built <code>ENIUQ</code> in as a primitive command, the entire self-rep would shrink to <code>ENIUQ ['ENIUQ'].</code> If a language decreed that any program beginning with an asterisk copies itself, then a lone <code>*</code> would be a self-rep — just as placing a page on a photocopier copies it. Yet a photocopied sheet is not directing its own reproduction: all the instructions sit inside the machine, not the page. Genuine self-reproduction lies on the side where the object itself carries the blueprint for copying itself.</p>
 
@@ -293,6 +301,25 @@
     <b>The Central Dogma of Typogenetics</b>
     In the MIU-system, rules sit strictly above strings: rules make strings, never the reverse. In Typogenetics, strands translate upward into enzymes (via the player acting as a ribosome), and those enzymes loop back down to edit strands into new strands. Neither strands nor enzymes sit cleanly on top — strands act as both <b>data</b> and <b>program</b>, creating a genuine <span class="term">tangled hierarchy</span>.
   </div>
+
+  <details class="primer">
+    <summary><span class="pm-title">Biology quick-reference: the 5 names that actually matter</span><span class="pm-sub">A 1-to-1 cheat sheet before Section 4's molecular jargon</span><span class="pm-sub pm-open">Click to close</span></summary>
+    <div class="primer-body">
+      <p>Chapter XVI introduces dozens of biochemistry terms, but the entire bridge to Gödel's theorem (the Central Dogmap in Section 5) rests on just five roles:</p>
+      <table class="spec" style="margin:8px 0 4px">
+        <thead>
+          <tr><th>Biology name</th><th>Plain-English role</th><th>What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>DNA</b></td><td>Blueprint</td><td>The permanent, archival master strand kept safe in the nucleus.</td></tr>
+          <tr><td><b>mRNA</b></td><td>Working copy</td><td>A single-stranded photocopy of one gene sent out to the cell's factory floor.</td></tr>
+          <tr><td><b>Ribosome</b></td><td>Builder</td><td>The cellular machine that reads mRNA three letters at a time.</td></tr>
+          <tr><td><b>Amino acid</b></td><td>Building block</td><td>One of 20 small chemical links snapped together into a chain.</td></tr>
+          <tr><td><b>Enzyme</b></td><td>Tool</td><td>A folded protein chain whose 3D shape performs a specific chemical job.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
 </section>
 
 <!-- 4 -->

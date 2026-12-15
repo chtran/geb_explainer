@@ -289,6 +289,17 @@
     <div class="rule"><div class="rn">Switcheroo rule</div><p><span class="pc">&lt;x∨y&gt;</span> and <span class="pc">&lt;~x⊃y&gt;</span> are interchangeable.</p><div class="ex">"The shell is green or it is clean (or both)" says the same as "if the shell is not green, then it is clean".</div></div>
   </div>
   <p class="small-note">De Morgan's rule is named after the British logician Augustus De Morgan. "Switcheroo" is Hofstadter's own joke name.</p>
+  <div class="intuit"><b>Why Switcheroo trips readers up</b>Everyday English often uses <i>exclusive</i> "or" ("one or the other, not both"), which makes it tempting to think that if both <i>x</i> and <i>y</i> are true, <span class="pc">~x</span> should imply <span class="pc">~y</span>. In logic, <span class="pc">∨</span> is always <b>inclusive</b> ("at least one is true"): when <i>x</i> is true, <span class="pc">~x</span> is false, so the condition of <span class="pc">&lt;~x⊃y&gt;</span> is never triggered and both strings hold — they are true on the exact same three rows and false only when both <i>x</i> and <i>y</i> are false:
+    <div class="ttwrap" style="margin-top:8px">
+      <table class="tt">
+        <tr><th>x</th><th>y</th><th>~x</th><th>&lt;x∨y&gt;</th><th>&lt;~x⊃y&gt;</th></tr>
+        <tr><td>true</td><td>true</td><td>false</td><td class="t">true</td><td class="t">true</td></tr>
+        <tr><td>true</td><td>false</td><td>false</td><td class="t">true</td><td class="t">true</td></tr>
+        <tr><td>false</td><td>true</td><td>true</td><td class="t">true</td><td class="t">true</td></tr>
+        <tr><td>false</td><td>false</td><td>true</td><td class="f">false</td><td class="f">false</td></tr>
+      </table>
+    </div>
+  </div>
   <p>That makes nine rules in all: joining, separation, double-tilde, fantasy, carry-over, detachment, and these three. Here they are at work on our first theorem:</p>
   <div class="two">
     <div><div class="deriv" id="dvExcl"></div></div>
@@ -386,7 +397,7 @@
     <p class="small-note">Line 11 uses the contrapositive rule from right to left. Line 10 has the shape <span class="pc">&lt;~y⊃~x&gt;</span> with <i>x</i> as <span class="pc">~P</span> and <i>y</i> as <span class="pc">Q</span>, so it can be swapped for <span class="pc">&lt;x⊃y&gt;</span>, which is <span class="pc">&lt;~P⊃Q&gt;</span>.</p>
     <p class="small-note">The table test of section 7 agrees. <span class="pc">&lt;x⊃y&gt;</span> is false only in a world where <i>x</i> is true and <i>y</i> false, and there is no world where <span class="pc">&lt;P∧~P&gt;</span> is true.</p></div>
   </div>
-  <p>This is why consistency matters so much. If any system built on these rules ever proved both <i>x</i> and <span class="pc">~x</span>, joining would give <span class="pc">&lt;x∧~x&gt;</span>, and then this theorem and detachment would give every well-formed string whatsoever. One contradiction and the whole system is worthless. Hofstadter says it spreads like an instant cancer.</p>
+  <p>This is why consistency matters so much. If any system built on these rules ever proved both <i>x</i> and <span class="pc">~x</span>, joining would give <span class="pc">&lt;x∧~x&gt;</span>, and then this theorem and detachment would give every well-formed string whatsoever. One contradiction and the whole system is worthless. Hofstadter says it spreads like an instant cancer. Earlier systems like MIU could never have a contradiction at all: without symbols that mean "not" and "and", there is no way for two theorems to contradict each other.</p>
   <h3>People do not work like this</h3>
   <p>If you found that two of your beliefs contradicted each other, you would not conclude that you now believe everything. (The Tortoise said two opposite things about his shell, and even he did not start believing everything.) You would step back, look for the belief or the habit of reasoning that caused the trouble, and repair it. This is <a class="xref" href="../02-ch01-the-mu-puzzle/">page 02</a>'s jumping out of the system: the Propositional Calculus cannot do it, and people do it by habit. Hofstadter goes further and calls contradiction a major source of progress in every field. Mathematics is his example. In past centuries people "proved" that the endless sum 1 − 1 + 1 − 1 + … equals 0, and that it equals 1, and that it equals ½. Mathematics did not collapse. The clash led to a better understanding of what an endless sum is.</p>
   <p>So here is a gap between the Propositional Calculus and real thinking, and logicians have tried to close it. One attempt Hofstadter mentions is <b>relevant implication</b>, worked out by the logicians Alan Ross Anderson and Nuel Belnap. Its aim is an "if… then" that holds only when the two halves have something to do with each other. The Propositional Calculus makes no such demand. These are all theorems:</p>

@@ -43,11 +43,18 @@ button.off{opacity:.45;cursor:default}
 .nums.closed span{opacity:.62}
 .verdict{font:14.5px/1.5 Inter,sans-serif;color:var(--ink2);min-height:44px}
 .verdict b{color:var(--ink)} .verdict .y{color:var(--escher)} .verdict .n{color:var(--bach)}
-/* puzzles */
-.pz{display:grid;grid-template-columns:auto auto 1fr;gap:6px 12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--rule)}
-.pz .tnt{font-size:14.5px}
-.pz .ans{font:13.5px/1.45 Inter,sans-serif;color:var(--ink2)}
-@media (max-width:640px){.pz{grid-template-columns:1fr}}
+/* quantifier & ~-scope trainer */
+.qs-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.qs-tabs button{font-family:"JetBrains Mono",monospace;font-size:13px;font-variant-ligatures:none}
+.qs-box{font:500 19px/1.6 "JetBrains Mono",monospace;font-variant-ligatures:none;padding:12px 14px;border:2px solid var(--rule);border-radius:12px;background:var(--field);word-break:break-all;margin:8px 0}
+.qs-tilde{color:var(--bach);font-weight:700}
+.qs-scope{display:inline;background:var(--bach-tint);border:1.5px solid var(--bach-soft);border-radius:6px;padding:1px 5px;margin-left:2px}
+.qs-scope::before{content:"[";color:var(--bach);font-weight:600;margin-right:2px}
+.qs-scope::after{content:"]";color:var(--bach);font-weight:600;margin-left:2px}
+.qs-en{font-size:17px;line-height:1.45;margin:8px 0}
+.qs-en mark{background:var(--bach-tint);color:inherit;border-radius:4px;padding:0 4px}
+.qs-verdict{font:14.5px/1.5 Inter,sans-serif;color:var(--ink2);min-height:46px;margin-top:8px}
+.qs-verdict b{color:var(--ink)} .qs-verdict .y{color:var(--escher)} .qs-verdict .n{color:var(--bach)}
 /* rules */
 .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
 @media (max-width:820px){.rules{grid-template-columns:1fr}}
@@ -75,7 +82,7 @@ button.off{opacity:.45;cursor:default}
 .pyr b{font-weight:500}
 #dList{min-height:186px}#iList{min-height:304px}#pyr{min-height:230px}
 button.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-@media (max-width:520px){.strands{letter-spacing:.06em}.strands small{display:block;margin:0 0 4px}.verdict{min-height:150px}.tcap{min-height:224px}main .card button{min-height:40px}.wbmsg{min-height:60px!important}.ctable td.tnt{white-space:nowrap;font-size:13.5px}.deriv .dl{flex-wrap:wrap;row-gap:0;margin-bottom:9px}.deriv .how{flex-basis:100%;margin-left:28px;white-space:normal;line-height:1.2;margin-top:-3px}#dList{min-height:300px}#iList{min-height:420px}#pyr{min-height:260px}.pz button{min-width:64px;min-height:36px;margin-right:8px}}
+@media (max-width:520px){.strands{letter-spacing:.06em}.strands small{display:block;margin:0 0 4px}.verdict{min-height:150px}.tcap{min-height:224px}main .card button{min-height:40px}.wbmsg{min-height:60px!important}.ctable td.tnt{white-space:nowrap;font-size:13.5px}.deriv .dl{flex-wrap:wrap;row-gap:0;margin-bottom:9px}.deriv .how{flex-basis:100%;margin-left:28px;white-space:normal;line-height:1.2;margin-top:-3px}#dList{min-height:300px}#iList{min-height:420px}#pyr{min-height:260px}.qs-box{font-size:16px}}
 </style>
 </head>
 <body data-chapter="09-ch08-typographical-number-theory">
@@ -123,7 +130,7 @@ button.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
         <canvas id="crabCanvas" height="190"></canvas>
         <div class="row"><button id="crabPlay">▶ Play both voices</button>
           <div class="legend" style="margin-left:auto"><span><i style="background:var(--bach)"></i>forwards</span><span><i style="background:var(--godel)"></i>backwards</span></div></div>
-        <p class="small-note" style="margin-bottom:0">The picture is its own mirror image: flip it left to right and the two colours swap places. <i>(Simplified: Bach's own crab canon carries the theme on into a second, faster half, so its two voices fit together more smoothly than these do.)</i></p>
+        <p class="small-note" style="margin-bottom:0">The picture is its own mirror image: flip it left to right and the two colours swap places. Notice that the second voice is reversed in <b>time, not pitch</b> — high notes stay high and low notes stay low — which is why a flat piano roll is clearer than twisted Möbius-strip animations that misleadingly flip the notes upside-down. <i>(Simplified: Bach's own crab canon carries the theme on into a second, faster half, so its two voices fit together more smoothly than these do.)</i></p>
       </div>
     </div>
   </div>
@@ -213,14 +220,22 @@ button.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
     <div><div class="en">5 is prime.</div><span class="tnt">~∃b:∃c:SSSSS0=(SSb·SSc)</span><div class="why">A trick: <span class="tnt">SSb</span> is "<i>b</i> plus 2", which is 2 or more whatever <i>b</i> is. So "both greater than 1" needs no symbols of its own.</div></div>
     <div><div class="en">There are infinitely many primes.</div><span class="tnt">∀d:∃e:~∃b:∃c:(d+Se)=(SSb·SSc)</span><div class="why">The same trick: <span class="tnt">(d+Se)</span> is <i>d</i> plus at least 1, so it is some number greater than <i>d</i>. Read from the left: for every <i>d</i>, there is a larger number that is not a product of two numbers that are 2 or more.</div></div>
   </div>
-  <p><b>The order of quantifiers matters.</b> <span class="tnt">∀b:∃c:c=Sb</span> says every number has a next number, which is true. Swap the quantifiers and <span class="tnt">∃c:∀b:c=Sb</span> says one single number comes next after every number, which is false.</p>
-  <details class="primer">
-    <summary><span class="pm-title">Six puzzles from the chapter</span><span class="pm-sub">Optional practice: one small formula, with ~, ∀ and ∃ put in front in six different ways. Which are true?</span><span class="pm-sub pm-open">Click to hide.</span></summary>
-    <div class="primer-body">
-      <p class="small-note">Each string is built on <span class="tnt">(SS0·b)=c</span>, "2 times <i>b</i> equals <i>c</i>". Hofstadter's hint: read from the right, adding one symbol at a time.</p>
-      <div id="pzList"></div>
+  <p><b>The order of quantifiers — and the reach of <span class="tnt">~</span> — matters.</b> <span class="tnt">∀b:∃c:c=Sb</span> says every number has a next number, which is true. Swap the quantifiers and <span class="tnt">∃c:∀b:c=Sb</span> says one single number comes next after every number, which is false. The biggest trap in TNT is <span class="tnt">~</span>: it does not negate only the next symbol — it negates the <i>entire</i> formula that follows it. Step through Hofstadter's six statements built on <span class="tnt">(SS0·b)=c</span> ("2 times <i>b</i> equals <i>c</i>") to see what <span class="tnt">~</span> covers in each:</p>
+  <div class="card" id="qsCard">
+    <div class="lbl-s">Six quantifier &amp; ~-scope statements</div>
+    <div class="qs-tabs" id="qsTabs"></div>
+    <div class="qs-box" id="qsFormula"></div>
+    <p class="small-note" style="margin:2px 0 8px">The red brackets mark <b>everything <span class="tnt">~</span> negates</b>.</p>
+    <div class="qs-en" id="qsEn"></div>
+    <div class="row">
+      <button class="ghost small" id="qsTrue">True</button>
+      <button class="ghost small" id="qsFalse">False</button>
+      <button class="ghost small" id="qsReveal">Reveal verdict</button>
+      <button class="ghost small" id="qsNext" style="margin-left:auto">Next ▶</button>
     </div>
-  </details>
+    <div class="qs-verdict" id="qsVerdict"></div>
+    <p class="small-note" style="margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--rule)"><b>Useful swap (interchange):</b> <span class="tnt">~∀a:</span> says the exact same thing as <span class="tnt">∃a:~</span> — "not every <i>a</i>…" means "there is some <i>a</i> that does not…". In statement 1, that turns <span class="tnt">~∀c:∃b:(SS0·b)=c</span> into "some <i>c</i> is not 2 times any <i>b</i>" (an odd number like 3).</p>
+  </div>
   <p><b>Many strings, one meaning.</b> "6 is even" could just as well be written <span class="tnt">∃e:(e·SS0)=SSSSSS0</span>. To a person, the two say the same thing. To TNT they are two different strings, and if one is a theorem, it is not obvious from that alone that the other is. The sameness is in the reader's mind.</p>
 </section>
 
@@ -279,7 +294,7 @@ button.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
   <p>The pq-system of <a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/">page 03</a> also proved its additions one at a time, and nobody called it defective. It had no way even to write a general law. TNT can write the law, so its failure to prove it is a gap. The more a system can say, the more there is for it to miss.</p>
   <p>"Undecidable" sounds mysterious, and Hofstadter insists it isn't. It only means the system can be extended in either direction, as with the <span class="term">parallel postulate</span> on <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-euclid">page 05</a>: Euclid's other <span class="term">postulates</span> left it open, and adding it or its opposite gave two geometries, each <span class="term">consistent</span>.</p>
   <details class="primer"><summary><span class="pm-title">What if you add the opposite?</span><span class="pm-sub">A second, stranger way to extend TNT.</span><span class="pm-sub pm-open">Click to hide.</span></summary><div class="primer-body"><p>You could add <span class="tnt">~∀a:(0+a)=a</span> as a sixth axiom. The book says the result never has both a string and its negation as theorems, so it is still consistent in the strict sense.</p>
-  <p>It does say something odd, though: row by row, that 0 plus each numeral is that numeral, and also that this fails for some number. Hofstadter calls this milder clash <span class="term">ω-inconsistent</span>. Every numeral's row is a theorem, so the number for which it fails cannot be 0, 1, 2 or any other natural number. To make sense of it, imagine extra numbers beyond those, which no numeral names. He calls them <span class="term">supernatural numbers</span>.</p></div></details><p>In short: TNT can also be extended the other way without contradicting itself, but then its "numbers" include extra ones that no numeral names. Hofstadter calls them supernatural numbers.</p>
+  <p>It does say something odd, though: row by row, that 0 plus each numeral is that numeral, and also that this fails for some number. Hofstadter calls this milder clash <span class="term">ω-inconsistent</span>. Every numeral's row is a theorem, so the number for which it fails cannot be 0, 1, 2 or any other natural number. To make sense of it, imagine extra numbers beyond those, which no numeral names. He calls them <span class="term">supernatural numbers</span>.</p></div></details><p>In short: adding <span class="tnt">~∀a:(0+a)=a</span> to TNT without induction stays consistent, just like replacing Euclid's parallel postulate — a kind of <b>"Non-Euclidean TNT"</b> whose "numbers" include extra ones that no numeral names, which Hofstadter calls supernatural numbers.</p>
   <p>So TNT as it stands does not pin down what "number" and <span class="tnt">+</span> mean. The book takes the other road, and repairs the gap.</p>
 </section>
 
@@ -517,18 +532,48 @@ $('hForms').addEventListener('click',e=>{const b=e.target.closest('[data-hf]');i
 $('hPre').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(b){hole.p=+b.dataset.hp;drawHole();}});
 drawHole();
 
-/* ===== Section 5: the chapter's six puzzles ===== */
-const PZ=[
- ['~∀c:∃b:(SS0·b)=c',1,'"Not every number is 2 times some number": not every number is even. 1 is not.'],
- ['∀c:~∃b:(SS0·b)=c',0,'"Every number fails to be 2 times a number": no number is even. But 0 is: 2 times 0.'],
- ['∀c:∃b:~(SS0·b)=c',1,'"For every <i>c</i> there is a <i>b</i> whose double is not <i>c</i>." Take <i>b</i> = <i>c</i> + 1: its double is bigger than <i>c</i>.'],
- ['~∃b:∀c:(SS0·b)=c',1,'"No number has a double that equals every number." A double is one number; it cannot equal both 0 and 1.'],
- ['∃b:~∀c:(SS0·b)=c',1,'"Some number has a double that is not equal to every number." Any <i>b</i> will do, for instance 0.'],
- ['∃b:∀c:~(SS0·b)=c',0,'"Some number has a double that equals no number at all." But the double of <i>b</i> always equals itself.']
+/* ===== Section 5: 6-statement quantifier & ~-scope trainer ===== */
+const QS=[
+ {label:'1. ~∀c:∃b:',pre:'',scope:'∀c:∃b:(SS0·b)=c',truth:1,
+  en:'It is <b>not</b> the case that <mark>every number <i>c</i> is 2 times some <i>b</i></mark> — i.e., not all numbers are even.',
+  why:'Counterexample to the negated claim: <b>c = 3</b>. No whole number <i>b</i> satisfies 2·<i>b</i> = 3, so not every number is even.'},
+ {label:'2. ∀c:~∃b:',pre:'∀c:',scope:'∃b:(SS0·b)=c',truth:0,
+  en:'For every <i>c</i>, it is <b>not</b> the case that <mark>some <i>b</i> doubles to <i>c</i></mark> — i.e., no numbers are even.',
+  why:'Counterexample: <b>c = 8</b> with <b>b = 4</b> (2·4 = 8). Since 8 is even, the claim that no numbers are even is false.'},
+ {label:'3. ∀c:∃b:~',pre:'∀c:∃b:',scope:'(SS0·b)=c',truth:1,
+  en:'For every <i>c</i>, there is some <i>b</i> such that <mark>2·<i>b</i> does not equal <i>c</i></mark> — i.e., for every <i>c</i>, some <i>b</i> isn’t half of <i>c</i>.',
+  why:'Witness for any <i>c</i>: pick <b>b = c + 1</b> (for instance, <b>c = 8, b = 9</b> gives 2·9 = 18 ≠ 8).'},
+ {label:'4. ~∃b:∀c:',pre:'',scope:'∃b:∀c:(SS0·b)=c',truth:1,
+  en:'It is <b>not</b> the case that <mark>some <i>b</i> doubles to equal every <i>c</i></mark> — i.e., no single number doubles to equal every number.',
+  why:'For any <i>b</i>, 2·<i>b</i> is just one number and misses <b>c = 2·b + 1</b> (e.g. <b>b = 4</b> gives 8 ≠ 9).'},
+ {label:'5. ∃b:~∀c:',pre:'∃b:',scope:'∀c:(SS0·b)=c',truth:1,
+  en:'There is some <i>b</i> such that it is <b>not</b> the case that <mark>2·<i>b</i> equals every <i>c</i></mark> — i.e., some number doesn’t double to every number.',
+  why:'Witness: <b>b = 4</b>. Its double is 8, which fails to equal <b>c = 3</b> (in fact any <i>b</i> works).'},
+ {label:'6. ∃b:∀c:~',pre:'∃b:∀c:',scope:'(SS0·b)=c',truth:0,
+  en:'There is some <i>b</i> such that for every <i>c</i>, <mark>2·<i>b</i> does not equal <i>c</i></mark> — i.e., some number can’t be doubled to equal <i>any</i> <i>c</i>.',
+  why:'No such <i>b</i> exists: every <i>b</i> has a double <b>c = 2·b</b> (e.g. for <b>b = 4</b>, <b>c = 8</b> makes 2·4 = 8 true).'}
 ];
-$('pzList').innerHTML=PZ.map((p,i)=>`<div class="pz"><span class="tnt">${p[0]}</span><span><button class="ghost small" data-pz="${i}" data-v="1">True</button> <button class="ghost small" data-pz="${i}" data-v="0">False</button></span><span class="ans" id="pz${i}"></span></div>`).join('');
-$('pzList').addEventListener('click',e=>{const b=e.target.closest('[data-pz]');if(!b)return;const p=PZ[+b.dataset.pz];b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));
-  $('pz'+b.dataset.pz).innerHTML=(+b.dataset.v===p[1]?'✓ Right. ':'✗ Not quite. ')+`<b>${p[1]?'True':'False'}.</b> `+p[2];});
+let qsIdx=0, qsPick=null;
+function drawQS(){
+  const q=QS[qsIdx];
+  $('qsTabs').innerHTML=QS.map((x,i)=>`<button class="ghost small ${i===qsIdx?'on':''}" data-qs="${i}">${x.label}</button>`).join('');
+  $('qsFormula').innerHTML=`${esc(q.pre)}<span class="qs-tilde">~</span><span class="qs-scope">${esc(q.scope)}</span>`;
+  $('qsEn').innerHTML=q.en;
+  $('qsTrue').classList.toggle('sel',qsPick===1);
+  $('qsFalse').classList.toggle('sel',qsPick===0);
+  if(qsPick===null){
+    $('qsVerdict').innerHTML='Guess <b>True</b> or <b>False</b>, or press <b>Reveal verdict</b>.';
+  } else {
+    const prefix=qsPick==='reveal'?'':(qsPick===q.truth?'<b class="y">✓ Right.</b> ':'<b class="n">✗ Not quite.</b> ');
+    $('qsVerdict').innerHTML=`${prefix}<b class="${q.truth?'y':'n'}">${q.truth?'True':'False'}.</b> ${q.why}`;
+  }
+}
+$('qsTabs').addEventListener('click',e=>{const b=e.target.closest('[data-qs]');if(b){qsIdx=+b.dataset.qs;qsPick=null;drawQS();}});
+$('qsTrue').onclick=()=>{qsPick=1;drawQS();};
+$('qsFalse').onclick=()=>{qsPick=0;drawQS();};
+$('qsReveal').onclick=()=>{qsPick='reveal';drawQS();};
+$('qsNext').onclick=()=>{qsIdx=(qsIdx+1)%QS.length;qsPick=null;drawQS();};
+drawQS();
 
 /* ===== Section 6: 1 + 1 = 2 ===== */
 const D1=[

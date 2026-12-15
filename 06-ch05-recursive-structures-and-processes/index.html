@@ -145,6 +145,16 @@ button.off{opacity:.38;cursor:default}
     </div>
   </div>
   <div class="intuit"><b>The trick</b>The dialogue is built like the record. Goodfortune's hideaway is the home key. Each story-within-a-story is a move to a new key. The cosy arrival at the Tortoise's house sounds like an ending, but it is an ending one level down, and the dialogue stops there, in the wrong key. The title of the story they read is a pun: it is called "Djinn and Tonic", and the tonic is both the drink that pops you home and the home note.</div>
+  <details class="primer">
+    <summary><span class="pm-title">Hidden tricks &amp; puns in Little Harmonic Labyrinth</span><span class="pm-sub">Musical wordplay, Zeno's genies, inconsistent prints, and the real BWV 591</span></summary>
+    <div class="primer-body">
+      <p><b>Tonic and "cereal".</b> Popping-tonic is both the drink that pops you home and the musical tonic (home key). In the dialogue, "Schönberg" stops making tonic and switches to "cereal" — a pun on composer Arnold Schoenberg abandoning tonal keys for <i>serialism</i> (music built on twelve-tone rows with no home key).</p>
+      <p><b>Pop Goes the Weasel.</b> The nursery rhyme turns up as a running joke on popping back up the stack, alongside the bowl of popcorn that pops them out of the record-groove story.</p>
+      <p><b>Why each Meta-Genie runs twice as fast.</b> Asking an endless tower of genies would normally take forever. Making each level twice as fast turns the total time into the geometric series 1 + ½ + ¼ + ⅛ + … = 2, so the whole infinite tower answers in finite time — the same trick as Zeno's race.</p>
+      <p><b>Escher prints as inconsistent systems.</b> In logic, a single contradiction lets you reach any statement; in the dialogue, crashing <i>Convex and Concave</i> (a visually inconsistent world) drops the pair into a completely different Escher world, <i>Reptiles</i>.</p>
+      <p><b>The real BWV 591.</b> The organ piece <i>Kleines harmonisches Labyrinth</i> (BWV 591) is now attributed to Johann David Heinichen rather than Bach, and unlike the dialogue's cut-off record, it does not actually have a false ending.</p>
+    </div>
+  </details>
   <p>The printed dialogue even shows its levels: each story-within-a-story is set further in from the left margin. Chapter V now gives names to what the dialogue acted out.</p>
 </section>
 
@@ -197,6 +207,7 @@ button.off{opacity:.38;cursor:default}
         <li>The record that the needle that the Tortoise that the Genie startled held scraped stopped.</li>
       </ul>
       <p>The last one is correct English and almost unreadable: four verbs arrive in a row, and the last three each have to be handed back to a noun you set aside earlier. Hofstadter's example is German, where verbs often wait until the end of the sentence, and the old jokes about professors who finish a long sentence by rattling off a string of them.</p>
+      <p>The culprit is <b>center-embedding</b>, where each new clause opens inside an unfinished one and quickly crashes working memory ("If if if it rains it pours I get upset I should calm down"). By contrast, <b>tail recursion</b> tacks each new clause onto the end, so you finish one piece before starting the next and can follow it easily ("the dog that bit the cat that chased the rat…").</p>
       <p>A <span class="term">grammar</span> is the set of rules for which arrangements of words count as sentences. The chapter draws a piece of grammar as a little map of pathways, a <span class="term">recursive transition network</span>, or RTN. You enter at one end and follow the arrows to the other, and each box you pass tells you what to say next.</p>
       <div class="words">
         The kinds of word the boxes ask for:<br>
@@ -268,7 +279,31 @@ button.off{opacity:.38;cursor:default}
     G(4) = 4 − G(G(3)) = 4 − G(2) = 4 − 1 = <b>3</b><br>
     G(5) = 5 − G(G(4)) = 5 − G(3) = 5 − 2 = <b>3</b>
   </div>
-  <p>Put each number n on top of the number G(n) and you have built the tree: 4 and 5 both sit on 3, and 3 sits on 2. Turn the numbers on in the diagram above: every numbered dot n sits on dot G(n). A recursive picture and a recursive formula turn out to be the same thing.</p>
+  <p>To turn those numbers into Diagram G, follow one rule: <b>draw an edge from each node n down to node G(n)</b>.</p>
+  <div class="card cols duo" style="align-items:center">
+    <ol style="margin:0;padding-left:20px;font-size:15px">
+      <li><b>Build the stem:</b> G(2) = 1 and G(3) = 2, so connect 2 down to 1, and 3 down to 2.</li>
+      <li><b>Watch the first fork appear:</b> G(4) = 3 and G(5) = 3 both point to 3, so node 3 branches left to 4 and right to 5.</li>
+      <li><b>Keep going:</b> G(6) = 4 and G(7) = 4 fork node 4 again, while G(8) = 5 sits above 5 — rebuilding the exact tree you opened above.</li>
+    </ol>
+    <svg viewBox="0 0 150 140" width="150" height="140" role="img" aria-label="Nodes 1, 2, 3 forming a stem with node 3 branching to 4 and 5" style="display:block;margin:0 auto">
+      <line x1="75" y1="122" x2="75" y2="88" stroke="var(--ink)" stroke-width="1.8"/>
+      <line x1="75" y1="88" x2="75" y2="54" stroke="var(--ink)" stroke-width="1.8"/>
+      <line x1="75" y1="54" x2="40" y2="20" stroke="var(--gold)" stroke-width="2.2"/>
+      <line x1="75" y1="54" x2="110" y2="20" stroke="var(--gold)" stroke-width="2.2"/>
+      <circle cx="75" cy="122" r="10" fill="var(--well)" stroke="var(--ink)" stroke-width="1.6"/>
+      <circle cx="75" cy="88" r="10" fill="var(--well)" stroke="var(--ink)" stroke-width="1.6"/>
+      <circle cx="75" cy="54" r="10" fill="var(--well)" stroke="var(--ink)" stroke-width="1.6"/>
+      <circle cx="40" cy="20" r="10" fill="var(--gold-tint)" stroke="var(--gold)" stroke-width="1.8"/>
+      <circle cx="110" cy="20" r="10" fill="var(--gold-tint)" stroke="var(--gold)" stroke-width="1.8"/>
+      <text x="75" y="126" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="var(--ink)">1</text>
+      <text x="75" y="92" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="var(--ink)">2</text>
+      <text x="75" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="var(--ink)">3</text>
+      <text x="40" y="24" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="var(--ink)">4</text>
+      <text x="110" y="24" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="var(--ink)">5</text>
+    </svg>
+  </div>
+  <p>Turn the numbers on in the diagram above to check: every numbered dot n sits on dot G(n). A recursive picture and a recursive formula turn out to be the same thing.</p>
 
   <div class="step-h"><span class="sn">Q</span>A tidy rule with a wild result</div>
   <div class="cols">
