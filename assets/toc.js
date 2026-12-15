@@ -99,68 +99,68 @@ window.GEB_TOC = [
   "title": "Chapter XII: Minds and Thoughts",
   "dialogue": "English French German Suite",
   "chapter": "Chapter XII: Minds and Thoughts",
-  "done": false
+  "done": true
  },
  {
   "id": "14-ch13-bloop-and-floop-and-gloop",
   "title": "Chapter XIII: BlooP and FlooP and GlooP",
   "dialogue": "Aria with Diverse Variations",
   "chapter": "Chapter XIII: BlooP and FlooP and GlooP",
-  "done": false
+  "done": true
  },
  {
   "id": "15-ch14-on-formally-undecidable-propositions-of-tnt-and-related-systems",
   "title": "Chapter XIV: On Formally Undecidable Propositions of TNT and Related Systems",
   "dialogue": "Air on G's String",
   "chapter": "Chapter XIV: On Formally Undecidable Propositions of TNT and Related Systems",
-  "done": false
+  "done": true
  },
  {
   "id": "16-ch15-jumping-out-of-the-system",
   "title": "Chapter XV: Jumping out of the System",
   "dialogue": "Birthday Cantatatata …",
   "chapter": "Chapter XV: Jumping out of the System",
-  "done": false
+  "done": true
  },
  {
   "id": "17-ch16-self-ref-and-self-rep",
   "title": "Chapter XVI: Self-Ref and Self-Rep",
   "dialogue": "Edifying Thoughts of a Tobacco Smoker",
   "chapter": "Chapter XVI: Self-Ref and Self-Rep",
-  "done": false
+  "done": true
  },
  {
   "id": "18-ch17-church-turing-tarski-and-others",
   "title": "Chapter XVII: Church, Turing, Tarski, and Others",
   "dialogue": "The Magnificrab, Indeed",
   "chapter": "Chapter XVII: Church, Turing, Tarski, and Others",
-  "done": false
+  "done": true
  },
  {
   "id": "19-ch18-artificial-intelligence-retrospects",
   "title": "Chapter XVIII: Artificial Intelligence: Retrospects",
   "dialogue": "SHRDLU, Toy of Man's Designing",
   "chapter": "Chapter XVIII: Artificial Intelligence: Retrospects",
-  "done": false
+  "done": true
  },
  {
   "id": "20-ch19-artificial-intelligence-prospects",
   "title": "Chapter XIX: Artificial Intelligence: Prospects",
   "dialogue": "Contrafactus",
   "chapter": "Chapter XIX: Artificial Intelligence: Prospects",
-  "done": false
+  "done": true
  },
  {
   "id": "21-ch20-strange-loops-or-tangled-hierarchies",
   "title": "Chapter XX: Strange Loops, Or Tangled Hierarchies",
   "dialogue": "Sloth Canon",
   "chapter": "Chapter XX: Strange Loops, Or Tangled Hierarchies",
-  "done": false
+  "done": true
  },
  {
   "id": "22-six-part-ricercar",
   "title": "Six-Part Ricercar",
   "dialogue": "Six-Part Ricercar",
-  "done": false
+  "done": true
  }
 ];

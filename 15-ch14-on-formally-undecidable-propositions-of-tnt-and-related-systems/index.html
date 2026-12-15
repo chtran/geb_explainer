@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · Air on G's String + Chapter XIV: On Formally Undecidable Propositions of TNT and Related Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.tnt{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none;color:var(--godel);font-weight:500;overflow-wrap:anywhere}
+.gn{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none;color:var(--escher);font-weight:500;overflow-wrap:anywhere}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* Quining workshop */
+.qbox{background:var(--field);border:2px solid var(--rule);border-radius:12px;padding:14px 16px;margin:10px 0;font:19px/1.5 "EB Garamond",Georgia,serif;transition:border-color .25s}
+.qbox.loop{border-color:var(--bach);background:var(--bach-tint)}
+.qbox .q-men{background:var(--godel-tint);color:var(--godel);padding:1px 5px;border-radius:5px;font-weight:600}
+.qbox .q-use{background:var(--gold-tint);color:var(--ink);padding:1px 5px;border-radius:5px;border-bottom:2px solid var(--gold)}
+.qmeta{font:13.5px/1.5 Inter,sans-serif;color:var(--ink2);background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin-top:10px}
+.qmeta b{color:var(--ink)}
+.qmeta .qhit{display:inline-block;margin-top:6px;font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:12px;background:var(--bach);color:var(--on-accent)}
+
+/* Proof-pair checker */
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media (max-width:760px){.pp-grid{grid-template-columns:1fr}}
+.pp-box{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.pp-num{font:13px/1.55 "JetBrains Mono",monospace;word-break:break-all;color:var(--escher);margin:4px 0 0}
+.pp-lines{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pp-lines li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:8px;padding:7px 11px;font:14px/1.4 Inter,sans-serif}
+.pp-lines li.ok{border-left-color:var(--escher)}
+.pp-lines li.bad{border-left-color:var(--bach);background:var(--bach-tint)}
+.pp-lines .ln{font:600 11.5px "JetBrains Mono",monospace;color:var(--ink2);margin-right:6px}
+.pp-lines .st{font:500 14.5px "JetBrains Mono",monospace;color:var(--ink)}
+.pp-lines .why{font:12.5px Inter,sans-serif;color:var(--ink2)}
+.pp-verdict{margin-top:12px;padding:10px 14px;border-radius:10px;border:1px solid var(--rule);font:500 14.5px/1.5 Inter,sans-serif}
+.pp-verdict.yes{background:var(--escher-tint);border-color:var(--escher);color:var(--ink)}
+.pp-verdict.no{background:var(--bach-tint);border-color:var(--bach);color:var(--ink)}
+
+/* Codon chips and substitution lab */
+.codon-strip{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.cchip{display:inline-flex;flex-direction:column;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:7px;padding:4px 7px;min-width:38px}
+.cchip .cs{font:600 14px "JetBrains Mono",monospace;color:var(--godel)}
+.cchip .cn{font:500 11px "JetBrains Mono",monospace;color:var(--ink2)}
+.cchip.fv{background:var(--gold-tint);border-color:var(--gold)}
+.cchip.fv .cs{color:var(--bach)}
+.cchip.ins{background:var(--escher-tint);border-color:var(--escher)}
+.cchip.ins .cs{color:var(--escher)}
+.sub-out{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin-top:10px;font:14px/1.55 Inter,sans-serif;color:var(--ink2)}
+.sub-out b{color:var(--ink)}
+
+/* G translation ladder */
+.gladder{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.gstage{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--line);border-radius:10px;padding:10px 14px;transition:border-color .2s,background .2s}
+.gstage.cur{border-left-color:var(--gold);background:var(--gold-tint)}
+.gstage.done{border-left-color:var(--escher)}
+.gstage .gk{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.gstage .gt2{font:17.5px/1.45 "EB Garamond",Georgia,serif;color:var(--ink);margin:3px 0 2px}
+.gstage .gnote{font:13px/1.45 Inter,sans-serif;color:var(--ink2);margin:0}
+
+/* Map table (Quine <-> Godel) */
+.maptab{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:12px 0}
+.maptab th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule)}
+.maptab td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.maptab td:first-child{color:var(--bach)}
+.maptab td:last-child{color:var(--godel)}
+@media (max-width:640px){.maptab{font-size:13.5px}}
+
+/* Forking TNT explorer */
+.fork-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+@media (max-width:760px){.fork-cols{grid-template-columns:1fr}}
+.fork-card{background:var(--well);border:2px solid var(--rule);border-radius:12px;padding:14px 16px;transition:border-color .2s}
+.fork-card.on-std{border-color:var(--escher);background:var(--escher-tint)}
+.fork-card.on-non{border-color:var(--godel);background:var(--godel-wash)}
+.fork-card h4{margin:4px 0 6px;font-size:20px;font-weight:600}
+.pyr-strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pyr-chip{font:500 12.5px "JetBrains Mono",monospace;padding:4px 9px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink2)}
+.pyr-chip.checked{background:var(--escher-tint);border-color:var(--escher);color:var(--escher)}
+.pyr-chip.super{background:var(--godel-tint);border-color:var(--godel);color:var(--godel);font-weight:600}
+
+/* Exercise box */
+.ex-item{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin:8px 0}
+.ex-item .ex-q{font:15.5px/1.45 "EB Garamond",Georgia,serif;color:var(--ink);margin:0 0 6px}
+.ex-item .ex-a{font:13.5px/1.5 Inter,sans-serif;color:var(--ink2);border-top:1px dashed var(--rule);padding-top:6px;margin-top:6px}
+</style>
+</head>
+<body data-chapter="15-ch14-on-formally-undecidable-propositions-of-tnt-and-related-systems">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 15 · Part II: EGB</div>
+  <h1>Air on G's String <span style="color:var(--ink2)">+</span> <em>On Formally Undecidable Propositions of TNT and Related Systems</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">An eerie phone call and a walk through an impossible tower introduce the trick of quoting a phrase in front of itself. Chapter XIV then carries that exact trick into arithmetic, assembling Gödel's sentence <b>G</b> piece by piece and following the shockwaves — from Gödel's Second Theorem to infinitely large "supernatural" numbers.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc" aria-label="Page sections">
+    <a href="#s-dialogue">1 · The dialogue</a>
+    <a href="#s-proof-pairs">2 · Proof-pairs</a>
+    <a href="#s-substitution">3 · Arithmoquining</a>
+    <a href="#s-g">4 · Building G</a>
+    <a href="#s-second">5 · Second theorem</a>
+    <a href="#s-supernaturals">6 · Supernaturals</a>
+    <a href="#s-bifurcations">7 · Rival theories</a>
+    <a href="#s-recap">8 · Recap</a>
+    <a href="#s-modern">9 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>Air on G's String</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>An obscene phone call, an upside-down tower, and quining</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The story.</b> Fresh from touring a porridge factory, Achilles tells the Tortoise about an unsettling late-night phone call. The caller shouted one bizarre phrase twice and slammed the receiver down: <i>"Yields falsehood when preceded by its quotation! Yields falsehood when preceded by its quotation!"</i></p>
+      <p>As they talk, Achilles leads the Tortoise into a courtyard with a palm tree, a stone tower, and a boy sitting on a staircase chatting with a young woman at a window. Inside the tower's steep spiral staircase, the Tortoise puffs from the climb — so Achilles suggests he crawl underneath the steps and walk on the underside instead. Gravity obliges: Achilles walks <i>up</i> his side while the Tortoise walks <i>down</i> his side, and both reach the roof together. At the end of the dialogue, they step back through a small wooden door at the top and emerge at ground level into what looks like the exact same courtyard, with the same boy and young woman laughing at them. They have been strolling inside M. C. Escher's 1947 <span class="term">lithograph</span> <a href="https://escherinhetpaleis.nl/en/about-escher/masterpieces/up-and-down" target="_blank" rel="noopener"><i>Up and Down</i></a>, where a single tiled surface serves simultaneously as the ceiling of the lower view and the floor of the upper view.</p>
+      <p><b>The hidden trick.</b> On the roof, the Tortoise decodes the call through the <span class="term">use-mention distinction</span>. Saying <i>Philosophers make lots of money</i> <b>uses</b> the word to point at people; putting it in quotes — <i>"philosopher"</i> — <b>mentions</b> it as raw marks on paper, stripping away its meaning (Achilles compares mentioning a word to swatting a fly with a violin). Next comes <span class="term">quining</span>, named after logician Willard Van Orman Quine: precede any phrase by its own quotation. Quining <i>is a sentence fragment</i> yields the true sentence <i>"IS A SENTENCE FRAGMENT" IS A SENTENCE FRAGMENT</i>. Even <i>"IS COMPOSED OF FIVE WORDS" IS COMPOSED OF FIVE WORDS</i> refers only to its five-word quoted half, not to the whole ten-word sentence.</p>
+      <p>True <span class="term">self-reference</span> arrives when the fragment itself mentions quining. Take the template <b>P</b>: <i>"___" when quined, yields a Tortoise's love song</i>. Whatever fills the blank, <b>P</b> talks about the sentence <b>Q</b> formed by quining that phrase. Drop <b>P</b>'s own body into the blank, and <b>Q</b> turns out to be <b>P</b> itself — without pronouns like "I" or "this sentence". Quining the caller's phrase yields <i>"YIELDS FALSEHOOD WHEN PRECEDED BY ITS QUOTATION" YIELDS FALSEHOOD WHEN PRECEDED BY ITS QUOTATION</i>: a pronoun-free Liar <span class="term">paradox</span> that makes Achilles's head spin.</p>
+      <p><b>The musical pun.</b> The title plays on Bach's <a href="https://en.wikipedia.org/wiki/Air_on_the_G_String" target="_blank" rel="noopener"><i>Air on the G String</i></a> — August Wilhelmj's 1871 C-major arrangement of the second movement of Orchestral Suite No. 3 (BWV 1068), playable on one violin string. Here, "G's string" is also Gödel's string <b>G</b>: a verbal "air" rehearsing the exact construction Chapter XIV builds inside arithmetic.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Quining workshop</h3>
+        <p class="small-note" style="margin-top:0">Pick a predicate from the dialogue (or write your own) to see how putting a phrase's quotation in front of itself builds a sentence — and when Sentence <b>P</b> locks onto itself as Sentence <b>Q</b>.</p>
+        <div class="row" id="qBtns">
+          <button class="ghost small on" data-q="0">is a sentence fragment</button>
+          <button class="ghost small" data-q="1">is composed of five words</button>
+          <button class="ghost small" data-q="2">Tortoise's love song</button>
+          <button class="ghost small" data-q="3">The phone call</button>
+        </div>
+        <div class="row">
+          <input type="text" id="qCustom" aria-label="Custom predicate to quine" placeholder="Or type a predicate, e.g. has four words" style="flex:1;min-width:170px">
+          <button class="small" id="qGo">Quine it</button>
+        </div>
+        <div class="qbox" id="qOut"></div>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--godel)"></i>Mentioned (quoted subject)</span>
+          <span><i class="sw" style="background:var(--gold)"></i>Used (active predicate)</span>
+        </div>
+        <div class="qmeta" id="qMeta"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3 style="margin-top:0">Hear the namesake: an Air in C major</h3>
+        <p class="small-note" style="margin-top:0">A short original sketch inspired by the calm, walking-bass contour of Bach's <i>Air</i> (arranged in C major as "Air on the G String"). Just as the melody floats over a steady bass, Gödel's high-level self-reference floats over ordinary arithmetic.</p>
+        <canvas id="airCanvas" height="165"></canvas>
+        <div class="legend" style="margin-top:6px">
+          <span><i class="sw" style="background:var(--bach)"></i>Singing melody ("Air")</span>
+          <span><i class="sw" style="background:var(--godel)"></i>Walking bass</span>
+        </div>
+        <div class="row">
+          <button id="airPlay" aria-label="Play Air in C major sketch">▶ Play Air sketch</button>
+          <span class="small-note">Simplified 2-voice sketch; rhythm approximate.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="intuit"><b>The idea the dialogue sets up</b>Quining turns a plain typographic copy-and-quote operation into exact self-reference, without needing a pointer word like "this". Chapter XIV now builds the arithmetic twin of quining inside <span class="term">TNT</span> and uses it to construct Gödel's undecidable sentence <b>G</b> from scratch.</div>
+</section>
+
+<div class="half"><div class="hk">Chapter XIV</div><div class="ht"><em>On Formally Undecidable Propositions of TNT and Related Systems</em></div></div>
+
+<!-- 2 -->
+<section id="s-proof-pairs">
+  <div class="sec-head"><div class="num">2</div><h2>The first big idea: proof-pairs and BlooP-checkability</h2></div>
+  <p>The chapter's title echoes Kurt Gödel's landmark 1931 paper, swapping Hofstadter's <span class="term">formal system</span> <span class="term">TNT</span> for Bertrand Russell and Alfred North Whitehead's <i>Principia Mathematica</i>. Rather than drowning in technical notation, Hofstadter opens the "oyster" of Gödel's proof to show the two pearls inside:</p>
+  <div class="words">
+    <b>Pearl 1 (Introspection via Gödel numbering):</b> Strings of TNT can be interpreted as talking about other strings of TNT — because <span class="term">Gödel numbering</span> turns rules on symbols into facts of <span class="term">number theory</span>.<br>
+    <b>Pearl 2 (Focusing via diagonalization):</b> That power of self-scrutiny can be aimed like a lens onto one single string, so that its sole subject is itself — a cousin of <span class="term">Cantor's diagonal method</span>.
+  </div>
+  <p>Hofstadter remarks that if he had to pick the deeper idea, he would choose Pearl 1 without hesitation: Gödel numbering illuminates what meaning and reference are in any symbol-manipulating system, far beyond mathematical logic.</p>
+
+  <h3 class="step-h"><span class="sn">1</span>What a proof-pair is</h3>
+  <p>In <a class="xref" href="../10-ch09-mumon-and-godel/#s-mumon">Chapter IX (page 10)</a>, we sketched <b>MUMON</b> ("<span class="code">MU</span> is a theorem of MIU") and took on trust that TNT can talk about whole <span class="term">derivations</span>. The missing bridge is the <span class="term">proof-pair</span>.</p>
+  <p>In the MIU-system (<a class="xref" href="../02-ch01-the-mu-puzzle/#s-system">Chapter I</a>), where <span class="code">M = 3</span>, <span class="code">I = 1</span>, and <span class="code">U = 0</span>, every line starts with <span class="code">3</span>, so gluing a derivation's lines end to end gives one unambiguous <span class="term">Gödel number</span> <i>m</i>. Two numbers (<i>m</i>, <i>n</i>) form a <b>MIU-proof-pair</b> when <i>m</i> codes a valid MIU derivation whose last line has Gödel number <i>n</i>. In <span class="term">austere TNT</span>, where symbols use three-digit <span class="term">codons</span> (<span class="tnt">0</span>=<span class="gn">666</span>, <span class="tnt">S</span>=<span class="gn">123</span>, <span class="tnt">=</span>=<span class="gn">111</span>, <span class="tnt">a</span>=<span class="gn">262</span>, <span class="tnt">~</span>=<span class="gn">223</span>, <span class="tnt">∀</span>=<span class="gn">626</span>, <span class="tnt">∃</span>=<span class="gn">333</span>, <span class="tnt">:</span>=<span class="gn">636</span>), Hofstadter separates consecutive derivation lines with the punctuation codon <span class="gn">611</span>. Then (<i>m</i>, <i>n</i>) is a <b>TNT-proof-pair</b> when <i>m</i> codes a valid TNT derivation ending in the string with Gödel number <i>n</i>.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Test the book's four proof-pairs</h3>
+    <p class="small-note" style="margin-top:0">Each button loads one of Hofstadter's pairs from Chapter XIV (two MIU, two TNT). Watch the bounded, step-by-step checker decode <i>m</i>, verify every line, and compare the bottom line with <i>n</i>.</p>
+    <div class="row" id="ppBtns">
+      <button class="ghost small on" data-pp="miu1">MIU 1 · m=3131131111301, n=301</button>
+      <button class="ghost small" data-pp="miu2">MIU 2 · m=31311311130, n=30</button>
+      <button class="ghost small" data-pp="tnt1">TNT 1 · book puzzle (1)</button>
+      <button class="ghost small" data-pp="tnt2">TNT 2 · book puzzle (2)</button>
+    </div>
+    <div class="pp-grid">
+      <div class="pp-box">
+        <div class="lbl-s">Candidate derivation number m</div>
+        <div class="pp-num" id="ppM"></div>
+        <div class="lbl-s" style="margin-top:10px">Target theorem number n</div>
+        <div class="pp-num" id="ppN"></div>
+        <div class="small-note" id="ppTarget" style="margin-top:6px"></div>
+      </div>
+      <div class="pp-box">
+        <div class="lbl-s">Bounded line-by-line check (BlooP algorithm)</div>
+        <ul class="pp-lines" id="ppLines"></ul>
+      </div>
+    </div>
+    <div class="pp-verdict" id="ppVerdict"></div>
+  </div>
+
+  <h3 class="step-h"><span class="sn">2</span>Why checking a proof is easy, while finding one is unbounded</h3>
+  <p>Given any pair (<i>m</i>, <i>n</i>), the checker splits <i>m</i> into a known finite number of lines, verifies that every non-<span class="term">axiom</span> follows by a rule from earlier lines, and checks whether the bottom line equals <i>n</i>. Every loop has a ceiling fixed in advance by the digits of <i>m</i>. Using <a class="xref" href="../14-ch13-bloop-and-floop-and-gloop/">Chapter XIII (page 14)</a>, that yields two foundation stones:</p>
+  <div class="intuit"><b>Fundamental Facts 1 &amp; 2</b>
+    <b>Fact 1:</b> Being a proof-pair is <span class="term">primitive recursive</span>, so a <span class="term">BlooP</span> program can always test it.<br>
+    <b>Fact 2:</b> Because it is testable in BlooP, it is represented in TNT by a formula with two <span class="term">free variables</span> — abbreviated <span class="tnt">TNT-PROOF-PAIR{a, a'}</span> (and <span class="tnt">MIU-PROOF-PAIR{a, a'}</span>).
+  </div>
+  <p>Contrast this with being a theorem-number (<span class="term">TNT-number</span> or <span class="term">MIU-number</span>): asking <i>"Does there exist ANY partner m forming a proof-pair with n?"</i> launches an open-ended search, just like the Tortoise property in Chapter XIII's Goldbach Variation (testing a pair (<i>m</i>, <i>n</i>) is bounded; hunting for some partner <i>m</i> is not).</p>
+
+  <h3 class="step-h"><span class="sn">3</span>Expressing vs. representing — and climbing the meta-ladder</h3>
+  <p>Adding one existential <span class="term">quantifier</span> <span class="tnt">∃a:</span> lets TNT talk about theoremhood. Plugging the <span class="term">numeral</span> for 30 into <span class="tnt">∃a:MIU-PROOF-PAIR{a, SSSS…SS0/a'}</span> builds <b>MUMON</b>; plugging in <span class="gn">666,111,666</span> (the Gödel number of <span class="tnt">0=0</span>) builds <b>JŌSHŪ</b>:</p>
+  <div class="worked"><span class="tnt">∃a:TNT-PROOF-PAIR{a, SSS…SSS0/a'}</span> &nbsp;<span class="small-note">(666,111,666 S's — "0=0 is a theorem of TNT")</span></div>
+  <p>Because writing hundreds of millions of <span class="tnt">S</span>'s is impossible on the page, below we write <span class="tnt">[N]</span> as informal shorthand for the TNT numeral consisting of <i>N</i> copies of <span class="tnt">S</span> followed by <span class="tnt">0</span> (not a TNT symbol itself). Plug JŌSHŪ's own Gödel number into the same slot to get <b>META-JŌSHŪ</b> ("JŌSHŪ is a theorem of TNT"), then <b>META-META-JŌSHŪ</b>, climbing arbitrarily high up the meta-ladder inside ordinary TNT.</p>
+  <p>One distinction matters sharply: <span class="term">express</span> versus <span class="term">represent</span>. The formula <span class="tnt">∃a:TNT-PROOF-PAIR{a, a'}</span> <i>expresses</i> theoremhood, yet no TNT formula can <i>represent</i> it (TNT cannot prove every true case of non-theoremhood). By contrast, <span class="tnt">TNT-PROOF-PAIR{a, a'}</span> both expresses and represents proof-pair-ness: for every specific (<i>m</i>, <i>n</i>), TNT proves the formula when the pair is valid and proves its negation when it is phony.</p>
+
+  <details class="primer">
+    <summary><span class="pm-title">Quick check: Hofstadter's three translation exercises</span><span class="pm-sub">How to translate "0=0 is not a theorem", "~0=0 is a theorem", and "~0=0 is not a theorem" into TNT</span><span class="pm-sub pm-open">Click to close</span></summary>
+    <div class="primer-body">
+      <div class="ex-item">
+        <p class="ex-q"><b>(1) "0=0 is not a theorem of TNT."</b></p>
+        <div class="ex-a">Put a negation sign <span class="tnt">~</span> in front of JŌSHŪ: <span class="tnt">~∃a:TNT-PROOF-PAIR{a, [666,111,666]/a'}</span>. (False, because <span class="tnt">0=0</span> is a theorem.)</div>
+      </div>
+      <div class="ex-item">
+        <p class="ex-q"><b>(2) "~0=0 is a theorem of TNT."</b></p>
+        <div class="ex-a">Keep <span class="tnt">∃a:</span> positive, but replace the numeral by the Gödel number of <span class="tnt">~0=0</span>, which prepends the codon <span class="gn">223</span> for <span class="tnt">~</span>: <span class="tnt">∃a:TNT-PROOF-PAIR{a, [223,666,111,666]/a'}</span>.</div>
+      </div>
+      <div class="ex-item">
+        <p class="ex-q"><b>(3) "~0=0 is not a theorem of TNT."</b></p>
+        <div class="ex-a">Both! Put <span class="tnt">~</span> in front <i>and</i> use the Gödel number of <span class="tnt">~0=0</span>: <span class="tnt">~∃a:TNT-PROOF-PAIR{a, [223,666,111,666]/a'}</span>. Keep an eye on this sentence — in section 5, it becomes TNT's own assertion that TNT is consistent.</div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- 3 -->
+<section id="s-substitution">
+  <div class="sec-head"><div class="num">3</div><h2>The second big idea: substitution and arithmoquining</h2></div>
+  <p>We now have Pearl 1: TNT can talk about whether any specific string is a theorem. What we still lack is Pearl 2: how to aim that spotlight so a string talks about <i>itself</i>. Why is that hard? Suppose you try to build a string <b>G</b> by writing its own Gödel number <i>g</i> inside it. The moment you write <i>g</i> inside the string, the string gets longer, so its Gödel number changes to a much bigger number <i>g'</i> — a hopeless chase! You can never fit a number's full numeral inside a formula whose own Gödel number is that very number.</p>
+  <p>Quining solved the same puzzle in English without chasing its tail: instead of trying to write the whole sentence inside itself, you write a <i>recipe</i> ("precede this fragment by its quotation") and apply the recipe to itself. To do the same inside TNT, Hofstadter builds a purely arithmetic version of substitution.</p>
+
+  <h3 class="step-h"><span class="sn">1</span>The substitution relation SUB{a, a', a''}</h3>
+  <p>Consider replacing every free variable in an <span class="term">open formula</span> of austere TNT by the numeral for a chosen number <i>k</i>. Take <span class="tnt">a=a</span> (Gödel number <span class="gn">262,111,262</span>) and insert 2 (<span class="tnt">SS0</span>, codons <span class="gn">123,123,666</span>): you get <span class="tnt">SS0=SS0</span>, Gödel number <span class="gn">123,123,666,111,123,123,666</span>. Checking whether three numbers <i>a</i>, <i>a'</i>, <i>a''</i> stand in this <b>substitution relationship</b> takes only bounded digit-chopping, so it is primitive recursive and represented in TNT by <span class="tnt">SUB{a, a', a''}</span>:</p>
+  <div class="worked"><span class="tnt">SUB{a, a', a''}</span> &nbsp;reads: <i>"Replacing every free variable in formula <b>a</b> by the numeral for <b>a'</b> produces formula <b>a''</b>."</i></div>
+  <p>Because <span class="tnt">SUB</span> represents the relation, <span class="tnt">SUB{[262,111,262]/a, SS0/a', [123,123,666,111,123,123,666]/a''}</span> is a TNT theorem, while <span class="tnt">SUB{SSS0/a, SS0/a', S0/a''}</span> is not.</p>
+
+  <h3 class="step-h"><span class="sn">2</span>Arithmoquining: feeding a formula its own Gödel number</h3>
+  <p>Set the first two inputs of <span class="tnt">SUB</span> equal and you get <span class="term">arithmoquining</span>: plug an open formula's own Gödel number into its free variables. Arithmoquining <span class="tnt">a=S0</span> (Gödel number <span class="gn">262,111,123,666</span>) produces <span class="tnt">SSS…SSS0=S0</span> (a false claim that 262,111,123,666 = 1); starting with <span class="tnt">~a=S0</span> yields a truth. Inside TNT, Hofstadter abbreviates <span class="tnt">SUB{a'', a'', a'}</span> as <span class="tnt">ARITHMOQUINE{a'', a'}</span> — using one number <i>a''</i> in two roles (Cantor's diagonal twist). It reads: <i>"a' is the <span class="term">arithmoquinification</span> of a''."</i></p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Substitution &amp; arithmoquining lab</h3>
+    <p class="small-note" style="margin-top:0">Inspect each formula's three-digit codons (free variables highlighted in gold), then substitute a small number or arithmoquine the formula — or test the two substitution puzzles from Chapter XIV.</p>
+    <div class="row" id="subBtns">
+      <button class="ghost small on" data-ex="a1">a=S0 (arithmoquine)</button>
+      <button class="ghost small" data-ex="na1">~a=S0 (arithmoquine)</button>
+      <button class="ghost small" data-ex="aa">a=a (insert 2)</button>
+      <button class="ghost small" data-ex="p1">Book puzzle 1: (a+a')=SSSS0</button>
+      <button class="ghost small" data-ex="p2">Book puzzle 2: ~(a·a)=a'</button>
+    </div>
+    <div class="lbl-s">Original formula &amp; codons</div>
+    <div class="codon-strip" id="subOrig"></div>
+    <div class="row">
+      <button class="small" id="subRun">Apply substitution</button>
+      <span class="small-note" id="subHint"></span>
+    </div>
+    <div class="sub-out" id="subOut"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s-g">
+  <div class="sec-head"><div class="num">4</div><h2>Building Gödel's string G — and watching TNT say "Uncle!"</h2></div>
+  <p>Remember the punchline of <i>Air on G's String</i>: quining an ordinary phrase does not produce self-reference. You have to quine a phrase that <i>itself talks about quining</i>. In TNT, the exact parallel is to arithmoquine an open formula that <i>itself talks about arithmoquining</i>. Hofstadter calls this open formula <b>G's uncle</b>:</p>
+  <div class="worked"><span class="tnt">~∃a:∃a':&lt;TNT-PROOF-PAIR{a, a'}∧ARITHMOQUINE{a'', a'}&gt;</span></div>
+  <p>Notice which variables are bound and which are free. Both <span class="tnt">a</span> and <span class="tnt">a'</span> are bound by existential quantifiers in front, leaving exactly <b>one</b> free variable: <span class="tnt">a''</span>. Like every TNT string, G's uncle has a definite Gödel number — call it <i>u</i>. Even without expanding the abbreviations, we can read off the start, middle symbol, and end of <i>u</i> directly from the codon table: <span class="gn">u = 223,333,262,636,333,262,163,636,212, …, 161, …, 213</span>.</p>
+  <p>Now take the final step: <b>arithmoquine G's uncle</b>. Boot out its sole free variable <span class="tnt">a''</span> and drop the numeral for <i>u</i> (<i>u</i> copies of <span class="tnt">S</span> followed by <span class="tnt">0</span>) in its place. What comes out is a closed sentence with no free variables at all — Gödel's sentence <b>G</b>:</p>
+  <div class="worked"><span class="tnt">~∃a:∃a':&lt;TNT-PROOF-PAIR{a, a'}∧ARITHMOQUINE{SSS…SSS0/a'', a'}&gt;</span> &nbsp;<span class="small-note">(with <i>u</i> S's)</span></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Unpack G in four stages — then test its truth</h3>
+    <p class="small-note" style="margin-top:0">Step from raw arithmetic up to meta-TNT to see how <b>G</b> names its own Gödel number without ever containing it directly, then test what happens if <b>G</b> is a theorem or a nontheorem.</p>
+    <div class="row" id="gStageBtns">
+      <button class="ghost small on" data-gs="0">Stage 1 · Literal</button>
+      <button class="ghost small" data-gs="1">Stage 2 · Collapse a'</button>
+      <button class="ghost small" data-gs="2">Stage 3 · Decode proof-pair</button>
+      <button class="ghost small" data-gs="3">Stage 4 · Recognize G</button>
+    </div>
+    <div class="gladder" id="gLadder">
+      <div class="gstage cur" data-idx="0">
+        <div class="gk">Stage 1 · Literal arithmetic reading</div>
+        <div class="gt2">"There do not exist numbers <i>a</i> and <i>a'</i> such that both (1) they form a TNT-proof-pair, and (2) <i>a'</i> is the arithmoquinification of <i>u</i>."</div>
+        <p class="gnote">Pure number theory: two quantifiers, a conjunction, and the gigantic numeral for <i>u</i>.</p>
+      </div>
+      <div class="gstage" data-idx="1">
+        <div class="gk">Stage 2 · Pin down the unique number a'</div>
+        <div class="gt2">"There is no number <i>a</i> that forms a TNT-proof-pair with the arithmoquinification of <i>u</i>."</div>
+        <p class="gnote">Because <i>u</i> is a definite open formula, its arithmoquinification is one definite number — so the only thing that can fail to exist is a proof partner <i>a</i>.</p>
+      </div>
+      <div class="gstage" data-idx="2">
+        <div class="gk">Stage 3 · Read through Gödel's code</div>
+        <div class="gt2">"The formula whose Gödel number is the arithmoquinification of <i>u</i> is not a theorem of TNT."</div>
+        <p class="gnote">No proof-pair partner means no valid derivation ends with that formula.</p>
+      </div>
+      <div class="gstage" data-idx="3">
+        <div class="gk">Stage 4 · Close the loop</div>
+        <div class="gt2">"G is not a theorem of TNT." &nbsp;(Or: "I am not a theorem of TNT.")</div>
+        <p class="gnote">How was <b>G</b> built? By arithmoquining the uncle (whose Gödel number is <i>u</i>). So <b>G</b>'s own Gödel number <i>is</i> the arithmoquinification of <i>u</i> — described indirectly by recipe rather than written out in full!</p>
+      </div>
+    </div>
+
+    <div class="lbl-s" style="margin-top:16px">Now ask: is G a theorem of TNT? (Assuming TNT proves only truths)</div>
+    <div class="row" id="gTestBtns">
+      <button class="ghost small" data-gt="thm">Suppose G IS a theorem</button>
+      <button class="ghost small" data-gt="non">Suppose G is NOT a theorem</button>
+    </div>
+    <div class="sub-out" id="gTestOut">Click either assumption above to see why TNT is forced to say "Uncle!"</div>
+  </div>
+
+  <p>How did Stage 2 sneak a huge number (the arithmoquinification of <i>u</i>) into <b>G</b> without writing its numeral? Consider Hofstadter's miniature example: <span class="tnt">~∃a:∃a':&lt;TORTOISE-PAIR{a, a'}∧TENTH-POWER{SS0/a'', a'}&gt;</span>. Because 2<sup>10</sup> = 1024 exists, this boils down to <i>"1024 lacks the Tortoise property"</i> without writing 1024 <span class="tnt">S</span>'s. One extra bound variable <span class="tnt">a'</span> lets TNT substitute a <b>description</b> of a number instead of its literal numeral.</p>
+
+  <h3>Quine's paradox and Gödel's proof, side by side</h3>
+  <p>Pause to admire how cleanly the dialogue and the chapter line up — every piece of <i>Air on G's String</i> maps one-to-one onto a piece of Chapter XIV, with one decisive swap at the very top: replacing <b>falsehood</b> by <b>nontheoremhood</b> turns a mind-bending paradox into a rock-solid theorem.</p>
+  <div class="card">
+    <table class="maptab">
+      <thead><tr><th>In <i>Air on G's String</i> (Quine)</th><th>In Chapter XIV (Gödel / TNT)</th></tr></thead>
+      <tbody>
+        <tr><td>Falsehood</td><td>Nontheoremhood in TNT</td></tr>
+        <tr><td>Quotation of a phrase</td><td>Gödel number of a TNT string</td></tr>
+        <tr><td>Preceding a predicate by a subject</td><td>Substituting a numeral into an open formula</td></tr>
+        <tr><td>Preceding a predicate by a quoted phrase</td><td>Substituting a string's Gödel number into an open formula</td></tr>
+        <tr><td><b>Quining</b> (preceding a predicate by itself in quotes)</td><td><b>Arithmoquining</b> (substituting a formula's own Gödel number into itself)</td></tr>
+        <tr><td><i>"yields falsehood when quined"</i> (predicate without subject)</td><td><b>G's uncle</b> (open formula with free variable <span class="tnt">a''</span>)</td></tr>
+        <tr><td>The quoted predicate above</td><td>The number <i>u</i> (Gödel number of G's uncle)</td></tr>
+        <tr><td><i>"yields falsehood when quined" yields falsehood when quined</i></td><td><b>G itself</b> (arithmoquinification of the uncle)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="s-second">
+  <div class="sec-head"><div class="num">5</div><h2>Gödel's Second Theorem and ω-incompleteness</h2></div>
+  <p>Because <b>G</b> is true, its negation <span class="tnt">~G</span> is false. Assuming TNT is <span class="term">consistent</span> and proves only truths, neither <b>G</b> nor <span class="tnt">~G</span> can be a theorem: <b>G</b> is <span class="term">undecidable</span> in TNT. Yet notice a curious twist from the <span class="term">Propositional Calculus</span> (<a class="xref" href="../08-ch07-the-propositional-calculus/#s-consistent">Chapter VII, page 08</a>): every string of the form <span class="tnt">&lt;P∨~P&gt;</span> is a theorem. So TNT happily proves <span class="tnt">&lt;G∨~G&gt;</span> ("either G or not-G") even though it can prove neither half on its own!</p>
+
+  <h3 class="step-h"><span class="sn">1</span>TNT cannot vouch for its own consistency</h3>
+  <p>That gap raised the defining question of <span class="term">Hilbert's program</span>: can TNT prove its own consistency? In the Propositional Calculus, a single contradiction makes <i>every</i> well-formed string a theorem, including <span class="tnt">~0=0</span>; so proving TNT consistent is equivalent to showing that <span class="tnt">~0=0</span> is not a theorem — exercise (3) from section 2:</p>
+  <div class="worked"><span class="tnt">~∃a:TNT-PROOF-PAIR{a, SSS…SSS0/a'}</span> &nbsp;<span class="small-note">(223,666,111,666 S's — TNT's "oath of consistency")</span></div>
+  <p>By <span class="term">Gödel's Second Incompleteness Theorem</span>, <b>if TNT is consistent, this oath of consistency is NOT a theorem of TNT</b> (it is a theorem only if TNT is <span class="term">inconsistent</span>!). TNT's introspection is strong at <i>expressing</i> statements about itself, yet weak at <i>proving</i> them.</p>
+
+  <h3 class="step-h"><span class="sn">2</span>Why TNT's incompleteness is specifically ω-incompleteness</h3>
+  <p>Back in <a class="xref" href="../09-ch08-typographical-number-theory/#s-reach">Chapter VIII (page 09)</a>, Hofstadter introduced <span class="term">ω-incomplete</span> systems — where an infinite "pyramidal family" of individual theorems lacks its single universal "summarizing string".</p>
+  <p>Gödel's sentence <b>G</b> exposes TNT as ω-incomplete right before our eyes. Apply TNT's Rule of Interchange (<span class="tnt">~∃a:</span> ↔ <span class="tnt">∀a:~</span>) to <b>G</b>, and you get the summarizing string:</p>
+  <div class="worked"><span class="tnt">∀a:~∃a':&lt;TNT-PROOF-PAIR{a, a'}∧ARITHMOQUINE{[u]/a'', a'}&gt;</span> &nbsp;<span class="small-note">("For every number a, a does not form a proof-pair with G's Gödel number.")</span></div>
+  <p>Because <b>G</b> follows from this string in one legal step, and <b>G</b> is not a theorem, this summarizing string cannot be a theorem either. Now look at its infinite pyramidal family — plugging in <span class="tnt">0</span>, <span class="tnt">S0</span>, <span class="tnt">SS0</span>, <span class="tnt">SSS0</span>, … one numeral at a time for <span class="tnt">a</span>:</p>
+  <div class="words">
+    <b>Case 0:</b> "0 and the arithmoquinification of <i>u</i> do not form a TNT-proof-pair."<br>
+    <b>Case 1:</b> "1 and the arithmoquinification of <i>u</i> do not form a TNT-proof-pair."<br>
+    <b>Case 2:</b> "2 and the arithmoquinification of <i>u</i> do not form a TNT-proof-pair."<br>
+    <b>Case 3, 4, 5, …:</b> and so on, for every natural number.
+  </div>
+  <p>Every single one of these individual statements is true (since <b>G</b> has no proof). More importantly, each one asks only whether <i>two specific numbers</i> form a proof-pair — and proof-pair-ness is primitive recursive, hence <b>represented</b> in TNT! Therefore, TNT proves Case 0, proves Case 1, proves Case 2, and proves every single individual case in the entire infinite pyramid — while remaining completely unable to prove the single <span class="tnt">∀a:</span> roof that summarizes them all.</p>
+</section>
+
+<!-- 6 -->
+<section id="s-supernaturals">
+  <div class="sec-head"><div class="num">6</div><h2>Plugging the hole: supernatural numbers and nonstandard arithmetic</h2></div>
+  <p>When we hit an undecidable statement in <a class="xref" href="../05-ch04-consistency-completeness-and-geometry/#s-euclid">Chapter IV (page 05)</a> — Euclid's <span class="term">parallel postulate</span> inside <span class="term">absolute geometry</span> — the system forked cleanly in two directions: add the postulate and get Euclidean geometry; add its negation and get <span class="term">non-Euclidean</span> geometry. Both extensions were internally consistent.</p>
+  <p>Now TNT has a hole of its own: <b>G</b>. So TNT can fork in two directions too:</p>
+  <ul>
+    <li><b>Standard extension (<span class="tnt">TNT + G</span>):</b> Add <b>G</b> as a new axiom. That feels completely natural, since <b>G</b> states a truth about ordinary natural numbers. (Of course, the bigger system immediately breeds a brand-new Gödel sentence <b>G'</b> of its own!)</li>
+    <li><b>Nonstandard extension (<span class="tnt">TNT + ~G</span>):</b> Add the <i>negation</i> <span class="tnt">~G</span> as a new axiom!</li>
+  </ul>
+  <p>At first blush, adding <span class="tnt">~G</span> sounds outrageous — "repugnant to the nature of the natural numbers", echoing the 18th-century geometer Girolamo Saccheri, who denied Euclid's fifth postulate and recoiled from the "repugnant" theorems he accidentally discovered instead of recognizing a new geometry. Hofstadter reminds us how mathematics grew every time people dared to add an "impossible" equation as an axiom: <span class="tnt">∃a:(a+a)=S0</span> gave us fractions (1/2); <span class="tnt">∃a:Sa=0</span> gave us negative numbers (−1); <span class="tnt">∃a:(a·a)=SS0</span> gave us irrational numbers (√2); and <span class="tnt">∃a:S(a·a)=0</span> gave us imaginary numbers (<i>i</i> = √−1). Each arrived to hoots and scornful names ("irrational", "imaginary"). Following tradition, Hofstadter calls the bizarre new numbers announced by <span class="tnt">~G</span> <span class="term">supernatural numbers</span>.</p>
+
+  <h3 class="step-h"><span class="sn">1</span>How ~G coexists with the infinite pyramid without exploding</h3>
+  <p>How can <span class="tnt">TNT + ~G</span> stay consistent when <span class="tnt">~G</span> says <i>"Some number forms a proof-pair with G's Gödel number"</i> while the infinite pyramidal family still insists <i>"0 is not it! 1 is not it! 2 is not it! …"</i>? That clash makes the system <span class="term">ω-inconsistent</span>.</p>
+  <p>Just as in geometry, the paradox disappears once we reinterpret our <span class="term">undefined terms</span>. Read <span class="tnt">∃</span> as <i>"there exists a generalized natural number"</i> and <span class="tnt">∀</span> as <i>"for all generalized natural numbers"</i> — ordinary naturals 0, 1, 2, … <b>plus</b> infinitely large supernatural numbers sitting beyond every finite numeral. Now the pyramidal family rules out only the finite numbers, while <span class="tnt">~G</span> is satisfied by a supernatural number <b>I</b> coding an infinitely long derivation of <b>G</b>.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Fork TNT: standard vs. supernatural extension</h3>
+    <p class="small-note" style="margin-top:0">Step through the finite numerals in the pyramidal family, then toggle between the two consistent extensions of TNT to see how reinterpreting <span class="tnt">∃</span> resolves the apparent clash.</p>
+    <div class="row" id="forkBtns">
+      <button class="ghost small on" data-fk="std">Extension 1 · TNT + G (standard)</button>
+      <button class="ghost small" data-fk="non">Extension 2 · TNT + ~G (supernatural)</button>
+      <button class="small" id="pyrStep">Check next finite number n</button>
+    </div>
+    <div class="pyr-strip" id="pyrStrip"></div>
+    <div class="fork-cols">
+      <div class="fork-card on-std" id="fkStd">
+        <span class="tag e">Standard world</span>
+        <h4>TNT + G</h4>
+        <p style="margin:0 0 6px;font-size:15.5px"><b>Domain of ∀, ∃:</b> Only ordinary natural numbers 0, 1, 2, 3, …</p>
+        <p style="margin:0;font-size:15px;color:var(--ink2)"><b>Verdict:</b> Every finite number fails to code a proof of G, and G itself ("no number codes a proof of G") is true. Like Euclidean geometry: matches our standard intuition.</p>
+      </div>
+      <div class="fork-card" id="fkNon">
+        <span class="tag g">Nonstandard model</span>
+        <h4>TNT + ~G</h4>
+        <p style="margin:0 0 6px;font-size:15.5px"><b>Domain of ∀, ∃:</b> Ordinary naturals <i>plus</i> infinitely large supernatural numbers (like <b>I</b>).</p>
+        <p style="margin:0;font-size:15px;color:var(--ink2)"><b>Verdict:</b> Every finite number still fails, yet the supernatural number <b>I</b> codes an infinitely long "proof" of G. No finite derivation ever proves G, so no contradiction with ~G ever occurs!</p>
+      </div>
+    </div>
+    <div class="sub-out" id="forkNote"></div>
+  </div>
+
+  <h3 class="step-h"><span class="sn">2</span>What supernatural numbers are like</h3>
+  <p>Every theorem of TNT using <span class="tnt">∀</span> now applies to all generalized naturals: addition stays commutative, 2 still has no square root, and no fractions or negatives sneak in. Yet TNT cannot express <i>"there are no infinite quantities"</i>, so infinitely large integers slip through its axioms, forming a <span class="term">nonstandard model</span> of arithmetic.</p>
+  <p>How big is the supernatural proof-number <b>I</b>? Like Abraham Lincoln's answer on how long a man's legs should be — <i>"Long enough to reach the ground"</i> — <b>I</b> is defined solely by its role (much as <i>i</i> and −<i>i</i> are defined only by squaring to −1): just big enough to code a derivation of <b>G</b>. Because humans can write only <i>finite</i> derivations, we never derive <b>G</b> in <span class="tnt">TNT + ~G</span>, so no collision with <span class="tnt">~G</span> occurs. In this world, <span class="tnt">~G</span> is true and <b>G</b> is false.</p>
+  <p>Two final twists: Hofstadter notes without proof that you can index supernaturals by integer triples yet never compute both supernatural addition and multiplication recursively at once (see the Modern view for Stanley Tennenbaum's even sharper theorem), and extending supernaturals to reals gives rigorous <span class="term">infinitesimals</span> (<i>dx</i>, <i>dy</i>) for Abraham Robinson's <span class="term">nonstandard analysis</span>.</p>
+</section>
+
+<!-- 7 -->
+<section id="s-bifurcations">
+  <div class="sec-head"><div class="num">7</div><h2>Rival theories, reality, and Hilbert's Tenth Problem</h2></div>
+  <p>Faced with rival geometries or rival number theories, a natural question flares up: <i>"Which one is really true?"</i> Hofstadter explores three answers — from a physicist, a banker, and a mathematical logician.</p>
+
+  <h3 class="step-h"><span class="sn">1</span>Physicists and bankers</h3>
+  <p><b>Physicists</b> rely on idealized, non-real models (like Hofstadter's Ph.D. crystal in a magnetic field) and work across many abstract spaces — Hilbert space, momentum space, phase space — each with its own geometry. <b>Bankers</b> need not fear that nonstandard arithmetic breaks 2 + 2 = 4: every theorem of TNT holds in every extension, and you always choose which math fits the world (whole-number addition fits coins, not merging clouds).</p>
+
+  <h3 class="step-h"><span class="sn">2</span>Metamathematicians — and a tangled hierarchy at the heart of math</h3>
+  <p>Only <b>mathematical logicians</b> cannot stay neutral about supernaturals, because number theory wears two hats (use–mention again): <i>mentioned</i> inside TNT and <i>used</i> informally to study formal systems. Ask <i>"Is ~G finitely derivable in TNT?"</i> No TNT proof settles it, yet logicians answer "no" because otherwise TNT would be ω-inconsistent and force supernaturals on us — though no disproof rules out that every consistent human arithmetic might secretly be ω-inconsistent. Choosing which fork to trust is an extramathematical judgment, revealing a <span class="term">tangled hierarchy</span> inside mathematics itself.</p>
+
+  <h3 class="step-h"><span class="sn">3</span>Hilbert's Tenth Problem and the Tortoise's trick</h3>
+  <p>The chapter closes with an extension of Gödel's theorem that ties straight back to <a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-dialogue"><i>Prelude …</i> (page 11)</a>. In 1900, David Hilbert posed <span class="term">Hilbert's Tenth Problem</span>: find one general <span class="term">algorithm</span> to decide whether any given <span class="term">Diophantine equation</span> — such as 5<i>x</i> + 13<i>y</i> − 1 = 0 or <i>a</i><sup><i>n</i></sup> + <i>b</i><sup><i>n</i></sup> − <i>c</i><sup><i>n</i></sup> = 0 (for fixed <i>n</i>) — has integer solutions.</p>
+  <p>Building on Martin Davis, Hilary Putnam, and Julia Robinson, Yuri Matiyasevich proved in 1970 that <b>no such algorithm exists</b>. For any sufficiently powerful formal number theory like TNT, there is a specific Diophantine equation equivalent to <b>G</b>: read metamathematically, it asserts <i>"I have no integer solutions."</i> Finding a solution would let you decode a TNT proof that the equation has none — the exact joke behind the Tortoise in <i>Prelude …</i> using Fermat's equation to recover Old Bach's music from molecules in the air.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">8</div><h2>Recap: the dialogue and chapter in one breath</h2></div>
+  <p class="big-idea">Quining turns quotation into self-reference; arithmoquining does the same inside arithmetic, letting TNT build a true sentence <b>G</b> it cannot prove, blocking it from proving its own consistency, and splitting arithmetic into standard and supernatural worlds.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag b">Dialogue · Quining</span><h4>Self-reference by recipe</h4><p>By distinguishing use from mention and preceding a quine-mentioning predicate by its own quotation, you build a sentence that points squarely at itself without pronouns — mirroring Escher's looping <i>Up and Down</i>.</p></div>
+    <div class="card"><span class="tag g">Proof-pairs &amp; G</span><h4>Two pearls fused</h4><p>Checking a proof-pair is primitive recursive (represented by <span class="tnt">TNT-PROOF-PAIR</span>), and substitution is too (<span class="tnt">SUB</span>). Arithmoquining G's uncle builds <b>G</b> ("I am not a theorem"), proving TNT is ω-incomplete and cannot prove its own consistency.</p></div>
+    <div class="card"><span class="tag e">Rival worlds</span><h4>Supernaturals &amp; Hilbert's 10th</h4><p>Adding <span class="tnt">~G</span> stays consistent if quantifiers range over infinitely large supernatural numbers — and Gödel's sentence even boils down to a single Diophantine equation asserting it has no integer solutions.</p></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">9</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Four threads from this chapter — machine introspection, the checking-versus-proving gap, Hilbert's Tenth Problem, and the computability of supernatural numbers — have seen major developments since 1979.</p>
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · mechanistic interpretability &amp; introspection</div>
+      <h4>Language models show fragile, real signs of introspection — far short of reliable self-proof</h4>
+      <p class="mv-then"><b>In the book:</b> TNT can express rich statements about itself, yet Gödel's Second Theorem shows its introspective power to <i>verify</i> its own soundness is sharply limited (<a class="xref" href="#s-second">section 5</a>).</p>
+      <p><b>Now:</b> Can a <span class="term">large language model</span> actually inspect its own internal states, or does it only guess plausible stories about them? In October 2025, Anthropic's <span class="term">mechanistic interpretability</span> team published <a href="https://transformer-circuits.pub/2025/introspection/" target="_blank" rel="noopener"><i>Emergent Introspective Awareness in Large Language Models</i></a> (<a href="https://arxiv.org/abs/2601.01828" target="_blank" rel="noopener">arXiv preprint, January 2026</a>; <a href="https://www.anthropic.com/research/introspection" target="_blank" rel="noopener">summary</a>). By injecting known concept vectors directly into Claude's internal activations and asking whether anything unusual was occurring, researchers found that top models (Claude Opus 4 and 4.1) could notice and identify injected concepts before mentioning them, and could check prior internal activations to distinguish their own intended words from artificially prefilled text. Yet the authors stress a crucial caveat: this introspection is highly unreliable and context-dependent, failing on most trials and still prone to confabulation.</p>
+      <p class="mv-so"><b>Why it matters:</b> Even when an AI system gains partial self-monitoring, being able to talk about one's own inner states does not guarantee trustworthy self-verification — a vivid modern echo of Hofstadter's remark about TNT's asymmetric introspection.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI &amp; Logic · formal verification</div>
+      <h4>The asymmetry between checking and proving now powers medal-winning AI mathematicians</h4>
+      <p class="mv-then"><b>In the book:</b> verifying a proof-pair is primitive recursive and mechanical (BlooP), whereas discovering a proof is an unbounded search (<a class="xref" href="#s-proof-pairs">section 2</a>).</p>
+      <p><b>Now:</b> Modern <span class="term">proof assistants</span> turn that exact asymmetry into an engine for AI reasoning. Because a formal kernel checks every step mechanically and cannot be bluffed, an AI can explore millions of candidate derivations and get an exact yes/no signal. In a <span class="term">peer-reviewed</span> November 2025 <a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener"><i>Nature</i> paper</a>, Google DeepMind detailed <b>AlphaProof</b>, a <span class="term">reinforcement learning</span> agent trained inside the Lean proof assistant that solved three of the five non-geometry problems at the 2024 International Mathematical Olympiad (combining with AlphaGeometry 2 for a silver-medal score, using multi-day test-time search). Meanwhile, Gödel's own First and Second Incompleteness Theorems have themselves been completely machine-checked step by step — notably in Lawrence Paulson's <a href="https://doi.org/10.1007/s10817-015-9322-8" target="_blank" rel="noopener">2015 Isabelle/HOL formalization</a> (<a href="https://arxiv.org/abs/2104.13792" target="_blank" rel="noopener">arXiv</a>), which even exposed subtle gaps in classic textbook proofs.</p>
+      <p class="mv-so"><b>Why it matters:</b> Hofstadter's Fundamental Fact 1 — that proof-checking is bounded and mechanical — is the reason formal verifiers can ground AI reasoning where open-ended text generation still hallucinates.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Mathematics · Hilbert's Tenth Problem</div>
+      <h4>Two independent breakthroughs extended undecidability to every number field's ring of integers</h4>
+      <p class="mv-then"><b>In the book:</b> no algorithm can decide whether a Diophantine equation has whole-number solutions, and a single Diophantine equation can encode Gödel's sentence <b>G</b> (<a class="xref" href="#s-bifurcations">section 7</a>).</p>
+      <p><b>Now:</b> For over fifty years after Matiyasevich's 1970 proof for ordinary integers, mathematicians asked whether Hilbert's Tenth Problem also fails over the rings of integers of arbitrary <span class="term">number fields</span>. Two independent, unconditional breakthroughs settled the question in 2024–2025: Peter Koymans and Carlo Pagano proved undecidability for all infinite finitely generated rings over the integers using elliptic curves and additive combinatorics (<a href="https://doi.org/10.1090/jams/1081" target="_blank" rel="noopener"><i>Journal of the American Mathematical Society</i></a>), and Levent Alpöge, Manjul Bhargava, Wei Ho, and Ari Shnidman independently proved the negative answer for the ring of integers of every number field in <a href="https://link.springer.com/article/10.1007/s00222-025-01392-3" target="_blank" rel="noopener"><i>Inventiones mathematicae</i> (December 2025)</a>. The sister question over the <i>rational</i> numbers remains open.</p>
+      <p class="mv-so"><b>Why it matters:</b> Gödelian undecidability is not a fragile quirk of ordinary integers — it reaches deep into modern algebraic number theory.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Logic · nonstandard models</div>
+      <h4>Supernatural schoolchildren cannot compute either table: Tennenbaum's theorem</h4>
+      <p class="mv-then"><b>In the book:</b> Hofstadter reports without proof that supernatural numbers can be indexed so either addition or multiplication is computable, but never both (<a class="xref" href="#s-supernaturals">section 6</a>).</p>
+      <p><b>Now:</b> Mathematical logicians know an even sharper result, proved by Stanley Tennenbaum in 1959 and now a cornerstone of model theory (see <a href="https://victoriagitman.github.io/files/introToPAModels.pdf" target="_blank" rel="noopener">Victoria Gitman's introduction to nonstandard models of arithmetic</a>): in any countable nonstandard model of full Peano arithmetic (TNT), <b>neither</b> addition <b>nor</b> multiplication can be computed by any algorithm! Only the bare ordering and successor structure can be computable; the moment you demand both axioms of arithmetic, every nonstandard model hides non-computable information inside both its plus-table and its times-table. The ordinary natural numbers 0, 1, 2, … turn out to be the <i>unique</i> computable model of arithmetic.</p>
+      <p class="mv-so"><b>Why it matters:</b> Supernatural numbers genuinely exist as consistent interpretations of TNT, yet Tennenbaum's theorem shows why no computer can ever simulate their arithmetic — anchoring our intuitive feeling that the standard natural numbers are special.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>Air on G's String</i> and Chapter XIV. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=49794848"></script>
+<script src="../assets/glossary.js?v=4cdf42af"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Quining Workshop ===== */
+const Q_PRESETS=[
+  {
+    pred:'is a sentence fragment',
+    loop:false,
+    note:'<b>Ordinary quining (no self-reference):</b> The quoted subject is a four-word fragment, and the predicate says it is a sentence fragment — which is true! Notice the whole resulting sentence is a complete sentence, not a fragment, so it talks about its quoted half rather than about itself.'
+  },
+  {
+    pred:'is composed of five words',
+    loop:false,
+    note:'<b>Partial self-reference only:</b> As the Tortoise points out, this sentence talks about the five-word phrase inside the quotes — which happens to be <i>part</i> of the sentence, not the whole ten-word sentence itself.'
+  },
+  {
+    pred:"when quined, yields a Tortoise's love song",
+    loop:true,
+    note:'<b>Exact self-reference!</b> Sentence P has the template <i>"___" when quined, yields a Tortoise\'s love song</i>, so its topic is Sentence Q = the result of quining the blank. Because the blank contains the template\'s own predicate, Sentence Q equals Sentence P itself!'
+  },
+  {
+    pred:'yields falsehood when preceded by its quotation',
+    loop:true,
+    note:'<b>Quine\'s Liar paradox (the obscene phone call):</b> Because "preceded by its quotation" means quined, Sentence Q is once again Sentence P itself — asserting its own falsehood without ever using "this sentence". True → false → true → …'
+  }
+];
+function renderQuine(pred, preset){
+  const clean=pred.trim()||'is a sentence fragment';
+  const matched=preset||Q_PRESETS.find(p=>p.pred.toLowerCase()===clean.toLowerCase())||null;
+  const up=clean.toUpperCase();
+  const isLoop=!!(matched&&matched.loop);
+  const box=$('qOut');
+  box.className='qbox'+(isLoop?' loop':'');
+  box.innerHTML=`<span class="q-men">"${esc(up)}"</span> <span class="q-use">${esc(up)}.</span>`;
+  let meta='';
+  if(matched){
+    meta=matched.note;
+  }else{
+    meta=`<b>Custom quining:</b> This sentence mentions <span class="code">"${esc(up)}"</span> and applies the predicate <span class="code">${esc(clean)}</span> to it. Check the topic: if your predicate describes the <i>result of quining</i> the quoted phrase, Sentence Q loops back to Sentence P (self-reference); if it only describes the quoted fragment, it is not self-referential.`;
+  }
+  if(isLoop) meta+=`<br><span class="qhit">Sentence Q = Sentence P (self-reference!)</span>`;
+  $('qMeta').innerHTML=meta;
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+$('qBtns').onclick=e=>{
+  const b=e.target.closest('[data-q]'); if(!b)return;
+  $('qBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  const p=Q_PRESETS[+b.dataset.q];
+  $('qCustom').value=p.pred;
+  renderQuine(p.pred,p);
+};
+$('qGo').onclick=()=>{
+  $('qBtns').querySelectorAll('button').forEach(k=>k.classList.remove('on'));
+  renderQuine($('qCustom').value,null);
+};
+$('qCustom').addEventListener('keydown',e=>{if(e.key==='Enter')$('qGo').click();});
+
+/* ===== 2. Air in C major Audio Sketch ===== */
+const AIR_VOICES=[
+  {
+    ev:toEvents([
+      [76,3],[74,1],[72,2],[71,2],[69,2],[67,2],
+      [69,2],[71,1],[72,1],[74,2],[72,2],[71,2],[72,2]
+    ]),
+    color:'var(--bach)', gain:0.19, timbre:'soft'
+  },
+  {
+    ev:toEvents([
+      [48,1],[60,1],[55,1],[59,1],[57,1],[52,1],[55,1],[59,1],
+      [53,1],[48,1],[52,1],[48,1],[53,1],[57,1],[55,1],[52,1],
+      [50,1],[57,1],[52,1],[48,1],[55,1],[43,1],[48,2]
+    ]),
+    color:'var(--godel)', gain:0.17, timbre:'soft'
+  }
+];
+function drawAir(){drawRoll($('airCanvas'),AIR_VOICES);}
+playToggle($('airPlay'),()=>{playVoices($('airCanvas'),AIR_VOICES,0.42);});
+
+/* ===== 3. Proof-Pair Checker ===== */
+const PP_DATA={
+  miu1:{
+    m:'31 · 311 · 31111 · 301',
+    n:'301',
+    target:'Target n = 301 decodes to MUI.',
+    lines:[
+      {s:'MI', ok:true, why:'Axiom of MIU'},
+      {s:'MII', ok:true, why:'Rule II (double after M) from line 1'},
+      {s:'MIIII', ok:true, why:'Rule II (double after M) from line 2'},
+      {s:'MUI', ok:true, why:'Rule III (III → U) from line 3 · matches n!'}
+    ],
+    yes:true,
+    verdict:'YES — (3131131111301, 301) is a valid MIU-proof-pair. Every line is legal and the last line equals n (301 = MUI).'
+  },
+  miu2:{
+    m:'31 · 311 · 3111 · 30',
+    n:'30',
+    target:'Target n = 30 decodes to MU.',
+    lines:[
+      {s:'MI', ok:true, why:'Axiom of MIU'},
+      {s:'MII', ok:true, why:'Rule II from line 1'},
+      {s:'MIII', ok:false, why:'ILLEGAL: no MIU rule turns MII into MIII!'},
+      {s:'MU', ok:true, why:'Rule III from line 3 (tainted by illegal line 3)'}
+    ],
+    yes:false,
+    verdict:'NO — not a MIU-proof-pair. Line 3 (311 → 3111) breaks the rules. (And by Chapter I\'s invariant, NO number m forms a MIU-proof-pair with 30.)'
+  },
+  tnt1:{
+    m:'626,262,636,223,123,262,111,666 [611] 223,123,666,111,666',
+    n:'123,666,111,666',
+    target:'Target n decodes to S0=0 ("1 = 0").',
+    lines:[
+      {s:'∀a:~Sa=0', ok:true, why:'TNT Axiom 1 ("0 is not any number\'s successor")'},
+      {s:'~S0=0', ok:true, why:'Specification (a → 0) from line 1 · legal!'},
+      {s:'Compare last line vs n', ok:false, why:'MISMATCH: last line is ~S0=0 (223,123,666,111,666) ≠ n (123,666,111,666)'}
+    ],
+    yes:false,
+    verdict:'NO — book puzzle (1) is NOT a TNT-proof-pair! The derivation coded by m is completely legal, yet its bottom line (~S0=0) does not match n (S0=0).'
+  },
+  tnt2:{
+    m:'626,262,636,223,123,262,111,666 [611] 223,333,262,636,123,262,111,666',
+    n:'223,333,262,636,123,262,111,666',
+    target:'Target n decodes to ~∃a:Sa=0 ("there is no number whose successor is 0").',
+    lines:[
+      {s:'∀a:~Sa=0', ok:true, why:'TNT Axiom 1'},
+      {s:'~∃a:Sa=0', ok:true, why:'Rule of Interchange (∀a:~ → ~∃a:) from line 1'},
+      {s:'Compare last line vs n', ok:true, why:'EXACT MATCH: bottom line equals n!'}
+    ],
+    yes:true,
+    verdict:'YES — book puzzle (2) IS a valid TNT-proof-pair! Every step is legal, and the last line matches n codon for codon.'
+  }
+};
+function renderPP(key){
+  const d=PP_DATA[key];
+  $('ppM').textContent=d.m;
+  $('ppN').textContent=d.n;
+  $('ppTarget').textContent=d.target;
+  $('ppLines').innerHTML=d.lines.map((l,i)=>
+    `<li class="${l.ok?'ok':'bad'}"><span><span class="ln">${i+1}.</span><span class="st">${esc(l.s)}</span></span><span class="why">${esc(l.why)}</span></li>`
+  ).join('');
+  const v=$('ppVerdict');
+  v.className='pp-verdict '+(d.yes?'yes':'no');
+  v.textContent=d.verdict;
+}
+$('ppBtns').onclick=e=>{
+  const b=e.target.closest('[data-pp]'); if(!b)return;
+  $('ppBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  renderPP(b.dataset.pp);
+};
+
+/* ===== 4. Substitution & Arithmoquining Lab ===== */
+const SUB_EX={
+  a1:{
+    tokens:[['a','262',1],['=','111',0],['S','123',0],['0','666',0]],
+    hint:'Free variable: a. Arithmoquining replaces a by the numeral for 262,111,123,666.',
+    btnLabel:'Arithmoquine a=S0',
+    out:`<b>Resulting formula:</b> <span class="tnt">SSS…SSS0=S0</span> (with <b>262,111,123,666</b> copies of <span class="tnt">S</span>).<br>`+
+        `<b>Resulting Gödel number (the arithmoquinification of 262,111,123,666):</b> <span class="gn">123,123,…(262,111,123,666 times)…,666,111,123,666</span>.<br>`+
+        `<b>Meaning:</b> "262,111,123,666 = 1" — a silly falsehood, yet produced completely mechanically by <span class="tnt">ARITHMOQUINE{a'', a'}</span>.`
+  },
+  na1:{
+    tokens:[['~','223',0],['a','262',1],['=','111',0],['S','123',0],['0','666',0]],
+    hint:'Free variable: a. Arithmoquining replaces a by the numeral for 223,262,111,123,666.',
+    btnLabel:'Arithmoquine ~a=S0',
+    out:`<b>Resulting formula:</b> <span class="tnt">~SSS…SSS0=S0</span> (with <b>223,262,111,123,666</b> copies of <span class="tnt">S</span>).<br>`+
+        `<b>Meaning:</b> "223,262,111,123,666 ≠ 1" — a true sentence of TNT, built by plugging the formula's own Gödel number into itself.`
+  },
+  aa:{
+    tokens:[['a','262',1],['=','111',0],['a','262',1]],
+    hint:'Free variable: a (appears twice). Insert numeral 2 (SS0 = 123,123,666).',
+    btnLabel:'Substitute 2 for a',
+    out:`<b>Resulting formula:</b> <span class="tnt">SS0=SS0</span>.<br>`+
+        `<b>Gödel number change:</b> <span class="gn">262,111,262</span> → <span class="gn">123,123,666,111,123,123,666</span>.<br>`+
+        `<b>In TNT:</b> <span class="tnt">SUB{[262,111,262]/a, SS0/a', [123,123,666,111,123,123,666]/a''}</span> is a theorem because <span class="tnt">SUB</span> represents substitution.`
+  },
+  p1:{
+    tokens:[['(','362',0],['a','262',1],['+','112',0],["a'",'262,163',1],[')','323',0],['=','111',0],['S','123',0],['S','123',0],['S','123',0],['S','123',0],['0','666',0]],
+    hint:'Book puzzle (1) from p. 451: insert 2 (SS0) for ALL free variables (both a and a\').',
+    btnLabel:'Check book puzzle (1)',
+    out:`<b>Resulting formula:</b> <span class="tnt">(SS0+SS0)=SSSS0</span> ("2 + 2 = 4").<br>`+
+        `<b>Verdict: YES!</b> Every free variable (<span class="tnt">a</span> and <span class="tnt">a'</span>) was replaced by <span class="tnt">SS0</span> (<span class="gn">123,123,666</span>), matching the book's third number <span class="gn">362,123,123,666,112,123,123,666,323,111,123,123,123,123,666</span>.`
+  },
+  p2:{
+    tokens:[['~','223',0],['(','362',0],['a','262',1],['·','236',0],['a','262',1],[')','323',0],['=','111',0],["a'",'262,163',1]],
+    hint:'Book puzzle (2) from p. 451: alleged insertion of 1 (S0) yielding ~(S0·S0)=a\'.',
+    btnLabel:'Check book puzzle (2)',
+    out:`<b>Alleged result:</b> <span class="tnt">~(S0·S0)=a'</span>.<br>`+
+        `<b>Verdict: NO!</b> Substitution must replace <i>every</i> free variable, yet <span class="tnt">a'</span> (<span class="gn">262,163</span>) at the end was left untouched instead of becoming <span class="tnt">S0</span> (<span class="gn">123,666</span>). A BlooP checker spots this immediately.`
+  }
+};
+let subCur='a1', subShown=false;
+function renderSub(){
+  const d=SUB_EX[subCur];
+  $('subOrig').innerHTML=d.tokens.map(([s,n,fv])=>
+    `<span class="cchip${fv?' fv':''}"><span class="cs">${esc(s)}</span><span class="cn">${esc(n)}</span></span>`
+  ).join('');
+  $('subRun').textContent=d.btnLabel;
+  $('subHint').textContent=d.hint;
+  $('subOut').innerHTML=subShown?d.out:`Click <b>${esc(d.btnLabel)}</b> to see the codon replacement and Gödel-number result.`;
+}
+$('subBtns').onclick=e=>{
+  const b=e.target.closest('[data-ex]'); if(!b)return;
+  subCur=b.dataset.ex; subShown=false;
+  $('subBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  renderSub();
+};
+$('subRun').onclick=()=>{subShown=true; renderSub();};
+
+/* ===== 5. G Stage Unpacker & Theorem Test ===== */
+function setGStage(idx){
+  $('gStageBtns').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===idx));
+  $('gLadder').querySelectorAll('.gstage').forEach((el,i)=>{
+    el.classList.toggle('cur',i===idx);
+    el.classList.toggle('done',i<idx);
+  });
+}
+$('gStageBtns').onclick=e=>{
+  const b=e.target.closest('[data-gs]'); if(!b)return;
+  setGStage(+b.dataset.gs);
+};
+$('gTestBtns').onclick=e=>{
+  const b=e.target.closest('[data-gt]'); if(!b)return;
+  $('gTestBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  if(b.dataset.gt==='thm'){
+    $('gTestOut').innerHTML=`<b>Contradiction!</b> If <b>G</b> is a theorem of TNT, then (since TNT proves only truths) what <b>G</b> says must be true. But <b>G</b> says <i>"G is not a theorem of TNT"</i> — so <b>G</b> would be both a theorem and not a theorem. Impossible!`;
+  }else{
+    $('gTestOut').innerHTML=`<b>Consistent — and TNT is incomplete!</b> If <b>G</b> is NOT a theorem of TNT, there is no contradiction. Better yet, <i>"G is not a theorem of TNT"</i> is exactly what <b>G</b> asserts — so <b>G is TRUE</b>, yet unprovable in TNT!`;
+  }
+};
+
+/* ===== 6. Forking TNT Explorer ===== */
+let fkCur='std', pyrCount=4;
+function renderFork(){
+  const chips=[];
+  for(let i=0;i<pyrCount;i++){
+    chips.push(`<span class="pyr-chip checked">${i} ≠ proof of G ✓</span>`);
+  }
+  chips.push(`<span class="pyr-chip">… all finite n ✓</span>`);
+  if(fkCur==='non'){
+    chips.push(`<span class="pyr-chip super">I (supernatural!) → codes proof of G</span>`);
+  }
+  $('pyrStrip').innerHTML=chips.join('');
+  $('fkStd').classList.toggle('on-std',fkCur==='std');
+  $('fkNon').classList.toggle('on-non',fkCur==='non');
+  $('forkNote').innerHTML=fkCur==='std'
+    ? `<b>Standard view (TNT + G):</b> Every finite number 0, 1, 2, …, ${pyrCount-1}, … fails to form a proof-pair with G's Gödel number, and because there are no other numbers in the universe, <b>G</b> is true.`
+    : `<b>Supernatural view (TNT + ~G):</b> Every finite number 0, 1, 2, …, ${pyrCount-1}, … still fails (TNT proves each case!). Yet the new axiom <span class="tnt">~G</span> is satisfied by an infinitely large supernatural number <b>I</b> sitting beyond every finite numeral.`;
+}
+$('forkBtns').onclick=e=>{
+  const b=e.target.closest('[data-fk]'); if(!b)return;
+  fkCur=b.dataset.fk;
+  $('forkBtns').querySelectorAll('[data-fk]').forEach(k=>k.classList.toggle('on',k===b));
+  renderFork();
+};
+$('pyrStep').onclick=()=>{
+  pyrCount=pyrCount>=9?3:pyrCount+1;
+  renderFork();
+};
+
+/* ===== Init ===== */
+function drawAll(){drawAir();}
+renderQuine(Q_PRESETS[0].pred,Q_PRESETS[0]);
+renderPP('miu1');
+renderSub();
+setGStage(0);
+renderFork();
+addEventListener('resize',()=>requestAnimationFrame(drawAll));
+document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
+if(window.ResizeObserver){
+  new ResizeObserver(()=>requestAnimationFrame(drawAll)).observe(document.querySelector('main'));
+}
+requestAnimationFrame(drawAll);
+</script>
+</body>
+</html>

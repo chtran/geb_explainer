@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GEB · English French German Suite + Chapter XII: Minds and Thoughts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<style>
+.code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
+.lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
+.cols > div{min-width:0}
+
+/* Three-language stanza sample table */
+.tri{width:100%;border-collapse:collapse;font:14.5px/1.45 Inter,sans-serif;margin:12px 0}
+.tri th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
+.tri td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top;color:var(--ink2)}
+.tri td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+@media (max-width:640px){.tri td:first-child{white-space:normal}.tri{font-size:13.5px}}
+
+/* Ladder / comparison cards */
+.ladder{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.lstep{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--godel);border-radius:10px;padding:9px 14px;font:14.5px/1.45 Inter,sans-serif;color:var(--ink2)}
+.lstep b{color:var(--ink);font-size:14px}
+.lstep.e{border-left-color:var(--escher)}
+.lstep.b{border-left-color:var(--bach)}
+.lstep.g{border-left-color:var(--gold)}
+@media (max-width:600px){.lstep{grid-template-columns:1fr;gap:2px}}
+
+/* Neighbor-cloud & ASU stats bar */
+.statbar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 6px}
+@media (max-width:640px){.statbar{grid-template-columns:1fr}}
+.stat{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:8px 12px;font:13px/1.4 Inter,sans-serif;color:var(--ink2)}
+.stat b{display:block;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+.stat .sv{font:600 14px/1.35 Inter,sans-serif;color:var(--godel)}
+.stat.e .sv{color:var(--escher)}
+.stat.b .sv{color:var(--bach)}
+.stat.g .sv{color:var(--gold)}
+
+/* Readout / caption box */
+.capbox{font:13.5px/1.5 Inter,sans-serif;color:var(--ink2);background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin-top:10px}
+.capbox b{color:var(--ink)}
+
+/* Shared-code subsystem inspector */
+.subwrap{display:grid;grid-template-columns:minmax(250px,1.15fr) 1fr;gap:18px;align-items:start}
+@media (max-width:760px){.subwrap{grid-template-columns:1fr}}
+.memlist{list-style:none;margin:8px 0 0;padding:0;font:14px/1.45 Inter,sans-serif}
+.memlist li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px dashed var(--rule);color:var(--ink2)}
+.memlist li:last-child{border-bottom:0}
+.memlist li b{color:var(--ink)}
+.pill{font:600 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:12px;white-space:nowrap;flex:none}
+.pill.sh{background:var(--godel-tint);color:var(--godel)}
+.pill.pr{background:var(--escher-tint);color:var(--escher)}
+.pill.ov{background:var(--gold-tint);color:var(--gold)}
+.pill.al{background:var(--bach-tint);color:var(--bach)}
+
+/* Two-column contrast boxes */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media (max-width:680px){.pair{grid-template-columns:1fr}}
+.pbox{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--godel);border-radius:10px;padding:12px 16px}
+.pbox.b{border-top-color:var(--bach)}
+.pbox.e{border-top-color:var(--escher)}
+.pbox h4{margin:0 0 6px;font-size:19px;font-weight:600}
+.pbox p{margin:0;font-size:16px}
+</style>
+</head>
+<body data-chapter="13-ch12-minds-and-thoughts">
+
+<header class="hero">
+  <div class="kicker">Gödel, Escher, Bach · Explainer 13 · Part II: EGB</div>
+  <h1>English French German Suite <span style="color:var(--ink2)">+</span> <em>Minds and Thoughts</em></h1>
+  <div class="geb"><span class="g">G</span><span class="e">E</span><span class="b">B</span></div>
+  <p class="lede">Three parallel translations of Lewis Carroll's nonsense poem <i>Jabberwocky</i> pose a deceptively playful riddle: if two languages cannot be matched word for word, how can two minds understand each other at all? Chapter XII answers with personal road atlases, shared brain code, an earthly "self-symbol", and a first clash with philosopher J. R. Lucas.</p>
+</header>
+
+<div class="toolbar"><div class="in">
+  <nav id="toc" aria-label="Page sections">
+    <a href="#s-dialogue">1 · The suite</a>
+    <a href="#s-mapping">2 · Mapping minds</a>
+    <a href="#s-translation">3 · Translating minds</a>
+    <a href="#s-asu">4 · Personal atlases</a>
+    <a href="#s-pathways">5 · Trips &amp; etherware</a>
+    <a href="#s-readout">6 · Reading a brain</a>
+    <a href="#s-self">7 · Subsystems &amp; self</a>
+    <a href="#s-lucas">8 · Lucas's challenge</a>
+    <a href="#s-recap">9 · Recap</a>
+    <a href="#s-modern">10 · Modern view</a>
+  </nav>
+</div></div>
+
+<main>
+
+<div class="half"><div class="hk">Dialogue</div><div class="ht"><em>English French German Suite</em></div></div>
+
+<!-- 1 -->
+<section id="s-dialogue">
+  <div class="sec-head"><div class="num">1</div><h2>Three languages, one nonsense poem, and no Achilles</h2></div>
+  <div class="cols">
+    <div>
+      <p><b>The piece.</b> For the only time in the entire book, the interlude before a chapter has no Achilles, no Tortoise, and no spoken dialogue at all. Instead, Hofstadter interleaves three parallel versions of Lewis Carroll's 1871 nonsense ballad <i>Jabberwocky</i> — stanza by stanza, switching languages after every four lines. First comes Carroll's English original; immediately after each stanza comes Frank L. Warrin's 1931 French rendering (<i>Le Jaseroque</i>); immediately after that comes Robert Scott's 1872 German rendering (<i>Der Jammerwoch</i>). A young hero heeds a warning about a fearsome monster, heads into a shadowy wood with a "vorpal" blade, slays the beast, carries its head home in triumph, and receives a joyful embrace — while the opening and closing stanzas frame the whole tale in pure, atmospheric gibberish.</p>
+      <p><b>The musical form.</b> The title nods to Johann Sebastian Bach's three keyboard <span class="term">suites</span>: the six <i>English Suites</i>, six <i>French Suites</i>, and six <i>Partitas</i> (sometimes nicknamed the German Suites). Contrasting dances — allemande, sarabande, gigue — share one <span class="term">key</span> and harmonic architecture while shifting meter, rhythm, and accent. Hofstadter treats the three translations of <i>Jabberwocky</i> the same way: three national "dances" over one narrative skeleton.</p>
+      <p><b>The hidden puzzle.</b> Ordinary translation leans on dictionaries: "sword" becomes <i>glaive</i> or <i>Schwert</i>. <i>Jabberwocky</i> strips that crutch away. Its signature words are invented <span class="term">portmanteaus</span> and coinages — <i>brillig</i>, <i>slithy</i>, <i>mimsy</i>, <i>manxome</i>, <i>galumphing</i> — with no dictionary entries at all. Warrin and Scott had to invent fresh sound-combinations sparking a matching atmosphere in a French or German ear. Subtle structural shifts creep in too: French flips into present tense for freshness, German adds a split-verb twist (<i>er an-zu-denken-fing</i>) one line after Carroll's <i>So rested he</i>, and the English <i>Tumtum tree</i> becomes the French <i>arbre Té-té</i>.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Hear the three-language Suite</h3>
+        <p class="small-note" style="margin-top:0">Just as the three <i>Jabberwocky</i> stanzas dress one story in English, French, and German rhythms, these three short D-minor sketches dress the <b>same chord progression and melodic outline</b> in three Baroque dance meters. <i>(Original two-voice sketches; rhythm simplified.)</i></p>
+        <div class="row" id="suiteBtns">
+          <button class="ghost small on" data-m="en">English · Allemande (4/4)</button>
+          <button class="ghost small" data-m="fr">French · Sarabande (3/4)</button>
+          <button class="ghost small" data-m="de">German · Gigue (lively)</button>
+        </div>
+        <canvas id="suiteCanvas" height="175" aria-label="Piano roll of the selected Baroque suite movement"></canvas>
+        <div class="legend" style="margin-top:6px">
+          <span><i class="sw" style="background:var(--bach)"></i>Upper voice (melody)</span>
+          <span><i class="sw" style="background:var(--godel)"></i>Lower voice (bass)</span>
+        </div>
+        <div class="row">
+          <button id="suitePlay">▶ Play this movement</button>
+          <span class="small-note" id="suiteNote"></span>
+        </div>
+      </div>
+
+      <table class="tri" aria-label="Sample parallel phrases across the three languages">
+        <thead><tr><th>Language</th><th>Opening flavor</th><th>Notable shift</th></tr></thead>
+        <tbody>
+          <tr><td>English (Carroll)</td><td><i>slithy toves</i>, <i>Tumtum tree</i></td><td>Past tense; archaic <i>So rested he</i></td></tr>
+          <tr><td>French (Warrin)</td><td><i>toves lubricilleux</i>, <i>arbre Té-té</i></td><td>Switched to lively present tense</td></tr>
+          <tr><td>German (Scott)</td><td><i>schlichten Toven</i>, <i>Tumtum Baum</i></td><td>Split-verb play: <i>er an-zu-denken-fing</i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="intuit"><b>The idea the suite sets up</b>If three readers laughing at <i>Jabberwocky</i> in English, French, and German are hearing wildly different words yet sharing roughly the same eerie adventure, what connects their minds? Chapter XII now asks whether minds can be mapped onto one another, how a brain's internal symbols support beliefs and dreams, and where the feeling of "I" comes from.</div>
+</section>
+
+<div class="half"><div class="hk">Chapter XII</div><div class="ht"><em>Minds and Thoughts</em></div></div>
+
+<!-- 2 -->
+<section id="s-mapping">
+  <div class="sec-head"><div class="num">2</div><h2>Can minds be mapped onto each other?</h2></div>
+  <p><a class="xref" href="../12-ch11-brains-and-thoughts/#s-symbols">Chapter XI</a> left us with a bold proposal: inside a human brain, billions of simple <span class="term">neurons</span> organize into high-level <span class="term">active symbols</span> that represent concepts and wake one another up. Now Hofstadter turns to the natural follow-up question: if two people are thinking, can we set up an <span class="term">isomorphism</span> between their two brains?</p>
+
+  <div class="step-h"><span class="sn">1</span>Three levels where you might look for a match</div>
+  <p>Before answering yes or no, you have to pick a level of description (<a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-levels">Chapter X</a>):</p>
+  <div class="ladder">
+    <div class="lstep b"><b>Neuron level</b><span><b>No match.</b> As <a class="xref" href="../12-ch11-brains-and-thoughts/#s-neurons">Chapter XI</a> showed, individual wiring varies wildly from person to person; there is no cell-for-cell map between two human brains.</span></div>
+    <div class="lstep e"><b>Suborgan level</b><span><b>Easy match, little insight.</b> Everyone has a left hemisphere, a <span class="term">visual cortex</span>, and a cerebellum — true, yet far too coarse to explain why two people understand the same joke.</span></div>
+    <div class="lstep g"><b>Symbol level</b><span><b>The real question.</b> Can we map the active symbols in one brain onto the active symbols in another — <i>and</i> match their triggering patterns, so linked symbols in Brain A correspond to linked symbols in Brain B?</span></div>
+  </div>
+
+  <div class="step-h"><span class="sn">2</span>Neither exact identity nor total isolation</div>
+  <p>An <i>exact</i> symbol-level isomorphism never exists between any two people. If it did, their thoughts would be indistinguishable — which would require indistinguishable memories, which would mean living the exact same life. Even identical twins come nowhere close. Worse still, you are not even strictly isomorphic to <i>yourself</i>! Read an essay you wrote three years ago — or even a sentence you typed five minutes ago — and wince: <i>"How awful!"</i> That tiny cringe proves your brain now no longer maps neatly onto your brain five minutes ago.</p>
+  <p>Yet the opposite extreme is equally false. Open a translation of poems scribbled in a 1400s French prison cell by François Villon — another era, another language, a man staring at the gallows — and a rush of human feeling still comes straight through. Communication routinely leaps across centuries and cultures. So human minds are neither identical copies nor sealed islands: between people who think similarly, there must be some kind of <b>partial software isomorphism</b> linking both their repertoire of symbols and their triggering patterns.</p>
+
+  <div class="step-h"><span class="sn">3</span>Why static network diagrams fall short</div>
+  <p>To picture that partial match, cognitive scientists often draw a <span class="term">semantic network</span> (Hofstadter sketches a tiny slice of his own in the book's Figure 70). Such diagrams are handy, yet Hofstadter flags two deep flaws:</p>
+  <div class="words">
+    <b>Flaw 1 — Many kinds of nearness:</b> "Dog" sits near "cat" (category), "fog" (rhyme), "bark" (sound), and "childhood pet" (memory). Plain lines cannot show which kind of nearness matters in a given moment.<br>
+    <b>Flaw 2 — Symbols are not simple on/off switches:</b> Individual neurons mostly fire or stay quiet, but an active symbol built from thousands of neurons can wake in dozens of different <i>modes</i>, steering which neighbors fire next.
+  </div>
+
+  <div class="step-h"><span class="sn">4</span>The spiderweb puzzle: local vs. global similarity</div>
+  <p>Even if colored links captured every triggering mode, a sharper question remains: <i>what makes two complex networks count as "similar"?</i> Suppose you want to tell whether two spiderwebs were spun by the same species. Matching them vertex by vertex is hopeless — no two webs ever line up that tightly — yet an expert spots the species' style at a glance. You can inspect <b>local properties</b> (average strands meeting at one junction, seen by a nearsighted observer) or <b>global properties</b> (overall silhouette, seen from afar). Which kind of resemblance links two human minds? To find out, Hofstadter turns back to <i>Jabberwocky</i>.</p>
+</section>
+
+<!-- 3 -->
+<section id="s-translation">
+  <div class="sec-head"><div class="num">3</div><h2>Translating <i>Jabberwocky</i> — and ordinary novels</h2></div>
+
+  <div class="step-h"><span class="sn">1</span>Nonsense words as pure symbol-exciters</div>
+  <p>Why did Hofstadter open this chapter with three versions of <i>Jabberwocky</i>? Because nonsense poetry exposes the exact problem of matching nodes across two non-<span class="term">isomorphic</span> networks. In ordinary prose, "table" pairs cleanly with <i>table</i> or <i>Tisch</i>. In <i>Jabberwocky</i>, the invented words have no literal referents at all — they work purely by exciting neighboring symbols in a native speaker's web. And what sits next door in English may live miles away in French or German.</p>
+  <p>Take Carroll's word <b>slithy</b>. In an English speaker's brain, it simultaneously nudges <i>slimy</i>, <i>slither</i>, <i>slippery</i>, <i>lithe</i>, and <i>sly</i>. Warrin's French choice <b>lubricilleux</b> nudges slippery, oily ideas, yet to an English ear it feels bookish and Latinate ("lubricilious") rather than earthy and Anglo-Saxon; Hofstadter wonders whether a coarser invention like <i>huilasse</i> would fit better, or whether Latin roots simply do not feel bookish inside French. Scott's German <b>schlichten</b> leans in yet another direction — plain, sleek, smooth.</p>
+  <p>The shifts go far beyond single words. Warrin switched the entire French poem into the <b>present tense</b> because French narrative feels fresher and more vivid that way, even though Carroll wrote in the past. Scott slipped a comic split-verb twist — <b>er an-zu-denken-fing</b> (roughly "he out-to-ponder set") — into a line where Carroll wrote plain English, very likely echoing Carroll's archaic word-order flip (<i>So rested he</i>) one line earlier: it corresponds, yet doesn't correspond. Carroll's <b>manxome</b>, whose crisp <i>x</i> carries rich overtones of menacing grandeur, fades slightly in German <i>manchsam</i> ("maniful") and French <i>manscant</i>. And why did Carroll's <b>Tumtum tree</b> become Warrin's <b>arbre Té-té</b>? Hofstadter mischievously leaves that as a puzzle for the reader (Warrin traded an English baby-talk reduplication for a playful French sound-echo).</p>
+
+  <div class="card" id="jabLab">
+    <h3 style="margin-top:0">Explore how translations spark different symbol neighborhoods</h3>
+    <p class="small-note" style="margin-top:0">Pick one of Hofstadter's four translation cases, then switch languages (or translators). Notice how the shared <b>core idea</b> stays in the center while the surrounding sparked symbols change color and flavor. <i>(Illustrative semantic neighborhoods based on Hofstadter's discussion.)</i></p>
+    <div class="row" id="jabCaseBtns">
+      <button class="ghost small on" data-c="slithy">slithy</button>
+      <button class="ghost small" data-c="tumtum">Tumtum tree</button>
+      <button class="ghost small" data-c="manxome">manxome</button>
+      <button class="ghost small" data-c="pereulok">S. Pereulok (Dostoevsky)</button>
+    </div>
+    <div class="row" id="jabVarBtns"></div>
+    <canvas id="jabCanvas" height="240" aria-label="Semantic neighborhood diagram for the selected translation"></canvas>
+    <div class="legend" style="margin-top:8px">
+      <span><i class="sw" style="background:var(--gold)"></i>Prompt word</span>
+      <span><i class="sw" style="background:var(--godel)"></i>Shared core meaning / mood</span>
+      <span><i class="sw" style="background:var(--escher)"></i>Sound / wordplay spark</span>
+      <span><i class="sw" style="background:var(--bach)"></i>Cultural / register shift</span>
+    </div>
+    <div class="capbox" id="jabCap"></div>
+  </div>
+
+  <div class="step-h"><span class="sn">2</span>The same trap hides in ordinary novels</div>
+  <p>You might think this headache only hits nonsense verse. Not so. Imagine translating a Russian novel and hitting a sentence that literally says, <i>"She had a bowl of borscht."</i> Worried that English readers won't recognize borscht, you substitute its cultural counterpart: <i>"She had a bowl of Campbell's soup."</i> Absurd — yet Hofstadter found a real-life version of that exact dilemma in the very first sentence of Fyodor Dostoevsky's <i>Crime and Punishment</i>.</p>
+  <p>Dostoevsky's Russian original opens on a street named <b>S. Pereulok</b> — a deliberate initial masking a real St. Petersburg lane, <i>Stoliarny Pereulok</i>, so readers would feel realism without taking crime addresses literally. Checking three English paperbacks, Hofstadter found three totally different strategies:</p>
+  <div class="ladder">
+    <div class="lstep"><b>"S. Place"</b><span>Preserves Dostoevsky's cryptic initial. When Hofstadter read a similar version in high school, those one-letter street names gave him an eerie sense of missing something — convincing him all Russian novels were strange.</span></div>
+    <div class="lstep e"><b>"Stoliarny Place"</b><span>Drops the mystery and hands modern readers the full scholarly street name, assuming English readers won't know whether it is real or invented anyway.</span></div>
+    <div class="lstep b"><b>"Carpenter's Lane"</b><span>Translates the root <i>stoliar</i> ("carpenter") literally into English — accidentally teleporting the scene out of St. Petersburg and into Dickens's London. Push that logic to the limit, Hofstadter jokes, and the "best English translation" of Dostoevsky would just be a novel by Charles Dickens!</span></div>
+  </div>
+  <p>And that is just the first sentence! Later in the novel, a German landlady shouts in broken, German-accented Russian — how do you carry <i>that</i> double accent into English? Slang poses the same tightrope: swap in local idioms and you risk a "Campbell's soup" blunder; translate word for word and you inject an artificial strangeness that Russian readers never felt.</p>
+
+  <div class="step-h"><span class="sn">3</span>Warren Weaver's machine-translation remark</div>
+  <p>These tangles cast a revealing light on a famous late-1940s remark by Warren Weaver, one of the pioneers of computer translation: when looking at an article in Russian, Weaver quipped, he told himself it was really written in English, merely coded in strange symbols waiting to be decoded. Taken literally, <i>Jabberwocky</i> and Dostoevsky blow that claim apart. Yet Hofstadter treats Weaver's quip generously: it is a provocative way of claiming that underneath different languages lies a roughly shared, objective core of meaning — a <span class="term">quasi-isomorphism</span> across minds. To see what that partial match actually looks like, Hofstadter invents his most memorable analogy of the chapter.</p>
+</section>
+
+<!-- 4 -->
+<section id="s-asu">
+  <div class="sec-head"><div class="num">4</div><h2>Personal atlases (ASUs): centrality, language, and culture</h2></div>
+
+  <div class="step-h"><span class="sn">1</span>Building your own "Alternative Structure of the Union"</div>
+  <p>Inspired by Marvin Minsky's ideas on mental "frames", Hofstadter proposes a geographical fantasy. You receive a blank atlas of the United States with every natural feature premarked — coastlines, rivers, lakes, mountain chains — and zero printed labels. Using only your memory, you must fill in every state border, time zone, city, town, interstate, county road, park, and airport. Where memory runs dry (rural Arkansas, small towns in Montana), you invent plausible town names and backroads to capture the local flavor. Months later, a neat cartographer letters your personal <span class="term">ASU</span> — accurate around your hometown and travel spots, invented everywhere else.</p>
+
+  <div class="step-h"><span class="sn">2</span>The surprise reversal</div>
+  <p>The moment you finish, your imaginary country magically materializes and you are teleported inside it! A cheerful committee hands you your favorite car for an all-expense-paid road trip — along with a <i>real USA road atlas</i> to navigate. Stick to major interstates between New York, Chicago, and San Francisco, and you cross the continent smoothly. Turn onto rural backroads in New Mexico or Arkansas, and locals have never heard of your map's towns, routes twist the wrong way, and booming local cities are missing from your atlas or off in population by a factor of ten.</p>
+
+  <div class="step-h"><span class="sn">3</span>Neither local nor global — it is centrality that aligns minds</div>
+  <p>Return to the spiderweb puzzle from <a class="xref" href="#s-mapping">section 2</a>. Is the match between your ASU and the real USA "local" or "global"? Neither! In both New Yorks, agreement can reach down to Fifth Avenue and Times Square, yet across all of Montana not a single town may match. What predicts overlap is <b>centrality</b>: how vital a city or highway is to travel and communication.</p>
+  <p>And what makes alignment possible at all is <b>shared external geology</b>. Because everyone starts from the same coastlines, Mississippi River, Great Lakes, and Rockies, separate ASUs share reliable anchors. If you describe a trip from <i>Horsemilk</i> to <i>Janzo</i> (or <i>Kankakee</i> to <i>Fruto</i>), I can still plot an analogous route on my map as long as you orient me relative to shared hubs like Chicago or Atlanta. Give one person blank France and another blank Germany, and nothing could ever line up.</p>
+  <p>In brains, cities stand for <span class="term">active symbols</span> (spread-out neural webs, not tiny dots) and roads stand for triggering pathways. Because every human lives in the same physical world, a huge core of our symbol network is universal — obvious only when you compare yourself to a stone, a car, or an ant. Occasionally someone lacks a core landmark — as if Chicago were missing from their ASU (never having heard of elephants, or not knowing Earth is round) — stalling broad talk, even if you still share a hyper-detailed pocket like dominoes expertise (matching down to every gravel lane in one corner of North Dakota).</p>
+
+  <div class="step-h"><span class="sn">4</span>How much do language and culture channel thought?</div>
+  <p>Now return to our English, French, and German readers of <i>Jabberwocky</i>. Despite speaking different native tongues, their core symbol maps match closely because all three live in the same physical world. So what separates someone who merely gets by in a second language from a truly fluent speaker? Hofstadter highlights two layers above basic vocabulary:</p>
+  <div class="pair">
+    <div class="pbox">
+      <h4>1 · Natural word frequencies</h4>
+      <p>Non-native speakers often pick up textbook or literary words that carry the right meaning yet sit far below everyday frequency — saying <i>"fetch"</i> instead of <i>"get"</i>, or <i>"quite"</i> instead of <i>"very"</i>. The message lands, but with a faint alien ring.</p>
+    </div>
+    <div class="pbox e">
+      <h4>2 · Cultural associations</h4>
+      <p>Above word choice sits a deep web of shared history, stories, religion, and technology — for example, speaking modern Hebrew with full fluency requires knowing the Bible in Hebrew, because biblical phrases echo beneath everyday speech.</p>
+    </div>
+  </div>
+  <p>Even so, Hofstadter cautions against exaggerating how rigidly a native language molds thought. French speakers naturally separate <i>chaise</i> (straight chair) from <i>fauteuil</i> (armchair), where English speakers often say "chair" for both — yet that is no different from rural Americans separating a <i>pickup</i> from a <i>truck</i> while city dwellers call both "truck". It is lived culture and subculture, not grammar alone, that carves up those everyday distinctions.</p>
+</section>
+
+<!-- 5 -->
+<section id="s-pathways">
+  <div class="sec-head"><div class="num">5</div><h2>Trips as thoughts — and comparing programs ("etherware")</h2></div>
+
+  <div class="step-h"><span class="sn">1</span>Thoughts are trips; chunking builds new cities</div>
+  <p>Quietly, the ASU analogy has been showing us what a <i>thought</i> is: a thought is a <b>trip</b> across the map, passing through a sequence of cities (awakened symbols) along connecting roads. One quirk makes brains richer than ordinary geography: when a mental trip happens often enough, <span class="term">chunking</span> fuses the whole journey into a single new city! That is why an adult's ASU contains not only elementary cities like "grass", "house", and "car", but also newly built conceptual cities like "<span class="term">crab canon</span>", "<span class="term">palindrome</span>", and "ASU".</p>
+
+  <div class="step-h"><span class="sn">2</span>Knowledge, beliefs, and preposterous pathways</div>
+  <p>If any city can be reached from any other city via some winding sequence of roads, can a brain think literally anything? In one sense, yes — yet we sharply separate rock-solid knowledge from passing fancies or wild dreams. On the ASU map, the difference lies in <b>which kind of pathway</b> a thought follows:</p>
+  <div class="ladder">
+    <div class="lstep"><b>Knowledge</b><span>Well-worn, reliable interstates taken over and over — covering both facts (<span class="term">declarative knowledge</span>) and skills (<span class="term">procedural knowledge</span>).</span></div>
+    <div class="lstep e"><b>Beliefs</b><span>Reliable routes as well, though slightly easier to reroute if new evidence washes out a bridge or heavy fog rolls in.</span></div>
+    <div class="lstep b"><b>Fancies, lies &amp; dreams</b><span>Preposterous detours — like driving from New York City to Newark via Bangor, Maine and Lubbock, Texas. Possible to follow if led by the hand, yet never stock everyday routes.</span></div>
+  </div>
+  <p>Notice Hofstadter's delightful corollary: <b>every absurd thought or dream is built, piece by piece, out of ordinary beliefs and knowledge!</b> Even the craziest itinerary breaks down into short, sensible road stretches from one town to the next. That is why even our wildest fantasies stay grounded in experiences we have actually had, and why dreams make complete sense <i>locally</i> — moment by moment — even as they wander nonsensically on a global scale.</p>
+
+  <div class="card" id="asuLab">
+    <h3 style="margin-top:0">Compare two ASUs &amp; trace a thought-trip</h3>
+    <p class="small-note" style="margin-top:0">Switch map overlays to see how two people's personal atlases align on major shared hubs (anchored by the same coastlines, Rockies, and Mississippi) while inventing different rural backroads. Then trace a <b>Knowledge</b>, <b>Belief</b>, or <b>Fancy / Dream</b> route across the map. <i>(Schematic diagram.)</i></p>
+    <div class="row" id="asuViewBtns">
+      <button class="ghost small on" data-v="both">Compare Both ASUs</button>
+      <button class="ghost small" data-v="a">Person A (grew up Midwest)</button>
+      <button class="ghost small" data-v="b">Person B (grew up West Coast)</button>
+    </div>
+    <div class="row" id="asuTripBtns">
+      <button class="ghost small on" data-t="none">No trip</button>
+      <button class="ghost small" data-t="know">Knowledge (reliable highway)</button>
+      <button class="ghost small" data-t="belief">Belief (alternate route)</button>
+      <button class="ghost small" data-t="dream">Fancy / Dream (NYC → Newark detour)</button>
+    </div>
+    <canvas id="asuCanvas" height="275" aria-label="Interactive comparison of two personal US atlases and thought-trip pathways"></canvas>
+    <div class="legend" style="margin-top:8px">
+      <span><i class="sw" style="background:var(--gold)"></i>Shared major hubs (all ASUs)</span>
+      <span><i class="sw" style="background:var(--godel)"></i>Person A's private towns</span>
+      <span><i class="sw" style="background:var(--escher)"></i>Person B's private towns</span>
+      <span><i class="sw" style="background:var(--bach)"></i>Active thought-trip</span>
+    </div>
+    <div class="statbar">
+      <div class="stat g"><b>Hub overlap</b><span class="sv" id="asuStatHub">6 of 6 major hubs shared</span></div>
+      <div class="stat"><b>Route resistance</b><span class="sv" id="asuStatRes">—</span></div>
+      <div class="stat e"><b>Local vs. global sense</b><span class="sv" id="asuStatSense">Shared anchors orient both maps</span></div>
+    </div>
+    <div class="capbox" id="asuCap"></div>
+  </div>
+
+  <div class="step-h"><span class="sn">3</span>Comparing computer programs: lifting out the "etherware"</div>
+  <p>What works for human languages and minds also works for computers. Suppose two programmers write programs for completely different machines, and you want to know whether both programs do the same job. One wrote in <span class="term">machine language</span> on a computer with 16-<span class="term">bit</span> <span class="term">words</span> and no <span class="term">stack</span> instructions; the other wrote in a <span class="term">compiler language</span> for a 36-bit machine with built-in <span class="term">push</span> and <span class="term">pop</span>. Even if you compile the second program down to bits, comparing the two raw listings is hopeless — you are standing far too close.</p>
+  <p>Even if both wrote in high-level languages — say one in compact mathematical APL and the other in Algol or <span class="term">LISP</span> — you still cannot match them line by line. You must step back, chunk the code in your mind, and extract the abstract conceptual skeleton behind both implementations. Hofstadter coins a witty word for that layer: neither <span class="term">hardware</span> nor <span class="term">software</span>, you are comparing <span class="term">etherware</span>.</p>
+  <p>Early programmers actually performed this reverse translation by hand whenever a buggy program crashed and spat out a raw <span class="term">memory dump</span>. Poring over pages of raw numbers for hours, a skilled programmer acted like a <span class="term">compiler</span> running backwards — lifting bits back up into chunks until the program's high-level purpose snapped into focus: <i>"This translates Russian novels"</i> or <i>"This composes an eight-voice fugue."</i> That raises the boldest question yet: could someone do the same thing to a human brain?</p>
+</section>
+
+<!-- 6 -->
+<section id="s-readout">
+  <div class="sec-head"><div class="num">6</div><h2>Could a "Neuroneater" read a brain state?</h2></div>
+  <p>In <a class="xref" href="../12-ch11-brains-and-thoughts/#s-dialogue"><i>… Ant Fugue</i> (page 12)</a>, Dr. Anteater claimed he could read Aunt Hillary's thoughts straight from the scurryings of her ants. Could some superbeing — a "Neuroneater" — look down at our firing neurons, chunk what it sees, and produce an objective readout of our thoughts and beliefs?</p>
+
+  <div class="step-h"><span class="sn">1</span>Self-chunking proves a high-level description exists</div>
+  <p>Hofstadter's first answer is <b>yes, in principle</b> — because <i>we already do it to ourselves!</i> At any moment, you can describe your own active thoughts in chunked, non-neural English. And if someone asks about a dormant topic you weren't thinking about a second ago, you wake that quiet region almost instantly and report a belief — while coming back with zero information about which neurons fired or where in your skull they live. Unlike the programmer manually decoding a memory dump bit by bit, your brain chunks itself effortlessly. So there really is a high-level description there to be read.</p>
+
+  <div class="step-h"><span class="sn">2</span>Four reasons a brain readout can only be conditional and probabilistic</div>
+  <p>Yet Hofstadter warns that even a godlike Neuroneater would not hand you a neat, fixed encyclopedia of "everything this person believes". Four stubborn obstacles stand in the way:</p>
+  <div class="ladder">
+    <div class="lstep"><b>1 · Resistance, not prohibition</b><span>A brain never strictly forbids any pathway — you can easily picture an upside-down dog flying through the air with a cigar, or two giant fried eggs colliding on a freeway. A brain state only encodes <i>how much resistance</i> each route offers.</span></div>
+    <div class="lstep e"><b>2 · Circumstances pick the route</b><span>Just as a map shows both a northern and a southern highway from San Francisco to New York without telling you which you will drive next year, a brain holds rival pathways — and <i>external circumstances</i> decide which one fires. Recall the Crab in <a class="xref" href="../11-ch10-levels-of-description-and-computer-systems/#s-dialogue"><i>Prelude …</i> (page 11)</a>: numb to a familiar Bach piece alone, yet thrilled beside an enthusiastic newcomer. We are all bundles of contradictions, hanging together by showing one side at a time.</span></div>
+    <div class="lstep g"><b>3 · Chunked context means probabilities</b><span>Since you cannot list every future circumstance atom by atom, you must describe circumstances at a chunked level too — which immediately rules out exact <span class="term">determinism</span>. A brain readout becomes a <b>probabilistic catalogue</b> ("under roughly these conditions, these beliefs are likely to wake"). Listing someone's beliefs without context, Hofstadter jokes, is as silly as listing a single person's "potential children" without mentioning the other parent.</span></div>
+    <div class="lstep b"><b>4 · Infinitely many dormant symbols</b><span>New concepts can always be forged from old ones. Calling every unformed idea a "dormant symbol" stretches the word past breaking — like imagining all the "dormant dreams" sitting in your skull while you're awake. There is no <span class="term">decision procedure</span> that cleanly divides potentially dreamable themes from undreamable ones.</span></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="s-self">
+  <div class="sec-head"><div class="num">7</div><h2>Subsystems, shared code, and the self-symbol</h2></div>
+
+  <div class="step-h"><span class="sn">1</span>The "who is watching?" objection</div>
+  <p>A natural protest rises up: <i>"Active symbols triggering one another are fine — but unless someone perceives all that firing, where is consciousness?"</i> Hofstadter rejects the <span class="term">soulist</span> shortcut and offers a stark alternative: <b>stop right at the symbol level</b>. Consciousness is not an outside spectator; it arises when a symbol network grows rich enough to monitor itself.</p>
+
+  <div class="step-h"><span class="sn">2</span>Overgrown symbols become subsystems</div>
+  <p>When a symbol grows so elaborate that its internal subsymbols trigger one another autonomously, Hofstadter places it on a new level and calls it a <span class="term">subsystem</span>. There is no sharp border between a symbol and a subsystem, nor a sealed wall around it — yet once awakened, a subsystem can run almost on its own. Two can even run in parallel: Hofstadter describes catching two different melodies playing in separate compartments of his mind, oblivious to each other, until both send chunked reports to his <span class="term">self-symbol</span> and "he" notices the tug-of-war.</p>
+
+  <div class="step-h"><span class="sn">3</span>Friend-subsystems and shared code</div>
+  <p>Intimate friends also grow into subsystems inside your brain — your chunked model of their mind. Rather than duplicating every concept (a second "mountain", a second "snow"), your brain uses a trick from <span class="term">timesharing</span> computers: <span class="term">shared code</span> (also called <span class="term">reentrant code</span>). Just as two programs can run the same instructions under different <span class="term">interpreters</span>, your friend-subsystem borrows your existing symbols under a new context. Discussing Central Asia's Tien Shan range with a friend who once loved hiking in the Alps, your friend-subsystem activates your <b>"mountain"</b> symbol while shifting your <span class="term">default options</span> from your own memories to your memories of <i>his</i> Alps hike — anchored on <span class="term">primordial concepts</span> you safely assume he shares. Once mutual friends enter a tangled story, nested models ("my image of his image of mine…") quickly outgrow pure <span class="term">recursion</span> into messy symbol amalgams.</p>
+
+  <div class="card" id="subLab">
+    <h3 style="margin-top:0">Shared code: one "mountain" symbol under two subsystems</h3>
+    <p class="small-note" style="margin-top:0">Switch which subsystem drives your brain's single <b>"mountain"</b> symbol while imagining the Tien Shan range — or trigger two parallel melody subsystems to see how they report to your <b>Self-symbol</b>.</p>
+    <div class="row" id="subBtns">
+      <button class="ghost small on" data-s="self">Your Self-subsystem</button>
+      <button class="ghost small" data-s="friend">Friend-subsystem (Alps hiker)</button>
+      <button class="ghost small" data-s="melody">Two parallel melody subsystems</button>
+    </div>
+    <div class="subwrap">
+      <canvas id="subCanvas" height="230" aria-label="Diagram of subsystems sharing the mountain symbol or reporting to the self-symbol"></canvas>
+      <div>
+        <div class="lbl-s" id="subTitle">Active interpreter: Your Self-subsystem</div>
+        <ul class="memlist" id="subList"></ul>
+      </div>
+    </div>
+    <div class="capbox" id="subCap"></div>
+  </div>
+
+  <div class="step-h"><span class="sn">4</span>Escher's "spiritualist medium" — and why a self-symbol is inevitable</div>
+  <p>If autonomous "subbrains" sound far-fetched, Hofstadter quotes printmaker M. C. Escher describing how he drew his interlocking tilings: Escher felt like a <i>spiritualist medium</i> bossed around by stubborn creatures who chose their own shapes and ignored his critical judgment. Yet Hofstadter points out that those stubborn artistic subsystems were forged by Escher's own decades of practice — they aren't alien invaders separate from Escher; they <i>are</i> a vital part of Escher the whole artist.</p>
+  <p>Finally, why must a brain develop a <b>self-symbol</b> at all? Because every sensory signal — sight, sound, touch, hunger — arrives centered on one small physical body moving through space. A symbol web trying to mirror the surrounding world without a symbol for its own host organism would have a gaping hole right at the center of the map. Because that body plays a larger role in every event than any other object, its symbol inevitably swells into a master subsystem. Constantly communicating with the rest of the brain, it tracks which symbols are active and how — building <b>symbols for symbols, and symbols for the actions of symbols</b>. Nothing magical enters the picture; yet, as Marvin Minsky argued in <i>"Matter, Mind, and Models"</i>, a computer program with this self-monitoring architecture would naturally say the exact things humans say — insisting it has free will and cannot be reduced to the sum of its parts.</p>
+</section>
+
+<!-- 8 -->
+<section id="s-lucas">
+  <div class="sec-head"><div class="num">8</div><h2>Our first encounter with J. R. Lucas</h2></div>
+  <p>Chapter XII ends with a deliberate jolt: Hofstadter hands the microphone to someone who mixes the exact same ingredients — consciousness, self-reflection, Gödel, and Turing — and arrives at the <i>opposite</i> conclusion. In 1961, Oxford philosopher J. R. Lucas (unrelated to the <span class="term">Lucas numbers</span> from <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-g">Chapter V</a>) published a famous essay, <i>"Minds, Machines, and Gödel"</i>, arguing that no <span class="term">Turing machine</span> can ever equal a human mind.</p>
+
+  <div class="step-h"><span class="sn">1</span>Unity of consciousness vs. adding a new machine part</div>
+  <p>Lucas starts from the dizzying mirror of self-awareness: if a conscious person knows something, they also know that they know it, and know that they know that they know it — on and on as far as anyone bothers to ask. Why isn't that a vicious infinite regress? Because, Lucas argues, the questions peter out as pointless before the answers do: we treat a conscious being as an indivisible <b>unity</b>, not a tower of separate "selves" and "super-selves".</p>
+  <p>From that unity, Lucas springs his Gödelian trap. Remember <span class="term">Gödel's sentence G</span> (<a class="xref" href="../01-introduction/">Introduction</a>, <a class="xref" href="../10-ch09-mumon-and-godel/#s-g">Chapter IX</a>): any <span class="term">consistent</span> <span class="term">formal system</span> rich enough for arithmetic has a true sentence it cannot prove. Lucas claims a conscious mind can always step back, inspect its own rules, and see the truth of its own Gödel sentence — <i>without</i> bolting on an extra module. A machine, he argues, can only "consider" its own performance by adding a new part, which turns it into a <i>different</i> machine (with its own new blind spot).</p>
+
+  <div class="step-h"><span class="sn">2</span>Turing's fission pile — and Lucas's bold twist</div>
+  <p>Lucas then tackles Alan Turing's famous counter-image: a nuclear fission pile. Below a critical size, a pile sits dull and inert; cross the threshold, and a chain reaction ignites. Perhaps brains and machines work the same way: simple machines are sub-critical, giving only stodgy, predictable stock replies, while a sufficiently complex machine could cross into <span class="term">super-critical</span> territory and scintillate with ideas of its own.</p>
+  <p>Surprisingly, Lucas grants that such complexity might indeed create a qualitative leap — and then flips the argument on its head! For a <span class="term">mechanist</span>, he says, a "machine" must operate strictly by mechanical principles understandable from its parts and starting state. If engineers ever built a vast contraption of valves and relays so intricate that it could no longer be predicted from its parts — and even answered every Gödel question correctly — it would <b>cease to be a machine</b> "within the meaning of the act". We would not have reduced minds to machines; we would simply have discovered a second way to bring new minds into the world alongside bearing children.</p>
+
+  <div class="intuit"><b>Why Hofstadter leaves Lucas unanswered for now</b>In two dizzying pages, Lucas collides Lewis Carroll, Gödel, Turing, AI, <span class="term">holism</span>, and <span class="term">reductionism</span>. Hofstadter does not rebut him here — instead, he treats Lucas's passage as a signpost for Part II's climax. To test Lucas's claim rigorously, we first need the exact machinery of computing (Chapter XIII), Gödel's full proof (Chapter XIV), and what it really means to "jump out of the system" (Chapter XV and Chapter XVII).</div>
+</section>
+
+<!-- 9 -->
+<section id="s-recap">
+  <div class="sec-head"><div class="num">9</div><h2>One-breath recap</h2></div>
+  <p class="big-idea">No two minds match neuron for neuron or word for word — yet because we share one physical world, our personal concept atlases align on central hubs, let us borrow our own shared code to step into a friend's shoes, and grow an earthly self-symbol that watches the rest of the mind at work.</p>
+</section>
+
+<!-- 10 -->
+<section id="s-modern">
+  <div class="sec-head"><div class="num">10</div><h2>Modern view: what we know now</h2></div>
+  <p class="mv-asof">As of December 2026</p>
+  <p>Half a century after Hofstadter drew personal road atlases and wondered whether minds share an underlying "etherware", interpretability in AI and brain-decoding in neuroscience have turned his thought experiments into laboratory measurements.</p>
+
+  <div class="mv">
+    <div class="mv-card">
+      <div class="mv-k">AI · multilingual circuits</div>
+      <h4>Large language models route English, French, and Chinese through a shared conceptual core</h4>
+      <p class="mv-then"><b>In the book:</b> translating <i>Jabberwocky</i> across English, French, and German shows that surface words don't match one-to-one, yet a shared conceptual "etherware" still links readers (<a class="xref" href="#s-translation">section 3</a>, <a class="xref" href="#s-pathways">section 5</a>).</p>
+      <p><b>Now:</b> In March 2025, Anthropic's <span class="term">mechanistic interpretability</span> team used <span class="term">attribution graphs</span> to trace <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html" target="_blank" rel="noopener">how Claude 3.5 Haiku processes prompts in multiple languages</a> — such as asking for the opposite of "small" in English, French, and Chinese. Early layers fire language-specific <span class="term">features</span>, middle layers converge onto shared, language-independent conceptual features (more prominently than in smaller models), and late layers translate back out into the target language — though English remains mechanistically privileged as a default. The authors add an important caveat: their microscope yields clear explanations on only about a quarter of prompts tried, capturing a fraction of the model's full machinery.</p>
+      <p class="mv-so"><b>Why it matters:</b> Modern <span class="term">large language models</span> spontaneously build something strikingly close to Hofstadter's two-layer picture: language-specific surface neighborhoods wired into a shared conceptual core.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI · representational alignment</div>
+      <h4>Vision and language models are converging toward one shared map of reality</h4>
+      <p class="mv-then"><b>In the book:</b> separate personal ASUs agree on major hubs because everyone starts from the same external physical world (<a class="xref" href="#s-asu">section 4</a>).</p>
+      <p><b>Now:</b> In an ICML 2024 position paper (<a href="https://proceedings.mlr.press/v235/huh24a.html" target="_blank" rel="noopener"><i>The Platonic Representation Hypothesis</i></a>; <a href="https://arxiv.org/abs/2405.07987" target="_blank" rel="noopener">preprint</a>), MIT researchers Minyoung Huh, Brian Cheung, Tongzhou Wang, and Phillip Isola showed that as <span class="term">neural networks</span> grow larger and more capable — even across different architectures and completely different modalities like vision versus text — their internal similarity spaces grow steadily more aligned. Their explanation echoes Hofstadter's geological anchors: diverse systems trained to predict observations of the same physical world are pressured toward one shared statistical model of reality, though the authors carefully note counterexamples and tasks where representations still diverge.</p>
+      <p class="mv-so"><b>Why it matters:</b> Shared external reality acts like Hofstadter's premarked coastlines and mountain ranges, pulling even alien artificial "minds" toward a partial isomorphism.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">Neuroscience · cross-brain decoding</div>
+      <h4>Brain decoders now align semantic maps across different people using silent movies</h4>
+      <p class="mv-then"><b>In the book:</b> a "Neuroneater" could in principle read a brain's chunked thoughts, yet individual brains aren't wired identically and readouts depend heavily on context (<a class="xref" href="#s-readout">section 6</a>).</p>
+      <p><b>Now:</b> In May 2023, Jerry Tang, Alexander Huth, and colleagues reported in <i>Nature Neuroscience</i> a non-invasive <span class="term">fMRI</span> <a href="https://www.nature.com/articles/s41593-023-01304-9" target="_blank" rel="noopener">decoder reconstructing continuous language</a> from perceived speech, imagined speech, and silent videos — but it required hours of per-person training and active subject cooperation (decoders failed when a person resisted or when applied raw to another brain). In February 2025, the same group showed in <i>Current Biology</i> (<a href="https://www.cell.com/current-biology/fulltext/S0960-9822%2825%2900054-5" target="_blank" rel="noopener">cross-participant semantic decoding</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11903136/" target="_blank" rel="noopener">open PMC copy</a>) that <span class="term">functional alignment</span> trained on just 70 minutes of silent movies or stories can transfer a language decoder from one person's brain to another's, reaching roughly half the within-person ceiling — without any language training data from the new person.</p>
+      <p class="mv-so"><b>Why it matters:</b> Neuroscience has put a real number on Hofstadter's quasi-isomorphism: human brains cannot be mapped anatomically cell for cell, yet shared experience aligns their semantic maps surprisingly well.</p>
+    </div>
+
+    <div class="mv-card">
+      <div class="mv-k">AI &amp; philosophy · self-monitoring</div>
+      <h4>Language models show early, unreliable signs of detecting their own internal states</h4>
+      <p class="mv-then"><b>In the book:</b> consciousness involves a self-symbol monitoring which other symbols are active (<a class="xref" href="#s-self">section 7</a>), while J. R. Lucas doubted any machine can genuinely inspect itself (<a class="xref" href="#s-lucas">section 8</a>).</p>
+      <p><b>Now:</b> In October 2025 (<a href="https://transformer-circuits.pub/2025/introspection/index.html" target="_blank" rel="noopener"><i>Emergent Introspective Awareness in Large Language Models</i></a>; <a href="https://arxiv.org/abs/2601.01828" target="_blank" rel="noopener">January 2026 preprint</a>), Anthropic's Jack Lindsey tested self-monitoring via <span class="term">activation steering</span>, injecting known concept patterns (such as "all caps") into a model's <span class="term">artificial neurons</span> and asking whether it noticed anything unusual. The strongest models tested — Claude Opus 4 and 4.1 — detected and named the injected concept <i>before</i> mentioning it in output on about 20% of trials at optimal layer and strength, and sometimes distinguished their own prior intentions from words researchers artificially pre-inserted at the start of their reply. Lindsey stresses that introspection remains highly unreliable — failures are the norm — and says nothing about subjective consciousness.</p>
+      <p class="mv-so"><b>Why it matters:</b> Rudimentary internal self-monitoring is no longer purely philosophical speculation — it is an empirical property we can measure, while leaving Lucas's deeper debate over minds and machines wide open.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  An independent companion to Douglas R. Hofstadter's <i>Gödel, Escher, Bach: an Eternal Golden Braid</i> (1979) — <i>English French German Suite</i> and Chapter XII. Summaries and paraphrases are original; music is synthesized live in your browser.
+</footer>
+
+<script src="../assets/toc.js?v=49794848"></script>
+<script src="../assets/glossary.js?v=4cdf42af"></script>
+<script src="../assets/terms.js?v=056fc7ec" defer></script>
+<script src="../assets/nav.js?v=55d02fb1" defer></script>
+<script src="../assets/music.js?v=65649e48"></script>
+<script>
+const $=id=>document.getElementById(id);
+
+/* ===== 1. Three-language Baroque Suite audio player =====
+   All three movements share one D-minor harmonic skeleton:
+   Dm (i) -> Gm (iv) -> A (V) -> Dm (i) -> Bb (VI) -> Gm (iv) -> A (V) -> Dm (i)
+   Every simultaneous interval is strictly consonant (0, 3, 4, 7, 8, 9, 12 semitones). */
+const SUITE_MOV={
+  en:{
+    spb:0.28,
+    note:'English · Allemande (4/4): steady, flowing eighth-note steps over the shared D-minor bass skeleton.',
+    voices:[
+      {ev:toEvents([
+        [62,1],[65,1],[69,1],[65,1],   // Dm: D F A F
+        [67,1],[70,1],[74,1],[70,1],   // Gm: G Bb D Bb
+        [69,1],[73,1],[76,1],[73,1],   // A:  A C# E C#
+        [74,2],[69,2],                 // Dm: D A
+        [70,1],[65,1],[62,1],[65,1],   // Bb: Bb F D F
+        [67,1],[70,1],[67,1],[62,1],   // Gm: G Bb G D
+        [64,1],[69,1],[73,1],[69,1],   // A:  E A C# A
+        [74,4]                         // Dm: D
+      ]), color:'var(--bach)', gain:0.19},
+      {ev:toEvents([
+        [50,2],[57,2],   // D A
+        [55,2],[58,2],   // G Bb
+        [57,2],[52,2],   // A E
+        [50,2],[53,2],   // D F
+        [46,2],[50,2],   // Bb D
+        [55,2],[50,2],   // G D
+        [57,2],[52,2],   // A E
+        [50,4]           // D
+      ]), color:'var(--godel)', gain:0.17}
+    ]
+  },
+  fr:{
+    spb:0.34,
+    note:'French · Sarabande (3/4): dignified triple-time sway with a poised dotted stress on beat 2 — same D-minor skeleton.',
+    voices:[
+      {ev:toEvents([
+        [62,1],[65,1.5],[69,0.5],  // Dm
+        [67,1],[70,1.5],[74,0.5],  // Gm
+        [73,1],[69,1.5],[64,0.5],  // A
+        [65,2],[69,1],             // Dm
+        [70,1],[65,1.5],[62,0.5],  // Bb
+        [67,1],[70,1.5],[67,0.5],  // Gm
+        [69,1],[73,1.5],[69,0.5],  // A
+        [74,3]                     // Dm
+      ]), color:'var(--bach)', gain:0.19},
+      {ev:toEvents([
+        [50,1],[53,2],   // D F
+        [55,1],[58,2],   // G Bb
+        [57,1],[52,2],   // A E
+        [50,2],[57,1],   // D A
+        [46,1],[50,2],   // Bb D
+        [55,1],[58,2],   // G Bb
+        [57,1],[52,2],   // A E
+        [50,3]           // D
+      ]), color:'var(--godel)', gain:0.17}
+    ]
+  },
+  de:{
+    spb:0.22,
+    note:'German · Gigue: brisk, springing triple-groupings dancing over the exact same D-minor progression.',
+    voices:[
+      {ev:toEvents([
+        [62,1],[65,1],[69,1],[65,1],[69,1],[74,1],  // Dm
+        [70,1],[67,1],[70,1],[74,1],[70,1],[67,1],  // Gm
+        [69,1],[73,1],[76,1],[73,1],[69,1],[64,1],  // A
+        [65,2],[69,1],[74,3],                       // Dm
+        [70,1],[65,1],[62,1],[65,1],[70,1],[65,1],  // Bb
+        [67,1],[70,1],[74,1],[70,1],[67,1],[62,1],  // Gm
+        [64,1],[69,1],[73,1],[69,1],[73,1],[76,1],  // A
+        [74,6]                                      // Dm
+      ]), color:'var(--bach)', gain:0.19},
+      {ev:toEvents([
+        [50,3],[57,3],   // D A
+        [55,3],[58,3],   // G Bb
+        [57,3],[52,3],   // A E
+        [50,3],[57,3],   // D A
+        [46,3],[50,3],   // Bb D
+        [55,3],[58,3],   // G Bb
+        [57,3],[52,3],   // A E
+        [50,6]           // D
+      ]), color:'var(--godel)', gain:0.17}
+    ]
+  }
+};
+let curMov='en';
+function drawSuite(){
+  const m=SUITE_MOV[curMov];
+  drawRoll($('suiteCanvas'),m.voices);
+  $('suiteNote').textContent=m.note;
+}
+$('suiteBtns').onclick=e=>{
+  const b=e.target.closest('[data-m]'); if(!b)return;
+  curMov=b.dataset.m;
+  $('suiteBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  stopSound();
+  drawSuite();
+};
+playToggle($('suitePlay'),()=>{const m=SUITE_MOV[curMov]; playVoices($('suiteCanvas'),m.voices,m.spb);});
+
+/* ===== 2. Jabberwocky & Dostoevsky Neighbor-Cloud Explorer ===== */
+const JAB_DATA={
+  slithy:{
+    variants:[
+      {
+        id:'en', label:'English: "slithy"',
+        word:'slithy',
+        cap:'<b>English (Lewis Carroll):</b> No dictionary entry — instead it acts as a pure exciter, firing five earthy, Anglo-Saxon neighbors at once (<i>slimy, slither, slippery, lithe, sly</i>).',
+        nodes:[
+          {t:'slimy', k:'core', a:-2.4, r:0.78},
+          {t:'lithe', k:'core', a:-1.3, r:0.74},
+          {t:'slippery', k:'core', a:-0.3, r:0.84},
+          {t:'slither', k:'sound', a:0.75, r:0.82},
+          {t:'sly', k:'sound', a:1.9, r:0.74},
+          {t:'earthy / rustic', k:'shift', a:2.85, r:0.82}
+        ]
+      },
+      {
+        id:'fr', label:'French: "lubricilleux"',
+        word:'lubricilleux',
+        cap:'<b>French (Frank L. Warrin):</b> Preserves the slippery/oily core, yet sounds bookish and Latinate ("lubricilious") to an English ear — prompting Hofstadter to ask whether <i>huilasse</i> might feel earthier.',
+        nodes:[
+          {t:'slippery / oily', k:'core', a:-2.3, r:0.8},
+          {t:'lithe / smooth', k:'core', a:-1.1, r:0.74},
+          {t:'lubrifier', k:'sound', a:0.0, r:0.82},
+          {t:'-illeux suffix', k:'sound', a:1.15, r:0.78},
+          {t:'Latinate / bookish', k:'shift', a:2.25, r:0.84},
+          {t:'(no "sly" spark)', k:'shift', a:3.05, r:0.76}
+        ]
+      },
+      {
+        id:'de', label:'German: "schlichten"',
+        word:'schlichten',
+        cap:'<b>German (Robert Scott):</b> Echoes the initial <i>sl-/schl-</i> hush and sleekness, while shifting toward plain, smooth, and simple (<i>schlicht</i>) rather than slimy or sly.',
+        nodes:[
+          {t:'sleek / smooth', k:'core', a:-2.35, r:0.78},
+          {t:'gliding feel', k:'core', a:-1.15, r:0.76},
+          {t:'schl- hush', k:'sound', a:0.05, r:0.78},
+          {t:'schlicht (plain)', k:'shift', a:1.2, r:0.82},
+          {t:'Schlick (silt)', k:'sound', a:2.3, r:0.8},
+          {t:'less slimy/sly', k:'shift', a:3.0, r:0.78}
+        ]
+      }
+    ]
+  },
+  tumtum:{
+    variants:[
+      {
+        id:'en', label:'English: "Tumtum tree"',
+        word:'Tumtum tree',
+        cap:'<b>English (Carroll):</b> Triple-T rhythm (<i>Tum-tum tree</i>) with a whimsical, nursery-rhyme drumbeat — grounding the hero\'s quiet pause.',
+        nodes:[
+          {t:'resting place', k:'core', a:-2.3, r:0.78},
+          {t:'storybook tree', k:'core', a:-1.1, r:0.78},
+          {t:'T-T-T alliteration', k:'sound', a:0.1, r:0.82},
+          {t:'drumbeat rhythm', k:'sound', a:1.3, r:0.78},
+          {t:'playful baby-talk', k:'shift', a:2.55, r:0.82}
+        ]
+      },
+      {
+        id:'fr', label:'French: "arbre Té-té"',
+        word:'arbre Té-té',
+        cap:'<b>French (Warrin):</b> Drops "Tumtum" completely to keep a crisp doubled French T-sound — trading English "tummy" overtones for playful French reduplication.',
+        nodes:[
+          {t:'resting place', k:'core', a:-2.3, r:0.78},
+          {t:'storybook tree', k:'core', a:-1.1, r:0.78},
+          {t:'Té-té echo', k:'sound', a:0.15, r:0.8},
+          {t:'present-tense scene', k:'shift', a:1.35, r:0.82},
+          {t:'French nursery sound', k:'shift', a:2.55, r:0.82}
+        ]
+      },
+      {
+        id:'de', label:'German: "Tumtum Baum"',
+        word:'Tumtum Baum',
+        cap:'<b>German (Scott):</b> Keeps "Tumtum" intact, paired with <i>Baum</i> — then adds a playful split-verb twist (<i>er an-zu-denken-fing</i>) on the very next line.',
+        nodes:[
+          {t:'resting place', k:'core', a:-2.3, r:0.78},
+          {t:'storybook tree', k:'core', a:-1.1, r:0.78},
+          {t:'Tumtum kept', k:'sound', a:0.15, r:0.78},
+          {t:'an-zu-denken-fing', k:'shift', a:1.4, r:0.84},
+          {t:'folk-tale cadence', k:'shift', a:2.6, r:0.8}
+        ]
+      }
+    ]
+  },
+  manxome:{
+    variants:[
+      {
+        id:'en', label:'English: "manxome"',
+        word:'manxome',
+        cap:'<b>English (Carroll):</b> The sharp <i>x</i> packs rich overtones — fearsome, loathsome, huge, monstrous — into a single two-syllable jolt.',
+        nodes:[
+          {t:'fearsome foe', k:'core', a:-2.4, r:0.78},
+          {t:'menacing / eerie', k:'core', a:-1.2, r:0.8},
+          {t:'sharp "x" bite', k:'sound', a:0.0, r:0.8},
+          {t:'-some (loathsome)', k:'sound', a:1.2, r:0.8},
+          {t:'Manx / archaic', k:'shift', a:2.4, r:0.78}
+        ]
+      },
+      {
+        id:'fr', label:'French: "manscant"',
+        word:'manscant',
+        cap:'<b>French (Warrin):</b> Echoes the opening <i>man-</i> sound and menacing tone, yet Hofstadter notes it lacks the rich manifold overtones of Carroll\'s <i>x</i>.',
+        nodes:[
+          {t:'fearsome foe', k:'core', a:-2.4, r:0.78},
+          {t:'menacing / wild', k:'core', a:-1.2, r:0.8},
+          {t:'man- echo', k:'sound', a:0.1, r:0.78},
+          {t:'méchant / menaçant', k:'sound', a:1.3, r:0.82},
+          {t:'softer than "x"', k:'shift', a:2.5, r:0.8}
+        ]
+      },
+      {
+        id:'de', label:'German: "manchsam"',
+        word:'manchsam',
+        cap:'<b>German (Scott):</b> Hofstadter back-translates this as "maniful" — echoing <i>manxome</i>\'s shape while losing its sharp, monstrous bite.',
+        nodes:[
+          {t:'fearsome foe', k:'core', a:-2.4, r:0.78},
+          {t:'strange creature', k:'core', a:-1.2, r:0.8},
+          {t:'manch- ("many")', k:'sound', a:0.1, r:0.8},
+          {t:'-sam ending', k:'sound', a:1.3, r:0.76},
+          {t:'"maniful" (milder)', k:'shift', a:2.5, r:0.8}
+        ]
+      }
+    ]
+  },
+  pereulok:{
+    variants:[
+      {
+        id:'splace', label:'Translator 1: "S. Place"',
+        word:'S. Place',
+        cap:'<b>"S. Place" (mysterious initial):</b> Keeps Dostoevsky\'s veiled initial from <i>S. Pereulok</i> — giving English readers an eerie sense of secrecy (which made teenage Hofstadter think all Russian novels were weird).',
+        nodes:[
+          {t:'St. Petersburg lane', k:'core', a:-2.35, r:0.8},
+          {t:'opening setting', k:'core', a:-1.1, r:0.76},
+          {t:'veiled initial "S."', k:'sound', a:0.15, r:0.8},
+          {t:'eerie / cryptic aura', k:'shift', a:1.4, r:0.82},
+          {t:'"foreign" feel', k:'shift', a:2.6, r:0.78}
+        ]
+      },
+      {
+        id:'stol', label:'Translator 2: "Stoliarny Place"',
+        word:'Stoliarny Place',
+        cap:'<b>"Stoliarny Place" (scholarly full name):</b> Uses modern literary detective work to supply the real street name, trading away the cryptic initial.',
+        nodes:[
+          {t:'St. Petersburg lane', k:'core', a:-2.35, r:0.8},
+          {t:'opening setting', k:'core', a:-1.1, r:0.76},
+          {t:'Russian street name', k:'sound', a:0.15, r:0.82},
+          {t:'scholarly clarity', k:'shift', a:1.4, r:0.82},
+          {t:'mystery removed', k:'shift', a:2.6, r:0.78}
+        ]
+      },
+      {
+        id:'carp', label:'Translator 3: "Carpenter\'s Lane"',
+        word:"Carpenter's Lane",
+        cap:'<b>"Carpenter\'s Lane" (literal root):</b> Translates <i>stoliar</i> ("carpenter") into English — accidentally whisking the reader to Dickens\'s London! (The "Campbell\'s soup" dilemma.)',
+        nodes:[
+          {t:'narrow side street', k:'core', a:-2.35, r:0.8},
+          {t:'opening setting', k:'core', a:-1.1, r:0.76},
+          {t:'stoliar = carpenter', k:'sound', a:0.15, r:0.82},
+          {t:'Dickens / London', k:'shift', a:1.4, r:0.82},
+          {t:'Russia erased', k:'shift', a:2.6, r:0.8}
+        ]
+      }
+    ]
+  }
+};
+let curJabCase='slithy', curJabVar=0;
+function renderJabVarBtns(){
+  const vars=JAB_DATA[curJabCase].variants;
+  const wrap=$('jabVarBtns');
+  wrap.innerHTML='';
+  vars.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.className='ghost small'+(i===curJabVar?' on':'');
+    b.textContent=v.label;
+    b.dataset.i=i;
+    wrap.appendChild(b);
+  });
+}
+function drawJab(){
+  const cv=$('jabCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const v=JAB_DATA[curJabCase].variants[curJabVar];
+  const cx=W/2, cy=H/2;
+  const rx=Math.min(W*0.36, 195), ry=Math.min(H*0.37, 84);
+  const cMap={core:col('--godel'), sound:col('--escher'), shift:col('--bach')};
+  const tintMap={core:col('--godel-tint'), sound:col('--escher-tint'), shift:col('--bach-tint')};
+
+  // Links
+  v.nodes.forEach(n=>{
+    const nx=cx+Math.cos(n.a)*rx*n.r, ny=cy+Math.sin(n.a)*ry*n.r;
+    x.save();
+    x.strokeStyle=cMap[n.k];
+    x.globalAlpha=0.65;
+    x.lineWidth=2;
+    if(n.k==='shift') x.setLineDash([5,4]);
+    x.beginPath(); x.moveTo(cx,cy); x.lineTo(nx,ny); x.stroke();
+    x.restore();
+  });
+
+  // Neighbor pills
+  const fs=W<420?11.5:12.5;
+  x.font=`600 ${fs}px Inter,sans-serif`;
+  x.textAlign='center'; x.textBaseline='middle';
+  v.nodes.forEach(n=>{
+    const nx=cx+Math.cos(n.a)*rx*n.r, ny=cy+Math.sin(n.a)*ry*n.r;
+    const tw=x.measureText(n.t).width+18, th=26;
+    const bx=Math.max(6, Math.min(W-tw-6, nx-tw/2));
+    const by=Math.max(6, Math.min(H-th-6, ny-th/2));
+    x.fillStyle=tintMap[n.k];
+    x.strokeStyle=cMap[n.k];
+    x.lineWidth=1.5;
+    x.beginPath(); if(x.roundRect)x.roundRect(bx,by,tw,th,13); else x.rect(bx,by,tw,th); x.fill(); x.stroke();
+    x.fillStyle=cMap[n.k];
+    x.fillText(n.t, bx+tw/2, by+th/2+0.5);
+  });
+
+  // Center prompt word
+  x.font=`700 ${W<420?13.5:15}px "JetBrains Mono",monospace`;
+  const cw=x.measureText(v.word).width+26, ch=34;
+  x.fillStyle=col('--gold-tint');
+  x.strokeStyle=col('--gold');
+  x.lineWidth=2.5;
+  x.beginPath(); if(x.roundRect)x.roundRect(cx-cw/2,cy-ch/2,cw,ch,17); else x.rect(cx-cw/2,cy-ch/2,cw,ch); x.fill(); x.stroke();
+  x.fillStyle=col('--ink');
+  x.fillText(v.word, cx, cy+0.5);
+
+  $('jabCap').innerHTML=v.cap;
+}
+$('jabCaseBtns').onclick=e=>{
+  const b=e.target.closest('[data-c]'); if(!b)return;
+  curJabCase=b.dataset.c; curJabVar=0;
+  $('jabCaseBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  renderJabVarBtns(); drawJab();
+};
+$('jabVarBtns').onclick=e=>{
+  const b=e.target.closest('[data-i]'); if(!b)return;
+  curJabVar=+b.dataset.i;
+  $('jabVarBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawJab();
+};
+
+/* ===== 3. ASU Personal Atlas Comparator & Thought-Trip Tracer ===== */
+const ASU_HUBS=[
+  {id:'sf', name:'San Francisco', short:'SF',      x:0.11, y:0.46, dy:-10},
+  {id:'la', name:'Los Angeles',   short:'LA',      x:0.16, y:0.65, dy:16},
+  {id:'den',name:'Denver',        short:'Denver',  x:0.36, y:0.47, dy:-10},
+  {id:'chi',name:'Chicago',       short:'Chicago', x:0.62, y:0.35, dy:-10},
+  {id:'atl',name:'Atlanta',       short:'Atlanta', x:0.71, y:0.65, dy:-10},
+  {id:'nyc',name:'New York',      short:'NYC',     x:0.86, y:0.35, dy:-10}
+];
+const ASU_A=[
+  {id:'kank', name:'Kankakee',   x:0.65, y:0.44, dy:13},
+  {id:'frut', name:'Fruto',      x:0.49, y:0.37, dy:-8},
+  {id:'ndak', name:'Mooseburg',  x:0.53, y:0.21, dy:-8},
+  {id:'ark1', name:'Piney Fork', x:0.56, y:0.66, dy:13}
+];
+const ASU_B=[
+  {id:'hmlk', name:'Horsemilk',    x:0.19, y:0.34, dy:-8},
+  {id:'janz', name:'Janzo',        x:0.29, y:0.58, dy:13},
+  {id:'mont', name:'Copper Gulch', x:0.24, y:0.20, dy:-8}
+];
+const ASU_DETOUR=[
+  {name:'New York',    x:0.86, y:0.35},
+  {name:'Bangor, ME',  x:0.92, y:0.18, align:'right', dx:-7, dy:3},
+  {name:'Lubbock, TX', x:0.43, y:0.71, dy:13},
+  {name:'Newark',      x:0.83, y:0.41, dy:14}
+];
+let asuView='both', asuTrip='none';
+function drawASU(){
+  const cv=$('asuCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const px=u=>18+u*(W-36), py=v=>18+v*(H-36);
+
+  // Stylized US outline (shared external geology)
+  x.save();
+  x.fillStyle=col('--paper2');
+  x.strokeStyle=col('--line');
+  x.lineWidth=1.5;
+  const coast=[[0.08,0.22],[0.25,0.16],[0.52,0.16],[0.72,0.22],[0.95,0.14],[0.93,0.30],[0.85,0.44],[0.79,0.74],[0.74,0.82],[0.64,0.74],[0.48,0.85],[0.38,0.75],[0.18,0.72],[0.10,0.54],[0.08,0.22]];
+  x.beginPath();
+  coast.forEach(([u,v],i)=>i?x.lineTo(px(u),py(v)):x.moveTo(px(u),py(v)));
+  x.closePath(); x.fill(); x.stroke();
+
+  // Shared geological anchors: Rockies + Mississippi River
+  x.strokeStyle=col('--faint'); x.lineWidth=3;
+  x.beginPath(); x.moveTo(px(0.32),py(0.20)); x.lineTo(px(0.35),py(0.45)); x.lineTo(px(0.37),py(0.68)); x.stroke();
+  x.strokeStyle=col('--godel-soft'); x.lineWidth=2;
+  x.beginPath(); x.moveTo(px(0.57),py(0.22)); x.quadraticCurveTo(px(0.61),py(0.48),px(0.58),py(0.76)); x.stroke();
+  x.fillStyle=col('--mute'); x.font='italic 10.5px Inter,sans-serif'; x.textAlign='center';
+  x.fillText('Rockies', px(0.33), py(0.33));
+  x.fillText('Mississippi', px(0.57), py(0.54));
+  x.restore();
+
+  // Shared interstate backbone
+  const edges=[['sf','den'],['den','chi'],['chi','nyc'],['sf','la'],['la','den'],['chi','atl'],['atl','nyc']];
+  const byId=Object.fromEntries(ASU_HUBS.map(h=>[h.id,h]));
+  x.save();
+  x.strokeStyle=col('--gold-line'); x.lineWidth=2;
+  edges.forEach(([a,b])=>{
+    x.beginPath(); x.moveTo(px(byId[a].x),py(byId[a].y)); x.lineTo(px(byId[b].x),py(byId[b].y)); x.stroke();
+  });
+  x.restore();
+
+  // Private towns for Person A & B
+  const narrow=W<420;
+  const fs=narrow?9.5:11;
+  if(asuView==='both'||asuView==='a'){
+    ASU_A.forEach(p=>{
+      x.fillStyle=col('--godel');
+      x.beginPath(); x.arc(px(p.x),py(p.y),4,0,7); x.fill();
+      x.font=`500 ${fs}px Inter,sans-serif`; x.textAlign=p.align||'center';
+      x.fillText(p.name, px(p.x)+(p.dx||0), py(p.y)+p.dy);
+    });
+  }
+  if(asuView==='both'||asuView==='b'){
+    ASU_B.forEach(p=>{
+      x.fillStyle=col('--escher');
+      x.beginPath(); x.arc(px(p.x),py(p.y),4,0,7); x.fill();
+      x.font=`500 ${fs}px Inter,sans-serif`; x.textAlign=p.align||'center';
+      x.fillText(p.name, px(p.x)+(p.dx||0), py(p.y)+p.dy);
+    });
+  }
+
+  // Active thought-trip overlay
+  if(asuTrip!=='none'){
+    x.save();
+    x.strokeStyle=col('--bach'); x.lineWidth=3.5;
+    if(asuTrip==='belief') x.setLineDash([7,5]);
+    if(asuTrip==='dream') x.setLineDash([4,4]);
+    let pts=[];
+    if(asuTrip==='know') pts=[byId.sf, byId.den, byId.chi, byId.nyc];
+    if(asuTrip==='belief') pts=[byId.sf, byId.la, byId.atl, byId.nyc];
+    if(asuTrip==='dream') pts=ASU_DETOUR;
+    x.beginPath();
+    pts.forEach((p,i)=>i?x.lineTo(px(p.x),py(p.y)):x.moveTo(px(p.x),py(p.y)));
+    x.stroke();
+    if(asuTrip==='dream'){
+      pts.slice(1).forEach(p=>{
+        x.fillStyle=col('--bach');
+        x.beginPath(); x.arc(px(p.x),py(p.y),4.5,0,7); x.fill();
+        x.font=`600 ${fs}px Inter,sans-serif`; x.textAlign=p.align||'center';
+        x.fillText(p.name, px(p.x)+(p.dx||0), py(p.y)+(p.dy||14));
+      });
+    }
+    x.restore();
+  }
+
+  // Major shared hubs on top
+  ASU_HUBS.forEach(h=>{
+    x.fillStyle=col('--gold');
+    x.strokeStyle=col('--card'); x.lineWidth=2;
+    x.beginPath(); x.arc(px(h.x),py(h.y),6,0,7); x.fill(); x.stroke();
+    x.fillStyle=col('--ink'); x.font=`600 ${narrow?10:11.5}px Inter,sans-serif`; x.textAlign='center';
+    x.fillText(narrow?(h.short||h.name):h.name, px(h.x), py(h.y)+(h.dy||-10));
+  });
+
+  // Update stats & caption
+  const hubText = asuView==='both' ? '6 of 6 major hubs shared (0 rural towns match)' : (asuView==='a' ? '6 hubs + Midwest detail' : '6 hubs + West Coast detail');
+  $('asuStatHub').textContent=hubText;
+  if(asuTrip==='none'){
+    $('asuStatRes').textContent='Select a trip above';
+    $('asuStatSense').textContent='Shared geology anchors both maps';
+    $('asuCap').innerHTML='<b>Why communication works:</b> Even though Person A\'s rural towns (<i>Kankakee, Mooseburg</i>) never appear on Person B\'s map (<i>Horsemilk, Janzo</i>), both maps share the same major hubs anchored by external reality.';
+  }else if(asuTrip==='know'){
+    $('asuStatRes').textContent='Very low (routine interstate)';
+    $('asuStatSense').textContent='Sensible locally & globally';
+    $('asuCap').innerHTML='<b>Knowledge (San Francisco → Denver → Chicago → New York):</b> A well-worn, reliable highway taken over and over. Both ASUs agree on the hubs and general corridor, even if minor exits differ.';
+  }else if(asuTrip==='belief'){
+    $('asuStatRes').textContent='Low–moderate (reroutable)';
+    $('asuStatSense').textContent='Context picks which route fires';
+    $('asuCap').innerHTML='<b>Belief (Southern route via Los Angeles &amp; Atlanta):</b> A reasonable alternative pathway. Looking at the static map cannot tell you which route a traveler will pick next year — external circumstances decide.';
+  }else{
+    $('asuStatRes').textContent='High (needs a special push)';
+    $('asuStatSense').textContent='Sensible locally, absurd globally';
+    $('asuCap').innerHTML='<b>Fancy / Dream (New York → Bangor, ME → Lubbock, TX → Newark):</b> Hofstadter\'s preposterous detour! Globally ridiculous, yet every single leg is a real, ordinary road — just as dreams stitch sensible local associations into bizarre plots.';
+  }
+}
+$('asuViewBtns').onclick=e=>{
+  const b=e.target.closest('[data-v]'); if(!b)return;
+  asuView=b.dataset.v;
+  $('asuViewBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawASU();
+};
+$('asuTripBtns').onclick=e=>{
+  const b=e.target.closest('[data-t]'); if(!b)return;
+  asuTrip=b.dataset.t;
+  $('asuTripBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawASU();
+};
+
+/* ===== 4. Shared-Code Subsystem & Self-Symbol Explorer ===== */
+const SUB_STATES={
+  self:{
+    title:'Active interpreter: Your Self-subsystem',
+    cap:'<b>Your own lens:</b> When your Self-subsystem drives your shared <b>"mountain"</b> symbol while imagining the Tien Shan range, it opens your normal default memory window — drawing on your own past hikes and primordial concepts.',
+    items:[
+      ['"mountain" symbol','Shared (reentrant)','sh','Activated directly under your own Self-subsystem'],
+      ['Default memory window','Your memories','ov','Your own hikes, photos, and maps of high peaks'],
+      ['Primordial concepts','Universal base','pr','Snow, steep slope, gravity, thin air, fatigue'],
+      ['Emotional coloring','Self-anchored','sh','Your personal feeling of reaching a summit']
+    ]
+  },
+  friend:{
+    title:'Active interpreter: Friend-subsystem (Alps hiker)',
+    cap:'<b>Stepping into a friend\'s shoes:</b> Your Friend-subsystem does <i>not</i> duplicate your "mountain" symbol. Like two timesharing programs running reentrant code, it borrows your same symbol — switching the default option to your memories of <i>his</i> Alps hike.',
+    items:[
+      ['"mountain" symbol','Shared (reentrant)','sh','Same symbol — now driven by your Friend-subsystem'],
+      ['Default memory window','Switched default','ov','Your memories of his joyful hike in the Swiss Alps'],
+      ['Primordial concepts','Universal base','pr','Snow, trees, gravity, fatigue — assumed identical in him'],
+      ['Summit enjoyment','Borrowed directly','pr','Your own brain\'s joy-of-summit routine runs for him']
+    ]
+  },
+  melody:{
+    title:'Parallel autonomous subsystems → Self-symbol',
+    cap:'<b>Two melodies at once:</b> Hofstadter\'s everyday proof of autonomous subbrains — two melody subsystems run simultaneously in separate compartments, oblivious to each other, until both send chunked alerts to your <b>Self-symbol</b>.',
+    items:[
+      ['Melody Subsystem A','Autonomous','sh','Playing Bach\'s D-minor tune in one compartment'],
+      ['Melody Subsystem B','Autonomous','pr','Playing a rival tune simultaneously in another'],
+      ['Mutual awareness','None directly','al','Neither melody subsystem knows the other exists'],
+      ['Self-symbol ("I")','Monitor','ov','Receives chunked reports from both — "Wait, two tunes!"']
+    ]
+  }
+};
+let curSub='self';
+function drawSub(){
+  const cv=$('subCanvas'), x=setupCanvas(cv), W=cv._w, H=cv._h;
+  x.clearRect(0,0,W,H);
+  const st=SUB_STATES[curSub];
+
+  function box(cx,cy,w,h,title,sub,stroke,fill,active){
+    x.save();
+    x.globalAlpha=active?1:0.38;
+    x.font='600 12.5px Inter,sans-serif';
+    let need=x.measureText(title).width+24;
+    if(sub){x.font='500 10.5px Inter,sans-serif'; need=Math.max(need,x.measureText(sub).width+24);}
+    const rw=Math.min(W-12, Math.max(w, need));
+    x.fillStyle=fill; x.strokeStyle=stroke; x.lineWidth=active?2.4:1.4;
+    x.beginPath(); if(x.roundRect)x.roundRect(cx-rw/2,cy-h/2,rw,h,10); else x.rect(cx-rw/2,cy-h/2,rw,h); x.fill(); x.stroke();
+    x.fillStyle=col('--ink'); x.font='600 12.5px Inter,sans-serif'; x.textAlign='center'; x.textBaseline='middle';
+    x.fillText(title, cx, sub?cy-7:cy);
+    if(sub){x.fillStyle=col('--ink2'); x.font='500 10.5px Inter,sans-serif'; x.fillText(sub, cx, cy+9);}
+    x.restore();
+  }
+
+  const bw=Math.min(138, W*0.42);
+  if(curSub==='melody'){
+    const ax=W*0.26, bx=W*0.74, topY=48, botY=172;
+    // arrows to Self-symbol
+    x.save(); x.strokeStyle=col('--gold'); x.lineWidth=2.5;
+    [[ax,topY+24,W/2-20,botY-26],[bx,topY+24,W/2+20,botY-26]].forEach(([x1,y1,x2,y2])=>{
+      x.beginPath(); x.moveTo(x1,y1); x.lineTo(x2,y2); x.stroke();
+    });
+    // dashed "no link" between A and B
+    x.strokeStyle=col('--bach'); x.setLineDash([4,4]); x.lineWidth=1.5;
+    x.beginPath(); x.moveTo(ax+bw/2+4,topY); x.lineTo(bx-bw/2-4,topY); x.stroke();
+    x.fillStyle=col('--bach'); x.font='600 10px Inter,sans-serif'; x.textAlign='center';
+    x.fillText('oblivious', W/2, topY-8);
+    x.restore();
+
+    box(ax, topY, bw, 46, 'Melody A', 'subbrain 1', col('--godel'), col('--godel-tint'), true);
+    box(bx, topY, bw, 46, 'Melody B', 'subbrain 2', col('--escher'), col('--escher-tint'), true);
+    box(W/2, botY, Math.min(200,W*0.66), 50, 'Self-symbol ("I")', 'receives chunked reports', col('--gold'), col('--gold-tint'), true);
+  }else{
+    const ax=W*0.26, bx=W*0.74, topY=40, midY=122, botY=198;
+    const isSelf=curSub==='self';
+    // connections to shared mountain symbol
+    x.save();
+    x.lineWidth=isSelf?3:1.5; x.strokeStyle=col('--godel'); x.globalAlpha=isSelf?1:0.25;
+    x.beginPath(); x.moveTo(ax,topY+22); x.lineTo(W/2-18,midY-22); x.stroke();
+    x.lineWidth=!isSelf?3:1.5; x.strokeStyle=col('--escher'); x.globalAlpha=!isSelf?1:0.25;
+    x.beginPath(); x.moveTo(bx,topY+22); x.lineTo(W/2+18,midY-22); x.stroke();
+    // shared mountain -> primordial base
+    x.globalAlpha=0.85; x.strokeStyle=col('--gold'); x.lineWidth=2;
+    x.beginPath(); x.moveTo(W/2,midY+22); x.lineTo(W/2,botY-22); x.stroke();
+    x.restore();
+
+    box(ax, topY, bw, 44, 'Self-subsystem', 'your defaults', col('--godel'), col('--godel-tint'), isSelf);
+    box(bx, topY, bw, 44, 'Friend-subsystem', 'Alps defaults', col('--escher'), col('--escher-tint'), !isSelf);
+    box(W/2, midY, Math.min(210,W*0.68), 44, 'Shared "mountain" symbol', 'reentrant code (1 copy)', col('--gold'), col('--gold-tint'), true);
+    box(W/2, botY, Math.min(250,W*0.86), 44, 'Primordial concepts', 'snow · gravity · fatigue · summit joy', col('--line'), col('--well'), true);
+  }
+
+  $('subTitle').textContent=st.title;
+  $('subCap').innerHTML=st.cap;
+  $('subList').innerHTML=st.items.map(([k,tag,cls,desc])=>`<li><div><b>${k}</b><br>${desc}</div><span class="pill ${cls}">${tag}</span></li>`).join('');
+}
+$('subBtns').onclick=e=>{
+  const b=e.target.closest('[data-s]'); if(!b)return;
+  curSub=b.dataset.s;
+  $('subBtns').querySelectorAll('button').forEach(k=>k.classList.toggle('on',k===b));
+  drawSub();
+};
+
+/* ===== Init & responsive/theme redraw ===== */
+function drawAll(){
+  drawSuite();
+  drawJab();
+  drawASU();
+  drawSub();
+}
+renderJabVarBtns();
+drawAll();
+addEventListener('resize', drawAll);
+addEventListener('themechange', drawAll);
+</script>
+</body>
+</html>
