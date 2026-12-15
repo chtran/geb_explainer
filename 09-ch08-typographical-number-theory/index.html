@@ -7,7 +7,7 @@
 <title>GEB · Crab Canon + Chapter VIII: Typographical Number Theory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<link rel="stylesheet" href="../assets/geb.css?v=ecb022cd">
 <style>
 [hidden]{display:none!important}
 button.off{opacity:.45;cursor:default}
@@ -298,6 +298,13 @@ button.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
     </div>
   </div>
   <p>So <span class="tnt">∀a:(0+a)=a</span> is undecidable no longer. One new rule closed this gap. Much later, in Chapter XIV, Gödel's sentence G opens a gap of the same shape in the finished TNT: every case provable, the general sentence not. The supernatural numbers return with it, and no further rule closes it for good.</p>
+  <div class="card">
+    <div class="row" id="regCh8Btns">
+      <button class="ghost small on" data-mode="before">TNT before induction</button>
+      <button class="ghost small" data-mode="after">Add the rule of induction</button>
+    </div>
+    <div id="regCh8"></div>
+  </div>
 </section>
 
 <!-- 9 -->
@@ -378,6 +385,7 @@ button.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 <script src="../assets/terms.js?v=056fc7ec" defer></script>
 <script src="../assets/nav.js?v=55d02fb1" defer></script>
 <script src="../assets/music.js?v=65649e48"></script>
+<script src="../assets/regions.js?v=05a76f95"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -390,6 +398,37 @@ addEventListener('resize',()=>{if(activeBtn!==$('crabPlay'))drawRoll(crabCv,crab
 drawRoll(crabCv,crabVoices());
 
 /* ===== Section 2: the dialogue's turns, mirrored about the Crab ===== */
+/* ===== Section 8: Truths vs Theorems with induction ===== */
+const regCh8=GEBRegions($('regCh8'));
+function showRegCh8(mode){
+  document.querySelectorAll('#regCh8Btns button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+  if(mode==='before'){
+    regCh8.update({
+      truths:{x:36,y:58,w:488,h:136,label:'Truths of arithmetic'},
+      theorems:{x:50,y:82,w:244,h:100,label:'Theorems (TNT without induction)'},
+      axioms:{x:64,y:132,w:102,h:38,label:'5 Axioms'},
+      pins:[
+        {id:'row',text:'(0+SS0)=SS0',x:174,y:114,kind:'ok',w:110},
+        {id:'law',text:'∀a:(0+a)=a',x:324,y:126,kind:'gap',w:106}
+      ],
+      caption:'Without induction, TNT proves every individual row like <code>(0+SS0)=SS0</code>, while the general law <code>∀a:(0+a)=a</code> sits outside Theorems.'
+    });
+  } else {
+    regCh8.update({
+      truths:{x:36,y:58,w:488,h:136,label:'Truths of arithmetic'},
+      theorems:{x:50,y:82,w:386,h:100,label:'Theorems (TNT + induction)'},
+      axioms:{x:64,y:132,w:102,h:38,label:'5 Axioms'},
+      pins:[
+        {id:'row',text:'(0+SS0)=SS0',x:174,y:114,kind:'ok',w:110},
+        {id:'law',text:'∀a:(0+a)=a',x:308,y:126,kind:'ok',w:106},
+        {id:'g',text:'G',x:456,y:126,kind:'gap',w:46}
+      ],
+      caption:'Adding induction widens the theorem boundary so <code>∀a:(0+a)=a</code> moves inside. As section 9 explains, a gap still remains on the right for Gödel’s sentence <code>G</code>.'
+    });
+  }
+}
+$('regCh8Btns').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)showRegCh8(b.dataset.mode);};
+showRegCh8('before');
 // 18 speeches each side. Going out, the Tortoise has the odd ones; coming back, Achilles has them.
 // [what the speech does, going out, coming back] (paraphrase)
 const TURNS=[
