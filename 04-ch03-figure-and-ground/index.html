@@ -7,7 +7,7 @@
 <title>GEB · Sonata for Unaccompanied Achilles + Chapter III: Figure and Ground</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<link rel="stylesheet" href="../assets/geb.css?v=2250bb33">
 <style>
 /* hyphen strings */
 .hy{font-family:"JetBrains Mono",monospace;letter-spacing:.02em;white-space:nowrap}
@@ -198,6 +198,13 @@ ol.deriv li.last{font-weight:500;background:var(--gold-hl);border-radius:4px}
   <p>Hofstadter rejects it, and the reason is the heart of the chapter. Every rule so far could be carried out by a clerk who understands nothing: look at a string in front of you, check its shape, copy pieces of it. He calls such steps <span class="term">typographical operations</span> (typography is the craft of arranging printed symbols). His list is short: reading and recognising symbols, writing them down, copying them, erasing them, checking whether two symbols are the same, and keeping a list of the theorems made so far.</p>
   <p>"Is not a theorem" is not on the list. To use the proposed rule, the clerk would need to know that <span class="hy">C-------</span> will <i>never</i> turn up. No string in front of him shows that. He could keep producing C-theorems and watching, but <a class="xref" href="../02-ch01-the-mu-puzzle/">page 02</a> showed where that leads: producing theorems one after another tells you "yes" when a string appears and never tells you "no". Knowing that 7 hyphens will never follow a C takes reasoning about the whole system from outside it. A rule is only allowed to work inside.</p>
   <p>You can see that 7 will never appear: the only products of two numbers from 2 up that stay below 8 are 2 times 2 = 4 and 2 times 3 = 6, and every other one overshoots. That is exactly the outside reasoning the clerk is not allowed. <a class="xref" href="../02-ch01-the-mu-puzzle/">Page 02</a> had names for the two ways of working: the clerk is in M-mode, applying rules inside the system, and you have just used I-mode, stepping outside to see what the rules can never do. Section 9 will turn it into rules he can follow.</p>
+  <div class="card">
+    <div class="row" id="regCh3Btns">
+      <button class="ghost small on" data-mode="c">C-system alone (no P rules yet)</button>
+      <button class="ghost small" data-mode="cp">After section 9 adds P-system rules</button>
+    </div>
+    <div id="regCh3"></div>
+  </div>
   <div class="intuit"><b>Holes are not automatically a shape</b>The C-system draws the composites. The primes are what it leaves blank. But "what the rules leave blank" is not something rules can point at. If the primes are to be theorems, some system has to produce them directly, by rules that only ever say "this follows from that". Before building one, Hofstadter stops to ask how often a leftover can be produced directly at all.</div>
 </section>
 
@@ -392,6 +399,7 @@ ol.deriv li.last{font-weight:500;background:var(--gold-hl);border-radius:4px}
 <script src="../assets/terms.js?v=056fc7ec" defer></script>
 <script src="../assets/nav.js?v=55d02fb1" defer></script>
 <script src="../assets/music.js?v=65649e48"></script>
+<script src="../assets/regions.js?v=e5f1b022"></script>
 <script>
 const $=id=>document.getElementById(id);
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -407,6 +415,38 @@ function showDeriv(ol,lines){ol._all=lines.map((l,i)=>`<li value="${i+1}" class=
 }
 
 /* ===== Section 2: one line, two voices (original sketch, not Bach's notes) ===== */
+/* ===== Section 5: Truths vs Theorems nested diagram ===== */
+const regCh3=GEBRegions($('regCh3'));
+function showRegCh3(mode){
+  document.querySelectorAll('#regCh3Btns button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+  if(mode==='c'){
+    regCh3.update({
+      truths:{x:36,y:58,w:488,h:136,label:'Truths (C and P statements)'},
+      theorems:{x:50,y:82,w:250,h:100,label:'Theorems (C-system)'},
+      axioms:{x:64,y:132,w:116,h:38,label:'Axioms'},
+      pins:[
+        {id:'c6',text:'C------',x:196,y:122,kind:'ok',w:84},
+        {id:'p2',text:'P--',x:350,y:112,kind:'gap',w:66},
+        {id:'p5',text:'P-----',x:350,y:148,kind:'gap',w:84}
+      ],
+      caption:'Give <code>P--</code> the meaning “2 is prime” before any rules produce <code>P</code>: <code>P--</code> and <code>P-----</code> sit inside Truths, outside Theorems — truths the C-system’s rules cannot reach.'
+    });
+  } else {
+    regCh3.update({
+      truths:{x:36,y:58,w:488,h:136,label:'',coincide:true},
+      theorems:{x:36,y:58,w:488,h:136,label:'Truths = Theorems (C-system + P-system)'},
+      axioms:{x:54,y:132,w:176,h:44,label:'Axioms'},
+      pins:[
+        {id:'c6',text:'C------',x:262,y:106,kind:'ok',w:84},
+        {id:'p2',text:'P--',x:142,y:154,kind:'ok',w:62},
+        {id:'p5',text:'P-----',x:374,y:136,kind:'ok',w:84}
+      ],
+      caption:'Section 9 adds positive rules for <code>P</code> (with <code>P--</code> as an axiom). The theorem boundary expands to coincide with every C and P truth — no gap remains.'
+    });
+  }
+}
+$('regCh3Btns').onclick=e=>{const b=e.target.closest('[data-mode]');if(b)showRegCh3(b.dataset.mode);};
+showRegCh3('c');
 // the line alternates low, high in half-beats; HI and LO are the two strands it hops between
 const HI=[76,74,72,71, 72,74,76,77, 76,74,72,71, 69,71,68,69];
 const LO=[57,57,57,57, 53,53,52,52, 50,50,52,52, 53,52,52,45];

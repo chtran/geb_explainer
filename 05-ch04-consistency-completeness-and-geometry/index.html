@@ -7,7 +7,7 @@
 <title>GEB · Contracrostipunctus + Chapter IV: Consistency, Completeness, and Geometry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<link rel="stylesheet" href="../assets/geb.css?v=2250bb33">
 <style>
 .pq{font-family:"JetBrains Mono",monospace;letter-spacing:.04em;white-space:nowrap}
 .pq .p,.pq.p{color:var(--godel);font-weight:500} .pq .q,.pq.q{color:var(--bach);font-weight:500}
@@ -266,8 +266,9 @@ ul.layers li b{font-family:Inter,sans-serif;font-size:14px}
   <p>Hofstadter puts the pair like this. Consistency is the least you need before symbols can be said to mean anything: whatever the system produces is true. Completeness is the most you could hope for: whatever is true, the system produces.</p>
   <p>The limit "that can be written in the system's symbols" matters. The original pq-system is complete, yet it knows nothing about multiplication or even "2 plus 3 plus 4". Its strings can only say that two numbers add up to a third, and it produces every true string of that kind. That is all completeness asks.</p>
   <div class="step-h"><span class="sn">2</span><span>A consistent system with a gap</span></div>
-  <p>Here is the grid again, now with both verdicts. The extra axioms stay on, and it starts with <span class="pq q">q</span> read as "is at least". A dashed cell is a true statement that is not a theorem.</p>
+  <p>Here is the grid again, now with both verdicts. The extra axioms stay on, and it starts with <span class="pq q">q</span> read as "is at least". A dashed cell is a true statement that is not a theorem. Below the grid, watch the green <b>Truths</b> boundary move as you change the reading of <span class="pq q">q</span> while the blue <b>Theorems</b> box stays completely still.</p>
   <div class="card" id="grid2"></div>
+  <div class="card" style="margin-top:12px" id="regCh4"></div>
   <p>Reading <span class="pq q">q</span> as "is at least" made the system consistent, but it also made lots of new statements true, such as "2 plus 2 is at least 1", and the system proves only a few of them. The dashed cells are truths the system can't reach. There are two ways to close such a gap:</p>
   <ul>
     <li><b>Add rules</b>, so the system proves more.</li>
@@ -351,6 +352,7 @@ ul.layers li b{font-family:Inter,sans-serif;font-size:14px}
 <script src="../assets/terms.js?v=056fc7ec" defer></script>
 <script src="../assets/nav.js?v=55d02fb1" defer></script>
 <script src="../assets/music.js?v=65649e48"></script>
+<script src="../assets/regions.js?v=e5f1b022"></script>
 <script>
 const $=id=>document.getElementById(id);
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -552,11 +554,56 @@ function pqGrid(rootId,opts){
     let v=`<div><b class="${BAD?'gfalse':'gt'}">${BAD?'Inconsistent':'Consistent'}</b>${nT} theorems shown; ${bad?bad+' of them are false under this reading.':'all of them are true under this reading.'}</div>`;
     if(opts.both) v+=`<div><b class="${MISS?'gfalse':'gt'}">${MISS?'Incomplete':'Complete'}</b>${nTrue} true statements shown; ${miss?miss+' of them are not theorems.':'all of them are theorems.'}</div>`;
     q('verdict').innerHTML=v+`<p class="small-note" style="grid-column:1/-1;margin:0">The same holds for longer strings.</p>`;
+    if(opts.onRender) opts.onRender(st);
   }
   render();
 }
+const regCh4=GEBRegions($('regCh4'));
+function updateRegCh4(read){
+  const thmFixed={x:52,y:82,w:268,h:104,label:'Theorems (unchanged)',bad:read==='eq'};
+  const axFixed={x:64,y:130,w:244,h:48,label:'Axioms'};
+  if(read==='eq'){
+    regCh4.update({
+      truths:{x:36,y:58,w:174,h:136,label:'Truths (q = equals)'},
+      theorems:thmFixed,
+      axioms:axFixed,
+      pins:[
+        {id:'t0',text:'-p--q---',x:114,y:113,kind:'ok',w:86},
+        {id:'t1',text:'--p-q---',x:114,y:158,kind:'ok',w:86},
+        {id:'t2',text:'--p-q--',x:220,y:158,kind:'bad',w:78}
+      ],
+      caption:'Reading <code>q</code> as “equals” shrinks <b>Truths</b> so both <b>Axioms</b> and <b>Theorems</b> spill outside it: the extra axiom <code>--p-q--</code> (“2 + 1 = 2”) is false — the nesting breaks (inconsistent).'
+    });
+  } else if(read==='ge'){
+    regCh4.update({
+      truths:{x:36,y:58,w:488,h:136,label:'Truths (q = is at least)'},
+      theorems:thmFixed,
+      axioms:axFixed,
+      pins:[
+        {id:'t0',text:'-p--q---',x:114,y:113,kind:'ok',w:86},
+        {id:'t1',text:'--p-q---',x:114,y:158,kind:'ok',w:86},
+        {id:'t2',text:'--p-q--',x:220,y:158,kind:'ok',w:78},
+        {id:'t3',text:'--p--q-',x:380,y:126,kind:'gap',w:84}
+      ],
+      caption:'<b>Theorems</b> and <b>Axioms</b> did not move — only the <b>Truths</b> boundary expanded. Every axiom and theorem is now true (consistent), but truths like <code>--p--q-</code> (“2 + 2 ≥ 1”) sit outside Theorems (incomplete).'
+    });
+  } else {
+    regCh4.update({
+      truths:{x:52,y:82,w:268,h:104,label:'',coincide:true},
+      theorems:{...thmFixed,label:'Truths = Theorems'},
+      axioms:axFixed,
+      pins:[
+        {id:'t0',text:'-p--q---',x:114,y:113,kind:'ok',w:86},
+        {id:'t1',text:'--p-q---',x:114,y:158,kind:'ok',w:86},
+        {id:'t2',text:'--p-q--',x:220,y:158,kind:'ok',w:78},
+        {id:'t3',text:'--p--q-',x:380,y:126,kind:'neutral',w:84}
+      ],
+      caption:'Tightening <code>q</code> snaps <b>Truths</b> directly onto <b>Theorems</b>: <code>--p--q-</code> is no longer true, and the gap closes completely (consistent and complete).'
+    });
+  }
+}
 pqGrid('grid1',{extra:false,read:'eq',both:false,reads:['eq','ge']});
-pqGrid('grid2',{extra:true,read:'ge',both:true,fixedAx:true});
+pqGrid('grid2',{extra:true,read:'ge',both:true,fixedAx:true,onRender:st=>updateRegCh4(st.read)});
 
 /* ===== Section 5: three worlds ===== */
 const geo={world:'flat',fan:false};

@@ -7,7 +7,7 @@
 <title>GEB · … Ant Fugue + Chapter XI: Brains and Thoughts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<link rel="stylesheet" href="../assets/geb.css?v=2250bb33">
 <style>
 .code{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
 .lbl-s{font:600 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:4px 0 6px}
@@ -70,6 +70,28 @@
 .pout p{margin:0 0 6px;font-size:16px}
 .pout p:last-child{margin-bottom:0}
 .k-ans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--rule)}
+/* Grandmother called Alice binding experiment */
+.ba-sent{font:500 22px/1.35 "EB Garamond",Georgia,serif;text-align:center;padding:12px 16px;border:2px solid var(--rule);border-radius:10px;background:var(--field);margin:6px 0 12px}
+.ba-sent b{color:var(--godel)}
+.ba-sent em{color:var(--bach);font-style:normal;font-weight:600}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media (max-width:680px){.ba-grid{grid-template-columns:1fr}}
+.ba-panel{background:var(--well);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.ba-det{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.ba-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;background:var(--escher-tint);border:1.5px solid var(--escher);font:600 13px Inter,sans-serif;color:var(--ink)}
+.ba-chip i{width:8px;height:8px;border-radius:50%;background:var(--escher);display:inline-block}
+.ba-ans{font:14px/1.45 Inter,sans-serif;color:var(--ink2);margin:0}
+.ba-ans b{color:var(--ink)}
+.ba-roles{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:8px 0 10px;text-align:center}
+.ba-slot{background:var(--card);border:1.5px solid var(--godel);border-radius:9px;padding:7px 8px;font:13.5px Inter,sans-serif}
+.ba-slot span{display:block;font:600 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--godel);margin-bottom:2px}
+.ba-slot b{font:600 15px "EB Garamond",Georgia,serif;color:var(--ink)}
+.ba-arrow{font:600 14px Inter,sans-serif;color:var(--gold)}
+/* 3-beat retrospective timeline inside a Modern view card */
+.mv-beats{list-style:none;margin:8px 0 10px;padding:0 0 0 14px;border-left:2px solid var(--rule);display:flex;flex-direction:column;gap:8px}
+.mv-beats li{position:relative;padding-left:6px}
+.mv-beats li::before{content:"";position:absolute;left:-20px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--godel)}
+.mv-beats .byr{font:600 13px Inter,sans-serif;color:var(--godel);margin-right:4px}
 </style>
 </head>
 <body data-chapter="12-ch11-brains-and-thoughts">
@@ -257,6 +279,32 @@
   <div class="intuit"><b>Why a symbol must be a module, not one neuron</b>A single neuron has only one output channel and one message — fire or stay silent — with no way to route selectively now here, now there. An active symbol is a whole subnetwork of neurons whose internal firing pattern can send different tailored messages to different neighboring symbols. Biologist E. O. Wilson made the exact same point about ant colonies: <i>mass communication</i> transfers among groups information that no single individual could ever pass to another.</div>
   <p><b>How big is one symbol?</b> Roughly the size of a word, proper name or stock idiom — "waterfall", "Niagara Falls", the past-tense suffix "-ed", "to catch up with". Larger ideas (a movie plot, the flavor of a city, a problem in a love affair) are not single symbols; they are intricate sequences and constellations of symbols triggering one another.</p>
   <p><b>Can one symbol be awakened alone?</b> Almost certainly not. Like words in a dictionary that only define one another — or the two intertwined, mutually <span class="term">recursive</span> number sequences <i>F</i>(<i>n</i>) and <i>M</i>(<i>n</i>) from <a class="xref" href="../06-ch05-recursive-structures-and-processes/#s-g">Chapter V (page 06)</a>, or a <span class="term">heterarchy</span> of <span class="term">ATNs</span> calling one another in a mesh — a symbol's very identity <i>is</i> its web of potential triggering links to other symbols. That web is the brain's working model of reality, and of the alternate worlds it imagines.</p>
+
+  <h3>A skeptic's test: concepts alone don't say who called whom</h3>
+  <p>Before accepting active symbols as a full picture of thought, separate two questions: <i>can we detect which concepts are active?</i> and <i>can we tell how they combine into a thought?</i> Swap the names below and watch the three concept detectors.</p>
+  <div class="card">
+    <div class="row">
+      <button id="baSwap">Swap the names</button>
+      <button class="ghost small" id="baBind">Show relational binding</button>
+    </div>
+    <div class="ba-sent" id="baSent"></div>
+    <div class="ba-grid">
+      <div class="ba-panel">
+        <div class="lbl-s">Concept detectors (bag of active symbols)</div>
+        <div class="ba-det">
+          <span class="ba-chip"><i></i>Grandmother</span>
+          <span class="ba-chip"><i></i>called</span>
+          <span class="ba-chip"><i></i>Alice</span>
+        </div>
+        <p class="ba-ans" id="baDetMsg"></p>
+      </div>
+      <div class="ba-panel" id="baRolePanel">
+        <div class="lbl-s">Extra structure needed: role bindings</div>
+        <div id="baRoleBody"></div>
+      </div>
+    </div>
+  </div>
+  <p>Even a perfect detector for every concept in the sentence leaves <b>who called whom</b> unanswered. To distinguish the two thoughts, a brain or model also needs a way to bind each person to a role in the action — what section 5 calls the "tentacles" of verbs and prepositions, and what Chapter XII (<i>Minds and Thoughts</i>) investigates when asking how whole thoughts are structured.</p>
 </section>
 
 <!-- 5 -->
@@ -358,10 +406,13 @@
   <div class="mv">
     <div class="mv-card">
       <div class="mv-k">AI · mechanistic interpretability</div>
-      <h4>Overlapping "ripples on a pond" turned up inside AI as superposition</h4>
-      <p class="mv-then"><b>In the book:</b> to avoid running out of neurons, active symbols probably overlap physically, distinguished by patterns of activity rather than private cells (<a class="xref" href="#s-lift">section 6</a>).</p>
-      <p><b>Now:</b> Modern <span class="term">mechanistic interpretability</span> found this exact packing trick inside <span class="term">neural networks</span> and named it <span class="term">superposition</span>. Anthropic's 2022 <a href="https://transformer-circuits.pub/2022/toy_model" target="_blank" rel="noopener">Toy Models of Superposition</a> showed how networks store far more concepts than <span class="term">artificial neurons</span> by encoding each <span class="term">feature</span> as a shared pattern of activity across many neurons. In May 2024, Anthropic's <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity" target="_blank" rel="noopener">Scaling Monosemanticity</a> trained sparse autoencoders with up to 34 million features (~12 million active) on its language model Claude 3 Sonnet — isolating concepts across text and images that directly change what the model says, while cautioning that the dictionary remains incomplete. In March 2025, Anthropic's <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html" target="_blank" rel="noopener">circuit-tracing study</a> went further, tracing active multi-step symbol chains ("Dallas" → internal "Texas" → "Austin") and cases where stated reasoning diverged from the actual internal circuit — while noting the method gives satisfying insight on only about a quarter of prompts. An April 2026 <span class="term">preprint</span> on <a href="https://arxiv.org/abs/2604.00208" target="_blank" rel="noopener">representations in superposition</a> further showed that two networks encoding identical concepts can look misaligned neuron by neuron.</p>
-      <p class="mv-so"><b>Why it matters:</b> Hofstadter's pond-ripple guess describes how large neural networks actually pack concepts — and confirms why inspecting raw neurons misses the symbol level.</p>
+      <h4>Can we actually locate a concept inside an AI model?</h4>
+      <ul class="mv-beats">
+        <li><span class="byr">1979 — Hofstadter's proposal.</span> To avoid running out of neurons, active symbols probably overlap physically, carried by patterns of activity across groups of neurons rather than private cells (<a class="xref" href="#s-lift">section 6</a>).</li>
+        <li><span class="byr">2021 — Marks' objection.</span> In his <a href="https://www.lesswrong.com/posts/wwNnzaPnB5a48K86N/book-review-goedel-escher-bach-an-in-depth-explainer" target="_blank" rel="noopener">in-depth review of GEB</a>, researcher Sam Marks argued that Hofstadter's symbol picture was still an unproven metaphor — saying he would reconsider if researchers could actually track a concept inside a language model like GPT-3 by observing a cluster of neurons, and warning that finding a concept still would not explain structured thought or consciousness.</li>
+        <li><span class="byr">Today — What experiments can show.</span> Modern <span class="term">mechanistic interpretability</span> has found a related packing mechanism inside <span class="term">neural networks</span> called <span class="term">superposition</span>. Anthropic's 2022 <a href="https://transformer-circuits.pub/2022/toy_model" target="_blank" rel="noopener">Toy Models of Superposition</a> showed how networks store more concepts than <span class="term">artificial neurons</span> by encoding each <span class="term">feature</span> as a shared pattern across many neurons. In May 2024, Anthropic's <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity" target="_blank" rel="noopener">Scaling Monosemanticity</a> trained sparse autoencoders with up to 34 million features (~12 million active) on Claude 3 Sonnet — recovering interpretable features across text and images and changing model behavior by manipulating them, while cautioning that the dictionary remains incomplete. In March 2025, Anthropic's <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html" target="_blank" rel="noopener">circuit-tracing study</a> tracked multi-step chains ("Dallas" → internal "Texas" → "Austin") and cases where stated reasoning diverged from the internal circuit — while noting the method gives satisfying insight on only about a quarter of prompts. An April 2026 <span class="term">preprint</span> on <a href="https://arxiv.org/abs/2604.00208" target="_blank" rel="noopener">representations in superposition</a> further showed that two networks encoding identical concepts can look misaligned neuron by neuron.</li>
+      </ul>
+      <p class="mv-so"><b>What evidence would change our minds?</b> Recovering and steering isolated features partially answers Marks' 2021 challenge, yet big questions stay open: how much of a full thought can be reconstructed, and how reliably does the same representation work across contexts? Showing that models bind those features into reusable relationships (like <i>who called whom</i> in <a class="xref" href="#s-symbols">section 4</a>) across unfamiliar prompts would strengthen Hofstadter's symbol-level view; finding that apparent concepts dissolve into brittle, context-specific shortcuts would favor the skeptic.</p>
     </div>
 
     <div class="mv-card">
@@ -855,7 +906,30 @@ $('kBtns').onclick=e=>{
   drawK();
 };
 
-function drawAll(){drawMU();drawAF();drawVis();drawPal();drawK();}
+/* ===== 4b. Grandmother called Alice (relational binding test) ===== */
+let baFlip=false, baShowBind=false;
+function drawBA(){
+  const caller=baFlip?'Alice':'Grandmother', callee=baFlip?'Grandmother':'Alice';
+  $('baSent').innerHTML=`<b>${caller}</b> called <em>${callee}</em>.`;
+  $('baDetMsg').innerHTML=`All three concept indicators are <b>identically lit</b> for both sentences. Looking at them alone, <b>who called whom?</b> You cannot tell.`;
+  $('baBind').textContent=baShowBind?'Hide relational binding':'Show relational binding';
+  $('baBind').classList.toggle('on',baShowBind);
+  if(!baShowBind){
+    $('baRoleBody').innerHTML=`<p class="ba-ans">Press <b>Show relational binding</b> to see the extra information a system needs beyond lighting up three concepts.</p>`;
+  } else {
+    $('baRoleBody').innerHTML=
+      `<div class="ba-roles">`+
+      `<div class="ba-slot"><span>Caller (agent)</span><b>${caller}</b></div>`+
+      `<div class="ba-arrow">called →</div>`+
+      `<div class="ba-slot"><span>Callee (recipient)</span><b>${callee}</b></div>`+
+      `</div>`+
+      `<p class="ba-ans">Now swapping the names flips the bindings: <b>${caller}</b> fills the caller slot and <b>${callee}</b> fills the callee slot.</p>`;
+  }
+}
+$('baSwap').onclick=()=>{baFlip=!baFlip; drawBA();};
+$('baBind').onclick=()=>{baShowBind=!baShowBind; drawBA();};
+
+function drawAll(){drawMU();drawAF();drawVis();drawPal();drawBA();drawK();}
 addEventListener('resize',()=>requestAnimationFrame(drawAll));
 document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(drawAll));
 if(window.ResizeObserver){

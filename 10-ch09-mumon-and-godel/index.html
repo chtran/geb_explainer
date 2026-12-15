@@ -7,7 +7,7 @@
 <title>GEB · A Mu Offering + Chapter IX: Mumon and Gödel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/geb.css?v=d4f46666">
+<link rel="stylesheet" href="../assets/geb.css?v=2250bb33">
 <style>
 .miu,.tnt,.gn{font-family:"JetBrains Mono",monospace;font-variant-ligatures:none}
 .miu{letter-spacing:.04em}
@@ -79,6 +79,33 @@
 .dict th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
 .dict td{padding:8px 10px 8px 0;border-bottom:1px dashed var(--rule);vertical-align:top;width:50%}
 .dict td:first-child{color:var(--ink2)}
+/* MU digit-sum clue */
+.gclue{margin:10px 0;padding:12px 14px;border:1.5px solid var(--gold-line);border-radius:12px;background:var(--gold-tint);font:14.5px/1.5 Inter,sans-serif}
+.gclue[hidden]{display:none}
+.gclue-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+@media (max-width:620px){.gclue-grid{grid-template-columns:1fr}}
+.gclue-box{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 12px}
+.gclue-box.goal{border-color:var(--bach-soft);background:var(--bach-tint)}
+.gclue-nums{display:flex;flex-wrap:wrap;gap:12px;font:13.5px/1.4 Inter,sans-serif;color:var(--ink2)}
+.gclue-nums b{color:var(--ink);font-family:"JetBrains Mono",monospace}
+.glist .cmeta{grid-column:2/-1;font:12.5px/1.35 Inter,sans-serif;color:var(--gold);display:none}
+.glist.clue .cmeta{display:block}
+/* self-reference shortcut demo */
+.sr-box{font:500 17px/1.5 "JetBrains Mono",monospace;font-variant-ligatures:none;word-break:break-all;padding:12px 14px;border:2px solid var(--rule);border-radius:10px;background:var(--field);margin:8px 0}
+.sr-box .blank{background:var(--gold-hl);color:var(--ink);padding:1px 6px;border-radius:4px}
+.sr-box .ins{background:var(--bach-tint);color:var(--bach);padding:1px 5px;border-radius:4px}
+.sr-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:620px){.sr-meta{grid-template-columns:1fr}}
+.sr-meta > div{padding:9px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--well);font:13.5px/1.45 Inter,sans-serif;color:var(--ink2);min-width:0;word-break:break-all}
+.sr-meta b{display:block;font:500 15px/1.35 "JetBrains Mono",monospace;color:var(--ink);margin-top:2px}
+/* Part I payoff sequence */
+.arc{width:100%;border-collapse:collapse;font:15px/1.45 Inter,sans-serif;margin-top:6px}
+.arc th{font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:6px 12px 8px 0;border-bottom:1px solid var(--rule)}
+.arc td{padding:10px 12px 10px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.arc tr:last-child td{border-bottom:0}
+.arc .an{width:32px;font:600 13px Inter,sans-serif;color:var(--gold)}
+.arc .aq{color:var(--ink2);font-style:italic}
+@media (max-width:640px){.arc thead{display:none}.arc tr{display:block;padding:8px 0;border-bottom:1px dashed var(--rule)}.arc td{display:block;border:0;padding:2px 0}.arc .an{width:auto}}
 </style>
 </head>
 <body data-chapter="10-ch09-mumon-and-godel">
@@ -252,11 +279,24 @@
     </div>
     <div class="wbmsg" id="gMsg"></div>
     <div class="picks" id="gPick"></div>
-    <div class="row"><button class="ghost small" id="gUndo">↶ Undo</button><button class="ghost small" id="gReset">Start over</button><button class="ghost small" id="gBook">Show the book's example</button><button class="ghost small" id="gHide">Hide the letters</button></div>
+    <div class="row"><button class="ghost small" id="gUndo">↶ Undo</button><button class="ghost small" id="gReset">Start over</button><button class="ghost small" id="gBook">Show the book's example</button><button class="ghost small" id="gHide">Hide the letters</button><button class="ghost small" id="gClueBtn">Reveal the digit-sum clue</button></div>
+    <div class="gclue" id="gClue" hidden>
+      <div class="gclue-grid">
+        <div class="gclue-box">
+          <div class="lbl-s">Your current number</div>
+          <div class="gclue-nums" id="gClueNow"></div>
+        </div>
+        <div class="gclue-box goal">
+          <div class="lbl-s">Goal: 30 (MU)</div>
+          <div class="gclue-nums"><span>I's: <b>0</b></span><span>digit sum: <b>3 + 0 = 3</b></span><span>remainder ÷ 3: <b>0</b></span></div>
+        </div>
+      </div>
+      <p style="margin:0">Every reachable number begins with one <b>3</b> (from M), plus <b>1</b> for each I and <b>0</b> for each U. So the sum of its digits is always <b>3 + (number of I's)</b> — which leaves the exact same remainder when divided by 3. The arithmetic proof that <span class="gn">30</span> is unreachable and section 5's I-count proof are the same proof in disguise.</p>
+    </div>
     <div class="lbl-s" style="margin-top:14px">Your <span class="term">derivation</span>, in both notations</div>
     <ol class="glist" id="gList"></ol>
   </div>
-  <p>Press <i>Hide the letters</i> and keep going. Nothing stops you. Every rule now checks a fact about a number and does a sum, and the letters are not needed. The numbers go up and down just as the strings got longer and shorter. And however long you play, you never land on <span class="gn">30</span>: section 5 gave the reason.</p>
+  <p>Press <i>Hide the letters</i> and try to reach <span class="gn">30</span>. Every rule checks a fact about a number and does a sum, with no letters needed. However long you play, you never land on <span class="gn">30</span> — press <i>Reveal the digit-sum clue</i> to see that the arithmetic obstacle and section 5's I-count proof are actually one and the same.</p>
   <div class="intuit"><b>The Central Proposition</b>Hofstadter states the lesson in general. Any <span class="term">typographical operation</span> on the digits of numbers is also a rule of arithmetic about those numbers. So once the symbols of <i>any</i> formal system are numbered, its rules become arithmetic too.</div>
   <div class="cols">
     <div>
@@ -345,7 +385,22 @@
 <!-- 8 -->
 <section id="s-g">
   <div class="sec-head"><div class="num">8</div><h2>Gödel's sentence G: a first look</h2></div>
-  <p>Each string on the last card of section 7 talks about a <i>different</i> string. One step remains: a string that talks about <i>itself</i>. Call it <b>G</b>, and call its Gödel number <i>g</i>. G is the sentence from the card above with its own number put in, which takes a further trick:</p>
+  <p>Each string on the last card of section 7 talks about a <i>different</i> string. One step remains: a string that talks about <i>itself</i>. Before seeing Gödel's trick, try the obvious shortcut — take the template "___ is not a TNT-number" and paste its own Gödel number straight into the blank.</p>
+  <div class="card" id="srCard">
+    <div class="lbl-s">Try the obvious shortcut to self-reference (simplified code)</div>
+    <div class="sr-box" id="srFormula"></div>
+    <div class="sr-meta">
+      <div>Number written inside the blank<b id="srInside"></b></div>
+      <div>This formula's own Gödel number<b id="srCode" class="gn"></b></div>
+    </div>
+    <div class="row">
+      <button id="srGo">Insert this formula's own number</button>
+      <button class="ghost small" id="srReset">Start over</button>
+    </div>
+    <p class="wbmsg" id="srMsg" style="margin-bottom:4px"></p>
+    <p class="small-note" style="margin-bottom:0">Simplified: here <code>~Thm(…)</code> stands for the long TNT formula "… is not a TNT-number", with placeholder codons <code>223</code> before the blank and <code>323</code> after it. The real TNT formula is much longer, and the same trap hits it even harder.</p>
+  </div>
+  <p>Because pasting a number into a formula makes the formula longer, its code always jumps ahead of the number you just wrote. Gödel's way around this is indirect: instead of writing the number outright, the formula <i>describes the operation</i> of filling a template's blank with its own code — the same trick as <a class="xref" href="../01-introduction/#s-godel">the Introduction's self-describing English sentence</a>. Call the resulting string <b>G</b>, and call its Gödel number <i>g</i>:</p>
   <div class="card" style="max-width:560px;margin:14px auto">
     <p class="lbl-s">One string of TNT: G</p>
     <p style="margin:4px 0"><span class="tag e">Read as arithmetic</span><br>"<i>g</i> is not a TNT-number."</p>
@@ -384,7 +439,21 @@
     <div class="card"><span class="tag g">Gödel numbering</span><h4>Symbols are numbers</h4><p>MU is not a theorem, because the I-count is never a multiple of 3. With M = 3, I = 1, U = 0, rules on letters become rules of arithmetic, and "is a theorem" becomes "is a MIU-number".</p></div>
     <div class="card"><span class="tag e">Two readings</span><h4>The system sees itself</h4><p>A string of TNT can mean a fact about numbers and, through the code, a fact about strings. Aim that at TNT and you get Gödel's sentence G, true and not a theorem: the Incompleteness Theorem.</p></div>
   </div>
-  <p class="small-note" style="text-align:center">This ends Part I, the first of the book's two parts. Part II opens with how a brain, or a computer, can be described on many levels at once, as a whole and as parts.</p>
+  <div class="card" style="margin-top:18px">
+    <h3 style="margin-top:0">How we got here: Part I in five steps</h3>
+    <p class="small-note" style="margin-top:0">Each chapter in Part I answered one question and left behind the next.</p>
+    <table class="arc">
+      <thead><tr><th></th><th>Earlier discovery</th><th>Question it left us with</th></tr></thead>
+      <tbody>
+        <tr><td class="an">1</td><td><a class="xref" href="../02-ch01-the-mu-puzzle/">Ch. I</a> · MIU rules generate strings mechanically.</td><td class="aq">How can a string mean anything?</td></tr>
+        <tr><td class="an">2</td><td><a class="xref" href="../03-ch02-meaning-and-form-in-mathematics/">Ch. II</a> · The <code>pq</code> symbols can express addition.</td><td class="aq">Do the rules reach every truth we can express?</td></tr>
+        <tr><td class="an">3</td><td><a class="xref" href="../04-ch03-figure-and-ground/">Ch. III</a> · We can see the primes in the gaps between composites.</td><td class="aq">Can the rules themselves identify those gaps?</td></tr>
+        <tr><td class="an">4</td><td><a class="xref" href="../04-ch03-figure-and-ground/#s-primes">Ch. III</a> &amp; <a class="xref" href="../09-ch08-typographical-number-theory/#s-induction">Ch. VIII</a> · New rules let us prove primality; induction later closes another gap in arithmetic.</td><td class="aq">Can we keep repairing gaps forever?</td></tr>
+        <tr><td class="an">5</td><td><a class="xref" href="#s-numbers">Ch. IX</a> · Gödel numbering lets arithmetic describe proofs, including its own.</td><td class="aq">What happens when a sentence says it has no proof? — No repair closes every gap.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small-note" style="text-align:center;margin-top:14px">This ends Part I, the first of the book's two parts. Part II opens with how a brain, or a computer, can be described on many levels at once, as a whole and as parts.</p>
 </section>
 
 <!-- 10 -->
@@ -479,15 +548,21 @@ function gOptions(s,r){
   return o;
 }
 const G_WHY={I:['Rule I needs a number that leaves remainder 1 when divided by 10',' (a string ending in I)'],II:['Rule II needs something after the leading 3',''],III:['Rule III needs three 1’s in a row',' (III)'],IV:['Rule IV needs two 0’s in a row',' (UU)']};
-let gw={d:[{s:'MI',how:'the axiom: we may make '+N(31)}],pick:null,hide:false};
+let gw={d:[{s:'MI',how:'the axiom: we may make '+N(31)}],pick:null,hide:false,clue:false};
 const gCur=()=>gw.d[gw.d.length-1].s;
+const gStats=s=>{const ic=(s.match(/I/g)||[]).length, ds=3+ic; return {ic,ds,rem:ds%3};};
 function gRender(msg){
-  const s=gCur();
+  const s=gCur(), st=gStats(s);
   $('gLetters').innerHTML=miuHTML(s); $('gNumber').textContent=toNum(s);
   $('gNow').classList.toggle('hide',gw.hide); $('gList').classList.toggle('hide',gw.hide);
+  $('gList').classList.toggle('clue',gw.clue);
   $('gHide').textContent=gw.hide?'Show the letters':'Hide the letters';
+  $('gClue').hidden=!gw.clue;
+  $('gClueBtn').textContent=gw.clue?'Hide the digit-sum clue':'Reveal the digit-sum clue';
+  $('gClueBtn').classList.toggle('on',gw.clue);
+  $('gClueNow').innerHTML=`<span>I's: <b>${st.ic}</b></span><span>digit sum: <b>3 + ${st.ic} = ${st.ds}</b></span><span>remainder ÷ 3: <b>${st.rem}</b></span>`;
   document.querySelectorAll('#gRules [data-rule]').forEach(b=>{const o=gOptions(s,b.dataset.rule);b.classList.toggle('off',!o.length||(b.dataset.rule==='II'&&o[0].t.length>G_MAX));});
-  $('gList').innerHTML=gw.d.map((x,i)=>`<li><span class="i">${i+1}</span><span class="miu">${miuHTML(x.s)}</span><span class="gn">${toNum(x.s)}</span><span class="how">${x.how}</span></li>`).join('');
+  $('gList').innerHTML=gw.d.map((x,i)=>{const xs=gStats(x.s);return `<li><span class="i">${i+1}</span><span class="miu">${miuHTML(x.s)}</span><span class="gn">${toNum(x.s)}</span><span class="cmeta">I's: ${xs.ic} · digit sum: 3 + ${xs.ic} = ${xs.ds} · remainder ÷ 3: ${xs.rem}</span><span class="how">${x.how}</span></li>`;}).join('');
   $('gMsg').innerHTML=msg!==undefined?msg:(gw.d.length>1?'':(gw.hide?`Start: ${N(31)}, the number of the axiom.`:`Start: ${N(31)}, the number of the axiom <span class="miu">${miuHTML('MI')}</span>.`));
 }
 function gClear(){gw.pick=null;$('gPick').innerHTML='';}
@@ -506,6 +581,7 @@ document.querySelectorAll('#gRules [data-rule]').forEach(b=>b.onclick=()=>{
 $('gUndo').onclick=()=>{if(gw.d.length>1)gw.d.pop();gClear();gRender();};
 $('gReset').onclick=()=>{gw.d=[gw.d[0]];gClear();gRender();};
 $('gHide').onclick=()=>{gw.hide=!gw.hide;gClear();gRender();};
+$('gClueBtn').onclick=()=>{gw.clue=!gw.clue;gRender();};
 $('gBook').onclick=()=>{
   /* the book's seven-line derivation: MI, MII, MIIII, MUI, MUIU, MUIUUIU, MUIIU */
   gw.d=[gw.d[0]]; gClear();
@@ -555,6 +631,33 @@ function sayShow(i){
 $('sayEx').innerHTML=SAY.map((x,i)=>`<button class="ghost small mono" data-i="${i}">${x.s}</button>`).join('');
 $('sayEx').onclick=e=>{const b=e.target.closest('[data-i]');if(b)sayShow(+b.dataset.i);};
 sayShow(0);
+
+/* ===== self-reference shortcut demo ===== */
+let sr={inside:null,tries:0};
+const srFmt=d=>d.replace(/(\d{3})(?=\d)/g,'$1,');
+const srCode=inside=>'223'+(inside||'000')+'323';
+function srRender(){
+  const code=srCode(sr.inside);
+  $('srFormula').innerHTML=sr.inside
+    ?`~Thm( <span class="ins">${srFmt(sr.inside)}</span> )`
+    :`~Thm( <span class="blank">___</span> )`;
+  $('srInside').textContent=sr.inside?srFmt(sr.inside):'(blank)';
+  $('srCode').textContent=srFmt(code);
+  $('srGo').classList.toggle('off',sr.tries>=4);
+  if(sr.tries===0){
+    $('srMsg').innerHTML='The template has a blank. Press <b>Insert this formula’s own number</b> to try making it talk about itself.';
+  } else {
+    $('srMsg').innerHTML=`<span class="verdict f">Out of date</span> You wrote a ${sr.inside.length}-digit number inside, which stretched the whole formula to ${code.length} digits. Its own code is now <b>${srFmt(code)}</b>, so the number inside already points to the previous formula — not this one.${sr.tries>=4?' Every attempt falls 6 digits further behind.':''}`;
+  }
+}
+$('srGo').onclick=()=>{
+  if(sr.tries>=4) return;
+  sr.inside=srCode(sr.inside);
+  sr.tries++;
+  srRender();
+};
+$('srReset').onclick=()=>{sr={inside:null,tries:0};srRender();};
+srRender();
 
 /* ===== the dialogue's dictionary: guess, then reveal ===== */
 const DICT=[
